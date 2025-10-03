@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.btnHi = new System.Windows.Forms.Button();
+            this.btncool = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // btnHi
@@ -41,11 +42,22 @@
             this.btnHi.UseVisualStyleBackColor = true;
             this.btnHi.Click += new System.EventHandler(this.btnHi_Click);
             // 
+            // btncool
+            // 
+            this.btncool.Location = new System.Drawing.Point(351, 125);
+            this.btncool.Name = "btncool";
+            this.btncool.Size = new System.Drawing.Size(75, 23);
+            this.btncool.TabIndex = 1;
+            this.btncool.Text = "cool";
+            this.btncool.UseVisualStyleBackColor = true;
+            this.btncool.Click += new System.EventHandler(this.btncool_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.btncool);
             this.Controls.Add(this.btnHi);
             this.Name = "Form1";
             this.Text = "Form1";
@@ -56,6 +68,7 @@
         #endregion
 
         private System.Windows.Forms.Button btnHi;
+        private System.Windows.Forms.Button btncool;
     }
 }
 

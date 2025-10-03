@@ -21,5 +21,10 @@ namespace OOP_Assignment_G10
         {
             MessageBox.Show("No Happy");
         }
+
+        private void btncool_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("No cool");
+        }
     }
 }
