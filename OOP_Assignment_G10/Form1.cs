@@ -24,7 +24,7 @@ namespace OOP_Assignment_G10
 
         private void btncool_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("No cool");
+            MessageBox.Show("cool!!!!!!!!!!!!!!!!!!");
         }
     }
 }
