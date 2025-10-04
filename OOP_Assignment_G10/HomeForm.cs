@@ -30,7 +30,6 @@ namespace OOP_Assignment_G10
         {
             home_panelRegister.Visible = true;
             home_panelLogin.Visible = false;
-            home_btnLogin.BackColor = Color.Green;
         }
 
         // open login panel
