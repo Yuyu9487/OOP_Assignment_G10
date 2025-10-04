@@ -25,12 +25,14 @@ namespace OOP_Assignment_G10
             }
         }
 
+        // open rigister panel
         private void btnToRegister_Click(object sender, EventArgs e)
         {
             home_panelRegister.Visible = true;
             home_panelLogin.Visible = false;
         }
 
+        // open login panel
         private void btnToLogin_Click(object sender, EventArgs e)
         {
             home_panelLogin.Visible = true;
