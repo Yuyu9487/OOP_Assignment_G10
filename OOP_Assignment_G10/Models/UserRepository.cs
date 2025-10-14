@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
+using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -11,7 +12,7 @@ namespace OOP_Assignment_G10.Models
     public class UserRepository
     {
         private readonly string connectionString = "Data Source=LAPTOP-HLN1BGG5\\MSSQL2022;Initial Catalog=OOPGroup10;Integrated Security=True";
-        
+
         public List<User> GetUsers()
         {
             var users = new List<User>();
@@ -20,6 +21,7 @@ namespace OOP_Assignment_G10.Models
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    MessageBox.Show("connection fail");
                     connection.Open();
 
                     string sql = "SELECT * FROM Users";
