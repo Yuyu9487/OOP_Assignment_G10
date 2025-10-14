@@ -51,26 +51,29 @@
             // 
             // home_txtPassword_l
             // 
-            this.home_txtPassword_l.Location = new System.Drawing.Point(144, 85);
+            this.home_txtPassword_l.Location = new System.Drawing.Point(216, 133);
+            this.home_txtPassword_l.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.home_txtPassword_l.Name = "home_txtPassword_l";
-            this.home_txtPassword_l.Size = new System.Drawing.Size(154, 22);
+            this.home_txtPassword_l.Size = new System.Drawing.Size(229, 31);
             this.home_txtPassword_l.TabIndex = 0;
             // 
             // home_lblPassword_l
             // 
             this.home_lblPassword_l.AutoSize = true;
-            this.home_lblPassword_l.Location = new System.Drawing.Point(56, 88);
+            this.home_lblPassword_l.Location = new System.Drawing.Point(84, 138);
+            this.home_lblPassword_l.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.home_lblPassword_l.Name = "home_lblPassword_l";
-            this.home_lblPassword_l.Size = new System.Drawing.Size(73, 16);
+            this.home_lblPassword_l.Size = new System.Drawing.Size(118, 25);
             this.home_lblPassword_l.TabIndex = 1;
             this.home_lblPassword_l.Text = "Password :";
             // 
             // home_lblName_l
             // 
             this.home_lblName_l.AutoSize = true;
-            this.home_lblName_l.Location = new System.Drawing.Point(56, 43);
+            this.home_lblName_l.Location = new System.Drawing.Point(84, 67);
+            this.home_lblName_l.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.home_lblName_l.Name = "home_lblName_l";
-            this.home_lblName_l.Size = new System.Drawing.Size(50, 16);
+            this.home_lblName_l.Size = new System.Drawing.Size(80, 25);
             this.home_lblName_l.TabIndex = 3;
             this.home_lblName_l.Text = "Name :";
             // 
@@ -210,12 +213,13 @@
             // 
             // HomeForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ControlDark;
             this.ClientSize = new System.Drawing.Size(800, 450);
             this.Controls.Add(this.textBox1);
             this.Controls.Add(this.home_panelLogin);
+            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "HomeForm";
             this.Text = "Login";
             this.Load += new System.EventHandler(this.HomeForm_Load);
