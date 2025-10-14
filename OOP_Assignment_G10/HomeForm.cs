@@ -38,5 +38,10 @@ namespace OOP_Assignment_G10
             home_panelLogin.Visible = true;
             home_panelRegister.Visible = false;
         }
+
+        private void HomeForm_Load(object sender, EventArgs e)
+        {
+            int apple = 0;
+        }
     }
 }

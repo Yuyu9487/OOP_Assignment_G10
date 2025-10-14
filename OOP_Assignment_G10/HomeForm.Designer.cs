@@ -44,6 +44,7 @@
             this.home_lblName_r = new System.Windows.Forms.Label();
             this.home_txtName_r = new System.Windows.Forms.TextBox();
             this.home_btnToRegister = new System.Windows.Forms.Button();
+            this.textBox1 = new System.Windows.Forms.TextBox();
             this.home_panelLogin.SuspendLayout();
             this.home_panelRegister.SuspendLayout();
             this.SuspendLayout();
@@ -78,18 +79,16 @@
             // 
             // home_txtName_l
             // 
-            this.home_txtName_l.Location = new System.Drawing.Point(216, 62);
-            this.home_txtName_l.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.home_txtName_l.Location = new System.Drawing.Point(144, 40);
             this.home_txtName_l.Name = "home_txtName_l";
-            this.home_txtName_l.Size = new System.Drawing.Size(229, 31);
+            this.home_txtName_l.Size = new System.Drawing.Size(154, 22);
             this.home_txtName_l.TabIndex = 2;
             // 
             // home_btnLogin
             // 
-            this.home_btnLogin.Location = new System.Drawing.Point(216, 209);
-            this.home_btnLogin.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.home_btnLogin.Location = new System.Drawing.Point(144, 134);
             this.home_btnLogin.Name = "home_btnLogin";
-            this.home_btnLogin.Size = new System.Drawing.Size(231, 44);
+            this.home_btnLogin.Size = new System.Drawing.Size(154, 28);
             this.home_btnLogin.TabIndex = 4;
             this.home_btnLogin.Text = "Login";
             this.home_btnLogin.UseVisualStyleBackColor = true;
@@ -104,10 +103,9 @@
             this.home_panelLogin.Controls.Add(this.home_txtPassword_l);
             this.home_panelLogin.Controls.Add(this.home_lblName_l);
             this.home_panelLogin.Controls.Add(this.home_txtName_l);
-            this.home_panelLogin.Location = new System.Drawing.Point(18, 19);
-            this.home_panelLogin.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.home_panelLogin.Location = new System.Drawing.Point(12, 12);
             this.home_panelLogin.Name = "home_panelLogin";
-            this.home_panelLogin.Size = new System.Drawing.Size(536, 358);
+            this.home_panelLogin.Size = new System.Drawing.Size(357, 229);
             this.home_panelLogin.TabIndex = 5;
             // 
             // home_panelRegister
@@ -122,18 +120,16 @@
             this.home_panelRegister.Controls.Add(this.home_lblName_r);
             this.home_panelRegister.Controls.Add(this.home_txtName_r);
             this.home_panelRegister.Location = new System.Drawing.Point(0, 0);
-            this.home_panelRegister.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.home_panelRegister.Name = "home_panelRegister";
-            this.home_panelRegister.Size = new System.Drawing.Size(536, 358);
+            this.home_panelRegister.Size = new System.Drawing.Size(357, 229);
             this.home_panelRegister.TabIndex = 6;
             this.home_panelRegister.Visible = false;
             // 
             // home_btnToLogin
             // 
-            this.home_btnToLogin.Location = new System.Drawing.Point(300, 294);
-            this.home_btnToLogin.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.home_btnToLogin.Location = new System.Drawing.Point(200, 188);
             this.home_btnToLogin.Name = "home_btnToLogin";
-            this.home_btnToLogin.Size = new System.Drawing.Size(231, 44);
+            this.home_btnToLogin.Size = new System.Drawing.Size(154, 28);
             this.home_btnToLogin.TabIndex = 6;
             this.home_btnToLogin.Text = "Login";
             this.home_btnToLogin.UseVisualStyleBackColor = true;
@@ -142,95 +138,97 @@
             // home_cboRole
             // 
             this.home_cboRole.FormattingEnabled = true;
-            this.home_cboRole.Location = new System.Drawing.Point(216, 180);
-            this.home_cboRole.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.home_cboRole.Location = new System.Drawing.Point(144, 115);
             this.home_cboRole.Name = "home_cboRole";
-            this.home_cboRole.Size = new System.Drawing.Size(229, 33);
+            this.home_cboRole.Size = new System.Drawing.Size(154, 24);
             this.home_cboRole.TabIndex = 6;
             this.home_cboRole.SelectedIndexChanged += new System.EventHandler(this.cboRole_SelectedIndexChanged);
             // 
             // home_lblRole
             // 
             this.home_lblRole.AutoSize = true;
-            this.home_lblRole.Location = new System.Drawing.Point(84, 184);
-            this.home_lblRole.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.home_lblRole.Location = new System.Drawing.Point(56, 118);
             this.home_lblRole.Name = "home_lblRole";
-            this.home_lblRole.Size = new System.Drawing.Size(68, 25);
+            this.home_lblRole.Size = new System.Drawing.Size(42, 16);
             this.home_lblRole.TabIndex = 5;
             this.home_lblRole.Text = "Role :";
             // 
             // home_lblPassword_r
             // 
             this.home_lblPassword_r.AutoSize = true;
-            this.home_lblPassword_r.Location = new System.Drawing.Point(84, 108);
-            this.home_lblPassword_r.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.home_lblPassword_r.Location = new System.Drawing.Point(56, 69);
             this.home_lblPassword_r.Name = "home_lblPassword_r";
-            this.home_lblPassword_r.Size = new System.Drawing.Size(118, 25);
+            this.home_lblPassword_r.Size = new System.Drawing.Size(73, 16);
             this.home_lblPassword_r.TabIndex = 1;
             this.home_lblPassword_r.Text = "Password :";
             // 
             // home_btnRegister
             // 
-            this.home_btnRegister.Location = new System.Drawing.Point(216, 241);
-            this.home_btnRegister.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.home_btnRegister.Location = new System.Drawing.Point(144, 154);
             this.home_btnRegister.Name = "home_btnRegister";
-            this.home_btnRegister.Size = new System.Drawing.Size(231, 44);
+            this.home_btnRegister.Size = new System.Drawing.Size(154, 28);
             this.home_btnRegister.TabIndex = 4;
             this.home_btnRegister.Text = "Register";
             this.home_btnRegister.UseVisualStyleBackColor = true;
             // 
             // home_txtPassword_r
             // 
-            this.home_txtPassword_r.Location = new System.Drawing.Point(216, 103);
-            this.home_txtPassword_r.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.home_txtPassword_r.Location = new System.Drawing.Point(144, 66);
             this.home_txtPassword_r.Name = "home_txtPassword_r";
-            this.home_txtPassword_r.Size = new System.Drawing.Size(229, 31);
+            this.home_txtPassword_r.Size = new System.Drawing.Size(154, 22);
             this.home_txtPassword_r.TabIndex = 0;
             // 
             // home_lblName_r
             // 
             this.home_lblName_r.AutoSize = true;
-            this.home_lblName_r.Location = new System.Drawing.Point(84, 38);
-            this.home_lblName_r.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.home_lblName_r.Location = new System.Drawing.Point(56, 24);
             this.home_lblName_r.Name = "home_lblName_r";
-            this.home_lblName_r.Size = new System.Drawing.Size(80, 25);
+            this.home_lblName_r.Size = new System.Drawing.Size(50, 16);
             this.home_lblName_r.TabIndex = 3;
             this.home_lblName_r.Text = "Name :";
             // 
             // home_txtName_r
             // 
-            this.home_txtName_r.Location = new System.Drawing.Point(216, 33);
-            this.home_txtName_r.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.home_txtName_r.Location = new System.Drawing.Point(144, 21);
             this.home_txtName_r.Name = "home_txtName_r";
-            this.home_txtName_r.Size = new System.Drawing.Size(229, 31);
+            this.home_txtName_r.Size = new System.Drawing.Size(154, 22);
             this.home_txtName_r.TabIndex = 2;
             // 
             // home_btnToRegister
             // 
-            this.home_btnToRegister.Location = new System.Drawing.Point(285, 294);
-            this.home_btnToRegister.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.home_btnToRegister.Location = new System.Drawing.Point(190, 188);
             this.home_btnToRegister.Name = "home_btnToRegister";
-            this.home_btnToRegister.Size = new System.Drawing.Size(231, 44);
+            this.home_btnToRegister.Size = new System.Drawing.Size(154, 28);
             this.home_btnToRegister.TabIndex = 5;
             this.home_btnToRegister.Text = "Register";
             this.home_btnToRegister.UseVisualStyleBackColor = true;
             this.home_btnToRegister.Click += new System.EventHandler(this.btnToRegister_Click);
+            // 
+            // textBox1
+            // 
+            this.textBox1.Location = new System.Drawing.Point(552, 94);
+            this.textBox1.Name = "textBox1";
+            this.textBox1.Size = new System.Drawing.Size(166, 22);
+            this.textBox1.TabIndex = 6;
             // 
             // HomeForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ControlDark;
-            this.ClientSize = new System.Drawing.Size(1200, 703);
+            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.textBox1);
             this.Controls.Add(this.home_panelLogin);
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "HomeForm";
             this.Text = "Login";
+            this.Load += new System.EventHandler(this.HomeForm_Load);
             this.home_panelLogin.ResumeLayout(false);
             this.home_panelLogin.PerformLayout();
             this.home_panelRegister.ResumeLayout(false);
             this.home_panelRegister.PerformLayout();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -252,6 +250,7 @@
         private System.Windows.Forms.ComboBox home_cboRole;
         private System.Windows.Forms.Button home_btnToRegister;
         private System.Windows.Forms.Button home_btnToLogin;
+        private System.Windows.Forms.TextBox textBox1;
     }
 }
 
