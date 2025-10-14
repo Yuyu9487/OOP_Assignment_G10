@@ -16,7 +16,8 @@ namespace OOP_Assignment_G10
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new AdminForm());
+            //Application.Run(new HomeForm());
+            Application.Run(new StudentForm());
         }
     }
 }
