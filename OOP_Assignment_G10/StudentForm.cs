@@ -16,5 +16,20 @@ namespace OOP_Assignment_G10
         {
             InitializeComponent();
         }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void stu_btn_hideMenu_Click(object sender, EventArgs e)
+        {
+            stu_panel_menu.Hide();
+        }
+
+        private void stu_btn_showMenu_Click(object sender, EventArgs e)
+        {
+            stu_panel_menu.Show();
+        }
     }
 }
