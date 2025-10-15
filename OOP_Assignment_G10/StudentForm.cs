@@ -1,4 +1,5 @@
 ﻿using System;
+using System.CodeDom.Compiler;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,9 +13,17 @@ namespace OOP_Assignment_G10
 {
     public partial class StudentForm : Form
     {
+        Control stu_activePanel = null;
+        string name = "Kwx";
+        string email = "kawwenxuan@gmail.com";
+        string password = "pass123";
+        string contact = "0178184238";
         public StudentForm()
         {
             InitializeComponent();
+            stu_panel_logMain.Location = new Point(120, 0);
+            stu_panel_profile.Location = new Point(120, 0);
+            
         }
 
         private void ToggleVisibility(Control component)
@@ -26,14 +35,53 @@ namespace OOP_Assignment_G10
         {
             component.Enabled = !component.Enabled; //Toggle enabled of component
         }
+
+        private void TogglePanel(Control panel)
+        {
+            
+            if (stu_activePanel != panel)
+            {
+                if (stu_activePanel != null)
+                {
+                    ToggleVisibility(stu_activePanel); //hide previous active panel
+                }
+                stu_activePanel = panel;
+
+            }
+            else
+            {
+                stu_activePanel = null;
+            }
+            if (stu_panel_internSub.Visible) //hide sub menu if open
+            {
+                stu_panel_internSub.Hide();
+            }
+            ToggleVisibility(panel);
+        }
+
+        private void MoveActivePanel()
+        {
+            
+            if (stu_panel_menu.Visible && stu_activePanel != null)
+            {
+                stu_activePanel.Parent = this;
+                stu_activePanel.Location = new Point(40,0);
+            }
+            else
+            {
+                stu_activePanel.Location = new Point(120, 0);
+            }
+        }
         private void stu_btn_hideMenu_Click(object sender, EventArgs e)
         {
+            MoveActivePanel();
             stu_panel_menu.Hide();
             stu_panel_internSub.Hide();
         }
 
         private void stu_btn_showMenu_Click(object sender, EventArgs e)
         {
+            MoveActivePanel();
             stu_panel_menu.Show();
         }
 
@@ -44,7 +92,7 @@ namespace OOP_Assignment_G10
 
         private void stu_btn_log_Click(object sender, EventArgs e)
         {
-            ToggleVisibility(stu_panel_logMain);
+            TogglePanel(stu_panel_logMain);
         }
         private bool EntryExists(string week, string day) //for checking in logbook
         {
@@ -209,17 +257,14 @@ namespace OOP_Assignment_G10
             {
                 if (oldRecord.Text == stu_tb_logEditWeek.Text && oldRecord.SubItems[1].Text == stu_cb_logEditDay.Text)
                 {
-                    oldRecord.Remove();
+                    oldRecord.SubItems[2].Text = stu_rtb_logEdit.Text;
                     break; // Exit the loop after removing the item
                 }
             }
-            ListViewItem item = new ListViewItem(stu_tb_logEditWeek.Text.ToString());
-            item.SubItems.Add(stu_cb_logEditDay.Text);
-            item.SubItems.Add(stu_rtb_logEdit.Text);
-            stu_lv_logView.Items.Add(item);
             SortLogbook();
             MessageBox.Show("Log entry edited successfully.");
 
+            //reset every thing
             ToggleVisibility(stu_panel_logEdit);
             stu_tb_logEditWeek.Text = "";
             stu_cb_logEditDay.Text = "";
@@ -255,6 +300,101 @@ namespace OOP_Assignment_G10
             stu_tb_logEditWeek.Text = "";
             stu_cb_logEditDay.Text = "";
             stu_rtb_logEdit.Text = "";
+        }
+
+        private void stu_btn_profile_Click(object sender, EventArgs e)
+        {
+            TogglePanel(stu_panel_profile);
+            stu_profile_Load();
+
+        }
+        private void stu_profile_Load() //reset
+        {
+            stu_tb_profileName.Enabled = false;
+            stu_tb_profileEmail.Enabled = false;
+            stu_tb_profilePass.Enabled = false;
+            stu_tb_profileContact.Enabled = false;
+            stu_tb_profileName.Text = name;
+            stu_tb_profileEmail.Text = email;
+            stu_tb_profilePass.Text = "********";
+            stu_tb_profileContact.Text = contact;
+            stu_btn_profileShowPass.Text = "Show";
+            stu_btn_profileShowPass.Visible = true;
+            stu_btn_profileHidePass.Visible = false;
+            stu_btn_profileEdit.Visible = true;
+            stu_btn_profileEditSave.Visible = false;
+            stu_btn_profileEditCancel.Visible = false;
+        }
+        private void stu_btn_profileEdit_Click(object sender, EventArgs e)
+        {
+            ToggleEnabled(stu_tb_profileName);
+            ToggleEnabled(stu_tb_profileEmail);
+            ToggleEnabled(stu_tb_profileContact);
+            ToggleVisibility(stu_btn_profileEdit);
+            ToggleVisibility(stu_btn_profileEditSave);
+            ToggleVisibility(stu_btn_profileEditCancel);
+            stu_btn_profileShowPass.Visible = true;
+            stu_btn_profileShowPass.Text = "Edit";
+            stu_btn_profileHidePass.Visible = false;
+            stu_tb_profileName.Text = name;
+            stu_tb_profileEmail.Text = email;
+            stu_tb_profilePass.Text = "********";
+            stu_tb_profileContact.Text = contact;
+
+        }
+
+        private void stu_btn_profileShowPass_Click(object sender, EventArgs e)
+        {
+            if (stu_btn_profileShowPass.Text == "Edit")
+            {
+                ToggleEnabled(stu_tb_profilePass);
+            }
+            ToggleVisibility(stu_btn_profileShowPass);
+            ToggleVisibility(stu_btn_profileHidePass);
+            stu_tb_profilePass.Text = password;
+
+
+        }
+
+        private void stu_btn_profileHidePass_Click(object sender, EventArgs e)
+        {
+            if (stu_btn_profileShowPass.Text == "Edit")
+            {
+                ToggleEnabled(stu_tb_profilePass);
+            }
+            ToggleVisibility(stu_btn_profileShowPass);
+            ToggleVisibility(stu_btn_profileHidePass);
+            stu_tb_profilePass.Text = "********";
+        }
+
+        private void stu_btn_profileEditCancel_Click(object sender, EventArgs e)
+        {
+            stu_profile_Load();
+        }
+
+        private void stu_btn_profileEditSave_Click(object sender, EventArgs e)
+        {
+            if (stu_tb_profileName.Text == "")
+                MessageBox.Show("Name cannot be empty.");
+            else if (stu_tb_profileEmail.Text == "") //need check with db!!
+                MessageBox.Show("Email cannot be empty.");
+            else if (stu_tb_profilePass.Text == "")
+                MessageBox.Show("Password cannot be empty.");
+            else if (stu_tb_profileContact.Text != "" && !stu_tb_profileContact.Text.All(char.IsDigit)) //contact can be empty but must be number
+                MessageBox.Show("Contact must be numeric.");
+            else
+            {
+                name = stu_tb_profileName.Text;
+                if (stu_tb_profilePass.Enabled)//only change password if textbox is enabled
+                {
+                    password = stu_tb_profilePass.Text;
+                }
+                email = stu_tb_profileEmail.Text;
+                contact = stu_tb_profileContact.Text;
+                MessageBox.Show("Profile updated successfully.");
+                stu_profile_Load();
+            }
+                
         }
     }
 }
