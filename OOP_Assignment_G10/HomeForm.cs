@@ -1,4 +1,5 @@
-﻿using System;
+﻿using OOP_Assignment_G10.Models;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -17,14 +18,6 @@ namespace OOP_Assignment_G10
             InitializeComponent();
         }
 
-        private void cboRole_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if(home_cboRole.SelectedIndex != -1)
-            {
-
-            }
-        }
-
         // open rigister panel
         private void btnToRegister_Click(object sender, EventArgs e)
         {
@@ -37,6 +30,33 @@ namespace OOP_Assignment_G10
         {
             home_panelLogin.Visible = true;
             home_panelRegister.Visible = false;
+        }
+
+        private void home_btnRegister_Click(object sender, EventArgs e)
+        {
+            string name = home_txtName_l.Text;
+            string password = home_txtPassword_l.Text;
+        }
+
+        private void home_btnLogin_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private User getUser(string name, string password)
+        {
+            var repo = new UserRepository();
+            List<User> users = repo.GetUsers();
+            foreach(User user in users)
+            {
+                if(user.name == name)
+                {
+                    if (user.password == password)
+                        return user;
+                    return null;
+                }
+            }
+            return null;
         }
     }
 }
