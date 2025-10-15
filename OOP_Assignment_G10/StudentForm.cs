@@ -21,6 +21,11 @@ namespace OOP_Assignment_G10
         {
             component.Visible = !component.Visible; //Toggle visibility of component
         }
+
+        private void ToggleEnabled(Control component)
+        {
+            component.Enabled = !component.Enabled; //Toggle enabled of component
+        }
         private void stu_btn_hideMenu_Click(object sender, EventArgs e)
         {
             stu_panel_menu.Hide();
@@ -161,6 +166,95 @@ namespace OOP_Assignment_G10
                 MessageBox.Show("Entry does not exist.");
             }
             
+        }
+
+        private void stu_btn_logEditSearch_Click(object sender, EventArgs e)
+        {
+            if (!int.TryParse(stu_tb_logEditWeek.Text, out int week))
+            {
+                MessageBox.Show("Please enter a valid week number.");
+            }
+            else if (stu_cb_logEditDay.Text == "")
+            {
+                MessageBox.Show("Please select a day.");
+            }
+            else if (EntryExists(stu_tb_logEditWeek.Text, stu_cb_logEditDay.Text))
+            {
+                foreach (ListViewItem item in stu_lv_logView.Items)
+                {
+                    if (item.Text == stu_tb_logEditWeek.Text && item.SubItems[1].Text == stu_cb_logEditDay.Text)
+                    {
+                        MessageBox.Show("Entry found.");
+                        ToggleVisibility(stu_btn_logEditCancel);
+                        ToggleVisibility(stu_btn_logEditSearch);
+                        ToggleEnabled(stu_tb_logEditWeek);
+                        ToggleEnabled(stu_cb_logEditDay);
+                        ToggleEnabled(stu_rtb_logEdit);
+                        ToggleEnabled(stu_btn_logEditSave);
+                        stu_rtb_logEdit.Text = item.SubItems[2].Text; // Load existing activity into edit box
+                        
+                        break; // Exit the loop after removing the item
+                    }
+                }
+            }
+            else
+            {
+                MessageBox.Show("Entry does not exist.");
+            }
+        }
+
+        private void stu_btn_logEditSave_Click(object sender, EventArgs e)
+        {
+            foreach (ListViewItem oldRecord in stu_lv_logView.Items)
+            {
+                if (oldRecord.Text == stu_tb_logEditWeek.Text && oldRecord.SubItems[1].Text == stu_cb_logEditDay.Text)
+                {
+                    oldRecord.Remove();
+                    break; // Exit the loop after removing the item
+                }
+            }
+            ListViewItem item = new ListViewItem(stu_tb_logEditWeek.Text.ToString());
+            item.SubItems.Add(stu_cb_logEditDay.Text);
+            item.SubItems.Add(stu_rtb_logEdit.Text);
+            stu_lv_logView.Items.Add(item);
+            SortLogbook();
+            MessageBox.Show("Log entry edited successfully.");
+
+            ToggleVisibility(stu_panel_logEdit);
+            stu_tb_logEditWeek.Text = "";
+            stu_cb_logEditDay.Text = "";
+            stu_rtb_logEdit.Text = "";
+            ToggleEnabled(stu_tb_logEditWeek);
+            ToggleEnabled(stu_cb_logEditDay);
+            ToggleEnabled(stu_rtb_logEdit);
+            ToggleEnabled(stu_btn_logEditSave);
+            stu_btn_logEditCancel.Visible = false;
+            stu_btn_logEditSearch.Visible = true;
+        }
+
+        private void stu_btn_logEdit_Click(object sender, EventArgs e)
+        {
+            ToggleVisibility(stu_panel_logEdit);
+            stu_tb_logEditWeek.Text = "";
+        }
+
+        private void stu_btn_logEditExit_Click(object sender, EventArgs e)
+        {
+            ToggleVisibility(stu_panel_logEdit);
+        }
+
+        private void stu_btn_logEditCancel_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Edit cancelled.");
+            ToggleVisibility(stu_btn_logEditCancel);
+            ToggleVisibility(stu_btn_logEditSearch);
+            ToggleEnabled(stu_tb_logEditWeek);
+            ToggleEnabled(stu_cb_logEditDay);
+            ToggleEnabled(stu_rtb_logEdit);
+            ToggleEnabled(stu_btn_logEditSave);
+            stu_tb_logEditWeek.Text = "";
+            stu_cb_logEditDay.Text = "";
+            stu_rtb_logEdit.Text = "";
         }
     }
 }
