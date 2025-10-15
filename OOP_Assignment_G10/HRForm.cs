@@ -36,5 +36,42 @@ namespace OOP_Assignment_G10
             HR_openMenu.Hide();
 
         }
+
+        private void HR_btnCancelAddJob_Click(object sender, EventArgs e)
+        {
+            HR_btnCancelAddJob.Hide();
+            HR_AddRoleTextBox.Hide();
+            HR_btnWriteAddJob.Hide();
+        }
+
+        private void HR_btnAddJob_Click(object sender, EventArgs e)
+        {
+            HR_btnCancelAddJob.Show();
+            HR_AddRoleTextBox.Show();
+            HR_btnWriteAddJob.Show();
+        }
+
+        private void HR_btnRevApply_Click(object sender, EventArgs e)
+        {
+            if (HR_panel_internOffer.Visible)
+            {
+                HR_panel_internOffer.Hide();
+            }
+            else
+            {
+                HR_panel_internOffer.Show();
+            }
+            
+        }
+
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void panel1_Paint_1(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }
