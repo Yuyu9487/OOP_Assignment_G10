@@ -11,7 +11,7 @@ namespace OOP_Assignment_G10.Models
 {
     public class UserRepository
     {
-        private readonly string connectionString = "Data Source=LAPTOP-HLN1BGG5\\MSSQL2022;Initial Catalog=OOPGroup10;Integrated Security=True";
+        private readonly string connectionString = "Data Source=LAPTOP-CMMI8H6F\\MSSQLSERVER01;Initial Catalog=OOPG10;Integrated Security=True";
 
         public List<User> GetUsers()
         {
