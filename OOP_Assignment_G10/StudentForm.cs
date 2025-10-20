@@ -447,11 +447,7 @@ namespace OOP_Assignment_G10
             
         }
 
-        //Intern Status
-        private void stu_btn_internStatus_Click(object sender, EventArgs e)
-        {
 
-        }
         //Intern Job List
         private void stu_btn_internJobList_Click(object sender, EventArgs e)
         {
@@ -582,6 +578,102 @@ namespace OOP_Assignment_G10
         private void stu_btn_jobListInfoCancel_Click(object sender, EventArgs e)
         {
             ToggleVisibility(stu_panel_jobListInfo);
+        }
+
+        //Intern Status
+        private void stu_btn_internStatus_Click(object sender, EventArgs e)
+        {
+            TogglePanel(stu_panel_applications);
+        }
+        private void stu_SortApplication()
+        {
+            string[] status = { "Accepted", "Pending", "Rejected" };
+            //reset first, because by default it sorts by alphabetical order
+            stu_lv_applications.Sorting = SortOrder.None;
+            stu_lv_applications.ListViewItemSorter = Comparer<ListViewItem>.Create((a, b) =>
+            {
+                //same week, compare day
+                int statusA = Array.IndexOf(status, a.SubItems[3].Text);
+                int statusB = Array.IndexOf(status, b.SubItems[3].Text);
+                return statusA.CompareTo(statusB);
+            });
+            stu_lv_logView.Sort(); //sort using new sorter
+        } //Sort the applications according to status
+        private void stu_cb_applicationsStatus_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            stu_SortApplication();
+            //add filter later!!!
+        }
+
+        private void stu_btn_applicationsInfo_Click(object sender, EventArgs e)
+        {
+            if (stu_lv_applications.SelectedItems != null && stu_lv_applications.SelectedItems.Count > 0)
+            {
+                //ListViewItem selectedItem = stu_lv_jobList.SelectedItems[0];
+                //stu_lbl_jobListInfoCompany.Text = selectedItem.SubItems[0].Text;
+                //stu_lbl_jobListInfoCompany.Text = selectedItem.SubItems[1].Text;
+                //stu_lbl_jobListInfoRole.Text = selectedItem.SubItems[2].Text;
+                //stu_lbl_jobListInfoLocation.Text = selectedItem.SubItems[3].Text;
+                //stu_lbl_jobListInfoSalary.Text = selectedItem.SubItems[4].Text;
+                //stu_rtb_jobListInfoDesc.Text = selectedItem.SubItems[5].Text;
+                //ToggleVisibility(stu_panel_jobListInfo);
+
+                if (stu_lbl_applicationsInfoResponse.Text == "Accepted")//cant delete application that user has accepted
+                    stu_btn_applicationsInfoDelete.Enabled = false;
+                if (stu_lbl_applicationsInfoStatus.Text == "Accepted" && stu_lbl_applicationsInfoResponse.Text != "Accepted")
+                    stu_btn_applicationsInfoAccept.Enabled = true; //avoid user reapplying accepted application
+
+                foreach (ListViewItem item in stu_lv_applications.Items)
+                {
+                    if (item.SubItems[8].ToString() == "Accepted")
+                    {
+                        stu_btn_applicationsInfoAccept.Enabled = false;
+                        break; //Not allowed to accept more than one internship
+                    }
+                }
+            }
+            else
+            {
+                MessageBox.Show("Please select an application to view details.");
+            }
+            ToggleVisibility(stu_panel_applicationsInfo);
+        }
+
+        private void stu_btn_applicationsInfoCancel_Click(object sender, EventArgs e)
+        {
+            ToggleVisibility(stu_panel_applicationsInfo);
+            stu_btn_applicationsInfoDelete.Enabled = true;
+            stu_btn_applicationsInfoAccept.Enabled = false;
+        }
+
+        private void stu_btn_applicationsInfoDelete_Click(object sender, EventArgs e)
+        {
+            DialogResult result = MessageBox.Show(
+            "Are you sure you want to delete this application?",
+            "Confirm Deletion",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Warning);
+            if (result == DialogResult.Yes) // Proceed with deletion
+            {
+                MessageBox.Show("Application deleted successfully.");
+                ToggleVisibility(stu_panel_applicationsInfo);
+                //delete record from db
+            }
+        }
+
+        private void stu_btn_applicationsInfoAccept_Click(object sender, EventArgs e)
+        {
+            DialogResult result = MessageBox.Show(
+            "Are you sure you want to accept this application?",
+            "You can only have one internship!",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Warning);
+            if (result == DialogResult.Yes) // Accept the application
+            {
+                MessageBox.Show("Application accepted successfully, congrats!");
+                ToggleVisibility(stu_panel_applicationsInfo);
+                //accept record from db
+            }
         }
     }
 }
