@@ -42,21 +42,5 @@ namespace OOP_Assignment_G10
         {
 
         }
-
-        private User getUser(string name, string password)
-        {
-            var repo = new UserRepository();
-            List<User> users = repo.GetUsers();
-            foreach(User user in users)
-            {
-                if(user.name == name)
-                {
-                    if (user.password == password)
-                        return user;
-                    return null;
-                }
-            }
-            return null;
-        }
     }
 }

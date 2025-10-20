@@ -11,6 +11,7 @@ namespace OOP_Assignment_G10.Models
         public string userID;
         public string name;
         public string password;
+        public string contact;
         public string role;
     }
 }
