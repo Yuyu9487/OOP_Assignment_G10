@@ -28,6 +28,7 @@ namespace OOP_Assignment_G10
 
             datatable.Columns.Add("ID");
             datatable.Columns.Add("Name");
+            datatable.Columns.Add("Email");
             datatable.Columns.Add("Password");
             datatable.Columns.Add("Contact");
             datatable.Columns.Add("Role");
@@ -40,6 +41,7 @@ namespace OOP_Assignment_G10
                 var row = datatable.NewRow();
                 row["ID"] = user.userID;
                 row["Name"] = user.name;
+                row["Email"] = user.name;
                 row["Password"] = user.password;
                 row["Contact"] = user.contact;
                 row["Role"] = user.role;
