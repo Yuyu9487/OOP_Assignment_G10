@@ -3,11 +3,13 @@ using System.CodeDom.Compiler;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace OOP_Assignment_G10
 {
@@ -156,7 +158,7 @@ namespace OOP_Assignment_G10
         {
             string[] days = {"Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"};
             //reset first, because by default it sorts by alphabetical order, make like 1, 10 instead of 1, 2
-            stu_lv_logView.Sorting = SortOrder.None; 
+            stu_lv_logView.Sorting = System.Windows.Forms.SortOrder.None; 
             stu_lv_logView.ListViewItemSorter = Comparer<ListViewItem>.Create((a, b) =>
             {
                 int weekA = int.Parse(a.Text);
@@ -589,7 +591,7 @@ namespace OOP_Assignment_G10
         {
             string[] status = { "Accepted", "Pending", "Rejected" };
             //reset first, because by default it sorts by alphabetical order
-            stu_lv_applications.Sorting = SortOrder.None;
+            stu_lv_applications.Sorting = System.Windows.Forms.SortOrder.None;
             stu_lv_applications.ListViewItemSorter = Comparer<ListViewItem>.Create((a, b) =>
             {
                 //same week, compare day
@@ -629,6 +631,38 @@ namespace OOP_Assignment_G10
                     {
                         stu_btn_applicationsInfoAccept.Enabled = false;
                         break; //Not allowed to accept more than one internship
+                    }
+                }
+
+                string connectionString = "Server=Ayatsuki\\MSSQLSERVER01;Database=OOPGroup10;Trusted_Connection=True;";
+                string query = "SELECT ApplicationID, StudentID, JobID, Status, Salary FROM Applications";
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    SqlCommand cmd = new SqlCommand(query, conn);
+
+                    try
+                    {
+                        conn.Open();
+                        SqlDataReader reader = cmd.ExecuteReader();
+
+                        while (reader.Read())
+                        {
+                            // Create a new ListViewItem for each row
+                            ListViewItem item = new ListViewItem(reader["ApplicationID"].ToString());
+                            item.SubItems.Add(reader["StudentID"].ToString());
+                            item.SubItems.Add(reader["JobID"].ToString());
+                            item.SubItems.Add(reader["Status"].ToString());
+                            item.SubItems.Add(reader["Salary"].ToString());
+
+                            // Add the item to the ListView
+                            stu_lv_applications.Items.Add(item);
+                        }
+
+                        reader.Close();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Error: " + ex.Message);
                     }
                 }
             }
