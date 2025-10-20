@@ -58,12 +58,20 @@
             this.HR_OfferInt_lblJobRole = new System.Windows.Forms.Label();
             this.HR_OfferInt_ScrollPanel = new System.Windows.Forms.Panel();
             this.HR_Panel_UpdOffer = new System.Windows.Forms.Panel();
+            this.richTextBox1 = new System.Windows.Forms.RichTextBox();
             this.label1 = new System.Windows.Forms.Label();
+            this.HR_UpdOffer_comboBoxOptions = new System.Windows.Forms.ComboBox();
+            this.HR_UpdOffer_lblChoice = new System.Windows.Forms.Label();
+            this.HR_UpdOffer_lbl2 = new System.Windows.Forms.Label();
+            this.HR_UpdOffer_lblMain = new System.Windows.Forms.Label();
+            this.button1 = new System.Windows.Forms.Button();
+            this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.HR_mainMenu.SuspendLayout();
             this.HR_panel_buttons.SuspendLayout();
             this.HR_OfferInt_PanelMain.SuspendLayout();
             this.HR_OfferInt_ScrollPanel.SuspendLayout();
             this.HR_Panel_UpdOffer.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.SuspendLayout();
             // 
             // HR_mainMenu
@@ -177,7 +185,7 @@
             this.HR_OfferInt_PanelMain.Controls.Add(this.HR_OfferInt_lblJobRole);
             this.HR_OfferInt_PanelMain.Location = new System.Drawing.Point(3, 3);
             this.HR_OfferInt_PanelMain.Name = "HR_OfferInt_PanelMain";
-            this.HR_OfferInt_PanelMain.Size = new System.Drawing.Size(616, 918);
+            this.HR_OfferInt_PanelMain.Size = new System.Drawing.Size(1154, 918);
             this.HR_OfferInt_PanelMain.TabIndex = 2;
             this.HR_OfferInt_PanelMain.Visible = false;
             // 
@@ -371,6 +379,7 @@
             // 
             this.HR_OfferInt_ScrollPanel.AutoScroll = true;
             this.HR_OfferInt_ScrollPanel.BackColor = System.Drawing.Color.Gainsboro;
+            this.HR_OfferInt_ScrollPanel.Controls.Add(this.HR_Panel_UpdOffer);
             this.HR_OfferInt_ScrollPanel.Controls.Add(this.HR_OfferInt_PanelMain);
             this.HR_OfferInt_ScrollPanel.Location = new System.Drawing.Point(215, 0);
             this.HR_OfferInt_ScrollPanel.Name = "HR_OfferInt_ScrollPanel";
@@ -379,22 +388,102 @@
             // 
             // HR_Panel_UpdOffer
             // 
+            this.HR_Panel_UpdOffer.Controls.Add(this.dataGridView1);
+            this.HR_Panel_UpdOffer.Controls.Add(this.button1);
+            this.HR_Panel_UpdOffer.Controls.Add(this.richTextBox1);
             this.HR_Panel_UpdOffer.Controls.Add(this.label1);
-            this.HR_Panel_UpdOffer.Location = new System.Drawing.Point(215, 0);
+            this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_comboBoxOptions);
+            this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_lblChoice);
+            this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_lbl2);
+            this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_lblMain);
+            this.HR_Panel_UpdOffer.Location = new System.Drawing.Point(0, 0);
             this.HR_Panel_UpdOffer.Name = "HR_Panel_UpdOffer";
             this.HR_Panel_UpdOffer.Size = new System.Drawing.Size(619, 524);
             this.HR_Panel_UpdOffer.TabIndex = 38;
             this.HR_Panel_UpdOffer.Visible = false;
             // 
+            // richTextBox1
+            // 
+            this.richTextBox1.Location = new System.Drawing.Point(13, 281);
+            this.richTextBox1.Name = "richTextBox1";
+            this.richTextBox1.Size = new System.Drawing.Size(586, 167);
+            this.richTextBox1.TabIndex = 5;
+            this.richTextBox1.Text = "";
+            // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(90, 50);
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(8, 243);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(175, 29);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "Update Offers";
+            this.label1.Size = new System.Drawing.Size(158, 25);
+            this.label1.TabIndex = 4;
+            this.label1.Text = "New Information:";
+            this.label1.Click += new System.EventHandler(this.label1_Click);
+            // 
+            // HR_UpdOffer_comboBoxOptions
+            // 
+            this.HR_UpdOffer_comboBoxOptions.FormattingEnabled = true;
+            this.HR_UpdOffer_comboBoxOptions.Items.AddRange(new object[] {
+            "Job Role",
+            "Starting Salary",
+            "Max Salary",
+            "Qualification",
+            "Job Tasks"});
+            this.HR_UpdOffer_comboBoxOptions.Location = new System.Drawing.Point(178, 153);
+            this.HR_UpdOffer_comboBoxOptions.Name = "HR_UpdOffer_comboBoxOptions";
+            this.HR_UpdOffer_comboBoxOptions.Size = new System.Drawing.Size(172, 28);
+            this.HR_UpdOffer_comboBoxOptions.TabIndex = 3;
+            // 
+            // HR_UpdOffer_lblChoice
+            // 
+            this.HR_UpdOffer_lblChoice.AutoSize = true;
+            this.HR_UpdOffer_lblChoice.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.HR_UpdOffer_lblChoice.Location = new System.Drawing.Point(6, 153);
+            this.HR_UpdOffer_lblChoice.Name = "HR_UpdOffer_lblChoice";
+            this.HR_UpdOffer_lblChoice.Size = new System.Drawing.Size(86, 25);
+            this.HR_UpdOffer_lblChoice.TabIndex = 2;
+            this.HR_UpdOffer_lblChoice.Text = "Options:";
+            // 
+            // HR_UpdOffer_lbl2
+            // 
+            this.HR_UpdOffer_lbl2.AutoSize = true;
+            this.HR_UpdOffer_lbl2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.HR_UpdOffer_lbl2.Location = new System.Drawing.Point(6, 87);
+            this.HR_UpdOffer_lbl2.Name = "HR_UpdOffer_lbl2";
+            this.HR_UpdOffer_lbl2.Size = new System.Drawing.Size(344, 29);
+            this.HR_UpdOffer_lbl2.TabIndex = 1;
+            this.HR_UpdOffer_lbl2.Text = "What would you like to update?";
+            // 
+            // HR_UpdOffer_lblMain
+            // 
+            this.HR_UpdOffer_lblMain.AutoSize = true;
+            this.HR_UpdOffer_lblMain.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.HR_UpdOffer_lblMain.Location = new System.Drawing.Point(6, 9);
+            this.HR_UpdOffer_lblMain.Name = "HR_UpdOffer_lblMain";
+            this.HR_UpdOffer_lblMain.Size = new System.Drawing.Size(229, 37);
+            this.HR_UpdOffer_lblMain.TabIndex = 0;
+            this.HR_UpdOffer_lblMain.Text = "Update Offers";
+            // 
+            // button1
+            // 
+            this.button1.Location = new System.Drawing.Point(81, 191);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(75, 23);
+            this.button1.TabIndex = 6;
+            this.button1.Text = "Table";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
+            // 
+            // dataGridView1
+            // 
+            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView1.Location = new System.Drawing.Point(260, 203);
+            this.dataGridView1.Name = "dataGridView1";
+            this.dataGridView1.RowHeadersWidth = 62;
+            this.dataGridView1.RowTemplate.Height = 28;
+            this.dataGridView1.Size = new System.Drawing.Size(240, 150);
+            this.dataGridView1.TabIndex = 7;
             // 
             // HRForm
             // 
@@ -402,7 +491,6 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.Gainsboro;
             this.ClientSize = new System.Drawing.Size(861, 525);
-            this.Controls.Add(this.HR_Panel_UpdOffer);
             this.Controls.Add(this.HR_OfferInt_ScrollPanel);
             this.Controls.Add(this.HR_openMenu);
             this.Controls.Add(this.HR_mainMenu);
@@ -416,6 +504,7 @@
             this.HR_OfferInt_ScrollPanel.PerformLayout();
             this.HR_Panel_UpdOffer.ResumeLayout(false);
             this.HR_Panel_UpdOffer.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -452,6 +541,13 @@
         private System.Windows.Forms.Label HR_OfferInt_lblTask;
         private System.Windows.Forms.RichTextBox HR_OfferInt_rtbJobTask;
         private System.Windows.Forms.Panel HR_Panel_UpdOffer;
+        private System.Windows.Forms.Label HR_UpdOffer_lblMain;
+        private System.Windows.Forms.Label HR_UpdOffer_lbl2;
+        private System.Windows.Forms.ComboBox HR_UpdOffer_comboBoxOptions;
+        private System.Windows.Forms.Label HR_UpdOffer_lblChoice;
+        private System.Windows.Forms.RichTextBox richTextBox1;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.DataGridView dataGridView1;
     }
 }

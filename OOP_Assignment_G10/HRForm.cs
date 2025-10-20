@@ -229,5 +229,24 @@ namespace OOP_Assignment_G10
             
             HR_Panel_UpdOffer.Hide();
         }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            String connectionstring = "data source=LAPTOP-CMMI8H6F\\MSSQLSERVER01;Initial Catalog=SQLQuery9;Integrated Security=True;Encrypt=True;Trust Server Certificate=True";
+            String sql = "Select * from Jobs";
+            SqlConnection connection = new SqlConnection(connectionstring);
+            SqlDataAdapter dataadapter = new SqlDataAdapter(sql, connection);
+            DataSet ds = new DataSet();
+            connection.Open();
+            dataadapter.Fill(ds);
+            connection.Close();
+
+            dataGridView1.DataSource = ds.Tables[0];
+        }
     }
 }
