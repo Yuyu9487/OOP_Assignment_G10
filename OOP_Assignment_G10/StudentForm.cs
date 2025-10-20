@@ -3,11 +3,13 @@ using System.CodeDom.Compiler;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace OOP_Assignment_G10
 {
@@ -23,17 +25,22 @@ namespace OOP_Assignment_G10
             InitializeComponent();
             stu_panel_logMain.Location = new Point(120, 0);
             stu_panel_profile.Location = new Point(120, 0);
+            stu_panel_evaluation.Location = new Point(120, 0);
+            stu_panel_internDetail.Location = new Point(120, 0);
+            stu_panel_jobList.Location = new Point(120, 0);
             
+
+
         }
 
-        private void ToggleVisibility(Control component)
+        private void ToggleVisibility(Control component)//Toggle visibility of component
         {
-            component.Visible = !component.Visible; //Toggle visibility of component
+            component.Visible = !component.Visible; 
         }
 
-        private void ToggleEnabled(Control component)
+        private void ToggleEnabled(Control component)  //Toggle enabled of component
         {
-            component.Enabled = !component.Enabled; //Toggle enabled of component
+            component.Enabled = !component.Enabled;
         }
 
         private void TogglePanel(Control panel)
@@ -60,8 +67,7 @@ namespace OOP_Assignment_G10
         }
 
         private void MoveActivePanel()
-        {
-            
+        {  
             if (stu_panel_menu.Visible && stu_activePanel != null)
             {
                 stu_activePanel.Parent = this;
@@ -69,6 +75,7 @@ namespace OOP_Assignment_G10
             }
             else
             {
+                if (stu_activePanel != null)
                 stu_activePanel.Location = new Point(120, 0);
             }
         }
@@ -90,6 +97,7 @@ namespace OOP_Assignment_G10
             ToggleVisibility(stu_panel_internSub);
         }
 
+        //logbook
         private void stu_btn_log_Click(object sender, EventArgs e)
         {
             TogglePanel(stu_panel_logMain);
@@ -142,7 +150,7 @@ namespace OOP_Assignment_G10
                 
                 ToggleVisibility(stu_panel_logAdd);
                 stu_tb_logAddWeek.Text = "";
-                stu_cb_logAddDay.Text = "";
+                stu_cb_logAddDay.SelectedIndex = -1;
                 stu_rtb_logAdd.Text = "";
             }
         }
@@ -150,7 +158,7 @@ namespace OOP_Assignment_G10
         {
             string[] days = {"Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"};
             //reset first, because by default it sorts by alphabetical order, make like 1, 10 instead of 1, 2
-            stu_lv_logView.Sorting = SortOrder.None; 
+            stu_lv_logView.Sorting = System.Windows.Forms.SortOrder.None; 
             stu_lv_logView.ListViewItemSorter = Comparer<ListViewItem>.Create((a, b) =>
             {
                 int weekA = int.Parse(a.Text);
@@ -167,13 +175,13 @@ namespace OOP_Assignment_G10
                 return dayA.CompareTo(dayB);
             });
             stu_lv_logView.Sort(); //sort using new sorter
-        }
+        } //Sort the logbook according to week,day
 
 
         private void stu_btn_logAddExit_Click(object sender, EventArgs e)
         {
             ToggleVisibility(stu_panel_logAdd);
-        }
+        }//exit
 
         private void stu_btn_logAdd_Click(object sender, EventArgs e)
         {
@@ -183,6 +191,18 @@ namespace OOP_Assignment_G10
         private void stu_btn_logRemove_Click(object sender, EventArgs e)
         {
             ToggleVisibility(stu_panel_logDlt);
+            if (stu_lv_logView.SelectedItems != null && stu_lv_logView.SelectedItems.Count > 0)
+            {
+                ListViewItem selectedItem = stu_lv_logView.SelectedItems[0];
+                stu_tb_logDltWeek.Text = selectedItem.Text;
+                stu_cb_logDltDay.Text = selectedItem.SubItems[1].Text;
+                stu_btn_logDlt.PerformClick();
+            }
+            else
+            {
+                stu_tb_logDltWeek.Text = "";
+                stu_cb_logDltDay.SelectedIndex = -1;
+            }
         }
         
 
@@ -207,7 +227,7 @@ namespace OOP_Assignment_G10
                 }
                 ToggleVisibility(stu_panel_logDlt);
                 stu_tb_logDltWeek.Text = "";
-                stu_cb_logDltDay.Text = "";
+                stu_cb_logAddDay.SelectedIndex = -1;
             }
             else
             {
@@ -257,6 +277,11 @@ namespace OOP_Assignment_G10
             {
                 if (oldRecord.Text == stu_tb_logEditWeek.Text && oldRecord.SubItems[1].Text == stu_cb_logEditDay.Text)
                 {
+                    if (stu_rtb_logEdit.Text == "")
+                    {
+                        MessageBox.Show("Activity cannot be empty.");
+                        return;
+                    }
                     oldRecord.SubItems[2].Text = stu_rtb_logEdit.Text;
                     break; // Exit the loop after removing the item
                 }
@@ -267,7 +292,7 @@ namespace OOP_Assignment_G10
             //reset every thing
             ToggleVisibility(stu_panel_logEdit);
             stu_tb_logEditWeek.Text = "";
-            stu_cb_logEditDay.Text = "";
+            stu_cb_logEditDay.SelectedIndex = -1;
             stu_rtb_logEdit.Text = "";
             ToggleEnabled(stu_tb_logEditWeek);
             ToggleEnabled(stu_cb_logEditDay);
@@ -280,17 +305,29 @@ namespace OOP_Assignment_G10
         private void stu_btn_logEdit_Click(object sender, EventArgs e)
         {
             ToggleVisibility(stu_panel_logEdit);
-            stu_tb_logEditWeek.Text = "";
+            if (stu_lv_logView.SelectedItems != null && stu_lv_logView.SelectedItems.Count > 0)
+            {
+                ListViewItem selectedItem = stu_lv_logView.SelectedItems[0];
+                stu_tb_logEditWeek.Text = selectedItem.Text;
+                stu_cb_logEditDay.Text = selectedItem.SubItems[1].Text;
+                stu_btn_logEditSearch.PerformClick();
+            }
+            else
+            {
+                stu_tb_logEditWeek.Text = "";
+                stu_cb_logEditDay.SelectedIndex = -1;
+            }
+            
         }
 
         private void stu_btn_logEditExit_Click(object sender, EventArgs e)
         {
             ToggleVisibility(stu_panel_logEdit);
+            stu_btn_logEditCancel.PerformClick();
         }
 
         private void stu_btn_logEditCancel_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Edit cancelled.");
             ToggleVisibility(stu_btn_logEditCancel);
             ToggleVisibility(stu_btn_logEditSearch);
             ToggleEnabled(stu_tb_logEditWeek);
@@ -298,10 +335,12 @@ namespace OOP_Assignment_G10
             ToggleEnabled(stu_rtb_logEdit);
             ToggleEnabled(stu_btn_logEditSave);
             stu_tb_logEditWeek.Text = "";
-            stu_cb_logEditDay.Text = "";
+            stu_cb_logEditDay.SelectedIndex = -1;
             stu_rtb_logEdit.Text = "";
         }
 
+
+        //profile
         private void stu_btn_profile_Click(object sender, EventArgs e)
         {
             TogglePanel(stu_panel_profile);
@@ -395,6 +434,280 @@ namespace OOP_Assignment_G10
                 stu_profile_Load();
             }
                 
+        }
+
+        //Evaluation
+        private void stu_btn_internEvaluation_Click(object sender, EventArgs e)
+        {
+            TogglePanel(stu_panel_evaluation);
+        }
+
+        //Intern Detail
+        private void stu_btn_internDetail_Click(object sender, EventArgs e)
+        {
+            TogglePanel(stu_panel_internDetail);
+            
+        }
+
+
+        //Intern Job List
+        private void stu_btn_internJobList_Click(object sender, EventArgs e)
+        {
+            TogglePanel(stu_panel_jobList);
+            stu_cb_jobListRole.SelectedIndex = 0;
+            stu_cb_jobListQualification.SelectedIndex = 0;
+            stu_tb_jobListSalary.Text = "Any";
+        }
+
+        private void stu_btn_jobListApplyDetailCancel_Click(object sender, EventArgs e)
+        {
+            ToggleVisibility(stu_panel_jobListApplyDetail);
+        }
+
+        //job application date calculation
+        private bool isUpdatingDate = false;
+        private void ChangeDate(string changed)
+        {
+            if (isUpdatingDate) return; // Prevent loop
+            try
+            {
+                isUpdatingDate = true;
+                if (changed == "start" || changed == "duration")
+                {
+                    if (double.TryParse(stu_tb_jobListApplyDetail.Text, out double days))
+                    {
+                        stu_dtp_jobListApplyDetailEnd.Value = stu_dtp_jobListApplyDetailStart.Value.AddDays(days);
+                    }
+                    else//empty or invalid
+                    {
+                        MessageBox.Show("Please enter a valid number of days.");
+                        stu_tb_jobListApplyDetail.Text = "";
+                    }
+                }
+                else
+                {
+                    if (double.TryParse(stu_tb_jobListApplyDetail.Text, out double days))
+                    {
+                        stu_dtp_jobListApplyDetailStart.Value = stu_dtp_jobListApplyDetailStart.Value.Subtract((TimeSpan.FromDays(days)));
+                    }
+                    else//empty or invalid
+                    {
+                        MessageBox.Show("Please enter a valid number of days.");
+                        stu_dtp_jobListApplyDetailEnd.Value = stu_dtp_jobListApplyDetailStart.Value; //initialize end date
+                        stu_tb_jobListApplyDetail.Text = "";
+                    }
+                }
+            }
+            finally
+            {
+                isUpdatingDate = false; // always reset
+            }
+        }
+        private void stu_dtp_jobListApplyDetailStart_ValueChanged(object sender, EventArgs e)
+        {
+            ChangeDate("start");
+        }
+
+        private void stu_tb_jobListApplyDetail_TextChanged(object sender, EventArgs e)
+        {
+            if (stu_tb_jobListApplyDetail.Text == "") return; //skip if empty
+            ChangeDate("duration");
+        }
+
+        private void stu_dtp_jobListApplyDetailEnd_ValueChanged(object sender, EventArgs e)
+        {
+            //won't run when initialize
+            if (stu_dtp_jobListApplyDetailEnd.Value != stu_dtp_jobListApplyDetailStart.Value) 
+                ChangeDate("end");
+            
+        }
+
+        private void stu_btn_jobListApplyDetailApply_Click(object sender, EventArgs e)
+        {
+            if (stu_tb_jobListApplyDetail.Text == "")
+            {
+                MessageBox.Show("Please enter duration.");
+            }
+            else if (double.TryParse(stu_tb_jobListApplyDetail.Text, out double days) && (days < 60))
+            {
+                MessageBox.Show("Duration must be at least 60 days.");
+            }
+            else if (string.IsNullOrEmpty(stu_rtb_jobListApplyDetail.Text))
+            {
+                MessageBox.Show("Please enter your reason for application.");
+            }
+            else
+            {//submit and initialize
+                MessageBox.Show("Application submitted successfully.");
+                ToggleVisibility(stu_panel_jobListApplyDetail);
+                ToggleVisibility(stu_panel_jobListInfo); //back to joblist
+                isUpdatingDate = true; // Prevent triggering ChangeDate during reset
+                stu_tb_jobListApplyDetail.Text = "";
+                stu_rtb_jobListApplyDetail.Text = "";
+                stu_dtp_jobListApplyDetailStart.Value = DateTime.Now;
+                stu_dtp_jobListApplyDetailEnd.Value = DateTime.Now;
+                isUpdatingDate = false;
+            }
+        }
+
+        private void stu_btn_jobListInfo_Click(object sender, EventArgs e)
+        {
+            if (stu_lv_jobList.SelectedItems != null && stu_lv_jobList.SelectedItems.Count > 0)
+            {
+
+                //ListViewItem selectedItem = stu_lv_jobList.SelectedItems[0];
+                //stu_lbl_jobListInfoCompany.Text = selectedItem.SubItems[0].Text;
+                //stu_lbl_jobListInfoCompany.Text = selectedItem.SubItems[1].Text;
+                //stu_lbl_jobListInfoRole.Text = selectedItem.SubItems[2].Text;
+                //stu_lbl_jobListInfoLocation.Text = selectedItem.SubItems[3].Text;
+                //stu_lbl_jobListInfoSalary.Text = selectedItem.SubItems[4].Text;
+                //stu_rtb_jobListInfoDesc.Text = selectedItem.SubItems[5].Text;
+                //ToggleVisibility(stu_panel_jobListInfo);
+            }
+            else
+            {
+                MessageBox.Show("Please select a job listing to view details.");
+            }
+            ToggleVisibility(stu_panel_jobListInfo);
+        }
+
+        private void stu_btn_jobListInfoApply_Click(object sender, EventArgs e)
+        {
+            ToggleVisibility(stu_panel_jobListApplyDetail);
+
+        }
+
+        private void stu_btn_jobListInfoCancel_Click(object sender, EventArgs e)
+        {
+            ToggleVisibility(stu_panel_jobListInfo);
+        }
+
+        //Intern Status
+        private void stu_btn_internStatus_Click(object sender, EventArgs e)
+        {
+            TogglePanel(stu_panel_applications);
+        }
+        private void stu_SortApplication()
+        {
+            string[] status = { "Accepted", "Pending", "Rejected" };
+            //reset first, because by default it sorts by alphabetical order
+            stu_lv_applications.Sorting = System.Windows.Forms.SortOrder.None;
+            stu_lv_applications.ListViewItemSorter = Comparer<ListViewItem>.Create((a, b) =>
+            {
+                //same week, compare day
+                int statusA = Array.IndexOf(status, a.SubItems[3].Text);
+                int statusB = Array.IndexOf(status, b.SubItems[3].Text);
+                return statusA.CompareTo(statusB);
+            });
+            stu_lv_logView.Sort(); //sort using new sorter
+        } //Sort the applications according to status
+        private void stu_cb_applicationsStatus_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            stu_SortApplication();
+            //add filter later!!!
+        }
+
+        private void stu_btn_applicationsInfo_Click(object sender, EventArgs e)
+        {
+            if (stu_lv_applications.SelectedItems != null && stu_lv_applications.SelectedItems.Count > 0)
+            {
+                //ListViewItem selectedItem = stu_lv_jobList.SelectedItems[0];
+                //stu_lbl_jobListInfoCompany.Text = selectedItem.SubItems[0].Text;
+                //stu_lbl_jobListInfoCompany.Text = selectedItem.SubItems[1].Text;
+                //stu_lbl_jobListInfoRole.Text = selectedItem.SubItems[2].Text;
+                //stu_lbl_jobListInfoLocation.Text = selectedItem.SubItems[3].Text;
+                //stu_lbl_jobListInfoSalary.Text = selectedItem.SubItems[4].Text;
+                //stu_rtb_jobListInfoDesc.Text = selectedItem.SubItems[5].Text;
+                //ToggleVisibility(stu_panel_jobListInfo);
+
+                if (stu_lbl_applicationsInfoResponse.Text == "Accepted")//cant delete application that user has accepted
+                    stu_btn_applicationsInfoDelete.Enabled = false;
+                if (stu_lbl_applicationsInfoStatus.Text == "Accepted" && stu_lbl_applicationsInfoResponse.Text != "Accepted")
+                    stu_btn_applicationsInfoAccept.Enabled = true; //avoid user reapplying accepted application
+
+                foreach (ListViewItem item in stu_lv_applications.Items)
+                {
+                    if (item.SubItems[8].ToString() == "Accepted")
+                    {
+                        stu_btn_applicationsInfoAccept.Enabled = false;
+                        break; //Not allowed to accept more than one internship
+                    }
+                }
+
+                string connectionString = "Server=Ayatsuki\\MSSQLSERVER01;Database=OOPGroup10;Trusted_Connection=True;";
+                string query = "SELECT ApplicationID, StudentID, JobID, Status, Salary FROM Applications";
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    SqlCommand cmd = new SqlCommand(query, conn);
+
+                    try
+                    {
+                        conn.Open();
+                        SqlDataReader reader = cmd.ExecuteReader();
+
+                        while (reader.Read())
+                        {
+                            // Create a new ListViewItem for each row
+                            ListViewItem item = new ListViewItem(reader["ApplicationID"].ToString());
+                            item.SubItems.Add(reader["StudentID"].ToString());
+                            item.SubItems.Add(reader["JobID"].ToString());
+                            item.SubItems.Add(reader["Status"].ToString());
+                            item.SubItems.Add(reader["Salary"].ToString());
+
+                            // Add the item to the ListView
+                            stu_lv_applications.Items.Add(item);
+                        }
+
+                        reader.Close();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Error: " + ex.Message);
+                    }
+                }
+            }
+            else
+            {
+                MessageBox.Show("Please select an application to view details.");
+            }
+            ToggleVisibility(stu_panel_applicationsInfo);
+        }
+
+        private void stu_btn_applicationsInfoCancel_Click(object sender, EventArgs e)
+        {
+            ToggleVisibility(stu_panel_applicationsInfo);
+            stu_btn_applicationsInfoDelete.Enabled = true;
+            stu_btn_applicationsInfoAccept.Enabled = false;
+        }
+
+        private void stu_btn_applicationsInfoDelete_Click(object sender, EventArgs e)
+        {
+            DialogResult result = MessageBox.Show(
+            "Are you sure you want to delete this application?",
+            "Confirm Deletion",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Warning);
+            if (result == DialogResult.Yes) // Proceed with deletion
+            {
+                MessageBox.Show("Application deleted successfully.");
+                ToggleVisibility(stu_panel_applicationsInfo);
+                //delete record from db
+            }
+        }
+
+        private void stu_btn_applicationsInfoAccept_Click(object sender, EventArgs e)
+        {
+            DialogResult result = MessageBox.Show(
+            "Are you sure you want to accept this application?",
+            "You can only have one internship!",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Warning);
+            if (result == DialogResult.Yes) // Accept the application
+            {
+                MessageBox.Show("Application accepted successfully, congrats!");
+                ToggleVisibility(stu_panel_applicationsInfo);
+                //accept record from db
+            }
         }
     }
 }

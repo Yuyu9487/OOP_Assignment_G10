@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.stu_panel_menu = new System.Windows.Forms.Panel();
             this.stu_panel_buttons = new System.Windows.Forms.Panel();
             this.stu_btn_exit = new System.Windows.Forms.Button();
@@ -36,13 +37,21 @@
             this.stu_btn_profile = new System.Windows.Forms.Button();
             this.stu_pb_menu = new System.Windows.Forms.PictureBox();
             this.stu_btn_hideMenu = new System.Windows.Forms.Button();
+            this.stu_panel_evaluation = new System.Windows.Forms.Panel();
+            this.stu_rtb_evaluation = new System.Windows.Forms.RichTextBox();
+            this.stu_lbl_evaluationMarks = new System.Windows.Forms.Label();
+            this.stu_cb_evaluationSV = new System.Windows.Forms.ComboBox();
+            this.stu_lbl_evaluation4 = new System.Windows.Forms.Label();
+            this.stu_lbl_evaluation3 = new System.Windows.Forms.Label();
+            this.stu_lbl_evaluation2 = new System.Windows.Forms.Label();
+            this.stu_lbl_evaluation1 = new System.Windows.Forms.Label();
             this.button1 = new System.Windows.Forms.Button();
             this.stu_btn_showMenu = new System.Windows.Forms.Button();
             this.stu_panel_internSub = new System.Windows.Forms.Panel();
             this.stu_btn_internDetail = new System.Windows.Forms.Button();
-            this.stu_btn_internSchedule = new System.Windows.Forms.Button();
+            this.stu_btn_internEvaluation = new System.Windows.Forms.Button();
             this.stu_btn_internStatus = new System.Windows.Forms.Button();
-            this.stu_btn_internApply = new System.Windows.Forms.Button();
+            this.stu_btn_internJobList = new System.Windows.Forms.Button();
             this.stu_panel_logMain = new System.Windows.Forms.Panel();
             this.stu_panel_logEdit = new System.Windows.Forms.Panel();
             this.stu_btn_logEditCancel = new System.Windows.Forms.Button();
@@ -83,6 +92,9 @@
             this.Activity = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.stu_lbl_log1 = new System.Windows.Forms.Label();
             this.stu_panel_profile = new System.Windows.Forms.Panel();
+            this.stu_btn_profileEditCancel = new System.Windows.Forms.Button();
+            this.stu_btn_profileEditSave = new System.Windows.Forms.Button();
+            this.stu_btn_profileHidePass = new System.Windows.Forms.Button();
             this.stu_tb_profileContact = new System.Windows.Forms.TextBox();
             this.stu_lbl_profile6 = new System.Windows.Forms.Label();
             this.stu_btn_profileShowPass = new System.Windows.Forms.Button();
@@ -95,18 +107,128 @@
             this.stu_lbl_profile3 = new System.Windows.Forms.Label();
             this.stu_lbl_profile2 = new System.Windows.Forms.Label();
             this.stu_lbl_profile1 = new System.Windows.Forms.Label();
-            this.stu_btn_profileHidePass = new System.Windows.Forms.Button();
-            this.stu_btn_profileEditSave = new System.Windows.Forms.Button();
-            this.stu_btn_profileEditCancel = new System.Windows.Forms.Button();
+            this.stu_panel_internDetail = new System.Windows.Forms.Panel();
+            this.stu_lbl_internDetailLocation = new System.Windows.Forms.Label();
+            this.stu_lbl_internDetail10 = new System.Windows.Forms.Label();
+            this.stu_lbl_internDetailSalary = new System.Windows.Forms.Label();
+            this.stu_lbl_internDetail9 = new System.Windows.Forms.Label();
+            this.stu_lbl_internDetailDuration = new System.Windows.Forms.Label();
+            this.stu_lbl_internDetail8 = new System.Windows.Forms.Label();
+            this.stu_lbl_internDetailCompany = new System.Windows.Forms.Label();
+            this.stu_lbl_internDetail7 = new System.Windows.Forms.Label();
+            this.stu_lbl_internDetailEnd = new System.Windows.Forms.Label();
+            this.stu_lbl_internDetail6 = new System.Windows.Forms.Label();
+            this.stu_lbl_internDetailStart = new System.Windows.Forms.Label();
+            this.stu_lbl_internDetail4 = new System.Windows.Forms.Label();
+            this.stu_lbl_internDetailRole = new System.Windows.Forms.Label();
+            this.stu_rtb_internDetail = new System.Windows.Forms.RichTextBox();
+            this.stu_lbl_internDetailQualification = new System.Windows.Forms.Label();
+            this.stu_lbl_internDetail5 = new System.Windows.Forms.Label();
+            this.stu_lbl_internDetail3 = new System.Windows.Forms.Label();
+            this.stu_lbl_internDetail2 = new System.Windows.Forms.Label();
+            this.stu_lbl_internDetail1 = new System.Windows.Forms.Label();
+            this.stu_panel_jobList = new System.Windows.Forms.Panel();
+            this.stu_panel_jobListInfo = new System.Windows.Forms.Panel();
+            this.stu_panel_jobListApplyDetail = new System.Windows.Forms.Panel();
+            this.stu_btn_jobListApplyDetailApply = new System.Windows.Forms.Button();
+            this.stu_btn_jobListApplyDetailCancel = new System.Windows.Forms.Button();
+            this.stu_dtp_jobListApplyDetailEnd = new System.Windows.Forms.DateTimePicker();
+            this.stu_tb_jobListApplyDetail = new System.Windows.Forms.TextBox();
+            this.stu_lbl_jobListApplyDetail4 = new System.Windows.Forms.Label();
+            this.stu_lbl_jobListApplyRole = new System.Windows.Forms.Label();
+            this.stu_lbl_jobListApplyDetail3 = new System.Windows.Forms.Label();
+            this.stu_dtp_jobListApplyDetailStart = new System.Windows.Forms.DateTimePicker();
+            this.stu_lbl_jobListApplyDetail6 = new System.Windows.Forms.Label();
+            this.stu_lbl_jobListApplyDetail5 = new System.Windows.Forms.Label();
+            this.stu_lbl_jobListApplyDetailName = new System.Windows.Forms.Label();
+            this.stu_rtb_jobListApplyDetail = new System.Windows.Forms.RichTextBox();
+            this.stu_lbl_jobListApplyDetail7 = new System.Windows.Forms.Label();
+            this.stu_lbl_jobListApplyDetail2 = new System.Windows.Forms.Label();
+            this.stu_lbl_jobListApplyDetail1 = new System.Windows.Forms.Label();
+            this.stu_lbl_jobListInfoLocation = new System.Windows.Forms.Label();
+            this.stu_lbl_jobListInfo8 = new System.Windows.Forms.Label();
+            this.stu_btn_jobListInfoApply = new System.Windows.Forms.Button();
+            this.stu_btn_jobListInfoCancel = new System.Windows.Forms.Button();
+            this.stu_lbl_jobListInfoMaxSalary = new System.Windows.Forms.Label();
+            this.stu_lbl_jobListInfo6 = new System.Windows.Forms.Label();
+            this.stu_lbl_jobListInfoMinSalary = new System.Windows.Forms.Label();
+            this.stu_lbl_jobListInfo5 = new System.Windows.Forms.Label();
+            this.stu_lbl_jobListInfoCompany = new System.Windows.Forms.Label();
+            this.stu_lbl_jobListInfo2 = new System.Windows.Forms.Label();
+            this.stu_lbl_jobListInfoRole = new System.Windows.Forms.Label();
+            this.stu_rtb_jobListInfo = new System.Windows.Forms.RichTextBox();
+            this.stu_lbl_jobListInfoQualification = new System.Windows.Forms.Label();
+            this.stu_lbl_jobListInfo7 = new System.Windows.Forms.Label();
+            this.stu_lbl_jobListInfo4 = new System.Windows.Forms.Label();
+            this.stu_lbl_jobListInfo3 = new System.Windows.Forms.Label();
+            this.stu_lbl_jobListInfo1 = new System.Windows.Forms.Label();
+            this.stu_lv_jobList = new System.Windows.Forms.ListView();
+            this.columnHeader1 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.columnHeader2 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.columnHeader3 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.columnHeader4 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.stu_tb_jobListSalary = new System.Windows.Forms.TextBox();
+            this.stu_cb_jobListQualification = new System.Windows.Forms.ComboBox();
+            this.stu_cb_jobListRole = new System.Windows.Forms.ComboBox();
+            this.stu_lbl_jobList4 = new System.Windows.Forms.Label();
+            this.stu_lbl_jobList3 = new System.Windows.Forms.Label();
+            this.stu_lbl_jobList2 = new System.Windows.Forms.Label();
+            this.stu_lbl_jobList1 = new System.Windows.Forms.Label();
+            this.stu_btn_jobListInfo = new System.Windows.Forms.Button();
+            this.oOPGroup10DataSetBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.oOPGroup10DataSet = new OOP_Assignment_G10.OOPGroup10DataSet();
+            this.stu_panel_applications = new System.Windows.Forms.Panel();
+            this.stu_panel_applicationsInfo = new System.Windows.Forms.Panel();
+            this.stu_btn_applicationsInfoDelete = new System.Windows.Forms.Button();
+            this.stu_btn_applicationsInfoAccept = new System.Windows.Forms.Button();
+            this.stu_btn_applicationsInfoCancel = new System.Windows.Forms.Button();
+            this.stu_lbl_applicationsInfoStatus = new System.Windows.Forms.Label();
+            this.stu_lbl_applicationsInfo10 = new System.Windows.Forms.Label();
+            this.stu_lbl_applicationsInfoSalary = new System.Windows.Forms.Label();
+            this.stu_lbl_applicationsInfo5 = new System.Windows.Forms.Label();
+            this.stu_lbl_applicationsInfoDuration = new System.Windows.Forms.Label();
+            this.stu_lbl_applicationsInfo9 = new System.Windows.Forms.Label();
+            this.stu_lbl_applicationsInfoCompany = new System.Windows.Forms.Label();
+            this.stu_lbl_applicationsInfo2 = new System.Windows.Forms.Label();
+            this.stu_lbl_applicationsInfoEnd = new System.Windows.Forms.Label();
+            this.stu_lbl_applicationsInfo8 = new System.Windows.Forms.Label();
+            this.stu_lbl_applicationsInfoStart = new System.Windows.Forms.Label();
+            this.stu_lbl_applicationsInfo7 = new System.Windows.Forms.Label();
+            this.stu_lbl_applicationsInfoRole = new System.Windows.Forms.Label();
+            this.stu_rtb_applicationsInfo = new System.Windows.Forms.RichTextBox();
+            this.stu_lbl_applicationsInfoResponse = new System.Windows.Forms.Label();
+            this.stu_lbl_applicationsInfo6 = new System.Windows.Forms.Label();
+            this.stu_lbl_applicationsInfo4 = new System.Windows.Forms.Label();
+            this.stu_lbl_applicationsInfo3 = new System.Windows.Forms.Label();
+            this.stu_lbl_applicationsInfo1 = new System.Windows.Forms.Label();
+            this.stu_lv_applications = new System.Windows.Forms.ListView();
+            this.columnHeader5 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.columnHeader6 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.columnHeader8 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.columnHeader7 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.columnHeader9 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.stu_cb_applicationsStatus = new System.Windows.Forms.ComboBox();
+            this.stu_lbl_applications2 = new System.Windows.Forms.Label();
+            this.stu_lbl_applications1 = new System.Windows.Forms.Label();
+            this.stu_btn_applicationsInfo = new System.Windows.Forms.Button();
             this.stu_panel_menu.SuspendLayout();
             this.stu_panel_buttons.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.stu_pb_menu)).BeginInit();
+            this.stu_panel_evaluation.SuspendLayout();
             this.stu_panel_internSub.SuspendLayout();
             this.stu_panel_logMain.SuspendLayout();
             this.stu_panel_logEdit.SuspendLayout();
             this.stu_panel_logAdd.SuspendLayout();
             this.stu_panel_logDlt.SuspendLayout();
             this.stu_panel_profile.SuspendLayout();
+            this.stu_panel_internDetail.SuspendLayout();
+            this.stu_panel_jobList.SuspendLayout();
+            this.stu_panel_jobListInfo.SuspendLayout();
+            this.stu_panel_jobListApplyDetail.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.oOPGroup10DataSetBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.oOPGroup10DataSet)).BeginInit();
+            this.stu_panel_applications.SuspendLayout();
+            this.stu_panel_applicationsInfo.SuspendLayout();
             this.SuspendLayout();
             // 
             // stu_panel_menu
@@ -174,9 +296,11 @@
             // 
             // stu_pb_menu
             // 
+            this.stu_pb_menu.Image = global::OOP_Assignment_G10.Properties.Resources.logo;
             this.stu_pb_menu.Location = new System.Drawing.Point(50, 50);
             this.stu_pb_menu.Name = "stu_pb_menu";
             this.stu_pb_menu.Size = new System.Drawing.Size(150, 150);
+            this.stu_pb_menu.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.stu_pb_menu.TabIndex = 0;
             this.stu_pb_menu.TabStop = false;
             // 
@@ -189,6 +313,85 @@
             this.stu_btn_hideMenu.Text = "X";
             this.stu_btn_hideMenu.UseVisualStyleBackColor = true;
             this.stu_btn_hideMenu.Click += new System.EventHandler(this.stu_btn_hideMenu_Click);
+            // 
+            // stu_panel_evaluation
+            // 
+            this.stu_panel_evaluation.Controls.Add(this.stu_rtb_evaluation);
+            this.stu_panel_evaluation.Controls.Add(this.stu_lbl_evaluationMarks);
+            this.stu_panel_evaluation.Controls.Add(this.stu_cb_evaluationSV);
+            this.stu_panel_evaluation.Controls.Add(this.stu_lbl_evaluation4);
+            this.stu_panel_evaluation.Controls.Add(this.stu_lbl_evaluation3);
+            this.stu_panel_evaluation.Controls.Add(this.stu_lbl_evaluation2);
+            this.stu_panel_evaluation.Controls.Add(this.stu_lbl_evaluation1);
+            this.stu_panel_evaluation.Location = new System.Drawing.Point(260, 0);
+            this.stu_panel_evaluation.Name = "stu_panel_evaluation";
+            this.stu_panel_evaluation.Size = new System.Drawing.Size(936, 658);
+            this.stu_panel_evaluation.TabIndex = 25;
+            this.stu_panel_evaluation.Visible = false;
+            // 
+            // stu_rtb_evaluation
+            // 
+            this.stu_rtb_evaluation.Enabled = false;
+            this.stu_rtb_evaluation.Location = new System.Drawing.Point(162, 203);
+            this.stu_rtb_evaluation.Name = "stu_rtb_evaluation";
+            this.stu_rtb_evaluation.Size = new System.Drawing.Size(725, 366);
+            this.stu_rtb_evaluation.TabIndex = 27;
+            this.stu_rtb_evaluation.Text = "";
+            // 
+            // stu_lbl_evaluationMarks
+            // 
+            this.stu_lbl_evaluationMarks.AutoSize = true;
+            this.stu_lbl_evaluationMarks.Location = new System.Drawing.Point(123, 140);
+            this.stu_lbl_evaluationMarks.Name = "stu_lbl_evaluationMarks";
+            this.stu_lbl_evaluationMarks.Size = new System.Drawing.Size(47, 25);
+            this.stu_lbl_evaluationMarks.TabIndex = 26;
+            this.stu_lbl_evaluationMarks.Text = "N/A";
+            // 
+            // stu_cb_evaluationSV
+            // 
+            this.stu_cb_evaluationSV.FormattingEnabled = true;
+            this.stu_cb_evaluationSV.Location = new System.Drawing.Point(200, 77);
+            this.stu_cb_evaluationSV.Name = "stu_cb_evaluationSV";
+            this.stu_cb_evaluationSV.Size = new System.Drawing.Size(237, 33);
+            this.stu_cb_evaluationSV.TabIndex = 25;
+            // 
+            // stu_lbl_evaluation4
+            // 
+            this.stu_lbl_evaluation4.AutoSize = true;
+            this.stu_lbl_evaluation4.Location = new System.Drawing.Point(43, 203);
+            this.stu_lbl_evaluation4.Name = "stu_lbl_evaluation4";
+            this.stu_lbl_evaluation4.Size = new System.Drawing.Size(113, 25);
+            this.stu_lbl_evaluation4.TabIndex = 11;
+            this.stu_lbl_evaluation4.Text = "Feedback:";
+            // 
+            // stu_lbl_evaluation3
+            // 
+            this.stu_lbl_evaluation3.AutoSize = true;
+            this.stu_lbl_evaluation3.Location = new System.Drawing.Point(43, 140);
+            this.stu_lbl_evaluation3.Name = "stu_lbl_evaluation3";
+            this.stu_lbl_evaluation3.Size = new System.Drawing.Size(77, 25);
+            this.stu_lbl_evaluation3.TabIndex = 10;
+            this.stu_lbl_evaluation3.Text = "Marks:";
+            // 
+            // stu_lbl_evaluation2
+            // 
+            this.stu_lbl_evaluation2.AutoSize = true;
+            this.stu_lbl_evaluation2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.stu_lbl_evaluation2.Location = new System.Drawing.Point(42, 74);
+            this.stu_lbl_evaluation2.Name = "stu_lbl_evaluation2";
+            this.stu_lbl_evaluation2.Size = new System.Drawing.Size(152, 31);
+            this.stu_lbl_evaluation2.TabIndex = 9;
+            this.stu_lbl_evaluation2.Text = "Supervisor:";
+            // 
+            // stu_lbl_evaluation1
+            // 
+            this.stu_lbl_evaluation1.AutoSize = true;
+            this.stu_lbl_evaluation1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.stu_lbl_evaluation1.Location = new System.Drawing.Point(25, 20);
+            this.stu_lbl_evaluation1.Name = "stu_lbl_evaluation1";
+            this.stu_lbl_evaluation1.Size = new System.Drawing.Size(166, 37);
+            this.stu_lbl_evaluation1.TabIndex = 1;
+            this.stu_lbl_evaluation1.Text = "Evaluation";
             // 
             // button1
             // 
@@ -213,9 +416,9 @@
             // 
             this.stu_panel_internSub.BackColor = System.Drawing.Color.DarkGray;
             this.stu_panel_internSub.Controls.Add(this.stu_btn_internDetail);
-            this.stu_panel_internSub.Controls.Add(this.stu_btn_internSchedule);
+            this.stu_panel_internSub.Controls.Add(this.stu_btn_internEvaluation);
             this.stu_panel_internSub.Controls.Add(this.stu_btn_internStatus);
-            this.stu_panel_internSub.Controls.Add(this.stu_btn_internApply);
+            this.stu_panel_internSub.Controls.Add(this.stu_btn_internJobList);
             this.stu_panel_internSub.Location = new System.Drawing.Point(200, 309);
             this.stu_panel_internSub.Name = "stu_panel_internSub";
             this.stu_panel_internSub.Size = new System.Drawing.Size(200, 250);
@@ -230,15 +433,17 @@
             this.stu_btn_internDetail.TabIndex = 7;
             this.stu_btn_internDetail.Text = "Details";
             this.stu_btn_internDetail.UseVisualStyleBackColor = true;
+            this.stu_btn_internDetail.Click += new System.EventHandler(this.stu_btn_internDetail_Click);
             // 
-            // stu_btn_internSchedule
+            // stu_btn_internEvaluation
             // 
-            this.stu_btn_internSchedule.Location = new System.Drawing.Point(25, 183);
-            this.stu_btn_internSchedule.Name = "stu_btn_internSchedule";
-            this.stu_btn_internSchedule.Size = new System.Drawing.Size(150, 50);
-            this.stu_btn_internSchedule.TabIndex = 6;
-            this.stu_btn_internSchedule.Text = "Schedule";
-            this.stu_btn_internSchedule.UseVisualStyleBackColor = true;
+            this.stu_btn_internEvaluation.Location = new System.Drawing.Point(25, 183);
+            this.stu_btn_internEvaluation.Name = "stu_btn_internEvaluation";
+            this.stu_btn_internEvaluation.Size = new System.Drawing.Size(150, 50);
+            this.stu_btn_internEvaluation.TabIndex = 6;
+            this.stu_btn_internEvaluation.Text = "Evaluation";
+            this.stu_btn_internEvaluation.UseVisualStyleBackColor = true;
+            this.stu_btn_internEvaluation.Click += new System.EventHandler(this.stu_btn_internEvaluation_Click);
             // 
             // stu_btn_internStatus
             // 
@@ -248,15 +453,17 @@
             this.stu_btn_internStatus.TabIndex = 5;
             this.stu_btn_internStatus.Text = "Application";
             this.stu_btn_internStatus.UseVisualStyleBackColor = true;
+            this.stu_btn_internStatus.Click += new System.EventHandler(this.stu_btn_internStatus_Click);
             // 
-            // stu_btn_internApply
+            // stu_btn_internJobList
             // 
-            this.stu_btn_internApply.Location = new System.Drawing.Point(25, 15);
-            this.stu_btn_internApply.Name = "stu_btn_internApply";
-            this.stu_btn_internApply.Size = new System.Drawing.Size(150, 50);
-            this.stu_btn_internApply.TabIndex = 4;
-            this.stu_btn_internApply.Text = "Apply";
-            this.stu_btn_internApply.UseVisualStyleBackColor = true;
+            this.stu_btn_internJobList.Location = new System.Drawing.Point(25, 15);
+            this.stu_btn_internJobList.Name = "stu_btn_internJobList";
+            this.stu_btn_internJobList.Size = new System.Drawing.Size(150, 50);
+            this.stu_btn_internJobList.TabIndex = 4;
+            this.stu_btn_internJobList.Text = "Job List";
+            this.stu_btn_internJobList.UseVisualStyleBackColor = true;
+            this.stu_btn_internJobList.Click += new System.EventHandler(this.stu_btn_internJobList_Click);
             // 
             // stu_panel_logMain
             // 
@@ -447,7 +654,7 @@
             "Monday",
             "Tuesday",
             "Wednesday",
-            "Thurday",
+            "Thursday",
             "Friday",
             "Saturday",
             "Sunday"});
@@ -634,8 +841,10 @@
             this.Week,
             this.Date,
             this.Activity});
+            this.stu_lv_logView.FullRowSelect = true;
             this.stu_lv_logView.HideSelection = false;
             this.stu_lv_logView.Location = new System.Drawing.Point(34, 63);
+            this.stu_lv_logView.MultiSelect = false;
             this.stu_lv_logView.Name = "stu_lv_logView";
             this.stu_lv_logView.Size = new System.Drawing.Size(866, 430);
             this.stu_lv_logView.TabIndex = 1;
@@ -689,6 +898,39 @@
             this.stu_panel_profile.Size = new System.Drawing.Size(936, 658);
             this.stu_panel_profile.TabIndex = 6;
             this.stu_panel_profile.Visible = false;
+            // 
+            // stu_btn_profileEditCancel
+            // 
+            this.stu_btn_profileEditCancel.Location = new System.Drawing.Point(758, 499);
+            this.stu_btn_profileEditCancel.Name = "stu_btn_profileEditCancel";
+            this.stu_btn_profileEditCancel.Size = new System.Drawing.Size(116, 54);
+            this.stu_btn_profileEditCancel.TabIndex = 24;
+            this.stu_btn_profileEditCancel.Text = "Cancel";
+            this.stu_btn_profileEditCancel.UseVisualStyleBackColor = true;
+            this.stu_btn_profileEditCancel.Visible = false;
+            this.stu_btn_profileEditCancel.Click += new System.EventHandler(this.stu_btn_profileEditCancel_Click);
+            // 
+            // stu_btn_profileEditSave
+            // 
+            this.stu_btn_profileEditSave.Location = new System.Drawing.Point(630, 499);
+            this.stu_btn_profileEditSave.Name = "stu_btn_profileEditSave";
+            this.stu_btn_profileEditSave.Size = new System.Drawing.Size(116, 54);
+            this.stu_btn_profileEditSave.TabIndex = 23;
+            this.stu_btn_profileEditSave.Text = "Save";
+            this.stu_btn_profileEditSave.UseVisualStyleBackColor = true;
+            this.stu_btn_profileEditSave.Visible = false;
+            this.stu_btn_profileEditSave.Click += new System.EventHandler(this.stu_btn_profileEditSave_Click);
+            // 
+            // stu_btn_profileHidePass
+            // 
+            this.stu_btn_profileHidePass.Location = new System.Drawing.Point(771, 263);
+            this.stu_btn_profileHidePass.Name = "stu_btn_profileHidePass";
+            this.stu_btn_profileHidePass.Size = new System.Drawing.Size(103, 37);
+            this.stu_btn_profileHidePass.TabIndex = 22;
+            this.stu_btn_profileHidePass.Text = "Hide";
+            this.stu_btn_profileHidePass.UseVisualStyleBackColor = true;
+            this.stu_btn_profileHidePass.Visible = false;
+            this.stu_btn_profileHidePass.Click += new System.EventHandler(this.stu_btn_profileHidePass_Click);
             // 
             // stu_tb_profileContact
             // 
@@ -798,38 +1040,1023 @@
             this.stu_lbl_profile1.TabIndex = 1;
             this.stu_lbl_profile1.Text = "Profile";
             // 
-            // stu_btn_profileHidePass
+            // stu_panel_internDetail
             // 
-            this.stu_btn_profileHidePass.Location = new System.Drawing.Point(771, 260);
-            this.stu_btn_profileHidePass.Name = "stu_btn_profileHidePass";
-            this.stu_btn_profileHidePass.Size = new System.Drawing.Size(103, 37);
-            this.stu_btn_profileHidePass.TabIndex = 22;
-            this.stu_btn_profileHidePass.Text = "Hide";
-            this.stu_btn_profileHidePass.UseVisualStyleBackColor = true;
-            this.stu_btn_profileHidePass.Visible = false;
-            this.stu_btn_profileHidePass.Click += new System.EventHandler(this.stu_btn_profileHidePass_Click);
+            this.stu_panel_internDetail.Controls.Add(this.stu_lbl_internDetailLocation);
+            this.stu_panel_internDetail.Controls.Add(this.stu_lbl_internDetail10);
+            this.stu_panel_internDetail.Controls.Add(this.stu_lbl_internDetailSalary);
+            this.stu_panel_internDetail.Controls.Add(this.stu_lbl_internDetail9);
+            this.stu_panel_internDetail.Controls.Add(this.stu_lbl_internDetailDuration);
+            this.stu_panel_internDetail.Controls.Add(this.stu_lbl_internDetail8);
+            this.stu_panel_internDetail.Controls.Add(this.stu_lbl_internDetailCompany);
+            this.stu_panel_internDetail.Controls.Add(this.stu_lbl_internDetail7);
+            this.stu_panel_internDetail.Controls.Add(this.stu_lbl_internDetailEnd);
+            this.stu_panel_internDetail.Controls.Add(this.stu_lbl_internDetail6);
+            this.stu_panel_internDetail.Controls.Add(this.stu_lbl_internDetailStart);
+            this.stu_panel_internDetail.Controls.Add(this.stu_lbl_internDetail4);
+            this.stu_panel_internDetail.Controls.Add(this.stu_lbl_internDetailRole);
+            this.stu_panel_internDetail.Controls.Add(this.stu_rtb_internDetail);
+            this.stu_panel_internDetail.Controls.Add(this.stu_lbl_internDetailQualification);
+            this.stu_panel_internDetail.Controls.Add(this.stu_lbl_internDetail5);
+            this.stu_panel_internDetail.Controls.Add(this.stu_lbl_internDetail3);
+            this.stu_panel_internDetail.Controls.Add(this.stu_lbl_internDetail2);
+            this.stu_panel_internDetail.Controls.Add(this.stu_lbl_internDetail1);
+            this.stu_panel_internDetail.Location = new System.Drawing.Point(260, 0);
+            this.stu_panel_internDetail.Name = "stu_panel_internDetail";
+            this.stu_panel_internDetail.Size = new System.Drawing.Size(936, 658);
+            this.stu_panel_internDetail.TabIndex = 26;
+            this.stu_panel_internDetail.Visible = false;
             // 
-            // stu_btn_profileEditSave
+            // stu_lbl_internDetailLocation
             // 
-            this.stu_btn_profileEditSave.Location = new System.Drawing.Point(630, 499);
-            this.stu_btn_profileEditSave.Name = "stu_btn_profileEditSave";
-            this.stu_btn_profileEditSave.Size = new System.Drawing.Size(116, 54);
-            this.stu_btn_profileEditSave.TabIndex = 23;
-            this.stu_btn_profileEditSave.Text = "Save";
-            this.stu_btn_profileEditSave.UseVisualStyleBackColor = true;
-            this.stu_btn_profileEditSave.Visible = false;
-            this.stu_btn_profileEditSave.Click += new System.EventHandler(this.stu_btn_profileEditSave_Click);
+            this.stu_lbl_internDetailLocation.AutoSize = true;
+            this.stu_lbl_internDetailLocation.Location = new System.Drawing.Point(579, 71);
+            this.stu_lbl_internDetailLocation.Name = "stu_lbl_internDetailLocation";
+            this.stu_lbl_internDetailLocation.Size = new System.Drawing.Size(47, 25);
+            this.stu_lbl_internDetailLocation.TabIndex = 46;
+            this.stu_lbl_internDetailLocation.Text = "N/A";
             // 
-            // stu_btn_profileEditCancel
+            // stu_lbl_internDetail10
             // 
-            this.stu_btn_profileEditCancel.Location = new System.Drawing.Point(758, 499);
-            this.stu_btn_profileEditCancel.Name = "stu_btn_profileEditCancel";
-            this.stu_btn_profileEditCancel.Size = new System.Drawing.Size(116, 54);
-            this.stu_btn_profileEditCancel.TabIndex = 24;
-            this.stu_btn_profileEditCancel.Text = "Cancel";
-            this.stu_btn_profileEditCancel.UseVisualStyleBackColor = true;
-            this.stu_btn_profileEditCancel.Visible = false;
-            this.stu_btn_profileEditCancel.Click += new System.EventHandler(this.stu_btn_profileEditCancel_Click);
+            this.stu_lbl_internDetail10.AutoSize = true;
+            this.stu_lbl_internDetail10.Location = new System.Drawing.Point(473, 71);
+            this.stu_lbl_internDetail10.Name = "stu_lbl_internDetail10";
+            this.stu_lbl_internDetail10.Size = new System.Drawing.Size(100, 25);
+            this.stu_lbl_internDetail10.TabIndex = 45;
+            this.stu_lbl_internDetail10.Text = "Location:";
+            // 
+            // stu_lbl_internDetailSalary
+            // 
+            this.stu_lbl_internDetailSalary.AutoSize = true;
+            this.stu_lbl_internDetailSalary.Location = new System.Drawing.Point(152, 260);
+            this.stu_lbl_internDetailSalary.Name = "stu_lbl_internDetailSalary";
+            this.stu_lbl_internDetailSalary.Size = new System.Drawing.Size(47, 25);
+            this.stu_lbl_internDetailSalary.TabIndex = 38;
+            this.stu_lbl_internDetailSalary.Text = "N/A";
+            // 
+            // stu_lbl_internDetail9
+            // 
+            this.stu_lbl_internDetail9.AutoSize = true;
+            this.stu_lbl_internDetail9.Location = new System.Drawing.Point(43, 260);
+            this.stu_lbl_internDetail9.Name = "stu_lbl_internDetail9";
+            this.stu_lbl_internDetail9.Size = new System.Drawing.Size(79, 25);
+            this.stu_lbl_internDetail9.TabIndex = 37;
+            this.stu_lbl_internDetail9.Text = "Salary:";
+            // 
+            // stu_lbl_internDetailDuration
+            // 
+            this.stu_lbl_internDetailDuration.AutoSize = true;
+            this.stu_lbl_internDetailDuration.Location = new System.Drawing.Point(578, 260);
+            this.stu_lbl_internDetailDuration.Name = "stu_lbl_internDetailDuration";
+            this.stu_lbl_internDetailDuration.Size = new System.Drawing.Size(47, 25);
+            this.stu_lbl_internDetailDuration.TabIndex = 36;
+            this.stu_lbl_internDetailDuration.Text = "N/A";
+            // 
+            // stu_lbl_internDetail8
+            // 
+            this.stu_lbl_internDetail8.AutoSize = true;
+            this.stu_lbl_internDetail8.Location = new System.Drawing.Point(473, 260);
+            this.stu_lbl_internDetail8.Name = "stu_lbl_internDetail8";
+            this.stu_lbl_internDetail8.Size = new System.Drawing.Size(99, 25);
+            this.stu_lbl_internDetail8.TabIndex = 35;
+            this.stu_lbl_internDetail8.Text = "Duration:";
+            // 
+            // stu_lbl_internDetailCompany
+            // 
+            this.stu_lbl_internDetailCompany.AutoSize = true;
+            this.stu_lbl_internDetailCompany.Location = new System.Drawing.Point(153, 71);
+            this.stu_lbl_internDetailCompany.Name = "stu_lbl_internDetailCompany";
+            this.stu_lbl_internDetailCompany.Size = new System.Drawing.Size(47, 25);
+            this.stu_lbl_internDetailCompany.TabIndex = 34;
+            this.stu_lbl_internDetailCompany.Text = "N/A";
+            // 
+            // stu_lbl_internDetail7
+            // 
+            this.stu_lbl_internDetail7.AutoSize = true;
+            this.stu_lbl_internDetail7.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.stu_lbl_internDetail7.Location = new System.Drawing.Point(44, 71);
+            this.stu_lbl_internDetail7.Name = "stu_lbl_internDetail7";
+            this.stu_lbl_internDetail7.Size = new System.Drawing.Size(109, 25);
+            this.stu_lbl_internDetail7.TabIndex = 33;
+            this.stu_lbl_internDetail7.Text = "Company:";
+            // 
+            // stu_lbl_internDetailEnd
+            // 
+            this.stu_lbl_internDetailEnd.AutoSize = true;
+            this.stu_lbl_internDetailEnd.Location = new System.Drawing.Point(578, 197);
+            this.stu_lbl_internDetailEnd.Name = "stu_lbl_internDetailEnd";
+            this.stu_lbl_internDetailEnd.Size = new System.Drawing.Size(47, 25);
+            this.stu_lbl_internDetailEnd.TabIndex = 32;
+            this.stu_lbl_internDetailEnd.Text = "N/A";
+            // 
+            // stu_lbl_internDetail6
+            // 
+            this.stu_lbl_internDetail6.AutoSize = true;
+            this.stu_lbl_internDetail6.Location = new System.Drawing.Point(473, 197);
+            this.stu_lbl_internDetail6.Name = "stu_lbl_internDetail6";
+            this.stu_lbl_internDetail6.Size = new System.Drawing.Size(56, 25);
+            this.stu_lbl_internDetail6.TabIndex = 31;
+            this.stu_lbl_internDetail6.Text = "End:";
+            // 
+            // stu_lbl_internDetailStart
+            // 
+            this.stu_lbl_internDetailStart.AutoSize = true;
+            this.stu_lbl_internDetailStart.Location = new System.Drawing.Point(578, 133);
+            this.stu_lbl_internDetailStart.Name = "stu_lbl_internDetailStart";
+            this.stu_lbl_internDetailStart.Size = new System.Drawing.Size(47, 25);
+            this.stu_lbl_internDetailStart.TabIndex = 30;
+            this.stu_lbl_internDetailStart.Text = "N/A";
+            // 
+            // stu_lbl_internDetail4
+            // 
+            this.stu_lbl_internDetail4.AutoSize = true;
+            this.stu_lbl_internDetail4.Location = new System.Drawing.Point(473, 136);
+            this.stu_lbl_internDetail4.Name = "stu_lbl_internDetail4";
+            this.stu_lbl_internDetail4.Size = new System.Drawing.Size(63, 25);
+            this.stu_lbl_internDetail4.TabIndex = 29;
+            this.stu_lbl_internDetail4.Text = "Start:";
+            // 
+            // stu_lbl_internDetailRole
+            // 
+            this.stu_lbl_internDetailRole.AutoSize = true;
+            this.stu_lbl_internDetailRole.Location = new System.Drawing.Point(152, 135);
+            this.stu_lbl_internDetailRole.Name = "stu_lbl_internDetailRole";
+            this.stu_lbl_internDetailRole.Size = new System.Drawing.Size(47, 25);
+            this.stu_lbl_internDetailRole.TabIndex = 28;
+            this.stu_lbl_internDetailRole.Text = "N/A";
+            // 
+            // stu_rtb_internDetail
+            // 
+            this.stu_rtb_internDetail.Enabled = false;
+            this.stu_rtb_internDetail.Location = new System.Drawing.Point(158, 324);
+            this.stu_rtb_internDetail.Name = "stu_rtb_internDetail";
+            this.stu_rtb_internDetail.Size = new System.Drawing.Size(725, 286);
+            this.stu_rtb_internDetail.TabIndex = 27;
+            this.stu_rtb_internDetail.Text = "";
+            // 
+            // stu_lbl_internDetailQualification
+            // 
+            this.stu_lbl_internDetailQualification.AutoSize = true;
+            this.stu_lbl_internDetailQualification.Location = new System.Drawing.Point(186, 198);
+            this.stu_lbl_internDetailQualification.Name = "stu_lbl_internDetailQualification";
+            this.stu_lbl_internDetailQualification.Size = new System.Drawing.Size(47, 25);
+            this.stu_lbl_internDetailQualification.TabIndex = 26;
+            this.stu_lbl_internDetailQualification.Text = "N/A";
+            // 
+            // stu_lbl_internDetail5
+            // 
+            this.stu_lbl_internDetail5.AutoSize = true;
+            this.stu_lbl_internDetail5.Location = new System.Drawing.Point(43, 322);
+            this.stu_lbl_internDetail5.Name = "stu_lbl_internDetail5";
+            this.stu_lbl_internDetail5.Size = new System.Drawing.Size(106, 25);
+            this.stu_lbl_internDetail5.TabIndex = 11;
+            this.stu_lbl_internDetail5.Text = "Job Task:";
+            // 
+            // stu_lbl_internDetail3
+            // 
+            this.stu_lbl_internDetail3.AutoSize = true;
+            this.stu_lbl_internDetail3.Location = new System.Drawing.Point(43, 198);
+            this.stu_lbl_internDetail3.Name = "stu_lbl_internDetail3";
+            this.stu_lbl_internDetail3.Size = new System.Drawing.Size(137, 25);
+            this.stu_lbl_internDetail3.TabIndex = 10;
+            this.stu_lbl_internDetail3.Text = "Qualification:";
+            // 
+            // stu_lbl_internDetail2
+            // 
+            this.stu_lbl_internDetail2.AutoSize = true;
+            this.stu_lbl_internDetail2.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.stu_lbl_internDetail2.Location = new System.Drawing.Point(43, 135);
+            this.stu_lbl_internDetail2.Name = "stu_lbl_internDetail2";
+            this.stu_lbl_internDetail2.Size = new System.Drawing.Size(103, 25);
+            this.stu_lbl_internDetail2.TabIndex = 9;
+            this.stu_lbl_internDetail2.Text = "Job Role:";
+            // 
+            // stu_lbl_internDetail1
+            // 
+            this.stu_lbl_internDetail1.AutoSize = true;
+            this.stu_lbl_internDetail1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.stu_lbl_internDetail1.Location = new System.Drawing.Point(25, 20);
+            this.stu_lbl_internDetail1.Name = "stu_lbl_internDetail1";
+            this.stu_lbl_internDetail1.Size = new System.Drawing.Size(263, 37);
+            this.stu_lbl_internDetail1.TabIndex = 1;
+            this.stu_lbl_internDetail1.Text = "Internship Details";
+            // 
+            // stu_panel_jobList
+            // 
+            this.stu_panel_jobList.Controls.Add(this.stu_panel_jobListInfo);
+            this.stu_panel_jobList.Controls.Add(this.stu_lv_jobList);
+            this.stu_panel_jobList.Controls.Add(this.stu_tb_jobListSalary);
+            this.stu_panel_jobList.Controls.Add(this.stu_cb_jobListQualification);
+            this.stu_panel_jobList.Controls.Add(this.stu_cb_jobListRole);
+            this.stu_panel_jobList.Controls.Add(this.stu_lbl_jobList4);
+            this.stu_panel_jobList.Controls.Add(this.stu_lbl_jobList3);
+            this.stu_panel_jobList.Controls.Add(this.stu_lbl_jobList2);
+            this.stu_panel_jobList.Controls.Add(this.stu_lbl_jobList1);
+            this.stu_panel_jobList.Controls.Add(this.stu_btn_jobListInfo);
+            this.stu_panel_jobList.Location = new System.Drawing.Point(260, 0);
+            this.stu_panel_jobList.Name = "stu_panel_jobList";
+            this.stu_panel_jobList.Size = new System.Drawing.Size(936, 658);
+            this.stu_panel_jobList.TabIndex = 27;
+            this.stu_panel_jobList.Visible = false;
+            // 
+            // stu_panel_jobListInfo
+            // 
+            this.stu_panel_jobListInfo.Controls.Add(this.stu_panel_jobListApplyDetail);
+            this.stu_panel_jobListInfo.Controls.Add(this.stu_lbl_jobListInfoLocation);
+            this.stu_panel_jobListInfo.Controls.Add(this.stu_lbl_jobListInfo8);
+            this.stu_panel_jobListInfo.Controls.Add(this.stu_btn_jobListInfoApply);
+            this.stu_panel_jobListInfo.Controls.Add(this.stu_btn_jobListInfoCancel);
+            this.stu_panel_jobListInfo.Controls.Add(this.stu_lbl_jobListInfoMaxSalary);
+            this.stu_panel_jobListInfo.Controls.Add(this.stu_lbl_jobListInfo6);
+            this.stu_panel_jobListInfo.Controls.Add(this.stu_lbl_jobListInfoMinSalary);
+            this.stu_panel_jobListInfo.Controls.Add(this.stu_lbl_jobListInfo5);
+            this.stu_panel_jobListInfo.Controls.Add(this.stu_lbl_jobListInfoCompany);
+            this.stu_panel_jobListInfo.Controls.Add(this.stu_lbl_jobListInfo2);
+            this.stu_panel_jobListInfo.Controls.Add(this.stu_lbl_jobListInfoRole);
+            this.stu_panel_jobListInfo.Controls.Add(this.stu_rtb_jobListInfo);
+            this.stu_panel_jobListInfo.Controls.Add(this.stu_lbl_jobListInfoQualification);
+            this.stu_panel_jobListInfo.Controls.Add(this.stu_lbl_jobListInfo7);
+            this.stu_panel_jobListInfo.Controls.Add(this.stu_lbl_jobListInfo4);
+            this.stu_panel_jobListInfo.Controls.Add(this.stu_lbl_jobListInfo3);
+            this.stu_panel_jobListInfo.Controls.Add(this.stu_lbl_jobListInfo1);
+            this.stu_panel_jobListInfo.Location = new System.Drawing.Point(0, 0);
+            this.stu_panel_jobListInfo.Name = "stu_panel_jobListInfo";
+            this.stu_panel_jobListInfo.Size = new System.Drawing.Size(936, 658);
+            this.stu_panel_jobListInfo.TabIndex = 41;
+            this.stu_panel_jobListInfo.Visible = false;
+            // 
+            // stu_panel_jobListApplyDetail
+            // 
+            this.stu_panel_jobListApplyDetail.Controls.Add(this.stu_btn_jobListApplyDetailApply);
+            this.stu_panel_jobListApplyDetail.Controls.Add(this.stu_btn_jobListApplyDetailCancel);
+            this.stu_panel_jobListApplyDetail.Controls.Add(this.stu_dtp_jobListApplyDetailEnd);
+            this.stu_panel_jobListApplyDetail.Controls.Add(this.stu_tb_jobListApplyDetail);
+            this.stu_panel_jobListApplyDetail.Controls.Add(this.stu_lbl_jobListApplyDetail4);
+            this.stu_panel_jobListApplyDetail.Controls.Add(this.stu_lbl_jobListApplyRole);
+            this.stu_panel_jobListApplyDetail.Controls.Add(this.stu_lbl_jobListApplyDetail3);
+            this.stu_panel_jobListApplyDetail.Controls.Add(this.stu_dtp_jobListApplyDetailStart);
+            this.stu_panel_jobListApplyDetail.Controls.Add(this.stu_lbl_jobListApplyDetail6);
+            this.stu_panel_jobListApplyDetail.Controls.Add(this.stu_lbl_jobListApplyDetail5);
+            this.stu_panel_jobListApplyDetail.Controls.Add(this.stu_lbl_jobListApplyDetailName);
+            this.stu_panel_jobListApplyDetail.Controls.Add(this.stu_rtb_jobListApplyDetail);
+            this.stu_panel_jobListApplyDetail.Controls.Add(this.stu_lbl_jobListApplyDetail7);
+            this.stu_panel_jobListApplyDetail.Controls.Add(this.stu_lbl_jobListApplyDetail2);
+            this.stu_panel_jobListApplyDetail.Controls.Add(this.stu_lbl_jobListApplyDetail1);
+            this.stu_panel_jobListApplyDetail.Location = new System.Drawing.Point(0, 0);
+            this.stu_panel_jobListApplyDetail.Name = "stu_panel_jobListApplyDetail";
+            this.stu_panel_jobListApplyDetail.Size = new System.Drawing.Size(936, 658);
+            this.stu_panel_jobListApplyDetail.TabIndex = 38;
+            this.stu_panel_jobListApplyDetail.Visible = false;
+            // 
+            // stu_btn_jobListApplyDetailApply
+            // 
+            this.stu_btn_jobListApplyDetailApply.Location = new System.Drawing.Point(599, 578);
+            this.stu_btn_jobListApplyDetailApply.Name = "stu_btn_jobListApplyDetailApply";
+            this.stu_btn_jobListApplyDetailApply.Size = new System.Drawing.Size(147, 62);
+            this.stu_btn_jobListApplyDetailApply.TabIndex = 40;
+            this.stu_btn_jobListApplyDetailApply.Text = "Apply";
+            this.stu_btn_jobListApplyDetailApply.UseVisualStyleBackColor = true;
+            this.stu_btn_jobListApplyDetailApply.Click += new System.EventHandler(this.stu_btn_jobListApplyDetailApply_Click);
+            // 
+            // stu_btn_jobListApplyDetailCancel
+            // 
+            this.stu_btn_jobListApplyDetailCancel.Location = new System.Drawing.Point(753, 578);
+            this.stu_btn_jobListApplyDetailCancel.Name = "stu_btn_jobListApplyDetailCancel";
+            this.stu_btn_jobListApplyDetailCancel.Size = new System.Drawing.Size(147, 62);
+            this.stu_btn_jobListApplyDetailCancel.TabIndex = 39;
+            this.stu_btn_jobListApplyDetailCancel.Text = "Cancel";
+            this.stu_btn_jobListApplyDetailCancel.UseVisualStyleBackColor = true;
+            this.stu_btn_jobListApplyDetailCancel.Click += new System.EventHandler(this.stu_btn_jobListApplyDetailCancel_Click);
+            // 
+            // stu_dtp_jobListApplyDetailEnd
+            // 
+            this.stu_dtp_jobListApplyDetailEnd.Location = new System.Drawing.Point(542, 251);
+            this.stu_dtp_jobListApplyDetailEnd.Name = "stu_dtp_jobListApplyDetailEnd";
+            this.stu_dtp_jobListApplyDetailEnd.Size = new System.Drawing.Size(361, 31);
+            this.stu_dtp_jobListApplyDetailEnd.TabIndex = 38;
+            this.stu_dtp_jobListApplyDetailEnd.ValueChanged += new System.EventHandler(this.stu_dtp_jobListApplyDetailEnd_ValueChanged);
+            // 
+            // stu_tb_jobListApplyDetail
+            // 
+            this.stu_tb_jobListApplyDetail.Location = new System.Drawing.Point(151, 186);
+            this.stu_tb_jobListApplyDetail.Name = "stu_tb_jobListApplyDetail";
+            this.stu_tb_jobListApplyDetail.Size = new System.Drawing.Size(110, 31);
+            this.stu_tb_jobListApplyDetail.TabIndex = 37;
+            this.stu_tb_jobListApplyDetail.TextChanged += new System.EventHandler(this.stu_tb_jobListApplyDetail_TextChanged);
+            // 
+            // stu_lbl_jobListApplyDetail4
+            // 
+            this.stu_lbl_jobListApplyDetail4.AutoSize = true;
+            this.stu_lbl_jobListApplyDetail4.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.stu_lbl_jobListApplyDetail4.Location = new System.Drawing.Point(43, 189);
+            this.stu_lbl_jobListApplyDetail4.Name = "stu_lbl_jobListApplyDetail4";
+            this.stu_lbl_jobListApplyDetail4.Size = new System.Drawing.Size(99, 25);
+            this.stu_lbl_jobListApplyDetail4.TabIndex = 36;
+            this.stu_lbl_jobListApplyDetail4.Text = "Duration:";
+            // 
+            // stu_lbl_jobListApplyRole
+            // 
+            this.stu_lbl_jobListApplyRole.AutoSize = true;
+            this.stu_lbl_jobListApplyRole.Location = new System.Drawing.Point(151, 131);
+            this.stu_lbl_jobListApplyRole.Name = "stu_lbl_jobListApplyRole";
+            this.stu_lbl_jobListApplyRole.Size = new System.Drawing.Size(47, 25);
+            this.stu_lbl_jobListApplyRole.TabIndex = 35;
+            this.stu_lbl_jobListApplyRole.Text = "N/A";
+            // 
+            // stu_lbl_jobListApplyDetail3
+            // 
+            this.stu_lbl_jobListApplyDetail3.AutoSize = true;
+            this.stu_lbl_jobListApplyDetail3.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.stu_lbl_jobListApplyDetail3.Location = new System.Drawing.Point(42, 131);
+            this.stu_lbl_jobListApplyDetail3.Name = "stu_lbl_jobListApplyDetail3";
+            this.stu_lbl_jobListApplyDetail3.Size = new System.Drawing.Size(103, 25);
+            this.stu_lbl_jobListApplyDetail3.TabIndex = 34;
+            this.stu_lbl_jobListApplyDetail3.Text = "Job Role:";
+            // 
+            // stu_dtp_jobListApplyDetailStart
+            // 
+            this.stu_dtp_jobListApplyDetailStart.Location = new System.Drawing.Point(111, 251);
+            this.stu_dtp_jobListApplyDetailStart.Name = "stu_dtp_jobListApplyDetailStart";
+            this.stu_dtp_jobListApplyDetailStart.Size = new System.Drawing.Size(361, 31);
+            this.stu_dtp_jobListApplyDetailStart.TabIndex = 33;
+            this.stu_dtp_jobListApplyDetailStart.ValueChanged += new System.EventHandler(this.stu_dtp_jobListApplyDetailStart_ValueChanged);
+            // 
+            // stu_lbl_jobListApplyDetail6
+            // 
+            this.stu_lbl_jobListApplyDetail6.AutoSize = true;
+            this.stu_lbl_jobListApplyDetail6.Location = new System.Drawing.Point(480, 251);
+            this.stu_lbl_jobListApplyDetail6.Name = "stu_lbl_jobListApplyDetail6";
+            this.stu_lbl_jobListApplyDetail6.Size = new System.Drawing.Size(56, 25);
+            this.stu_lbl_jobListApplyDetail6.TabIndex = 31;
+            this.stu_lbl_jobListApplyDetail6.Text = "End:";
+            // 
+            // stu_lbl_jobListApplyDetail5
+            // 
+            this.stu_lbl_jobListApplyDetail5.AutoSize = true;
+            this.stu_lbl_jobListApplyDetail5.Location = new System.Drawing.Point(42, 251);
+            this.stu_lbl_jobListApplyDetail5.Name = "stu_lbl_jobListApplyDetail5";
+            this.stu_lbl_jobListApplyDetail5.Size = new System.Drawing.Size(63, 25);
+            this.stu_lbl_jobListApplyDetail5.TabIndex = 29;
+            this.stu_lbl_jobListApplyDetail5.Text = "Start:";
+            // 
+            // stu_lbl_jobListApplyDetailName
+            // 
+            this.stu_lbl_jobListApplyDetailName.AutoSize = true;
+            this.stu_lbl_jobListApplyDetailName.Location = new System.Drawing.Point(151, 74);
+            this.stu_lbl_jobListApplyDetailName.Name = "stu_lbl_jobListApplyDetailName";
+            this.stu_lbl_jobListApplyDetailName.Size = new System.Drawing.Size(47, 25);
+            this.stu_lbl_jobListApplyDetailName.TabIndex = 28;
+            this.stu_lbl_jobListApplyDetailName.Text = "N/A";
+            // 
+            // stu_rtb_jobListApplyDetail
+            // 
+            this.stu_rtb_jobListApplyDetail.Location = new System.Drawing.Point(47, 335);
+            this.stu_rtb_jobListApplyDetail.Name = "stu_rtb_jobListApplyDetail";
+            this.stu_rtb_jobListApplyDetail.Size = new System.Drawing.Size(856, 234);
+            this.stu_rtb_jobListApplyDetail.TabIndex = 27;
+            this.stu_rtb_jobListApplyDetail.Text = "";
+            // 
+            // stu_lbl_jobListApplyDetail7
+            // 
+            this.stu_lbl_jobListApplyDetail7.AutoSize = true;
+            this.stu_lbl_jobListApplyDetail7.Location = new System.Drawing.Point(42, 307);
+            this.stu_lbl_jobListApplyDetail7.Name = "stu_lbl_jobListApplyDetail7";
+            this.stu_lbl_jobListApplyDetail7.Size = new System.Drawing.Size(235, 25);
+            this.stu_lbl_jobListApplyDetail7.TabIndex = 11;
+            this.stu_lbl_jobListApplyDetail7.Text = "Reason for Application:";
+            // 
+            // stu_lbl_jobListApplyDetail2
+            // 
+            this.stu_lbl_jobListApplyDetail2.AutoSize = true;
+            this.stu_lbl_jobListApplyDetail2.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.stu_lbl_jobListApplyDetail2.Location = new System.Drawing.Point(42, 74);
+            this.stu_lbl_jobListApplyDetail2.Name = "stu_lbl_jobListApplyDetail2";
+            this.stu_lbl_jobListApplyDetail2.Size = new System.Drawing.Size(109, 25);
+            this.stu_lbl_jobListApplyDetail2.TabIndex = 9;
+            this.stu_lbl_jobListApplyDetail2.Text = "Company:";
+            // 
+            // stu_lbl_jobListApplyDetail1
+            // 
+            this.stu_lbl_jobListApplyDetail1.AutoSize = true;
+            this.stu_lbl_jobListApplyDetail1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.stu_lbl_jobListApplyDetail1.Location = new System.Drawing.Point(25, 20);
+            this.stu_lbl_jobListApplyDetail1.Name = "stu_lbl_jobListApplyDetail1";
+            this.stu_lbl_jobListApplyDetail1.Size = new System.Drawing.Size(236, 37);
+            this.stu_lbl_jobListApplyDetail1.TabIndex = 1;
+            this.stu_lbl_jobListApplyDetail1.Text = "Job Application";
+            // 
+            // stu_lbl_jobListInfoLocation
+            // 
+            this.stu_lbl_jobListInfoLocation.AutoSize = true;
+            this.stu_lbl_jobListInfoLocation.Location = new System.Drawing.Point(578, 197);
+            this.stu_lbl_jobListInfoLocation.Name = "stu_lbl_jobListInfoLocation";
+            this.stu_lbl_jobListInfoLocation.Size = new System.Drawing.Size(47, 25);
+            this.stu_lbl_jobListInfoLocation.TabIndex = 46;
+            this.stu_lbl_jobListInfoLocation.Text = "N/A";
+            // 
+            // stu_lbl_jobListInfo8
+            // 
+            this.stu_lbl_jobListInfo8.AutoSize = true;
+            this.stu_lbl_jobListInfo8.Location = new System.Drawing.Point(472, 198);
+            this.stu_lbl_jobListInfo8.Name = "stu_lbl_jobListInfo8";
+            this.stu_lbl_jobListInfo8.Size = new System.Drawing.Size(100, 25);
+            this.stu_lbl_jobListInfo8.TabIndex = 45;
+            this.stu_lbl_jobListInfo8.Text = "Location:";
+            // 
+            // stu_btn_jobListInfoApply
+            // 
+            this.stu_btn_jobListInfoApply.Location = new System.Drawing.Point(599, 578);
+            this.stu_btn_jobListInfoApply.Name = "stu_btn_jobListInfoApply";
+            this.stu_btn_jobListInfoApply.Size = new System.Drawing.Size(147, 62);
+            this.stu_btn_jobListInfoApply.TabIndex = 42;
+            this.stu_btn_jobListInfoApply.Text = "Apply";
+            this.stu_btn_jobListInfoApply.UseVisualStyleBackColor = true;
+            this.stu_btn_jobListInfoApply.Click += new System.EventHandler(this.stu_btn_jobListInfoApply_Click);
+            // 
+            // stu_btn_jobListInfoCancel
+            // 
+            this.stu_btn_jobListInfoCancel.Location = new System.Drawing.Point(753, 578);
+            this.stu_btn_jobListInfoCancel.Name = "stu_btn_jobListInfoCancel";
+            this.stu_btn_jobListInfoCancel.Size = new System.Drawing.Size(147, 62);
+            this.stu_btn_jobListInfoCancel.TabIndex = 41;
+            this.stu_btn_jobListInfoCancel.Text = "Cancel";
+            this.stu_btn_jobListInfoCancel.UseVisualStyleBackColor = true;
+            this.stu_btn_jobListInfoCancel.Click += new System.EventHandler(this.stu_btn_jobListInfoCancel_Click);
+            // 
+            // stu_lbl_jobListInfoMaxSalary
+            // 
+            this.stu_lbl_jobListInfoMaxSalary.AutoSize = true;
+            this.stu_lbl_jobListInfoMaxSalary.Location = new System.Drawing.Point(656, 260);
+            this.stu_lbl_jobListInfoMaxSalary.Name = "stu_lbl_jobListInfoMaxSalary";
+            this.stu_lbl_jobListInfoMaxSalary.Size = new System.Drawing.Size(47, 25);
+            this.stu_lbl_jobListInfoMaxSalary.TabIndex = 40;
+            this.stu_lbl_jobListInfoMaxSalary.Text = "N/A";
+            // 
+            // stu_lbl_jobListInfo6
+            // 
+            this.stu_lbl_jobListInfo6.AutoSize = true;
+            this.stu_lbl_jobListInfo6.Location = new System.Drawing.Point(473, 260);
+            this.stu_lbl_jobListInfo6.Name = "stu_lbl_jobListInfo6";
+            this.stu_lbl_jobListInfo6.Size = new System.Drawing.Size(177, 25);
+            this.stu_lbl_jobListInfo6.TabIndex = 39;
+            this.stu_lbl_jobListInfo6.Text = "Maximum Salary:";
+            // 
+            // stu_lbl_jobListInfoMinSalary
+            // 
+            this.stu_lbl_jobListInfoMinSalary.AutoSize = true;
+            this.stu_lbl_jobListInfoMinSalary.Location = new System.Drawing.Point(220, 260);
+            this.stu_lbl_jobListInfoMinSalary.Name = "stu_lbl_jobListInfoMinSalary";
+            this.stu_lbl_jobListInfoMinSalary.Size = new System.Drawing.Size(47, 25);
+            this.stu_lbl_jobListInfoMinSalary.TabIndex = 38;
+            this.stu_lbl_jobListInfoMinSalary.Text = "N/A";
+            // 
+            // stu_lbl_jobListInfo5
+            // 
+            this.stu_lbl_jobListInfo5.AutoSize = true;
+            this.stu_lbl_jobListInfo5.Location = new System.Drawing.Point(43, 260);
+            this.stu_lbl_jobListInfo5.Name = "stu_lbl_jobListInfo5";
+            this.stu_lbl_jobListInfo5.Size = new System.Drawing.Size(171, 25);
+            this.stu_lbl_jobListInfo5.TabIndex = 37;
+            this.stu_lbl_jobListInfo5.Text = "Minimum Salary:";
+            // 
+            // stu_lbl_jobListInfoCompany
+            // 
+            this.stu_lbl_jobListInfoCompany.AutoSize = true;
+            this.stu_lbl_jobListInfoCompany.Location = new System.Drawing.Point(153, 71);
+            this.stu_lbl_jobListInfoCompany.Name = "stu_lbl_jobListInfoCompany";
+            this.stu_lbl_jobListInfoCompany.Size = new System.Drawing.Size(47, 25);
+            this.stu_lbl_jobListInfoCompany.TabIndex = 34;
+            this.stu_lbl_jobListInfoCompany.Text = "N/A";
+            // 
+            // stu_lbl_jobListInfo2
+            // 
+            this.stu_lbl_jobListInfo2.AutoSize = true;
+            this.stu_lbl_jobListInfo2.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.stu_lbl_jobListInfo2.Location = new System.Drawing.Point(44, 71);
+            this.stu_lbl_jobListInfo2.Name = "stu_lbl_jobListInfo2";
+            this.stu_lbl_jobListInfo2.Size = new System.Drawing.Size(109, 25);
+            this.stu_lbl_jobListInfo2.TabIndex = 33;
+            this.stu_lbl_jobListInfo2.Text = "Company:";
+            // 
+            // stu_lbl_jobListInfoRole
+            // 
+            this.stu_lbl_jobListInfoRole.AutoSize = true;
+            this.stu_lbl_jobListInfoRole.Location = new System.Drawing.Point(152, 135);
+            this.stu_lbl_jobListInfoRole.Name = "stu_lbl_jobListInfoRole";
+            this.stu_lbl_jobListInfoRole.Size = new System.Drawing.Size(47, 25);
+            this.stu_lbl_jobListInfoRole.TabIndex = 28;
+            this.stu_lbl_jobListInfoRole.Text = "N/A";
+            // 
+            // stu_rtb_jobListInfo
+            // 
+            this.stu_rtb_jobListInfo.Enabled = false;
+            this.stu_rtb_jobListInfo.Location = new System.Drawing.Point(158, 324);
+            this.stu_rtb_jobListInfo.Name = "stu_rtb_jobListInfo";
+            this.stu_rtb_jobListInfo.Size = new System.Drawing.Size(745, 241);
+            this.stu_rtb_jobListInfo.TabIndex = 27;
+            this.stu_rtb_jobListInfo.Text = "";
+            // 
+            // stu_lbl_jobListInfoQualification
+            // 
+            this.stu_lbl_jobListInfoQualification.AutoSize = true;
+            this.stu_lbl_jobListInfoQualification.Location = new System.Drawing.Point(186, 198);
+            this.stu_lbl_jobListInfoQualification.Name = "stu_lbl_jobListInfoQualification";
+            this.stu_lbl_jobListInfoQualification.Size = new System.Drawing.Size(47, 25);
+            this.stu_lbl_jobListInfoQualification.TabIndex = 26;
+            this.stu_lbl_jobListInfoQualification.Text = "N/A";
+            // 
+            // stu_lbl_jobListInfo7
+            // 
+            this.stu_lbl_jobListInfo7.AutoSize = true;
+            this.stu_lbl_jobListInfo7.Location = new System.Drawing.Point(43, 322);
+            this.stu_lbl_jobListInfo7.Name = "stu_lbl_jobListInfo7";
+            this.stu_lbl_jobListInfo7.Size = new System.Drawing.Size(106, 25);
+            this.stu_lbl_jobListInfo7.TabIndex = 11;
+            this.stu_lbl_jobListInfo7.Text = "Job Task:";
+            // 
+            // stu_lbl_jobListInfo4
+            // 
+            this.stu_lbl_jobListInfo4.AutoSize = true;
+            this.stu_lbl_jobListInfo4.Location = new System.Drawing.Point(43, 198);
+            this.stu_lbl_jobListInfo4.Name = "stu_lbl_jobListInfo4";
+            this.stu_lbl_jobListInfo4.Size = new System.Drawing.Size(137, 25);
+            this.stu_lbl_jobListInfo4.TabIndex = 10;
+            this.stu_lbl_jobListInfo4.Text = "Qualification:";
+            // 
+            // stu_lbl_jobListInfo3
+            // 
+            this.stu_lbl_jobListInfo3.AutoSize = true;
+            this.stu_lbl_jobListInfo3.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.stu_lbl_jobListInfo3.Location = new System.Drawing.Point(43, 135);
+            this.stu_lbl_jobListInfo3.Name = "stu_lbl_jobListInfo3";
+            this.stu_lbl_jobListInfo3.Size = new System.Drawing.Size(103, 25);
+            this.stu_lbl_jobListInfo3.TabIndex = 9;
+            this.stu_lbl_jobListInfo3.Text = "Job Role:";
+            // 
+            // stu_lbl_jobListInfo1
+            // 
+            this.stu_lbl_jobListInfo1.AutoSize = true;
+            this.stu_lbl_jobListInfo1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.stu_lbl_jobListInfo1.Location = new System.Drawing.Point(25, 20);
+            this.stu_lbl_jobListInfo1.Name = "stu_lbl_jobListInfo1";
+            this.stu_lbl_jobListInfo1.Size = new System.Drawing.Size(263, 37);
+            this.stu_lbl_jobListInfo1.TabIndex = 1;
+            this.stu_lbl_jobListInfo1.Text = "Internship Details";
+            // 
+            // stu_lv_jobList
+            // 
+            this.stu_lv_jobList.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.columnHeader1,
+            this.columnHeader2,
+            this.columnHeader3,
+            this.columnHeader4});
+            this.stu_lv_jobList.FullRowSelect = true;
+            this.stu_lv_jobList.HideSelection = false;
+            this.stu_lv_jobList.Location = new System.Drawing.Point(47, 253);
+            this.stu_lv_jobList.MultiSelect = false;
+            this.stu_lv_jobList.Name = "stu_lv_jobList";
+            this.stu_lv_jobList.Size = new System.Drawing.Size(853, 317);
+            this.stu_lv_jobList.TabIndex = 36;
+            this.stu_lv_jobList.UseCompatibleStateImageBehavior = false;
+            this.stu_lv_jobList.View = System.Windows.Forms.View.Details;
+            // 
+            // columnHeader1
+            // 
+            this.columnHeader1.Text = "Company";
+            this.columnHeader1.Width = 75;
+            // 
+            // columnHeader2
+            // 
+            this.columnHeader2.Text = "JobRole";
+            this.columnHeader2.Width = 100;
+            // 
+            // columnHeader3
+            // 
+            this.columnHeader3.Text = "Qualification";
+            this.columnHeader3.Width = 150;
+            // 
+            // columnHeader4
+            // 
+            this.columnHeader4.Text = "StartingSalary";
+            this.columnHeader4.Width = 100;
+            // 
+            // stu_tb_jobListSalary
+            // 
+            this.stu_tb_jobListSalary.Location = new System.Drawing.Point(210, 194);
+            this.stu_tb_jobListSalary.Name = "stu_tb_jobListSalary";
+            this.stu_tb_jobListSalary.Size = new System.Drawing.Size(164, 31);
+            this.stu_tb_jobListSalary.TabIndex = 35;
+            // 
+            // stu_cb_jobListQualification
+            // 
+            this.stu_cb_jobListQualification.FormattingEnabled = true;
+            this.stu_cb_jobListQualification.Items.AddRange(new object[] {
+            "Any"});
+            this.stu_cb_jobListQualification.Location = new System.Drawing.Point(185, 134);
+            this.stu_cb_jobListQualification.Name = "stu_cb_jobListQualification";
+            this.stu_cb_jobListQualification.Size = new System.Drawing.Size(435, 33);
+            this.stu_cb_jobListQualification.TabIndex = 34;
+            // 
+            // stu_cb_jobListRole
+            // 
+            this.stu_cb_jobListRole.FormattingEnabled = true;
+            this.stu_cb_jobListRole.Items.AddRange(new object[] {
+            "Any"});
+            this.stu_cb_jobListRole.Location = new System.Drawing.Point(151, 72);
+            this.stu_cb_jobListRole.Name = "stu_cb_jobListRole";
+            this.stu_cb_jobListRole.Size = new System.Drawing.Size(469, 33);
+            this.stu_cb_jobListRole.TabIndex = 33;
+            // 
+            // stu_lbl_jobList4
+            // 
+            this.stu_lbl_jobList4.AutoSize = true;
+            this.stu_lbl_jobList4.Location = new System.Drawing.Point(43, 195);
+            this.stu_lbl_jobList4.Name = "stu_lbl_jobList4";
+            this.stu_lbl_jobList4.Size = new System.Drawing.Size(159, 25);
+            this.stu_lbl_jobList4.TabIndex = 29;
+            this.stu_lbl_jobList4.Text = "Starting Salary:";
+            // 
+            // stu_lbl_jobList3
+            // 
+            this.stu_lbl_jobList3.AutoSize = true;
+            this.stu_lbl_jobList3.Location = new System.Drawing.Point(42, 137);
+            this.stu_lbl_jobList3.Name = "stu_lbl_jobList3";
+            this.stu_lbl_jobList3.Size = new System.Drawing.Size(137, 25);
+            this.stu_lbl_jobList3.TabIndex = 10;
+            this.stu_lbl_jobList3.Text = "Qualification:";
+            // 
+            // stu_lbl_jobList2
+            // 
+            this.stu_lbl_jobList2.AutoSize = true;
+            this.stu_lbl_jobList2.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.stu_lbl_jobList2.Location = new System.Drawing.Point(42, 74);
+            this.stu_lbl_jobList2.Name = "stu_lbl_jobList2";
+            this.stu_lbl_jobList2.Size = new System.Drawing.Size(103, 25);
+            this.stu_lbl_jobList2.TabIndex = 9;
+            this.stu_lbl_jobList2.Text = "Job Role:";
+            // 
+            // stu_lbl_jobList1
+            // 
+            this.stu_lbl_jobList1.AutoSize = true;
+            this.stu_lbl_jobList1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.stu_lbl_jobList1.Location = new System.Drawing.Point(25, 20);
+            this.stu_lbl_jobList1.Name = "stu_lbl_jobList1";
+            this.stu_lbl_jobList1.Size = new System.Drawing.Size(128, 37);
+            this.stu_lbl_jobList1.TabIndex = 1;
+            this.stu_lbl_jobList1.Text = "Job List";
+            // 
+            // stu_btn_jobListInfo
+            // 
+            this.stu_btn_jobListInfo.Location = new System.Drawing.Point(753, 578);
+            this.stu_btn_jobListInfo.Name = "stu_btn_jobListInfo";
+            this.stu_btn_jobListInfo.Size = new System.Drawing.Size(147, 62);
+            this.stu_btn_jobListInfo.TabIndex = 39;
+            this.stu_btn_jobListInfo.Text = "More info";
+            this.stu_btn_jobListInfo.UseVisualStyleBackColor = true;
+            this.stu_btn_jobListInfo.Click += new System.EventHandler(this.stu_btn_jobListInfo_Click);
+            // 
+            // oOPGroup10DataSetBindingSource
+            // 
+            this.oOPGroup10DataSetBindingSource.DataSource = this.oOPGroup10DataSet;
+            this.oOPGroup10DataSetBindingSource.Position = 0;
+            // 
+            // oOPGroup10DataSet
+            // 
+            this.oOPGroup10DataSet.DataSetName = "OOPGroup10DataSet";
+            this.oOPGroup10DataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
+            // stu_panel_applications
+            // 
+            this.stu_panel_applications.Controls.Add(this.stu_panel_applicationsInfo);
+            this.stu_panel_applications.Controls.Add(this.stu_lv_applications);
+            this.stu_panel_applications.Controls.Add(this.stu_cb_applicationsStatus);
+            this.stu_panel_applications.Controls.Add(this.stu_lbl_applications2);
+            this.stu_panel_applications.Controls.Add(this.stu_lbl_applications1);
+            this.stu_panel_applications.Controls.Add(this.stu_btn_applicationsInfo);
+            this.stu_panel_applications.Location = new System.Drawing.Point(260, 0);
+            this.stu_panel_applications.Name = "stu_panel_applications";
+            this.stu_panel_applications.Size = new System.Drawing.Size(936, 658);
+            this.stu_panel_applications.TabIndex = 28;
+            this.stu_panel_applications.Visible = false;
+            // 
+            // stu_panel_applicationsInfo
+            // 
+            this.stu_panel_applicationsInfo.Controls.Add(this.stu_btn_applicationsInfoDelete);
+            this.stu_panel_applicationsInfo.Controls.Add(this.stu_btn_applicationsInfoAccept);
+            this.stu_panel_applicationsInfo.Controls.Add(this.stu_btn_applicationsInfoCancel);
+            this.stu_panel_applicationsInfo.Controls.Add(this.stu_lbl_applicationsInfoStatus);
+            this.stu_panel_applicationsInfo.Controls.Add(this.stu_lbl_applicationsInfo10);
+            this.stu_panel_applicationsInfo.Controls.Add(this.stu_lbl_applicationsInfoSalary);
+            this.stu_panel_applicationsInfo.Controls.Add(this.stu_lbl_applicationsInfo5);
+            this.stu_panel_applicationsInfo.Controls.Add(this.stu_lbl_applicationsInfoDuration);
+            this.stu_panel_applicationsInfo.Controls.Add(this.stu_lbl_applicationsInfo9);
+            this.stu_panel_applicationsInfo.Controls.Add(this.stu_lbl_applicationsInfoCompany);
+            this.stu_panel_applicationsInfo.Controls.Add(this.stu_lbl_applicationsInfo2);
+            this.stu_panel_applicationsInfo.Controls.Add(this.stu_lbl_applicationsInfoEnd);
+            this.stu_panel_applicationsInfo.Controls.Add(this.stu_lbl_applicationsInfo8);
+            this.stu_panel_applicationsInfo.Controls.Add(this.stu_lbl_applicationsInfoStart);
+            this.stu_panel_applicationsInfo.Controls.Add(this.stu_lbl_applicationsInfo7);
+            this.stu_panel_applicationsInfo.Controls.Add(this.stu_lbl_applicationsInfoRole);
+            this.stu_panel_applicationsInfo.Controls.Add(this.stu_rtb_applicationsInfo);
+            this.stu_panel_applicationsInfo.Controls.Add(this.stu_lbl_applicationsInfoResponse);
+            this.stu_panel_applicationsInfo.Controls.Add(this.stu_lbl_applicationsInfo6);
+            this.stu_panel_applicationsInfo.Controls.Add(this.stu_lbl_applicationsInfo4);
+            this.stu_panel_applicationsInfo.Controls.Add(this.stu_lbl_applicationsInfo3);
+            this.stu_panel_applicationsInfo.Controls.Add(this.stu_lbl_applicationsInfo1);
+            this.stu_panel_applicationsInfo.Location = new System.Drawing.Point(0, 0);
+            this.stu_panel_applicationsInfo.Name = "stu_panel_applicationsInfo";
+            this.stu_panel_applicationsInfo.Size = new System.Drawing.Size(936, 658);
+            this.stu_panel_applicationsInfo.TabIndex = 40;
+            this.stu_panel_applicationsInfo.Visible = false;
+            // 
+            // stu_btn_applicationsInfoDelete
+            // 
+            this.stu_btn_applicationsInfoDelete.Location = new System.Drawing.Point(583, 578);
+            this.stu_btn_applicationsInfoDelete.Name = "stu_btn_applicationsInfoDelete";
+            this.stu_btn_applicationsInfoDelete.Size = new System.Drawing.Size(147, 62);
+            this.stu_btn_applicationsInfoDelete.TabIndex = 43;
+            this.stu_btn_applicationsInfoDelete.Text = "Delete";
+            this.stu_btn_applicationsInfoDelete.UseVisualStyleBackColor = true;
+            this.stu_btn_applicationsInfoDelete.Click += new System.EventHandler(this.stu_btn_applicationsInfoDelete_Click);
+            // 
+            // stu_btn_applicationsInfoAccept
+            // 
+            this.stu_btn_applicationsInfoAccept.Enabled = false;
+            this.stu_btn_applicationsInfoAccept.Location = new System.Drawing.Point(430, 578);
+            this.stu_btn_applicationsInfoAccept.Name = "stu_btn_applicationsInfoAccept";
+            this.stu_btn_applicationsInfoAccept.Size = new System.Drawing.Size(147, 62);
+            this.stu_btn_applicationsInfoAccept.TabIndex = 42;
+            this.stu_btn_applicationsInfoAccept.Text = "Accept";
+            this.stu_btn_applicationsInfoAccept.UseVisualStyleBackColor = true;
+            this.stu_btn_applicationsInfoAccept.Click += new System.EventHandler(this.stu_btn_applicationsInfoAccept_Click);
+            // 
+            // stu_btn_applicationsInfoCancel
+            // 
+            this.stu_btn_applicationsInfoCancel.Location = new System.Drawing.Point(736, 578);
+            this.stu_btn_applicationsInfoCancel.Name = "stu_btn_applicationsInfoCancel";
+            this.stu_btn_applicationsInfoCancel.Size = new System.Drawing.Size(147, 62);
+            this.stu_btn_applicationsInfoCancel.TabIndex = 41;
+            this.stu_btn_applicationsInfoCancel.Text = "Cancel";
+            this.stu_btn_applicationsInfoCancel.UseVisualStyleBackColor = true;
+            this.stu_btn_applicationsInfoCancel.Click += new System.EventHandler(this.stu_btn_applicationsInfoCancel_Click);
+            // 
+            // stu_lbl_applicationsInfoStatus
+            // 
+            this.stu_lbl_applicationsInfoStatus.AutoSize = true;
+            this.stu_lbl_applicationsInfoStatus.Location = new System.Drawing.Point(152, 195);
+            this.stu_lbl_applicationsInfoStatus.Name = "stu_lbl_applicationsInfoStatus";
+            this.stu_lbl_applicationsInfoStatus.Size = new System.Drawing.Size(47, 25);
+            this.stu_lbl_applicationsInfoStatus.TabIndex = 40;
+            this.stu_lbl_applicationsInfoStatus.Text = "N/A";
+            // 
+            // stu_lbl_applicationsInfo10
+            // 
+            this.stu_lbl_applicationsInfo10.AutoSize = true;
+            this.stu_lbl_applicationsInfo10.Location = new System.Drawing.Point(466, 260);
+            this.stu_lbl_applicationsInfo10.Name = "stu_lbl_applicationsInfo10";
+            this.stu_lbl_applicationsInfo10.Size = new System.Drawing.Size(167, 25);
+            this.stu_lbl_applicationsInfo10.TabIndex = 39;
+            this.stu_lbl_applicationsInfo10.Text = "Your Response:";
+            // 
+            // stu_lbl_applicationsInfoSalary
+            // 
+            this.stu_lbl_applicationsInfoSalary.AutoSize = true;
+            this.stu_lbl_applicationsInfoSalary.Location = new System.Drawing.Point(152, 260);
+            this.stu_lbl_applicationsInfoSalary.Name = "stu_lbl_applicationsInfoSalary";
+            this.stu_lbl_applicationsInfoSalary.Size = new System.Drawing.Size(47, 25);
+            this.stu_lbl_applicationsInfoSalary.TabIndex = 38;
+            this.stu_lbl_applicationsInfoSalary.Text = "N/A";
+            // 
+            // stu_lbl_applicationsInfo5
+            // 
+            this.stu_lbl_applicationsInfo5.AutoSize = true;
+            this.stu_lbl_applicationsInfo5.Location = new System.Drawing.Point(43, 260);
+            this.stu_lbl_applicationsInfo5.Name = "stu_lbl_applicationsInfo5";
+            this.stu_lbl_applicationsInfo5.Size = new System.Drawing.Size(79, 25);
+            this.stu_lbl_applicationsInfo5.TabIndex = 37;
+            this.stu_lbl_applicationsInfo5.Text = "Salary:";
+            // 
+            // stu_lbl_applicationsInfoDuration
+            // 
+            this.stu_lbl_applicationsInfoDuration.AutoSize = true;
+            this.stu_lbl_applicationsInfoDuration.Location = new System.Drawing.Point(571, 195);
+            this.stu_lbl_applicationsInfoDuration.Name = "stu_lbl_applicationsInfoDuration";
+            this.stu_lbl_applicationsInfoDuration.Size = new System.Drawing.Size(47, 25);
+            this.stu_lbl_applicationsInfoDuration.TabIndex = 36;
+            this.stu_lbl_applicationsInfoDuration.Text = "N/A";
+            // 
+            // stu_lbl_applicationsInfo9
+            // 
+            this.stu_lbl_applicationsInfo9.AutoSize = true;
+            this.stu_lbl_applicationsInfo9.Location = new System.Drawing.Point(466, 195);
+            this.stu_lbl_applicationsInfo9.Name = "stu_lbl_applicationsInfo9";
+            this.stu_lbl_applicationsInfo9.Size = new System.Drawing.Size(99, 25);
+            this.stu_lbl_applicationsInfo9.TabIndex = 35;
+            this.stu_lbl_applicationsInfo9.Text = "Duration:";
+            // 
+            // stu_lbl_applicationsInfoCompany
+            // 
+            this.stu_lbl_applicationsInfoCompany.AutoSize = true;
+            this.stu_lbl_applicationsInfoCompany.Location = new System.Drawing.Point(153, 71);
+            this.stu_lbl_applicationsInfoCompany.Name = "stu_lbl_applicationsInfoCompany";
+            this.stu_lbl_applicationsInfoCompany.Size = new System.Drawing.Size(47, 25);
+            this.stu_lbl_applicationsInfoCompany.TabIndex = 34;
+            this.stu_lbl_applicationsInfoCompany.Text = "N/A";
+            // 
+            // stu_lbl_applicationsInfo2
+            // 
+            this.stu_lbl_applicationsInfo2.AutoSize = true;
+            this.stu_lbl_applicationsInfo2.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.stu_lbl_applicationsInfo2.Location = new System.Drawing.Point(44, 71);
+            this.stu_lbl_applicationsInfo2.Name = "stu_lbl_applicationsInfo2";
+            this.stu_lbl_applicationsInfo2.Size = new System.Drawing.Size(109, 25);
+            this.stu_lbl_applicationsInfo2.TabIndex = 33;
+            this.stu_lbl_applicationsInfo2.Text = "Company:";
+            // 
+            // stu_lbl_applicationsInfoEnd
+            // 
+            this.stu_lbl_applicationsInfoEnd.AutoSize = true;
+            this.stu_lbl_applicationsInfoEnd.Location = new System.Drawing.Point(571, 132);
+            this.stu_lbl_applicationsInfoEnd.Name = "stu_lbl_applicationsInfoEnd";
+            this.stu_lbl_applicationsInfoEnd.Size = new System.Drawing.Size(47, 25);
+            this.stu_lbl_applicationsInfoEnd.TabIndex = 32;
+            this.stu_lbl_applicationsInfoEnd.Text = "N/A";
+            // 
+            // stu_lbl_applicationsInfo8
+            // 
+            this.stu_lbl_applicationsInfo8.AutoSize = true;
+            this.stu_lbl_applicationsInfo8.Location = new System.Drawing.Point(466, 132);
+            this.stu_lbl_applicationsInfo8.Name = "stu_lbl_applicationsInfo8";
+            this.stu_lbl_applicationsInfo8.Size = new System.Drawing.Size(56, 25);
+            this.stu_lbl_applicationsInfo8.TabIndex = 31;
+            this.stu_lbl_applicationsInfo8.Text = "End:";
+            // 
+            // stu_lbl_applicationsInfoStart
+            // 
+            this.stu_lbl_applicationsInfoStart.AutoSize = true;
+            this.stu_lbl_applicationsInfoStart.Location = new System.Drawing.Point(571, 68);
+            this.stu_lbl_applicationsInfoStart.Name = "stu_lbl_applicationsInfoStart";
+            this.stu_lbl_applicationsInfoStart.Size = new System.Drawing.Size(47, 25);
+            this.stu_lbl_applicationsInfoStart.TabIndex = 30;
+            this.stu_lbl_applicationsInfoStart.Text = "N/A";
+            // 
+            // stu_lbl_applicationsInfo7
+            // 
+            this.stu_lbl_applicationsInfo7.AutoSize = true;
+            this.stu_lbl_applicationsInfo7.Location = new System.Drawing.Point(466, 71);
+            this.stu_lbl_applicationsInfo7.Name = "stu_lbl_applicationsInfo7";
+            this.stu_lbl_applicationsInfo7.Size = new System.Drawing.Size(63, 25);
+            this.stu_lbl_applicationsInfo7.TabIndex = 29;
+            this.stu_lbl_applicationsInfo7.Text = "Start:";
+            // 
+            // stu_lbl_applicationsInfoRole
+            // 
+            this.stu_lbl_applicationsInfoRole.AutoSize = true;
+            this.stu_lbl_applicationsInfoRole.Location = new System.Drawing.Point(152, 135);
+            this.stu_lbl_applicationsInfoRole.Name = "stu_lbl_applicationsInfoRole";
+            this.stu_lbl_applicationsInfoRole.Size = new System.Drawing.Size(47, 25);
+            this.stu_lbl_applicationsInfoRole.TabIndex = 28;
+            this.stu_lbl_applicationsInfoRole.Text = "N/A";
+            // 
+            // stu_rtb_applicationsInfo
+            // 
+            this.stu_rtb_applicationsInfo.Enabled = false;
+            this.stu_rtb_applicationsInfo.Location = new System.Drawing.Point(158, 324);
+            this.stu_rtb_applicationsInfo.Name = "stu_rtb_applicationsInfo";
+            this.stu_rtb_applicationsInfo.Size = new System.Drawing.Size(725, 248);
+            this.stu_rtb_applicationsInfo.TabIndex = 27;
+            this.stu_rtb_applicationsInfo.Text = "";
+            // 
+            // stu_lbl_applicationsInfoResponse
+            // 
+            this.stu_lbl_applicationsInfoResponse.AutoSize = true;
+            this.stu_lbl_applicationsInfoResponse.Location = new System.Drawing.Point(631, 260);
+            this.stu_lbl_applicationsInfoResponse.Name = "stu_lbl_applicationsInfoResponse";
+            this.stu_lbl_applicationsInfoResponse.Size = new System.Drawing.Size(47, 25);
+            this.stu_lbl_applicationsInfoResponse.TabIndex = 26;
+            this.stu_lbl_applicationsInfoResponse.Text = "N/A";
+            // 
+            // stu_lbl_applicationsInfo6
+            // 
+            this.stu_lbl_applicationsInfo6.AutoSize = true;
+            this.stu_lbl_applicationsInfo6.Location = new System.Drawing.Point(43, 322);
+            this.stu_lbl_applicationsInfo6.Name = "stu_lbl_applicationsInfo6";
+            this.stu_lbl_applicationsInfo6.Size = new System.Drawing.Size(106, 25);
+            this.stu_lbl_applicationsInfo6.TabIndex = 11;
+            this.stu_lbl_applicationsInfo6.Text = "Job Task:";
+            // 
+            // stu_lbl_applicationsInfo4
+            // 
+            this.stu_lbl_applicationsInfo4.AutoSize = true;
+            this.stu_lbl_applicationsInfo4.Location = new System.Drawing.Point(43, 198);
+            this.stu_lbl_applicationsInfo4.Name = "stu_lbl_applicationsInfo4";
+            this.stu_lbl_applicationsInfo4.Size = new System.Drawing.Size(79, 25);
+            this.stu_lbl_applicationsInfo4.TabIndex = 10;
+            this.stu_lbl_applicationsInfo4.Text = "Status:";
+            // 
+            // stu_lbl_applicationsInfo3
+            // 
+            this.stu_lbl_applicationsInfo3.AutoSize = true;
+            this.stu_lbl_applicationsInfo3.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.stu_lbl_applicationsInfo3.Location = new System.Drawing.Point(43, 135);
+            this.stu_lbl_applicationsInfo3.Name = "stu_lbl_applicationsInfo3";
+            this.stu_lbl_applicationsInfo3.Size = new System.Drawing.Size(103, 25);
+            this.stu_lbl_applicationsInfo3.TabIndex = 9;
+            this.stu_lbl_applicationsInfo3.Text = "Job Role:";
+            // 
+            // stu_lbl_applicationsInfo1
+            // 
+            this.stu_lbl_applicationsInfo1.AutoSize = true;
+            this.stu_lbl_applicationsInfo1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.stu_lbl_applicationsInfo1.Location = new System.Drawing.Point(25, 20);
+            this.stu_lbl_applicationsInfo1.Name = "stu_lbl_applicationsInfo1";
+            this.stu_lbl_applicationsInfo1.Size = new System.Drawing.Size(281, 37);
+            this.stu_lbl_applicationsInfo1.TabIndex = 1;
+            this.stu_lbl_applicationsInfo1.Text = "Application Details";
+            // 
+            // stu_lv_applications
+            // 
+            this.stu_lv_applications.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.columnHeader5,
+            this.columnHeader6,
+            this.columnHeader8,
+            this.columnHeader7,
+            this.columnHeader9});
+            this.stu_lv_applications.FullRowSelect = true;
+            this.stu_lv_applications.HideSelection = false;
+            this.stu_lv_applications.Location = new System.Drawing.Point(47, 116);
+            this.stu_lv_applications.MultiSelect = false;
+            this.stu_lv_applications.Name = "stu_lv_applications";
+            this.stu_lv_applications.Size = new System.Drawing.Size(853, 456);
+            this.stu_lv_applications.TabIndex = 36;
+            this.stu_lv_applications.UseCompatibleStateImageBehavior = false;
+            this.stu_lv_applications.View = System.Windows.Forms.View.Details;
+            // 
+            // columnHeader5
+            // 
+            this.columnHeader5.Text = "Company";
+            this.columnHeader5.Width = 75;
+            // 
+            // columnHeader6
+            // 
+            this.columnHeader6.Text = "JobRole";
+            this.columnHeader6.Width = 100;
+            // 
+            // columnHeader8
+            // 
+            this.columnHeader8.Text = "GivenSalary";
+            this.columnHeader8.Width = 75;
+            // 
+            // columnHeader7
+            // 
+            this.columnHeader7.Text = "Status";
+            this.columnHeader7.Width = 75;
+            // 
+            // columnHeader9
+            // 
+            this.columnHeader9.Text = "YourResponse";
+            this.columnHeader9.Width = 100;
+            // 
+            // stu_cb_applicationsStatus
+            // 
+            this.stu_cb_applicationsStatus.FormattingEnabled = true;
+            this.stu_cb_applicationsStatus.Items.AddRange(new object[] {
+            "Any"});
+            this.stu_cb_applicationsStatus.Location = new System.Drawing.Point(131, 74);
+            this.stu_cb_applicationsStatus.Name = "stu_cb_applicationsStatus";
+            this.stu_cb_applicationsStatus.Size = new System.Drawing.Size(469, 33);
+            this.stu_cb_applicationsStatus.TabIndex = 33;
+            this.stu_cb_applicationsStatus.SelectedIndexChanged += new System.EventHandler(this.stu_cb_applicationsStatus_SelectedIndexChanged);
+            // 
+            // stu_lbl_applications2
+            // 
+            this.stu_lbl_applications2.AutoSize = true;
+            this.stu_lbl_applications2.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.stu_lbl_applications2.Location = new System.Drawing.Point(42, 74);
+            this.stu_lbl_applications2.Name = "stu_lbl_applications2";
+            this.stu_lbl_applications2.Size = new System.Drawing.Size(79, 25);
+            this.stu_lbl_applications2.TabIndex = 9;
+            this.stu_lbl_applications2.Text = "Status:";
+            // 
+            // stu_lbl_applications1
+            // 
+            this.stu_lbl_applications1.AutoSize = true;
+            this.stu_lbl_applications1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.stu_lbl_applications1.Location = new System.Drawing.Point(25, 20);
+            this.stu_lbl_applications1.Name = "stu_lbl_applications1";
+            this.stu_lbl_applications1.Size = new System.Drawing.Size(234, 37);
+            this.stu_lbl_applications1.TabIndex = 1;
+            this.stu_lbl_applications1.Text = "Application List";
+            // 
+            // stu_btn_applicationsInfo
+            // 
+            this.stu_btn_applicationsInfo.Location = new System.Drawing.Point(753, 578);
+            this.stu_btn_applicationsInfo.Name = "stu_btn_applicationsInfo";
+            this.stu_btn_applicationsInfo.Size = new System.Drawing.Size(147, 62);
+            this.stu_btn_applicationsInfo.TabIndex = 39;
+            this.stu_btn_applicationsInfo.Text = "More info";
+            this.stu_btn_applicationsInfo.UseVisualStyleBackColor = true;
+            this.stu_btn_applicationsInfo.Click += new System.EventHandler(this.stu_btn_applicationsInfo_Click);
             // 
             // StudentForm
             // 
@@ -837,10 +2064,14 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ControlLight;
             this.ClientSize = new System.Drawing.Size(1200, 703);
+            this.Controls.Add(this.stu_panel_applications);
             this.Controls.Add(this.stu_panel_internSub);
             this.Controls.Add(this.stu_panel_menu);
-            this.Controls.Add(this.stu_panel_profile);
             this.Controls.Add(this.stu_btn_showMenu);
+            this.Controls.Add(this.stu_panel_jobList);
+            this.Controls.Add(this.stu_panel_internDetail);
+            this.Controls.Add(this.stu_panel_evaluation);
+            this.Controls.Add(this.stu_panel_profile);
             this.Controls.Add(this.stu_panel_logMain);
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "StudentForm";
@@ -848,6 +2079,8 @@
             this.stu_panel_menu.ResumeLayout(false);
             this.stu_panel_buttons.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.stu_pb_menu)).EndInit();
+            this.stu_panel_evaluation.ResumeLayout(false);
+            this.stu_panel_evaluation.PerformLayout();
             this.stu_panel_internSub.ResumeLayout(false);
             this.stu_panel_logMain.ResumeLayout(false);
             this.stu_panel_logMain.PerformLayout();
@@ -859,6 +2092,20 @@
             this.stu_panel_logDlt.PerformLayout();
             this.stu_panel_profile.ResumeLayout(false);
             this.stu_panel_profile.PerformLayout();
+            this.stu_panel_internDetail.ResumeLayout(false);
+            this.stu_panel_internDetail.PerformLayout();
+            this.stu_panel_jobList.ResumeLayout(false);
+            this.stu_panel_jobList.PerformLayout();
+            this.stu_panel_jobListInfo.ResumeLayout(false);
+            this.stu_panel_jobListInfo.PerformLayout();
+            this.stu_panel_jobListApplyDetail.ResumeLayout(false);
+            this.stu_panel_jobListApplyDetail.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.oOPGroup10DataSetBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.oOPGroup10DataSet)).EndInit();
+            this.stu_panel_applications.ResumeLayout(false);
+            this.stu_panel_applications.PerformLayout();
+            this.stu_panel_applicationsInfo.ResumeLayout(false);
+            this.stu_panel_applicationsInfo.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -876,9 +2123,9 @@
         private System.Windows.Forms.Button stu_btn_profile;
         private System.Windows.Forms.Button stu_btn_exit;
         private System.Windows.Forms.Panel stu_panel_internSub;
-        private System.Windows.Forms.Button stu_btn_internApply;
+        private System.Windows.Forms.Button stu_btn_internJobList;
         private System.Windows.Forms.Button stu_btn_internDetail;
-        private System.Windows.Forms.Button stu_btn_internSchedule;
+        private System.Windows.Forms.Button stu_btn_internEvaluation;
         private System.Windows.Forms.Button stu_btn_internStatus;
         private System.Windows.Forms.Panel stu_panel_logMain;
         private System.Windows.Forms.Label stu_lbl_log1;
@@ -935,5 +2182,117 @@
         private System.Windows.Forms.Button stu_btn_profileHidePass;
         private System.Windows.Forms.Button stu_btn_profileEditCancel;
         private System.Windows.Forms.Button stu_btn_profileEditSave;
+        private System.Windows.Forms.Panel stu_panel_evaluation;
+        private System.Windows.Forms.Label stu_lbl_evaluation4;
+        private System.Windows.Forms.Label stu_lbl_evaluation3;
+        private System.Windows.Forms.Label stu_lbl_evaluation2;
+        private System.Windows.Forms.Label stu_lbl_evaluation1;
+        private System.Windows.Forms.ComboBox stu_cb_evaluationSV;
+        private System.Windows.Forms.RichTextBox stu_rtb_evaluation;
+        private System.Windows.Forms.Label stu_lbl_evaluationMarks;
+        private System.Windows.Forms.Panel stu_panel_internDetail;
+        private System.Windows.Forms.RichTextBox stu_rtb_internDetail;
+        private System.Windows.Forms.Label stu_lbl_internDetailQualification;
+        private System.Windows.Forms.Label stu_lbl_internDetail5;
+        private System.Windows.Forms.Label stu_lbl_internDetail3;
+        private System.Windows.Forms.Label stu_lbl_internDetail2;
+        private System.Windows.Forms.Label stu_lbl_internDetail1;
+        private System.Windows.Forms.Label stu_lbl_internDetailStart;
+        private System.Windows.Forms.Label stu_lbl_internDetail4;
+        private System.Windows.Forms.Label stu_lbl_internDetailRole;
+        private System.Windows.Forms.Label stu_lbl_internDetailEnd;
+        private System.Windows.Forms.Label stu_lbl_internDetail6;
+        private System.Windows.Forms.Panel stu_panel_jobList;
+        private System.Windows.Forms.Label stu_lbl_jobList4;
+        private System.Windows.Forms.Label stu_lbl_jobList3;
+        private System.Windows.Forms.Label stu_lbl_jobList2;
+        private System.Windows.Forms.Label stu_lbl_jobList1;
+        private System.Windows.Forms.ComboBox stu_cb_jobListQualification;
+        private System.Windows.Forms.ComboBox stu_cb_jobListRole;
+        private System.Windows.Forms.TextBox stu_tb_jobListSalary;
+        private System.Windows.Forms.ListView stu_lv_jobList;
+        private System.Windows.Forms.ColumnHeader columnHeader1;
+        private System.Windows.Forms.ColumnHeader columnHeader2;
+        private System.Windows.Forms.ColumnHeader columnHeader3;
+        private System.Windows.Forms.ColumnHeader columnHeader4;
+        private System.Windows.Forms.BindingSource oOPGroup10DataSetBindingSource;
+        private OOPGroup10DataSet oOPGroup10DataSet;
+        private System.Windows.Forms.Panel stu_panel_jobListApplyDetail;
+        private System.Windows.Forms.Label stu_lbl_jobListApplyDetail6;
+        private System.Windows.Forms.Label stu_lbl_jobListApplyDetail5;
+        private System.Windows.Forms.Label stu_lbl_jobListApplyDetailName;
+        private System.Windows.Forms.RichTextBox stu_rtb_jobListApplyDetail;
+        private System.Windows.Forms.Label stu_lbl_jobListApplyDetail7;
+        private System.Windows.Forms.Label stu_lbl_jobListApplyDetail2;
+        private System.Windows.Forms.Label stu_lbl_jobListApplyDetail1;
+        private System.Windows.Forms.DateTimePicker stu_dtp_jobListApplyDetailStart;
+        private System.Windows.Forms.Label stu_lbl_internDetailSalary;
+        private System.Windows.Forms.Label stu_lbl_internDetail9;
+        private System.Windows.Forms.Label stu_lbl_internDetailDuration;
+        private System.Windows.Forms.Label stu_lbl_internDetail8;
+        private System.Windows.Forms.Label stu_lbl_internDetailCompany;
+        private System.Windows.Forms.Label stu_lbl_internDetail7;
+        private System.Windows.Forms.Label stu_lbl_jobListApplyRole;
+        private System.Windows.Forms.Label stu_lbl_jobListApplyDetail3;
+        private System.Windows.Forms.DateTimePicker stu_dtp_jobListApplyDetailEnd;
+        private System.Windows.Forms.TextBox stu_tb_jobListApplyDetail;
+        private System.Windows.Forms.Label stu_lbl_jobListApplyDetail4;
+        private System.Windows.Forms.Button stu_btn_jobListApplyDetailApply;
+        private System.Windows.Forms.Button stu_btn_jobListApplyDetailCancel;
+        private System.Windows.Forms.Button stu_btn_jobListInfo;
+        private System.Windows.Forms.Panel stu_panel_jobListInfo;
+        private System.Windows.Forms.Label stu_lbl_jobListInfoMinSalary;
+        private System.Windows.Forms.Label stu_lbl_jobListInfo5;
+        private System.Windows.Forms.Label stu_lbl_jobListInfoCompany;
+        private System.Windows.Forms.Label stu_lbl_jobListInfo2;
+        private System.Windows.Forms.Label stu_lbl_jobListInfoRole;
+        private System.Windows.Forms.RichTextBox stu_rtb_jobListInfo;
+        private System.Windows.Forms.Label stu_lbl_jobListInfoQualification;
+        private System.Windows.Forms.Label stu_lbl_jobListInfo7;
+        private System.Windows.Forms.Label stu_lbl_jobListInfo4;
+        private System.Windows.Forms.Label stu_lbl_jobListInfo3;
+        private System.Windows.Forms.Label stu_lbl_jobListInfo1;
+        private System.Windows.Forms.Label stu_lbl_jobListInfoMaxSalary;
+        private System.Windows.Forms.Label stu_lbl_jobListInfo6;
+        private System.Windows.Forms.Button stu_btn_jobListInfoCancel;
+        private System.Windows.Forms.Button stu_btn_jobListInfoApply;
+        private System.Windows.Forms.Label stu_lbl_internDetailLocation;
+        private System.Windows.Forms.Label stu_lbl_internDetail10;
+        private System.Windows.Forms.Label stu_lbl_jobListInfoLocation;
+        private System.Windows.Forms.Label stu_lbl_jobListInfo8;
+        private System.Windows.Forms.Panel stu_panel_applications;
+        private System.Windows.Forms.ListView stu_lv_applications;
+        private System.Windows.Forms.ColumnHeader columnHeader5;
+        private System.Windows.Forms.ColumnHeader columnHeader6;
+        private System.Windows.Forms.ColumnHeader columnHeader7;
+        private System.Windows.Forms.ComboBox stu_cb_applicationsStatus;
+        private System.Windows.Forms.Label stu_lbl_applications2;
+        private System.Windows.Forms.Label stu_lbl_applications1;
+        private System.Windows.Forms.Button stu_btn_applicationsInfo;
+        private System.Windows.Forms.ColumnHeader columnHeader9;
+        private System.Windows.Forms.ColumnHeader columnHeader8;
+        private System.Windows.Forms.Panel stu_panel_applicationsInfo;
+        private System.Windows.Forms.Label stu_lbl_applicationsInfoStatus;
+        private System.Windows.Forms.Label stu_lbl_applicationsInfo10;
+        private System.Windows.Forms.Label stu_lbl_applicationsInfoSalary;
+        private System.Windows.Forms.Label stu_lbl_applicationsInfo5;
+        private System.Windows.Forms.Label stu_lbl_applicationsInfoDuration;
+        private System.Windows.Forms.Label stu_lbl_applicationsInfo9;
+        private System.Windows.Forms.Label stu_lbl_applicationsInfoCompany;
+        private System.Windows.Forms.Label stu_lbl_applicationsInfo2;
+        private System.Windows.Forms.Label stu_lbl_applicationsInfoEnd;
+        private System.Windows.Forms.Label stu_lbl_applicationsInfo8;
+        private System.Windows.Forms.Label stu_lbl_applicationsInfoStart;
+        private System.Windows.Forms.Label stu_lbl_applicationsInfo7;
+        private System.Windows.Forms.Label stu_lbl_applicationsInfoRole;
+        private System.Windows.Forms.RichTextBox stu_rtb_applicationsInfo;
+        private System.Windows.Forms.Label stu_lbl_applicationsInfoResponse;
+        private System.Windows.Forms.Label stu_lbl_applicationsInfo6;
+        private System.Windows.Forms.Label stu_lbl_applicationsInfo4;
+        private System.Windows.Forms.Label stu_lbl_applicationsInfo3;
+        private System.Windows.Forms.Label stu_lbl_applicationsInfo1;
+        private System.Windows.Forms.Button stu_btn_applicationsInfoDelete;
+        private System.Windows.Forms.Button stu_btn_applicationsInfoAccept;
+        private System.Windows.Forms.Button stu_btn_applicationsInfoCancel;
     }
 }
