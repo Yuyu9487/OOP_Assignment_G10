@@ -1,4 +1,6 @@
-﻿using System;
+﻿using OOP_Assignment_G10.Models;
+using OOP_Assignment_G10.Repositories;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,14 +14,15 @@ using System.Windows.Forms;
 
 namespace OOP_Assignment_G10
 {
+    
     public partial class HRForm : Form
     {
+        public Repository repo = new Repository();
         public HRForm()
         {
             InitializeComponent();
         }
-
-
+        
         private void HR_btnUpdOff_Click(object sender, EventArgs e)
         {
             if (HR_Panel_UpdOffer.Visible)
@@ -230,23 +233,61 @@ namespace OOP_Assignment_G10
             HR_Panel_UpdOffer.Hide();
         }
 
-        private void label1_Click(object sender, EventArgs e)
+  
+
+        private void HR_UpdOffer_lblChoice_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            String connectionstring = "data source=LAPTOP-CMMI8H6F\\MSSQLSERVER01;Initial Catalog=SQLQuery9;Integrated Security=True;Encrypt=True;Trust Server Certificate=True";
-            String sql = "Select * from Jobs";
-            SqlConnection connection = new SqlConnection(connectionstring);
-            SqlDataAdapter dataadapter = new SqlDataAdapter(sql, connection);
-            DataSet ds = new DataSet();
-            connection.Open();
-            dataadapter.Fill(ds);
-            connection.Close();
+            
+        }
 
-            dataGridView1.DataSource = ds.Tables[0];
+        private void HR_UpdOffer_dgvJobID_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void HR_UpdOffer_btnSearchJob_Click(object sender, EventArgs e)
+        {
+            string jobID = HR_UpdOffer_txtJobID.Text;
+            DataTable datatable = new DataTable();
+
+            datatable.Columns.Add("JobID");
+            datatable.Columns.Add("Role");
+            datatable.Columns.Add("CompanyID");
+            datatable.Columns.Add("Qualification");
+            datatable.Columns.Add("Starting Salary");
+            datatable.Columns.Add("Max Salary");
+            datatable.Columns.Add("Job Task");
+
+            Repository repo = new Repository();
+            List<Job> jobs = repo.GetJobs();
+
+            foreach (Job job in jobs)
+            {
+                var row = datatable.NewRow();
+                row["JobID"] = job.jobID;
+                row["JobID"] = job.name;
+                row["JobID"] = job.companyID;
+                row["JobID"] = job.qualification;
+                row["JobID"] = job.startDate;
+                row["JobID"] = job.endDate;
+                row["JobID"] = job.jobTask;
+
+                datatable.Rows.Add(row);
+
+            }
+            HR_UpdOffer_dgvJobID.DataSource = datatable;
+
+
         }
     }
 }
