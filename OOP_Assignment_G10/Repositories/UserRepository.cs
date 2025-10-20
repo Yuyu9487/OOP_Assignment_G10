@@ -1,0 +1,170 @@
+﻿using OOP_Assignment_G10.Models;
+using System;
+using System.Collections.Generic;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
+
+namespace OOP_Assignment_G10.Repositories
+{
+    partial class Repository
+    {
+        public List<User> GetUsers()
+        {
+            var users = new List<User>();
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Users";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                User user = getUserFromReader(reader);
+
+                                users.Add(user);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+
+            return users;
+        }
+
+        public User GetUser(string id)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Users WHERE UserID = @id";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@id", id);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                return getUserFromReader(reader);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+
+            return null;
+        }
+
+        public User GetUser(string email, string password)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Users WHERE Email = @email AND [Password] = @password";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@email", email);
+                        command.Parameters.AddWithValue("@password", password);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                return getUserFromReader(reader);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+
+            return null;
+        }
+
+        public void CreateUser(User user)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+                    string sql = "INSERT INTO Users " +
+                                 "(UserID, Name, Email, Password, Contact, Role) " +
+                                 "VALUES (@userID, @name, @email, @password, @contact, @role)";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@userID", user.userID);
+                        command.Parameters.AddWithValue("@name", user.name);
+                        command.Parameters.AddWithValue("@email", user.email);
+                        command.Parameters.AddWithValue("@password", user.password);
+                        command.Parameters.AddWithValue("@contact", user.contact);
+                        command.Parameters.AddWithValue("@role", user.role);
+
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+        }
+    
+        private User getUserFromReader(SqlDataReader reader)
+        {
+            User user = new User();
+            if (reader.IsDBNull(0))
+                user.userID = "";
+            else
+                user.userID = reader.GetString(0);
+            if (reader.IsDBNull(1))
+                user.name = "";
+            else
+                user.name = reader.GetString(1);
+            if (reader.IsDBNull(2))
+                user.email = "";
+            else
+                user.email = reader.GetString(2);
+            if (reader.IsDBNull(3))
+                user.password = "";
+            else
+                user.password = reader.GetString(3);
+            if (reader.IsDBNull(4))
+                user.contact = "";
+            else
+                user.contact = reader.GetString(4);
+            if (reader.IsDBNull(5))
+                user.role = "";
+            else
+                user.role = reader.GetString(5);
+
+            return user;
+        }
+    }
+}
