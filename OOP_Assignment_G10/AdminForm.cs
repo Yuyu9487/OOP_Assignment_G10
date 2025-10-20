@@ -1,5 +1,4 @@
-﻿using OOP_Assignment_G10.Models;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -8,6 +7,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+
+using OOP_Assignment_G10.Models;
+using OOP_Assignment_G10.Repositories;
 
 namespace OOP_Assignment_G10
 {
@@ -21,18 +23,17 @@ namespace OOP_Assignment_G10
         private void admin_btnSearchUser_Click(object sender, EventArgs e)
         {
             string userID = admin_txtUserID.Text;
-            //if(userID == string.Empty)
             
             DataTable datatable = new DataTable();
 
             datatable.Columns.Add("ID");
             datatable.Columns.Add("Name");
             datatable.Columns.Add("Password");
+            datatable.Columns.Add("Contact");
             datatable.Columns.Add("Role");
 
-            UserRepository repo = new UserRepository();
+            Repository repo = new Repository();
             List<User> users = repo.GetUsers();
-            txtTest.Text = users.Count.ToString();
 
             foreach (User user in users)
             {
@@ -40,6 +41,7 @@ namespace OOP_Assignment_G10
                 row["ID"] = user.userID;
                 row["Name"] = user.name;
                 row["Password"] = user.password;
+                row["Contact"] = user.contact;
                 row["Role"] = user.role;
 
                 datatable.Rows.Add(row);

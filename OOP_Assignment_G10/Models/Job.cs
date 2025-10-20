@@ -1,0 +1,19 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace OOP_Assignment_G10.Models
+{
+    public class Job
+    {
+        public string jobID;
+        public string name;
+        public string companyID;
+        public string quanlification;
+        public DateTime startDate;
+        public DateTime endDate;
+        public string jobTask;
+    }
+}
