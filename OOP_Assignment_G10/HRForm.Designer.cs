@@ -58,13 +58,11 @@
             this.HR_OfferInt_lblJobRole = new System.Windows.Forms.Label();
             this.HR_OfferInt_ScrollPanel = new System.Windows.Forms.Panel();
             this.HR_Panel_UpdOffer = new System.Windows.Forms.Panel();
+            this.HR_UpdOffer_dgvJobID = new System.Windows.Forms.DataGridView();
             this.richTextBox1 = new System.Windows.Forms.RichTextBox();
             this.label1 = new System.Windows.Forms.Label();
-            this.HR_UpdOffer_lblJobID = new System.Windows.Forms.Label();
+            this.HR_UpdOffer_lblJobOffers = new System.Windows.Forms.Label();
             this.HR_UpdOffer_lblMain = new System.Windows.Forms.Label();
-            this.HR_UpdOffer_dgvJobID = new System.Windows.Forms.DataGridView();
-            this.HR_UpdOffer_txtJobID = new System.Windows.Forms.TextBox();
-            this.HR_UpdOffer_btnSearchJob = new System.Windows.Forms.Button();
             this.HR_mainMenu.SuspendLayout();
             this.HR_panel_buttons.SuspendLayout();
             this.HR_OfferInt_PanelMain.SuspendLayout();
@@ -378,7 +376,6 @@
             // 
             this.HR_OfferInt_ScrollPanel.AutoScroll = true;
             this.HR_OfferInt_ScrollPanel.BackColor = System.Drawing.Color.Gainsboro;
-            this.HR_OfferInt_ScrollPanel.Controls.Add(this.HR_Panel_UpdOffer);
             this.HR_OfferInt_ScrollPanel.Controls.Add(this.HR_OfferInt_PanelMain);
             this.HR_OfferInt_ScrollPanel.Location = new System.Drawing.Point(215, 0);
             this.HR_OfferInt_ScrollPanel.Name = "HR_OfferInt_ScrollPanel";
@@ -387,24 +384,32 @@
             // 
             // HR_Panel_UpdOffer
             // 
-            this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_btnSearchJob);
-            this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_txtJobID);
             this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_dgvJobID);
             this.HR_Panel_UpdOffer.Controls.Add(this.richTextBox1);
             this.HR_Panel_UpdOffer.Controls.Add(this.label1);
-            this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_lblJobID);
+            this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_lblJobOffers);
             this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_lblMain);
-            this.HR_Panel_UpdOffer.Location = new System.Drawing.Point(0, 0);
+            this.HR_Panel_UpdOffer.Location = new System.Drawing.Point(215, 3);
             this.HR_Panel_UpdOffer.Name = "HR_Panel_UpdOffer";
             this.HR_Panel_UpdOffer.Size = new System.Drawing.Size(619, 524);
             this.HR_Panel_UpdOffer.TabIndex = 38;
             this.HR_Panel_UpdOffer.Visible = false;
             // 
+            // HR_UpdOffer_dgvJobID
+            // 
+            this.HR_UpdOffer_dgvJobID.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.HR_UpdOffer_dgvJobID.Location = new System.Drawing.Point(13, 80);
+            this.HR_UpdOffer_dgvJobID.Name = "HR_UpdOffer_dgvJobID";
+            this.HR_UpdOffer_dgvJobID.RowHeadersWidth = 62;
+            this.HR_UpdOffer_dgvJobID.RowTemplate.Height = 28;
+            this.HR_UpdOffer_dgvJobID.Size = new System.Drawing.Size(586, 189);
+            this.HR_UpdOffer_dgvJobID.TabIndex = 6;
+            // 
             // richTextBox1
             // 
             this.richTextBox1.Location = new System.Drawing.Point(13, 303);
             this.richTextBox1.Name = "richTextBox1";
-            this.richTextBox1.Size = new System.Drawing.Size(586, 167);
+            this.richTextBox1.Size = new System.Drawing.Size(586, 154);
             this.richTextBox1.TabIndex = 5;
             this.richTextBox1.Text = "";
             // 
@@ -418,16 +423,15 @@
             this.label1.TabIndex = 4;
             this.label1.Text = "New Information:";
             // 
-            // HR_UpdOffer_lblJobID
+            // HR_UpdOffer_lblJobOffers
             // 
-            this.HR_UpdOffer_lblJobID.AutoSize = true;
-            this.HR_UpdOffer_lblJobID.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.HR_UpdOffer_lblJobID.Location = new System.Drawing.Point(8, 51);
-            this.HR_UpdOffer_lblJobID.Name = "HR_UpdOffer_lblJobID";
-            this.HR_UpdOffer_lblJobID.Size = new System.Drawing.Size(75, 25);
-            this.HR_UpdOffer_lblJobID.TabIndex = 2;
-            this.HR_UpdOffer_lblJobID.Text = "JobID: ";
-            this.HR_UpdOffer_lblJobID.Click += new System.EventHandler(this.HR_UpdOffer_lblChoice_Click);
+            this.HR_UpdOffer_lblJobOffers.AutoSize = true;
+            this.HR_UpdOffer_lblJobOffers.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.HR_UpdOffer_lblJobOffers.Location = new System.Drawing.Point(8, 51);
+            this.HR_UpdOffer_lblJobOffers.Name = "HR_UpdOffer_lblJobOffers";
+            this.HR_UpdOffer_lblJobOffers.Size = new System.Drawing.Size(109, 25);
+            this.HR_UpdOffer_lblJobOffers.TabIndex = 2;
+            this.HR_UpdOffer_lblJobOffers.Text = "Job Offers:";
             // 
             // HR_UpdOffer_lblMain
             // 
@@ -439,41 +443,13 @@
             this.HR_UpdOffer_lblMain.TabIndex = 0;
             this.HR_UpdOffer_lblMain.Text = "Update Offers";
             // 
-            // HR_UpdOffer_dgvJobID
-            // 
-            this.HR_UpdOffer_dgvJobID.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.HR_UpdOffer_dgvJobID.Location = new System.Drawing.Point(13, 80);
-            this.HR_UpdOffer_dgvJobID.Name = "HR_UpdOffer_dgvJobID";
-            this.HR_UpdOffer_dgvJobID.RowHeadersWidth = 62;
-            this.HR_UpdOffer_dgvJobID.RowTemplate.Height = 28;
-            this.HR_UpdOffer_dgvJobID.Size = new System.Drawing.Size(586, 189);
-            this.HR_UpdOffer_dgvJobID.TabIndex = 6;
-            this.HR_UpdOffer_dgvJobID.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.HR_UpdOffer_dgvJobID_CellContentClick);
-            // 
-            // HR_UpdOffer_txtJobID
-            // 
-            this.HR_UpdOffer_txtJobID.Location = new System.Drawing.Point(81, 52);
-            this.HR_UpdOffer_txtJobID.Name = "HR_UpdOffer_txtJobID";
-            this.HR_UpdOffer_txtJobID.Size = new System.Drawing.Size(148, 26);
-            this.HR_UpdOffer_txtJobID.TabIndex = 7;
-            // 
-            // HR_UpdOffer_btnSearchJob
-            // 
-            this.HR_UpdOffer_btnSearchJob.AutoSize = true;
-            this.HR_UpdOffer_btnSearchJob.Location = new System.Drawing.Point(235, 50);
-            this.HR_UpdOffer_btnSearchJob.Name = "HR_UpdOffer_btnSearchJob";
-            this.HR_UpdOffer_btnSearchJob.Size = new System.Drawing.Size(75, 30);
-            this.HR_UpdOffer_btnSearchJob.TabIndex = 8;
-            this.HR_UpdOffer_btnSearchJob.Text = "Search";
-            this.HR_UpdOffer_btnSearchJob.UseVisualStyleBackColor = true;
-            this.HR_UpdOffer_btnSearchJob.Click += new System.EventHandler(this.HR_UpdOffer_btnSearchJob_Click);
-            // 
             // HRForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.Gainsboro;
             this.ClientSize = new System.Drawing.Size(861, 525);
+            this.Controls.Add(this.HR_Panel_UpdOffer);
             this.Controls.Add(this.HR_OfferInt_ScrollPanel);
             this.Controls.Add(this.HR_openMenu);
             this.Controls.Add(this.HR_mainMenu);
@@ -525,11 +501,9 @@
         private System.Windows.Forms.RichTextBox HR_OfferInt_rtbJobTask;
         private System.Windows.Forms.Panel HR_Panel_UpdOffer;
         private System.Windows.Forms.Label HR_UpdOffer_lblMain;
-        private System.Windows.Forms.Label HR_UpdOffer_lblJobID;
+        private System.Windows.Forms.Label HR_UpdOffer_lblJobOffers;
         private System.Windows.Forms.RichTextBox richTextBox1;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.DataGridView HR_UpdOffer_dgvJobID;
-        private System.Windows.Forms.TextBox HR_UpdOffer_txtJobID;
-        private System.Windows.Forms.Button HR_UpdOffer_btnSearchJob;
     }
 }

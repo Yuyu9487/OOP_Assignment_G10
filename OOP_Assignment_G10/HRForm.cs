@@ -25,6 +25,8 @@ namespace OOP_Assignment_G10
         
         private void HR_btnUpdOff_Click(object sender, EventArgs e)
         {
+            //When the panel is active when the button is pressed, it hides.
+            //If the panel is inactive, then shows panel.
             if (HR_Panel_UpdOffer.Visible)
             {
                 HR_Panel_UpdOffer.Hide();
@@ -36,6 +38,43 @@ namespace OOP_Assignment_G10
 
             
             HR_OfferInt_PanelMain.Hide();
+
+            // automatically show all job offers when Update Offer button is pressed
+            DataTable datatable = new DataTable();
+
+            //creates different columns in the DataGridView table
+            datatable.Columns.Add("JobID");
+            datatable.Columns.Add("Role");
+            datatable.Columns.Add("CompanyID");
+            datatable.Columns.Add("Qualification");
+            datatable.Columns.Add("Starting Salary");
+            datatable.Columns.Add("Max Salary");
+            datatable.Columns.Add("Job Task");
+            datatable.Columns.Add("Status");
+
+            //using the file "Repository" to enable connection to the SQL Server
+            Repository repo = new Repository();
+
+            //using file JobRepository.cs to extract the information from SQL server
+            List<Job> jobs = repo.GetJobs();
+
+            
+            foreach (Job job in jobs)
+            {
+                var row = datatable.NewRow();
+                row["JobID"] = job.jobID;
+                row["Role"] = job.name;
+                row["CompanyID"] = job.companyID;
+                row["Qualification"] = job.quanlification;
+                row["Starting Salary"] = job.startSalary;
+                row["Max Salary"] = job.endSalart;
+                row["Job Task"] = job.jobTask;
+                row["Status"] = job.status;
+
+                datatable.Rows.Add(row);
+
+            }
+            HR_UpdOffer_dgvJobID.DataSource = datatable;
         }
 
         private void HR_btnReview_Click(object sender, EventArgs e)
@@ -45,6 +84,7 @@ namespace OOP_Assignment_G10
 
         private void HR_btnAddJob_Click_1(object sender, EventArgs e)
         {
+            //UI button functions/behavior
             HR_OfferInt_AddRoleTextBox.Show();
             HR_OfferInt_btnCancelAddJob.Show();
             HR_OfferInt_JobRoleBox.SelectedIndex = -1;
@@ -229,65 +269,9 @@ namespace OOP_Assignment_G10
             {
                 HR_OfferInt_PanelMain.Show();
             }
-            
+
+
             HR_Panel_UpdOffer.Hide();
-        }
-
-  
-
-        private void HR_UpdOffer_lblChoice_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-        }
-
-        private void button1_Click(object sender, EventArgs e)
-        {
-            
-        }
-
-        private void HR_UpdOffer_dgvJobID_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-        }
-
-        private void HR_UpdOffer_btnSearchJob_Click(object sender, EventArgs e)
-        {
-            string jobID = HR_UpdOffer_txtJobID.Text;
-            DataTable datatable = new DataTable();
-
-            datatable.Columns.Add("JobID");
-            datatable.Columns.Add("Role");
-            datatable.Columns.Add("CompanyID");
-            datatable.Columns.Add("Qualification");
-            datatable.Columns.Add("Starting Salary");
-            datatable.Columns.Add("Max Salary");
-            datatable.Columns.Add("Job Task");
-
-            Repository repo = new Repository();
-            List<Job> jobs = repo.GetJobs();
-
-            foreach (Job job in jobs)
-            {
-                var row = datatable.NewRow();
-                row["JobID"] = job.jobID;
-                row["JobID"] = job.name;
-                row["JobID"] = job.companyID;
-                row["JobID"] = job.qualification;
-                row["JobID"] = job.startDate;
-                row["JobID"] = job.endDate;
-                row["JobID"] = job.jobTask;
-
-                datatable.Rows.Add(row);
-
-            }
-            HR_UpdOffer_dgvJobID.DataSource = datatable;
-
-
         }
     }
 }
