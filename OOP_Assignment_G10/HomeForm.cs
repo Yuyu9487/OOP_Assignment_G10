@@ -1,5 +1,4 @@
-﻿using OOP_Assignment_G10.Models;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -9,10 +8,15 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
+using OOP_Assignment_G10.Models;
+using OOP_Assignment_G10.Repositories;
+
 namespace OOP_Assignment_G10
 {
     public partial class HomeForm : Form
     {
+        Repository repo = new Repository();
+
         public HomeForm()
         {
             InitializeComponent();
@@ -34,13 +38,24 @@ namespace OOP_Assignment_G10
 
         private void home_btnRegister_Click(object sender, EventArgs e)
         {
-            string name = home_txtName_l.Text;
-            string password = home_txtPassword_l.Text;
         }
 
         private void home_btnLogin_Click(object sender, EventArgs e)
         {
-
+            string email = home_txtEmail_l.Text;
+            string password = home_txtPassword_l.Text;
+            User user = repo.GetUser(email, password);
+            if(user == null)
+            {
+                MessageBox.Show("can't found user");
+                return;
+            }
+            if(user.role == "Student")
+            {
+                StudentForm studentForm = new StudentForm();
+                studentForm.ShowDialog();
+                this.Close();
+            }
         }
     }
 }

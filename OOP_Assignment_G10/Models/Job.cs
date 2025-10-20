@@ -11,9 +11,10 @@ namespace OOP_Assignment_G10.Models
         public string jobID;
         public string name;
         public string companyID;
-        public string qualification;
-        public DateTime startDate;
-        public DateTime endDate;
+        public string quanlification;
+        public int startSalary;
+        public int endSalart;
         public string jobTask;
+        public string status;
     }
 }
