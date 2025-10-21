@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace OOP_Assignment_G10.Models
 {
-    public class Application
+    public class ApplicationForm
     {
         public string applicationID;
         public string studentID;

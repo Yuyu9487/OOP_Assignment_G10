@@ -113,9 +113,9 @@ namespace OOP_Assignment_G10.Repositories
             else
                 job.startSalary = reader.GetInt32(4);
             if (reader.IsDBNull(5))
-                job.endSalart = 0;
+                job.endSalary = 0;
             else
-                job.endSalart = reader.GetInt32(5);
+                job.endSalary = reader.GetInt32(5);
             if (reader.IsDBNull(6))
                 job.jobTask = "";
             else

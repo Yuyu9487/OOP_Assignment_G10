@@ -67,7 +67,7 @@ namespace OOP_Assignment_G10
                 row["CompanyID"] = job.companyID;
                 row["Qualification"] = job.quanlification;
                 row["Starting Salary"] = job.startSalary;
-                row["Max Salary"] = job.endSalart;
+                row["Max Salary"] = job.endSalary;
                 row["Job Task"] = job.jobTask;
                 row["Status"] = job.status;
 
