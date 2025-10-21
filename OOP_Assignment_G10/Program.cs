@@ -16,6 +16,7 @@ namespace OOP_Assignment_G10
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            Application.Run(new HRForm());
             Application.Run(new HomeForm());
             //Application.Run(new HRForm());
             //Application.Run(new StudentForm());

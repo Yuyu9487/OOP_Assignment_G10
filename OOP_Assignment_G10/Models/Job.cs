@@ -13,7 +13,7 @@ namespace OOP_Assignment_G10.Models
         public string companyID;
         public string quanlification;
         public int startSalary;
-        public int endSalart;
+        public int endSalary;
         public string jobTask;
         public string status;
     }

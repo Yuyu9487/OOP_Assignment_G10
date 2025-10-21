@@ -10,9 +10,9 @@ namespace OOP_Assignment_G10.Repositories
 {
     partial class Repository
     {
-        public List<Application> GetApplication()
+        public List<ApplicationForm> GetApplication()
         {
-            List<Application> applications = new List<Application>();
+            List<ApplicationForm> applications = new List<ApplicationForm>();
 
             try
             {
@@ -31,7 +31,7 @@ namespace OOP_Assignment_G10.Repositories
                         {
                             while (reader.Read())
                             {
-                                Application application = getApplicationFromReader(reader);
+                                ApplicationForm application = getApplicationFromReader(reader);
 
                                 applications.Add(application);
                             }
@@ -47,9 +47,9 @@ namespace OOP_Assignment_G10.Repositories
             return applications;
         }
 
-        public Application getApplicationFromReader(SqlDataReader reader)
+        public ApplicationForm getApplicationFromReader(SqlDataReader reader)
         {
-            Application application = new Application();
+            ApplicationForm application = new ApplicationForm();
             if (reader.IsDBNull(0))
                 application.applicationID = "";
             else
