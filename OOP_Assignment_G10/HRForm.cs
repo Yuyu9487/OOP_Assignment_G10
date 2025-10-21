@@ -6,6 +6,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
+using System.Drawing.Text;
 using System.Linq;
 using System.Runtime.InteropServices.ComTypes;
 using System.Text;
@@ -22,7 +23,7 @@ namespace OOP_Assignment_G10
         {
             InitializeComponent();
         }
-        
+       
         private void HR_btnUpdOff_Click(object sender, EventArgs e)
         {
             //When the panel is active when the button is pressed, it hides.
@@ -108,6 +109,48 @@ namespace OOP_Assignment_G10
             
         }
 
+        private bool HR_OfferInt_Validation()
+        {
+            if (!decimal.TryParse(HR_OfferInt_txtStartSalary.Text, out decimal startSalary) || startSalary <= 0)
+            {
+                MessageBox.Show("Please enter a valid positive number for Starting Salary.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                HR_OfferInt_txtStartSalary.Focus();
+                return false;
+            }
+
+            // Max Salary validation
+            if (!decimal.TryParse(HR_OfferInt_txtMaxSalary.Text, out decimal maxSalary) || maxSalary <= 0)
+            {
+                MessageBox.Show("Please enter a valid positive number for Max Salary.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                HR_OfferInt_txtMaxSalary.Focus();
+                return false;
+            }
+
+            if (maxSalary < startSalary)
+            {
+                MessageBox.Show("Max Salary must be greater than or equal to Starting Salary.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                HR_OfferInt_txtMaxSalary.Focus();
+                return false;
+            }
+
+            // Qualification validation
+            if (string.IsNullOrWhiteSpace(HR_OfferInt_Qualification.Text))
+            {
+                MessageBox.Show("Please enter the required qualification.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                HR_OfferInt_Qualification.Focus();
+                return false;
+            }
+
+            //Job Task Validation
+            if (string.IsNullOrWhiteSpace(HR_OfferInt_rtbJobTask.Text))
+            {
+                MessageBox.Show("Please enter something");
+                HR_OfferInt_rtbJobTask.Focus();
+                return false;
+            }
+            return true;
+        }
+
       
 
         private void HR_btnSaveInt_Click(object sender, EventArgs e)
@@ -116,42 +159,8 @@ namespace OOP_Assignment_G10
             if (!string.IsNullOrWhiteSpace(HR_OfferInt_JobRoleBox.Text))
             {
 
-                // Starting Salary validation
-                if (!decimal.TryParse(HR_OfferInt_txtStartSalary.Text, out decimal startSalary) || startSalary <= 0)
+               if (!HR_OfferInt_Validation())
                 {
-                    MessageBox.Show("Please enter a valid positive number for Starting Salary.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    HR_OfferInt_txtStartSalary.Focus();
-                    return;
-                }
-
-                // Max Salary validation
-                if (!decimal.TryParse(HR_OfferInt_txtMaxSalary.Text, out decimal maxSalary) || maxSalary <= 0)
-                {
-                    MessageBox.Show("Please enter a valid positive number for Max Salary.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    HR_OfferInt_txtMaxSalary.Focus();
-                    return;
-                }
-
-                if (maxSalary < startSalary)
-                {
-                    MessageBox.Show("Max Salary must be greater than or equal to Starting Salary.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    HR_OfferInt_txtMaxSalary.Focus();
-                    return;
-                }
-
-                // Qualification validation
-                if (string.IsNullOrWhiteSpace(HR_OfferInt_Qualification.Text))
-                {
-                    MessageBox.Show("Please enter the required qualification.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    HR_OfferInt_Qualification.Focus();
-                    return;
-                }
-
-                //Job Task Validation
-                if (string.IsNullOrWhiteSpace(HR_OfferInt_rtbJobTask.Text))
-                {
-                    MessageBox.Show("Please enter something");
-                    HR_OfferInt_rtbJobTask.Focus();
                     return;
                 }
 
@@ -159,42 +168,8 @@ namespace OOP_Assignment_G10
             else if (!string.IsNullOrWhiteSpace(HR_OfferInt_AddRoleTextBox.Text))
             {
 
-                // Starting Salary validation
-                if (!decimal.TryParse(HR_OfferInt_txtStartSalary.Text, out decimal startSalary) || startSalary <= 0)
+                if (!HR_OfferInt_Validation())
                 {
-                    MessageBox.Show("Please enter a valid positive number for Starting Salary.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    HR_OfferInt_txtStartSalary.Focus();
-                    return;
-                }
-
-                // Max Salary validation
-                if (!decimal.TryParse(HR_OfferInt_txtMaxSalary.Text, out decimal maxSalary) || maxSalary <= 0)
-                {
-                    MessageBox.Show("Please enter a valid positive number for Max Salary.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    HR_OfferInt_txtMaxSalary.Focus();
-                    return;
-                }
-
-                if (maxSalary < startSalary)
-                {
-                    MessageBox.Show("Max Salary must be greater than or equal to Starting Salary.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    HR_OfferInt_txtMaxSalary.Focus();
-                    return;
-                }
-
-                // Qualification validation
-                if (string.IsNullOrWhiteSpace(HR_OfferInt_Qualification.Text))
-                {
-                    MessageBox.Show("Please enter the required qualification.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    HR_OfferInt_Qualification.Focus();
-                    return;
-                }
-
-                //Job Task Validation
-                if (string.IsNullOrWhiteSpace(HR_OfferInt_rtbJobTask.Text))
-                {
-                    MessageBox.Show("Please enter something");
-                    HR_OfferInt_rtbJobTask.Focus();
                     return;
                 }
 
@@ -272,6 +247,42 @@ namespace OOP_Assignment_G10
 
 
             HR_Panel_UpdOffer.Hide();
+        }
+
+        private void HR_UpdOffer_lblTest_Click(object sender, EventArgs e)
+        {
+            string HR_DGVCoord = Convert.ToString(HR_UpdOffer_dgvJobID.CurrentCellAddress);
+
+            MessageBox.Show("Selected column index: " + HR_DGVCoord);
+        }
+        private int selectedIndex = -1;
+        private void HR_UpdOffer_dgvJobID_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            HR_UpdOffer_dgvJobID.Columns["JobID"].ReadOnly = true;
+
+            if (e.RowIndex >= 0)
+            {
+                selectedIndex = e.RowIndex;
+            }
+
+        }
+
+        private void HR_UpdOffer_UpdateChanges_Click(object sender, EventArgs e)
+        {
+            if (selectedIndex >= 0)
+            {
+                DataGridViewRow row = HR_UpdOffer_dgvJobID.Rows[selectedIndex];
+
+                HR_UpdOffer_rtbConfirmUpdate.Text = "Job ID: " + row.Cells["JobID"].Value.ToString() + "\n" +
+                                                    "Job Role: " + row.Cells["Role"].Value.ToString() + "\n" +
+                                                    "CompanyID: " + row.Cells["CompanyID"].Value.ToString() + "\n" +
+                                                    "Qualification:  " + row.Cells["Qualification"].Value.ToString() + "\n" +
+                                                    "Starting Salary: " + row.Cells["Starting Salary"].Value.ToString() + "\n" +
+                                                    "Max Salary: " + row.Cells["Max Salary"].Value.ToString() + "\n" +
+                                                    "Job Task: " + row.Cells["Job Task"].Value.ToString() + "\n" +
+                                                    "Status: " + row.Cells["Status"].Value.ToString();
+
+            }
         }
     }
 }
