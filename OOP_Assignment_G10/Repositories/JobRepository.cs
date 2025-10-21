@@ -127,5 +127,29 @@ namespace OOP_Assignment_G10.Repositories
 
             return job;
         }
+
+        public List<Company> GetCompanies()
+        {
+            var companies = new List<Company>();
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+                string sql = "SELECT * FROM Companies";
+                using (SqlCommand command = new SqlCommand(sql, connection))
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        Company company = new Company();
+                        company.companyID = reader.GetString(0);
+                        company.name = reader.GetString(1);
+                        company.location = reader.GetString(2);
+                        companies.Add(company);
+                    }
+                }
+            }
+            return companies;
+        }
     }
 }

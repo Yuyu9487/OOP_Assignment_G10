@@ -140,7 +140,7 @@
             this.stu_dtp_jobListApplyDetailStart = new System.Windows.Forms.DateTimePicker();
             this.stu_lbl_jobListApplyDetail6 = new System.Windows.Forms.Label();
             this.stu_lbl_jobListApplyDetail5 = new System.Windows.Forms.Label();
-            this.stu_lbl_jobListApplyDetailName = new System.Windows.Forms.Label();
+            this.stu_lbl_jobListApplyCompany = new System.Windows.Forms.Label();
             this.stu_rtb_jobListApplyDetail = new System.Windows.Forms.RichTextBox();
             this.stu_lbl_jobListApplyDetail7 = new System.Windows.Forms.Label();
             this.stu_lbl_jobListApplyDetail2 = new System.Windows.Forms.Label();
@@ -211,6 +211,8 @@
             this.stu_lbl_applications2 = new System.Windows.Forms.Label();
             this.stu_lbl_applications1 = new System.Windows.Forms.Label();
             this.stu_btn_applicationsInfo = new System.Windows.Forms.Button();
+            this.columnHeader10 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.columnHeader11 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.stu_panel_menu.SuspendLayout();
             this.stu_panel_buttons.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.stu_pb_menu)).BeginInit();
@@ -1297,7 +1299,7 @@
             this.stu_panel_jobListApplyDetail.Controls.Add(this.stu_dtp_jobListApplyDetailStart);
             this.stu_panel_jobListApplyDetail.Controls.Add(this.stu_lbl_jobListApplyDetail6);
             this.stu_panel_jobListApplyDetail.Controls.Add(this.stu_lbl_jobListApplyDetail5);
-            this.stu_panel_jobListApplyDetail.Controls.Add(this.stu_lbl_jobListApplyDetailName);
+            this.stu_panel_jobListApplyDetail.Controls.Add(this.stu_lbl_jobListApplyCompany);
             this.stu_panel_jobListApplyDetail.Controls.Add(this.stu_rtb_jobListApplyDetail);
             this.stu_panel_jobListApplyDetail.Controls.Add(this.stu_lbl_jobListApplyDetail7);
             this.stu_panel_jobListApplyDetail.Controls.Add(this.stu_lbl_jobListApplyDetail2);
@@ -1399,14 +1401,14 @@
             this.stu_lbl_jobListApplyDetail5.TabIndex = 29;
             this.stu_lbl_jobListApplyDetail5.Text = "Start:";
             // 
-            // stu_lbl_jobListApplyDetailName
+            // stu_lbl_jobListApplyCompany
             // 
-            this.stu_lbl_jobListApplyDetailName.AutoSize = true;
-            this.stu_lbl_jobListApplyDetailName.Location = new System.Drawing.Point(151, 74);
-            this.stu_lbl_jobListApplyDetailName.Name = "stu_lbl_jobListApplyDetailName";
-            this.stu_lbl_jobListApplyDetailName.Size = new System.Drawing.Size(47, 25);
-            this.stu_lbl_jobListApplyDetailName.TabIndex = 28;
-            this.stu_lbl_jobListApplyDetailName.Text = "N/A";
+            this.stu_lbl_jobListApplyCompany.AutoSize = true;
+            this.stu_lbl_jobListApplyCompany.Location = new System.Drawing.Point(151, 74);
+            this.stu_lbl_jobListApplyCompany.Name = "stu_lbl_jobListApplyCompany";
+            this.stu_lbl_jobListApplyCompany.Size = new System.Drawing.Size(47, 25);
+            this.stu_lbl_jobListApplyCompany.TabIndex = 28;
+            this.stu_lbl_jobListApplyCompany.Text = "N/A";
             // 
             // stu_rtb_jobListApplyDetail
             // 
@@ -1448,7 +1450,7 @@
             // stu_lbl_jobListInfoLocation
             // 
             this.stu_lbl_jobListInfoLocation.AutoSize = true;
-            this.stu_lbl_jobListInfoLocation.Location = new System.Drawing.Point(578, 197);
+            this.stu_lbl_jobListInfoLocation.Location = new System.Drawing.Point(606, 197);
             this.stu_lbl_jobListInfoLocation.Name = "stu_lbl_jobListInfoLocation";
             this.stu_lbl_jobListInfoLocation.Size = new System.Drawing.Size(47, 25);
             this.stu_lbl_jobListInfoLocation.TabIndex = 46;
@@ -1457,7 +1459,7 @@
             // stu_lbl_jobListInfo8
             // 
             this.stu_lbl_jobListInfo8.AutoSize = true;
-            this.stu_lbl_jobListInfo8.Location = new System.Drawing.Point(472, 198);
+            this.stu_lbl_jobListInfo8.Location = new System.Drawing.Point(500, 198);
             this.stu_lbl_jobListInfo8.Name = "stu_lbl_jobListInfo8";
             this.stu_lbl_jobListInfo8.Size = new System.Drawing.Size(100, 25);
             this.stu_lbl_jobListInfo8.TabIndex = 45;
@@ -1486,7 +1488,7 @@
             // stu_lbl_jobListInfoMaxSalary
             // 
             this.stu_lbl_jobListInfoMaxSalary.AutoSize = true;
-            this.stu_lbl_jobListInfoMaxSalary.Location = new System.Drawing.Point(656, 260);
+            this.stu_lbl_jobListInfoMaxSalary.Location = new System.Drawing.Point(684, 260);
             this.stu_lbl_jobListInfoMaxSalary.Name = "stu_lbl_jobListInfoMaxSalary";
             this.stu_lbl_jobListInfoMaxSalary.Size = new System.Drawing.Size(47, 25);
             this.stu_lbl_jobListInfoMaxSalary.TabIndex = 40;
@@ -1495,7 +1497,7 @@
             // stu_lbl_jobListInfo6
             // 
             this.stu_lbl_jobListInfo6.AutoSize = true;
-            this.stu_lbl_jobListInfo6.Location = new System.Drawing.Point(473, 260);
+            this.stu_lbl_jobListInfo6.Location = new System.Drawing.Point(501, 260);
             this.stu_lbl_jobListInfo6.Name = "stu_lbl_jobListInfo6";
             this.stu_lbl_jobListInfo6.Size = new System.Drawing.Size(177, 25);
             this.stu_lbl_jobListInfo6.TabIndex = 39;
@@ -1606,6 +1608,7 @@
             // stu_lv_jobList
             // 
             this.stu_lv_jobList.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.columnHeader10,
             this.columnHeader1,
             this.columnHeader2,
             this.columnHeader3,
@@ -1638,7 +1641,7 @@
             // columnHeader4
             // 
             this.columnHeader4.Text = "StartingSalary";
-            this.columnHeader4.Width = 100;
+            this.columnHeader4.Width = 80;
             // 
             // stu_tb_jobListSalary
             // 
@@ -1646,6 +1649,7 @@
             this.stu_tb_jobListSalary.Name = "stu_tb_jobListSalary";
             this.stu_tb_jobListSalary.Size = new System.Drawing.Size(164, 31);
             this.stu_tb_jobListSalary.TabIndex = 35;
+            this.stu_tb_jobListSalary.TextChanged += new System.EventHandler(this.stu_tb_jobListSalary_TextChanged);
             // 
             // stu_cb_jobListQualification
             // 
@@ -1656,6 +1660,7 @@
             this.stu_cb_jobListQualification.Name = "stu_cb_jobListQualification";
             this.stu_cb_jobListQualification.Size = new System.Drawing.Size(435, 33);
             this.stu_cb_jobListQualification.TabIndex = 34;
+            this.stu_cb_jobListQualification.SelectedIndexChanged += new System.EventHandler(this.stu_cb_jobListQualification_SelectedIndexChanged);
             // 
             // stu_cb_jobListRole
             // 
@@ -1666,6 +1671,7 @@
             this.stu_cb_jobListRole.Name = "stu_cb_jobListRole";
             this.stu_cb_jobListRole.Size = new System.Drawing.Size(469, 33);
             this.stu_cb_jobListRole.TabIndex = 33;
+            this.stu_cb_jobListRole.SelectedIndexChanged += new System.EventHandler(this.stu_cb_jobListRole_SelectedIndexChanged);
             // 
             // stu_lbl_jobList4
             // 
@@ -1977,6 +1983,7 @@
             // stu_lv_applications
             // 
             this.stu_lv_applications.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.columnHeader11,
             this.columnHeader5,
             this.columnHeader6,
             this.columnHeader8,
@@ -2058,6 +2065,16 @@
             this.stu_btn_applicationsInfo.UseVisualStyleBackColor = true;
             this.stu_btn_applicationsInfo.Click += new System.EventHandler(this.stu_btn_applicationsInfo_Click);
             // 
+            // columnHeader10
+            // 
+            this.columnHeader10.Text = "JobID";
+            this.columnHeader10.Width = 45;
+            // 
+            // columnHeader11
+            // 
+            this.columnHeader11.Text = "AppID";
+            this.columnHeader11.Width = 40;
+            // 
             // StudentForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
@@ -2065,10 +2082,10 @@
             this.BackColor = System.Drawing.SystemColors.ControlLight;
             this.ClientSize = new System.Drawing.Size(1200, 703);
             this.Controls.Add(this.stu_panel_applications);
+            this.Controls.Add(this.stu_panel_jobList);
             this.Controls.Add(this.stu_panel_internSub);
             this.Controls.Add(this.stu_panel_menu);
             this.Controls.Add(this.stu_btn_showMenu);
-            this.Controls.Add(this.stu_panel_jobList);
             this.Controls.Add(this.stu_panel_internDetail);
             this.Controls.Add(this.stu_panel_evaluation);
             this.Controls.Add(this.stu_panel_profile);
@@ -2220,7 +2237,7 @@
         private System.Windows.Forms.Panel stu_panel_jobListApplyDetail;
         private System.Windows.Forms.Label stu_lbl_jobListApplyDetail6;
         private System.Windows.Forms.Label stu_lbl_jobListApplyDetail5;
-        private System.Windows.Forms.Label stu_lbl_jobListApplyDetailName;
+        private System.Windows.Forms.Label stu_lbl_jobListApplyCompany;
         private System.Windows.Forms.RichTextBox stu_rtb_jobListApplyDetail;
         private System.Windows.Forms.Label stu_lbl_jobListApplyDetail7;
         private System.Windows.Forms.Label stu_lbl_jobListApplyDetail2;
@@ -2294,5 +2311,7 @@
         private System.Windows.Forms.Button stu_btn_applicationsInfoDelete;
         private System.Windows.Forms.Button stu_btn_applicationsInfoAccept;
         private System.Windows.Forms.Button stu_btn_applicationsInfoCancel;
+        private System.Windows.Forms.ColumnHeader columnHeader10;
+        private System.Windows.Forms.ColumnHeader columnHeader11;
     }
 }

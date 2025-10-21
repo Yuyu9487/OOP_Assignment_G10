@@ -1,4 +1,6 @@
-﻿using System;
+﻿using OOP_Assignment_G10.Models;
+using OOP_Assignment_G10.Repositories;
+using System;
 using System.CodeDom.Compiler;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -11,26 +13,71 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
+
+
 namespace OOP_Assignment_G10
 {
     public partial class StudentForm : Form
     {
         Control stu_activePanel = null;
-        string name = "Kwx";
-        string email = "kawwenxuan@gmail.com";
-        string password = "pass123";
-        string contact = "0178184238";
-        public StudentForm()
+        string name = "";
+        string email = "";
+        string password = "";
+        string contact = "";
+        string studentID = "";
+        private User currentUser;
+        private Repository repo = new Repository();
+        private List<Job> currentJobList; //stores current job list
+        public StudentForm(User user)
         {
             InitializeComponent();
+            currentUser = user;
             stu_panel_logMain.Location = new Point(120, 0);
             stu_panel_profile.Location = new Point(120, 0);
             stu_panel_evaluation.Location = new Point(120, 0);
             stu_panel_internDetail.Location = new Point(120, 0);
             stu_panel_jobList.Location = new Point(120, 0);
-            
+            stu_panel_applications.Location = new Point(120, 0);
+            GetStudentID();
+            MessageBox.Show($"Welcome, {currentUser.name}!");
 
+        }
+        private void GetStudentID()
+        {
+            List<Student> students = repo.GetStudents();
+            foreach (var stu in students)
+            {
+                if (stu.userID == currentUser.userID)
+                {
+                    studentID = stu.studentID;
+                    break;
+                }
+            }
+        }
+        //private AppModel GetStudentApplication(string studentID)
+        //{
+        //    List<AppModel> applications = repo.GetApplication();
+        //    return applications.Where(a => a.studentID == studentID).ToList();
+        //}
+        private Job GetSelectedJob()
+        {
+            // Get the selected job id
+            ListViewItem selectedItem = stu_lv_jobList.SelectedItems[0];
+            string jobID = selectedItem.SubItems[0].Text;
 
+            // Find the job in current list
+            return currentJobList.FirstOrDefault(j => j.jobID == jobID);
+        }
+
+        private (string name, string location) GetCompanyInfo(string companyID)
+        {
+            List<Company> companies = repo.GetCompanies();
+
+            var company = companies.FirstOrDefault(c => c.companyID == companyID);
+            if (company != null)
+                return (company.name, company.location);
+            else
+                return ("Unknown", "Unknown");
         }
 
         private void ToggleVisibility(Control component)//Toggle visibility of component
@@ -101,6 +148,7 @@ namespace OOP_Assignment_G10
         private void stu_btn_log_Click(object sender, EventArgs e)
         {
             TogglePanel(stu_panel_logMain);
+            
         }
         private bool EntryExists(string week, string day) //for checking in logbook
         {
@@ -353,6 +401,18 @@ namespace OOP_Assignment_G10
             stu_tb_profileEmail.Enabled = false;
             stu_tb_profilePass.Enabled = false;
             stu_tb_profileContact.Enabled = false;
+            
+            foreach (User u in repo.GetUsers())
+            {
+                if (u.userID == currentUser.userID)
+                {
+                    name = u.name;
+                    email = u.email;
+                    password = u.password;
+                    contact = u.contact;
+                    break;
+                }
+            }
             stu_tb_profileName.Text = name;
             stu_tb_profileEmail.Text = email;
             stu_tb_profilePass.Text = "********";
@@ -456,9 +516,81 @@ namespace OOP_Assignment_G10
             TogglePanel(stu_panel_jobList);
             stu_cb_jobListRole.SelectedIndex = 0;
             stu_cb_jobListQualification.SelectedIndex = 0;
-            stu_tb_jobListSalary.Text = "Any";
+            stu_tb_jobListSalary.Text = "";
+            importJobsToJobList();
         }
+        
+        private void importJobsToJobList()
+        {
+            stu_lv_jobList.Items.Clear();
+            var companyName = "";
+            List<Job> jobs = repo.GetJobsWithOpen(true);
+            List<Company> companies = repo.GetCompanies();
+            foreach (var job in jobs) 
+            {
+                //add all job
+                foreach (var company in companies)
+                {
+                    if (company.companyID == job.companyID)
+                    {
+                        companyName = company.name;
+                        break;
+                    }
+                }
+                ListViewItem item = new ListViewItem(job.jobID);
+                item.SubItems.Add(companyName);
+                item.SubItems.Add(job.name);
+                item.SubItems.Add(job.quanlification);
+                item.SubItems.Add(job.startSalary.ToString());
+                stu_lv_jobList.Items.Add(item);
+                if (stu_cb_jobListRole.Items.Contains(job.name) == false)
+                {
+                    stu_cb_jobListRole.Items.Add(job.name); //add role to filter list
+                }
 
+                if (stu_cb_jobListRole.SelectedIndex > 0) //filter role
+                {
+                    if (job.name != stu_cb_jobListRole.SelectedItem.ToString())
+                    {
+                        stu_lv_jobList.Items.Remove(item);
+                        continue; //skip to next job
+                    }
+                }
+                if (stu_cb_jobListQualification.Items.Contains(job.quanlification) == false)
+                {
+                    stu_cb_jobListQualification.Items.Add(job.quanlification); 
+                }
+
+                if (stu_cb_jobListQualification.SelectedIndex > 0) 
+                {
+                    if (job.quanlification != stu_cb_jobListQualification.SelectedItem.ToString())
+                    {
+                        stu_lv_jobList.Items.Remove(item);
+                        continue; //skip to next job
+                    }
+                }
+                if (stu_tb_jobListSalary.Text != "")
+                {
+                    if (int.TryParse(stu_tb_jobListSalary.Text, out int salary))
+                    {
+                        if (job.startSalary < salary)
+                        {
+                            stu_lv_jobList.Items.Remove(item);
+                            continue; //skip to next job
+                        }
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please enter a valid salary.");
+                        stu_tb_jobListSalary.Text = "";
+                        break;
+                    }
+
+                }
+                currentJobList = jobs; //store current job list
+            }
+
+        }
         private void stu_btn_jobListApplyDetailCancel_Click(object sender, EventArgs e)
         {
             ToggleVisibility(stu_panel_jobListApplyDetail);
@@ -524,6 +656,10 @@ namespace OOP_Assignment_G10
 
         private void stu_btn_jobListApplyDetailApply_Click(object sender, EventArgs e)
         {
+            Job selectedJob = GetSelectedJob();
+            var (companyName, companyLocation) = GetCompanyInfo(selectedJob.companyID);
+            stu_lbl_jobListApplyCompany.Text = companyName;
+            stu_lbl_jobListApplyRole.Text = selectedJob.name;
             if (stu_tb_jobListApplyDetail.Text == "")
             {
                 MessageBox.Show("Please enter duration.");
@@ -554,21 +690,22 @@ namespace OOP_Assignment_G10
         {
             if (stu_lv_jobList.SelectedItems != null && stu_lv_jobList.SelectedItems.Count > 0)
             {
-
-                //ListViewItem selectedItem = stu_lv_jobList.SelectedItems[0];
-                //stu_lbl_jobListInfoCompany.Text = selectedItem.SubItems[0].Text;
-                //stu_lbl_jobListInfoCompany.Text = selectedItem.SubItems[1].Text;
-                //stu_lbl_jobListInfoRole.Text = selectedItem.SubItems[2].Text;
-                //stu_lbl_jobListInfoLocation.Text = selectedItem.SubItems[3].Text;
-                //stu_lbl_jobListInfoSalary.Text = selectedItem.SubItems[4].Text;
-                //stu_rtb_jobListInfoDesc.Text = selectedItem.SubItems[5].Text;
-                //ToggleVisibility(stu_panel_jobListInfo);
+                Job selectedJob = GetSelectedJob();
+                var (companyName, companyLocation) = GetCompanyInfo(selectedJob.companyID);
+                stu_lbl_jobListInfoCompany.Text = companyName;
+                stu_lbl_jobListInfoRole.Text = selectedJob.name;
+                stu_lbl_jobListInfoQualification.Text = selectedJob.quanlification;
+                stu_lbl_jobListInfoLocation.Text = companyLocation;
+                stu_lbl_jobListInfoMinSalary.Text = selectedJob.startSalary.ToString();
+                stu_lbl_jobListInfoMaxSalary.Text = selectedJob.endSalart.ToString();
+                stu_rtb_jobListInfo.Text = selectedJob.jobTask;
+                ToggleVisibility(stu_panel_jobListInfo);
             }
             else
             {
                 MessageBox.Show("Please select a job listing to view details.");
             }
-            ToggleVisibility(stu_panel_jobListInfo);
+            
         }
 
         private void stu_btn_jobListInfoApply_Click(object sender, EventArgs e)
@@ -583,9 +720,82 @@ namespace OOP_Assignment_G10
         }
 
         //Intern Status
+        private void importApplications()
+        {
+            stu_lv_applications.Items.Clear();
+            var companyName = "";
+            
+            List<Job> jobs = repo.GetJobsWithOpen(true);
+            List<Company> companies = repo.GetCompanies();
+            foreach (var job in jobs)
+            {
+                //add all job
+                foreach (var company in companies)
+                {
+                    if (company.companyID == job.companyID)
+                    {
+                        companyName = company.name;
+                        break;
+                    }
+                }
+                ListViewItem item = new ListViewItem(job.jobID);
+                item.SubItems.Add(companyName);
+                item.SubItems.Add(job.name);
+                item.SubItems.Add(job.quanlification);
+                item.SubItems.Add(job.startSalary.ToString());
+                stu_lv_jobList.Items.Add(item);
+                if (stu_cb_jobListRole.Items.Contains(job.name) == false)
+                {
+                    stu_cb_jobListRole.Items.Add(job.name); //add role to filter list
+                }
+
+                if (stu_cb_jobListRole.SelectedIndex > 0) //filter role
+                {
+                    if (job.name != stu_cb_jobListRole.SelectedItem.ToString())
+                    {
+                        stu_lv_jobList.Items.Remove(item);
+                        continue; //skip to next job
+                    }
+                }
+                if (stu_cb_jobListQualification.Items.Contains(job.quanlification) == false)
+                {
+                    stu_cb_jobListQualification.Items.Add(job.quanlification);
+                }
+
+                if (stu_cb_jobListQualification.SelectedIndex > 0)
+                {
+                    if (job.quanlification != stu_cb_jobListQualification.SelectedItem.ToString())
+                    {
+                        stu_lv_jobList.Items.Remove(item);
+                        continue; //skip to next job
+                    }
+                }
+                if (stu_tb_jobListSalary.Text != "")
+                {
+                    if (int.TryParse(stu_tb_jobListSalary.Text, out int salary))
+                    {
+                        if (job.startSalary < salary)
+                        {
+                            stu_lv_jobList.Items.Remove(item);
+                            continue; //skip to next job
+                        }
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please enter a valid salary.");
+                        stu_tb_jobListSalary.Text = "";
+                        break;
+                    }
+
+                }
+                currentJobList = jobs; //store current job list
+            }
+        }
         private void stu_btn_internStatus_Click(object sender, EventArgs e)
         {
             TogglePanel(stu_panel_applications);
+            
+
         }
         private void stu_SortApplication()
         {
@@ -634,37 +844,7 @@ namespace OOP_Assignment_G10
                     }
                 }
 
-                string connectionString = "Server=Ayatsuki\\MSSQLSERVER01;Database=OOPGroup10;Trusted_Connection=True;";
-                string query = "SELECT ApplicationID, StudentID, JobID, Status, Salary FROM Applications";
-                using (SqlConnection conn = new SqlConnection(connectionString))
-                {
-                    SqlCommand cmd = new SqlCommand(query, conn);
-
-                    try
-                    {
-                        conn.Open();
-                        SqlDataReader reader = cmd.ExecuteReader();
-
-                        while (reader.Read())
-                        {
-                            // Create a new ListViewItem for each row
-                            ListViewItem item = new ListViewItem(reader["ApplicationID"].ToString());
-                            item.SubItems.Add(reader["StudentID"].ToString());
-                            item.SubItems.Add(reader["JobID"].ToString());
-                            item.SubItems.Add(reader["Status"].ToString());
-                            item.SubItems.Add(reader["Salary"].ToString());
-
-                            // Add the item to the ListView
-                            stu_lv_applications.Items.Add(item);
-                        }
-
-                        reader.Close();
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show("Error: " + ex.Message);
-                    }
-                }
+                
             }
             else
             {
@@ -708,6 +888,21 @@ namespace OOP_Assignment_G10
                 ToggleVisibility(stu_panel_applicationsInfo);
                 //accept record from db
             }
+        }
+
+        private void stu_cb_jobListRole_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            importJobsToJobList();
+        }
+
+        private void stu_cb_jobListQualification_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            importJobsToJobList();
+        }
+
+        private void stu_tb_jobListSalary_TextChanged(object sender, EventArgs e)
+        {
+            importJobsToJobList();
         }
     }
 }
