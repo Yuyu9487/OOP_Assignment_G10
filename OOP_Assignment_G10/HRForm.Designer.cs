@@ -59,11 +59,12 @@
             this.HR_OfferInt_lblJobRole = new System.Windows.Forms.Label();
             this.HR_Panel_UpdOffer = new System.Windows.Forms.Panel();
             this.HR_UpdOffer_dgvJobID = new System.Windows.Forms.DataGridView();
-            this.richTextBox1 = new System.Windows.Forms.RichTextBox();
-            this.label1 = new System.Windows.Forms.Label();
+            this.HR_UpdOffer_rtbConfirmUpdate = new System.Windows.Forms.RichTextBox();
+            this.HR_UpdOffer_lblTest = new System.Windows.Forms.Label();
             this.HR_UpdOffer_lblJobOffers = new System.Windows.Forms.Label();
             this.HR_UpdOffer_lblMain = new System.Windows.Forms.Label();
             this.HR_OfferInt_ScrollPanel = new System.Windows.Forms.Panel();
+            this.HR_UpdOffer_UpdateChanges = new System.Windows.Forms.Button();
             this.HR_mainMenu.SuspendLayout();
             this.HR_panel_buttons.SuspendLayout();
             this.HR_OfferInt_PanelMain.SuspendLayout();
@@ -386,9 +387,10 @@
             // 
             // HR_Panel_UpdOffer
             // 
+            this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_UpdateChanges);
             this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_dgvJobID);
-            this.HR_Panel_UpdOffer.Controls.Add(this.richTextBox1);
-            this.HR_Panel_UpdOffer.Controls.Add(this.label1);
+            this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_rtbConfirmUpdate);
+            this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_lblTest);
             this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_lblJobOffers);
             this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_lblMain);
             this.HR_Panel_UpdOffer.Location = new System.Drawing.Point(213, 3);
@@ -404,26 +406,28 @@
             this.HR_UpdOffer_dgvJobID.Name = "HR_UpdOffer_dgvJobID";
             this.HR_UpdOffer_dgvJobID.RowHeadersWidth = 62;
             this.HR_UpdOffer_dgvJobID.RowTemplate.Height = 28;
-            this.HR_UpdOffer_dgvJobID.Size = new System.Drawing.Size(586, 189);
+            this.HR_UpdOffer_dgvJobID.Size = new System.Drawing.Size(586, 162);
             this.HR_UpdOffer_dgvJobID.TabIndex = 6;
+            this.HR_UpdOffer_dgvJobID.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.HR_UpdOffer_dgvJobID_CellContentClick);
             // 
-            // richTextBox1
+            // HR_UpdOffer_rtbConfirmUpdate
             // 
-            this.richTextBox1.Location = new System.Drawing.Point(13, 303);
-            this.richTextBox1.Name = "richTextBox1";
-            this.richTextBox1.Size = new System.Drawing.Size(586, 154);
-            this.richTextBox1.TabIndex = 5;
-            this.richTextBox1.Text = "";
+            this.HR_UpdOffer_rtbConfirmUpdate.Location = new System.Drawing.Point(9, 326);
+            this.HR_UpdOffer_rtbConfirmUpdate.Name = "HR_UpdOffer_rtbConfirmUpdate";
+            this.HR_UpdOffer_rtbConfirmUpdate.Size = new System.Drawing.Size(297, 156);
+            this.HR_UpdOffer_rtbConfirmUpdate.TabIndex = 5;
+            this.HR_UpdOffer_rtbConfirmUpdate.Text = "";
             // 
-            // label1
+            // HR_UpdOffer_lblTest
             // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(8, 275);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(158, 25);
-            this.label1.TabIndex = 4;
-            this.label1.Text = "New Information:";
+            this.HR_UpdOffer_lblTest.AutoSize = true;
+            this.HR_UpdOffer_lblTest.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.HR_UpdOffer_lblTest.Location = new System.Drawing.Point(8, 298);
+            this.HR_UpdOffer_lblTest.Name = "HR_UpdOffer_lblTest";
+            this.HR_UpdOffer_lblTest.Size = new System.Drawing.Size(158, 25);
+            this.HR_UpdOffer_lblTest.TabIndex = 4;
+            this.HR_UpdOffer_lblTest.Text = "New Information:";
+            this.HR_UpdOffer_lblTest.Click += new System.EventHandler(this.HR_UpdOffer_lblTest_Click);
             // 
             // HR_UpdOffer_lblJobOffers
             // 
@@ -454,6 +458,18 @@
             this.HR_OfferInt_ScrollPanel.Name = "HR_OfferInt_ScrollPanel";
             this.HR_OfferInt_ScrollPanel.Size = new System.Drawing.Size(645, 527);
             this.HR_OfferInt_ScrollPanel.TabIndex = 3;
+            // 
+            // HR_UpdOffer_UpdateChanges
+            // 
+            this.HR_UpdOffer_UpdateChanges.AutoSize = true;
+            this.HR_UpdOffer_UpdateChanges.BackColor = System.Drawing.SystemColors.Control;
+            this.HR_UpdOffer_UpdateChanges.Location = new System.Drawing.Point(232, 244);
+            this.HR_UpdOffer_UpdateChanges.Name = "HR_UpdOffer_UpdateChanges";
+            this.HR_UpdOffer_UpdateChanges.Size = new System.Drawing.Size(140, 30);
+            this.HR_UpdOffer_UpdateChanges.TabIndex = 7;
+            this.HR_UpdOffer_UpdateChanges.Text = "Update Changes";
+            this.HR_UpdOffer_UpdateChanges.UseVisualStyleBackColor = false;
+            this.HR_UpdOffer_UpdateChanges.Click += new System.EventHandler(this.HR_UpdOffer_UpdateChanges_Click);
             // 
             // HRForm
             // 
@@ -514,9 +530,10 @@
         private System.Windows.Forms.Panel HR_Panel_UpdOffer;
         private System.Windows.Forms.Label HR_UpdOffer_lblMain;
         private System.Windows.Forms.Label HR_UpdOffer_lblJobOffers;
-        private System.Windows.Forms.RichTextBox richTextBox1;
-        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.RichTextBox HR_UpdOffer_rtbConfirmUpdate;
+        private System.Windows.Forms.Label HR_UpdOffer_lblTest;
         private System.Windows.Forms.DataGridView HR_UpdOffer_dgvJobID;
         private System.Windows.Forms.Label HR_OfferInt_lblMain;
+        private System.Windows.Forms.Button HR_UpdOffer_UpdateChanges;
     }
 }
