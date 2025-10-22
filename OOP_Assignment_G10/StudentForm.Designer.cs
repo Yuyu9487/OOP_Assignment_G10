@@ -2086,14 +2086,14 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ControlLight;
             this.ClientSize = new System.Drawing.Size(1200, 703);
-            this.Controls.Add(this.stu_panel_evaluation);
             this.Controls.Add(this.stu_panel_internSub);
             this.Controls.Add(this.stu_panel_menu);
+            this.Controls.Add(this.stu_btn_showMenu);
+            this.Controls.Add(this.stu_panel_evaluation);
             this.Controls.Add(this.stu_panel_logMain);
             this.Controls.Add(this.stu_panel_internDetail);
             this.Controls.Add(this.stu_panel_applications);
             this.Controls.Add(this.stu_panel_jobList);
-            this.Controls.Add(this.stu_btn_showMenu);
             this.Controls.Add(this.stu_panel_profile);
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "StudentForm";

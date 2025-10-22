@@ -28,6 +28,7 @@ namespace OOP_Assignment_G10
         string studentID = "";
         string studentSV = "";
         string SVname = "";
+        string studentJob = "";
         private User currentUser;
         private Repository repo = new Repository();
         private List<Job> currentJobList; //stores current job list
@@ -54,6 +55,7 @@ namespace OOP_Assignment_G10
                 {
                     studentID = stu.studentID;
                     studentSV = stu.supervisorID;
+                    studentJob = stu.jobID;
                     break;
                 }
             }
@@ -726,6 +728,8 @@ namespace OOP_Assignment_G10
                 stu_lbl_jobListInfoMaxSalary.Text = selectedJob.endSalary.ToString();
                 stu_rtb_jobListInfo.Text = selectedJob.jobTask;
                 ToggleVisibility(stu_panel_jobListInfo);
+                if (studentJob != "")
+                    stu_btn_jobListInfoApply.Enabled = false; //only one job
             }
             else
             {
@@ -822,20 +826,23 @@ namespace OOP_Assignment_G10
                 stu_lbl_applicationsInfoDuration.Text = selectedApp.duration.ToString();
                 stu_lbl_applicationsInfoEnd.Text = selectedApp.startDate.AddDays(selectedApp.duration).ToString("yyyy-MM-dd");
                 stu_lbl_applicationsInfoResponse.Text = selectedApp.userResponse;
+                stu_rtb_applicationsInfo.Text = job.jobTask;
 
                 if (stu_lbl_applicationsInfoResponse.Text == "Accepted")//cant delete application that user has accepted
                     stu_btn_applicationsInfoDelete.Enabled = false;
                 if (stu_lbl_applicationsInfoStatus.Text == "Accepted" && stu_lbl_applicationsInfoResponse.Text != "Accepted")
                     stu_btn_applicationsInfoAccept.Enabled = true; //avoid user reapplying accepted application
 
-                foreach (ListViewItem item in stu_lv_applications.Items)
-                {
-                    if (item.SubItems[5].ToString() == "Accepted")
-                    {
-                        stu_btn_applicationsInfoAccept.Enabled = false;
-                        break; //Not allowed to accept more than one internship
-                    }
-                }
+                //foreach (ListViewItem item in stu_lv_applications.Items)
+                //{
+                //    if (item.SubItems[5].ToString() == "Accepted")
+                //    {
+                //        stu_btn_applicationsInfoAccept.Enabled = false;
+                //        break; //Not allowed to accept more than one internship
+                //    }
+                //}
+                if (studentJob != "")
+                    stu_btn_applicationsInfoAccept.Enabled = false;
 
                 ToggleVisibility(stu_panel_applicationsInfo);
             }
