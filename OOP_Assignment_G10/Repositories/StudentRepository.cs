@@ -49,25 +49,25 @@ namespace OOP_Assignment_G10.Repositories
 
         private Student getStudentFromReader(SqlDataReader reader)
         {
-            Student job = new Student();
+            Student student = new Student();
             if (reader.IsDBNull(0))
-                job.studentID = "";
+                student.studentID = "";
             else
-                job.studentID = reader.GetString(0);
+                student.studentID = reader.GetString(0);
             if (reader.IsDBNull(1))
-                job.userID = "";
+                student.userID = "";
             else
-                job.userID = reader.GetString(1);
+                student.userID = reader.GetString(1);
             if (reader.IsDBNull(2))
-                job.jobID = "";
+                student.jobID = "";
             else
-                job.jobID = reader.GetString(2);
+                student.jobID = reader.GetString(2);
             if (reader.IsDBNull(3))
-                job.supervisorID = "";
+                student.supervisorID = "";
             else
-                job.supervisorID = reader.GetString(3);
+                student.supervisorID = reader.GetString(3);
 
-            return job;
+            return student;
         }
     }
 }
