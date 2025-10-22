@@ -70,6 +70,22 @@ namespace OOP_Assignment_G10.Repositories
                 application.Details = "";
             else
                 application.Details = reader.GetString(4);
+            if (reader.IsDBNull(5))
+                application.startDate = DateTime.MinValue;
+            else
+                application.startDate = reader.GetDateTime(5);
+            if (reader.IsDBNull(6))
+                application.duration = 0;
+            else
+                application.duration = reader.GetInt32(6);
+            if (reader.IsDBNull(7))
+                application.salary = 0;
+            else
+                application.salary = reader.GetInt32(7);
+            if (reader.IsDBNull(8))
+                application.userResponse = "";
+            else
+                application.userResponse = reader.GetString(8);
 
             return application;
         }

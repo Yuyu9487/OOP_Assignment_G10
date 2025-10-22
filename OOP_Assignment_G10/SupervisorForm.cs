@@ -18,10 +18,6 @@ namespace OOP_Assignment_G10
     public partial class Supervisor : Form
 
     {
-        private int supervisorid;
-
-        private Repository repo = new Repository();
-
         public Supervisor()
         {
             InitializeComponent();
