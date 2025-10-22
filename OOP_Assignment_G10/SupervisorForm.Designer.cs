@@ -1,6 +1,6 @@
 ﻿namespace OOP_Assignment_G10
 {
-    partial class Supervisor
+    partial class SupervisorForm
     {
         /// <summary>
         /// Required designer variable.

@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace OOP_Assignment_G10
 {
-    public partial class Supervisor : Form
+    public partial class SupervisorForm : Form
     {
-        public Supervisor()
+        public SupervisorForm()
         {
             InitializeComponent();
         }

@@ -66,7 +66,7 @@ namespace OOP_Assignment_G10
                 row["JobID"] = job.jobID;
                 row["Role"] = job.name;
                 row["CompanyID"] = job.companyID;
-                row["Qualification"] = job.quanlification;
+                row["Qualification"] = job.qualification;
                 row["Starting Salary"] = job.startSalary;
                 row["Max Salary"] = job.endSalary;
                 row["Job Task"] = job.jobTask;

@@ -105,9 +105,9 @@ namespace OOP_Assignment_G10.Repositories
             else
                 job.companyID = reader.GetString(2);
             if (reader.IsDBNull(3))
-                job.quanlification = "";
+                job.qualification = "";
             else
-                job.quanlification = reader.GetString(3);
+                job.qualification = reader.GetString(3);
             if (reader.IsDBNull(4))
                 job.startSalary = 0;
             else
@@ -126,30 +126,6 @@ namespace OOP_Assignment_G10.Repositories
                 job.status = reader.GetString(7);
 
             return job;
-        }
-
-        public List<Company> GetCompanies()
-        {
-            var companies = new List<Company>();
-
-            using (SqlConnection connection = new SqlConnection(connectionString))
-            {
-                connection.Open();
-                string sql = "SELECT * FROM Companies";
-                using (SqlCommand command = new SqlCommand(sql, connection))
-                using (SqlDataReader reader = command.ExecuteReader())
-                {
-                    while (reader.Read())
-                    {
-                        Company company = new Company();
-                        company.companyID = reader.GetString(0);
-                        company.name = reader.GetString(1);
-                        company.location = reader.GetString(2);
-                        companies.Add(company);
-                    }
-                }
-            }
-            return companies;
         }
     }
 }
