@@ -345,12 +345,13 @@
             this.stu_lbl_evaluationMarks.AutoSize = true;
             this.stu_lbl_evaluationMarks.Location = new System.Drawing.Point(123, 140);
             this.stu_lbl_evaluationMarks.Name = "stu_lbl_evaluationMarks";
-            this.stu_lbl_evaluationMarks.Size = new System.Drawing.Size(47, 25);
+            this.stu_lbl_evaluationMarks.Size = new System.Drawing.Size(142, 25);
             this.stu_lbl_evaluationMarks.TabIndex = 26;
-            this.stu_lbl_evaluationMarks.Text = "N/A";
+            this.stu_lbl_evaluationMarks.Text = "Not Released";
             // 
             // stu_cb_evaluationSV
             // 
+            this.stu_cb_evaluationSV.Enabled = false;
             this.stu_cb_evaluationSV.FormattingEnabled = true;
             this.stu_cb_evaluationSV.Location = new System.Drawing.Point(200, 77);
             this.stu_cb_evaluationSV.Name = "stu_cb_evaluationSV";
@@ -2085,10 +2086,10 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ControlLight;
             this.ClientSize = new System.Drawing.Size(1200, 703);
+            this.Controls.Add(this.stu_panel_evaluation);
             this.Controls.Add(this.stu_panel_internSub);
             this.Controls.Add(this.stu_panel_menu);
             this.Controls.Add(this.stu_panel_logMain);
-            this.Controls.Add(this.stu_panel_evaluation);
             this.Controls.Add(this.stu_panel_internDetail);
             this.Controls.Add(this.stu_panel_applications);
             this.Controls.Add(this.stu_panel_jobList);
