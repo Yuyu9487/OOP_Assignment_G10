@@ -80,6 +80,7 @@
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repositories\ApplicationFormRepository.cs" />
+    <Compile Include="Repositories\EvaluationRepository.cs" />
     <Compile Include="Repositories\SupervisorRepository.cs" />
     <Compile Include="Repositories\CompanyRepository.cs" />
     <Compile Include="Repositories\LogRepository.cs" />

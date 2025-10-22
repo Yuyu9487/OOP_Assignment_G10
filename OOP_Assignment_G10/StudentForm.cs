@@ -27,6 +27,7 @@ namespace OOP_Assignment_G10
         string contact = "";
         string studentID = "";
         string studentSV = "";
+        string SVname = "";
         private User currentUser;
         private Repository repo = new Repository();
         private List<Job> currentJobList; //stores current job list
@@ -57,11 +58,11 @@ namespace OOP_Assignment_G10
                 }
             }
         }
-        //private Supervisor GetStudentSupervisor()
-        //{
-        //    List<Supervisor> supervisors = repo.Supervisor();
-        //    return supervisors.FirstOrDefault(s => s.supervisorID == studentSV);
-        //}
+        private Supervisor GetStudentSupervisor()
+        {
+            List<Supervisor> supervisors = repo.GetSupervisor();
+            return supervisors.FirstOrDefault(s => s.supervisorID == studentSV);
+        }
         private ApplicationForm GetSelectedApplication()
         {
             // Get the selected application id
@@ -158,20 +159,16 @@ namespace OOP_Assignment_G10
         //logbook
         private void importLogBook()
         {
-            MessageBox.Show("test:" + studentID);
             stu_lv_logView.Items.Clear();
             List<Logbook> logbooks = repo.GetLogsWithStudentID(studentID);
 
             foreach (var log in logbooks)
             {
-                MessageBox.Show("test");
                 //add all logs
                 ListViewItem item = new ListViewItem(log.week.ToString());
                 item.SubItems.Add(log.day);
                 item.SubItems.Add(log.activity);
                 stu_lv_logView.Items.Add(item);
-
-                MessageBox.Show(log.week.ToString() + log.day);
             }
         }
         private void stu_btn_log_Click(object sender, EventArgs e)
@@ -526,11 +523,7 @@ namespace OOP_Assignment_G10
                 
         }
 
-        //Evaluation
-        private void stu_btn_internEvaluation_Click(object sender, EventArgs e)
-        {
-            TogglePanel(stu_panel_evaluation);
-        }
+        
 
         //Intern Detail
         private void stu_btn_internDetail_Click(object sender, EventArgs e)
@@ -905,9 +898,50 @@ namespace OOP_Assignment_G10
             importJobsToJobList();
         }
 
+        //Evaluation
+        private void stu_btn_internEvaluation_Click(object sender, EventArgs e)
+        {
+            TogglePanel(stu_panel_evaluation);
+            if (GetStudentSupervisor() == null)
+            {
+                stu_cb_evaluationSV.Enabled = true;
+                List<Supervisor> supervisors = repo.GetSupervisor();
+                List<User> users = repo.GetUsers();
+                foreach (Supervisor supervisor in supervisors) 
+                {
+                    User user = users.FirstOrDefault(u => u.userID == supervisor.userID); //join SV table
+
+                    if (stu_cb_evaluationSV.Items.Contains(user.name) == false)
+                    {
+                        stu_cb_evaluationSV.Items.Add(user.name);
+                    }
+                }
+            }
+            else
+            {
+                List<Supervisor> supervisors = repo.GetSupervisor();
+                List<User> users = repo.GetUsers();
+                List<Evaluation> evaluations = repo.GetEvaluation();
+                User user = users.FirstOrDefault(u => u.userID == GetStudentSupervisor().userID); //join SV table
+                Evaluation evaluation = evaluations.FirstOrDefault(eva => eva.supervisorID == GetStudentSupervisor().supervisorID);
+                SVname = user.name;
+                stu_cb_evaluationSV.Text = SVname;
+                stu_lbl_evaluationMarks.Text = evaluation.marks.ToString();
+                stu_rtb_evaluation.Text = evaluation.feedback;
+            }
+        }
         private void stu_cb_evaluationSV_SelectedIndexChanged(object sender, EventArgs e)
         {
-
+            DialogResult result = MessageBox.Show(
+            $"Choose {stu_cb_evaluationSV.Text} as your supervisor to evaluate your performance?",
+            "Are you sure?",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Warning);
+            if (result == DialogResult.Yes) // choose SV
+            {
+                MessageBox.Show($"You have chosen {stu_cb_evaluationSV.Text} as your supervisor!");
+                //add SV to database
+            }
         }
     }
 }
