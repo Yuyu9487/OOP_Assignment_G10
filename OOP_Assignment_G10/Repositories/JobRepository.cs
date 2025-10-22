@@ -105,9 +105,9 @@ namespace OOP_Assignment_G10.Repositories
             else
                 job.companyID = reader.GetString(2);
             if (reader.IsDBNull(3))
-                job.quanlification = "";
+                job.qualification = "";
             else
-                job.quanlification = reader.GetString(3);
+                job.qualification = reader.GetString(3);
             if (reader.IsDBNull(4))
                 job.startSalary = 0;
             else

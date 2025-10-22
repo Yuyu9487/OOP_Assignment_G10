@@ -52,7 +52,7 @@ namespace OOP_Assignment_G10
             }
             if(user.role == "Student")
             {
-                StudentForm studentForm = new StudentForm();
+                StudentForm studentForm = new StudentForm(user);
                 studentForm.ShowDialog();
                 this.Close();
             }
