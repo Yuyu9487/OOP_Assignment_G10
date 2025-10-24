@@ -58,13 +58,13 @@
             this.HR_OfferInt_JobRoleBox = new System.Windows.Forms.ComboBox();
             this.HR_OfferInt_lblJobRole = new System.Windows.Forms.Label();
             this.HR_Panel_UpdOffer = new System.Windows.Forms.Panel();
+            this.HR_UpdOffer_UpdateChanges = new System.Windows.Forms.Button();
             this.HR_UpdOffer_dgvJobID = new System.Windows.Forms.DataGridView();
             this.HR_UpdOffer_rtbConfirmUpdate = new System.Windows.Forms.RichTextBox();
             this.HR_UpdOffer_lblTest = new System.Windows.Forms.Label();
             this.HR_UpdOffer_lblJobOffers = new System.Windows.Forms.Label();
             this.HR_UpdOffer_lblMain = new System.Windows.Forms.Label();
             this.HR_OfferInt_ScrollPanel = new System.Windows.Forms.Panel();
-            this.HR_UpdOffer_UpdateChanges = new System.Windows.Forms.Button();
             this.HR_mainMenu.SuspendLayout();
             this.HR_panel_buttons.SuspendLayout();
             this.HR_OfferInt_PanelMain.SuspendLayout();
@@ -399,22 +399,36 @@
             this.HR_Panel_UpdOffer.TabIndex = 38;
             this.HR_Panel_UpdOffer.Visible = false;
             // 
+            // HR_UpdOffer_UpdateChanges
+            // 
+            this.HR_UpdOffer_UpdateChanges.AutoSize = true;
+            this.HR_UpdOffer_UpdateChanges.BackColor = System.Drawing.SystemColors.Control;
+            this.HR_UpdOffer_UpdateChanges.Location = new System.Drawing.Point(232, 244);
+            this.HR_UpdOffer_UpdateChanges.Name = "HR_UpdOffer_UpdateChanges";
+            this.HR_UpdOffer_UpdateChanges.Size = new System.Drawing.Size(140, 30);
+            this.HR_UpdOffer_UpdateChanges.TabIndex = 7;
+            this.HR_UpdOffer_UpdateChanges.Text = "Update Changes";
+            this.HR_UpdOffer_UpdateChanges.UseVisualStyleBackColor = false;
+            this.HR_UpdOffer_UpdateChanges.Click += new System.EventHandler(this.HR_UpdOffer_UpdateChanges_Click);
+            // 
             // HR_UpdOffer_dgvJobID
             // 
             this.HR_UpdOffer_dgvJobID.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.HR_UpdOffer_dgvJobID.Location = new System.Drawing.Point(13, 80);
             this.HR_UpdOffer_dgvJobID.Name = "HR_UpdOffer_dgvJobID";
+            this.HR_UpdOffer_dgvJobID.ReadOnly = true;
             this.HR_UpdOffer_dgvJobID.RowHeadersWidth = 62;
             this.HR_UpdOffer_dgvJobID.RowTemplate.Height = 28;
+            this.HR_UpdOffer_dgvJobID.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.HR_UpdOffer_dgvJobID.Size = new System.Drawing.Size(586, 162);
             this.HR_UpdOffer_dgvJobID.TabIndex = 6;
             this.HR_UpdOffer_dgvJobID.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.HR_UpdOffer_dgvJobID_CellContentClick);
             // 
             // HR_UpdOffer_rtbConfirmUpdate
             // 
-            this.HR_UpdOffer_rtbConfirmUpdate.Location = new System.Drawing.Point(9, 326);
+            this.HR_UpdOffer_rtbConfirmUpdate.Location = new System.Drawing.Point(13, 305);
             this.HR_UpdOffer_rtbConfirmUpdate.Name = "HR_UpdOffer_rtbConfirmUpdate";
-            this.HR_UpdOffer_rtbConfirmUpdate.Size = new System.Drawing.Size(297, 156);
+            this.HR_UpdOffer_rtbConfirmUpdate.Size = new System.Drawing.Size(590, 156);
             this.HR_UpdOffer_rtbConfirmUpdate.TabIndex = 5;
             this.HR_UpdOffer_rtbConfirmUpdate.Text = "";
             // 
@@ -422,7 +436,7 @@
             // 
             this.HR_UpdOffer_lblTest.AutoSize = true;
             this.HR_UpdOffer_lblTest.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.HR_UpdOffer_lblTest.Location = new System.Drawing.Point(8, 298);
+            this.HR_UpdOffer_lblTest.Location = new System.Drawing.Point(12, 277);
             this.HR_UpdOffer_lblTest.Name = "HR_UpdOffer_lblTest";
             this.HR_UpdOffer_lblTest.Size = new System.Drawing.Size(158, 25);
             this.HR_UpdOffer_lblTest.TabIndex = 4;
@@ -458,18 +472,6 @@
             this.HR_OfferInt_ScrollPanel.Name = "HR_OfferInt_ScrollPanel";
             this.HR_OfferInt_ScrollPanel.Size = new System.Drawing.Size(645, 527);
             this.HR_OfferInt_ScrollPanel.TabIndex = 3;
-            // 
-            // HR_UpdOffer_UpdateChanges
-            // 
-            this.HR_UpdOffer_UpdateChanges.AutoSize = true;
-            this.HR_UpdOffer_UpdateChanges.BackColor = System.Drawing.SystemColors.Control;
-            this.HR_UpdOffer_UpdateChanges.Location = new System.Drawing.Point(232, 244);
-            this.HR_UpdOffer_UpdateChanges.Name = "HR_UpdOffer_UpdateChanges";
-            this.HR_UpdOffer_UpdateChanges.Size = new System.Drawing.Size(140, 30);
-            this.HR_UpdOffer_UpdateChanges.TabIndex = 7;
-            this.HR_UpdOffer_UpdateChanges.Text = "Update Changes";
-            this.HR_UpdOffer_UpdateChanges.UseVisualStyleBackColor = false;
-            this.HR_UpdOffer_UpdateChanges.Click += new System.EventHandler(this.HR_UpdOffer_UpdateChanges_Click);
             // 
             // HRForm
             // 

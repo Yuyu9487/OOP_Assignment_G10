@@ -258,11 +258,32 @@ namespace OOP_Assignment_G10
         private int selectedIndex = -1;
         private void HR_UpdOffer_dgvJobID_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            HR_UpdOffer_dgvJobID.Columns["JobID"].ReadOnly = true;
+            string jobRole = "";
+            string qualification = "";
+            string startSal = "";
+            string maxSal = "";
+            string jobTask = "";
+            string status = "";
 
-            if (e.RowIndex >= 0)
+            if (HR_UpdOffer_dgvJobID.SelectedRows.Count > 0)
             {
-                selectedIndex = e.RowIndex;
+                foreach (DataGridViewRow selectedRow in HR_UpdOffer_dgvJobID.SelectedRows)
+                {
+                    jobRole = selectedRow.Cells[1].Value.ToString();
+                    qualification = selectedRow.Cells[3].Value.ToString();
+                    startSal = selectedRow.Cells[4].Value.ToString();
+                    maxSal = selectedRow.Cells[5].Value.ToString();
+                    jobTask = selectedRow.Cells[6].Value.ToString();
+                    status = selectedRow.Cells[7].Value.ToString();
+
+                }
+                HR_UpdOffer_rtbConfirmUpdate.Text = "Job Role: " + jobRole + "\n" +
+                                                    "Qualification:  " + qualification + "\n" +
+                                                    "Starting Salary: " + startSal + "\n" +
+                                                    "Max Salary: " + maxSal + "\n" +
+                                                    "Job Task: " + jobTask + "\n" +
+                                                    "Status: " + status;
+
             }
 
         }
