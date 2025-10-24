@@ -97,15 +97,15 @@ namespace OOP_Assignment_G10.Repositories
                 {
                     connection.Open();
                     string sql = "INSERT INTO Jobs " +
-                                 "(JobID, [Name], CompanyID, Quanlification, StartSalary, EndSalart, JobTask, [Status]) " +
-                                 "VALUES (@jobID, @name, @companyID, @quanlification, @startSalary, @endSalary, @jobTask, @status)";
+                                 "(JobID, [Name], CompanyID, Qualification, StartSalary, EndSalart, JobTask, [Status]) " +
+                                 "VALUES (@jobID, @name, @companyID, @qualification, @startSalary, @endSalary, @jobTask, @status)";
 
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
                         command.Parameters.AddWithValue("@jobID", job.jobID);
                         command.Parameters.AddWithValue("@name", job.name);
                         command.Parameters.AddWithValue("@companyID", job.companyID);
-                        command.Parameters.AddWithValue("@quanlification", job.quanlification);
+                        command.Parameters.AddWithValue("@qualification", job.qualification);
                         command.Parameters.AddWithValue("@startSalary", job.startSalary);
                         command.Parameters.AddWithValue("@endSalary", job.endSalary);
                         command.Parameters.AddWithValue("@jobTask", job.jobTask);
