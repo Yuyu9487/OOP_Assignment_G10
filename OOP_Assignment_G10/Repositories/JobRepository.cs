@@ -89,6 +89,38 @@ namespace OOP_Assignment_G10.Repositories
             return jobs;
         }
 
+        public void CreateJob(Job job)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+                    string sql = "INSERT INTO Jobs " +
+                                 "(JobID, [Name], CompanyID, Quanlification, StartSalary, EndSalart, JobTask, [Status]) " +
+                                 "VALUES (@jobID, @name, @companyID, @quanlification, @startSalary, @endSalary, @jobTask, @status)";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@jobID", job.jobID);
+                        command.Parameters.AddWithValue("@name", job.name);
+                        command.Parameters.AddWithValue("@companyID", job.companyID);
+                        command.Parameters.AddWithValue("@quanlification", job.quanlification);
+                        command.Parameters.AddWithValue("@startSalary", job.startSalary);
+                        command.Parameters.AddWithValue("@endSalary", job.endSalary);
+                        command.Parameters.AddWithValue("@jobTask", job.jobTask);
+                        command.Parameters.AddWithValue("@status", job.status);
+
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+        }
+
         private Job getJobFromReader(SqlDataReader reader)
         {
             Job job = new Job();
