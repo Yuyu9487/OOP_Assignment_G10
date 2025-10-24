@@ -13,5 +13,9 @@ namespace OOP_Assignment_G10.Models
         public string jobID;
         public string status;
         public string Details;
+        public DateTime startDate;
+        public int duration;
+        public int salary;
+        public string userResponse;
     }
 }
