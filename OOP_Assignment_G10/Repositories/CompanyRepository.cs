@@ -1,6 +1,7 @@
 ﻿using OOP_Assignment_G10.Models;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.Design;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
@@ -45,6 +46,63 @@ namespace OOP_Assignment_G10.Repositories
             }
 
             return companies;
+        }
+
+        public Company GetCompany(string companyID)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Companies WHERE CompanyID = @companyID";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@companyID", companyID);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                return getCompanyFromReader(reader);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+
+            return null;
+        }
+
+        public void CreateCompany(Company company)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+                    string sql = "INSERT INTO Companies " +
+                                 "(CompanyID, [Name], [Location]) " +
+                                 "VALUES (@companyID, @name, @location)";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@companyID", company.companyID);
+                        command.Parameters.AddWithValue("@name", company.name);
+                        command.Parameters.AddWithValue("@location", company.location);
+
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
         }
 
         private Company getCompanyFromReader(SqlDataReader reader)

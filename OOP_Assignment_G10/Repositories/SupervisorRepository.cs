@@ -48,6 +48,32 @@ namespace OOP_Assignment_G10.Repositories
             return supervisors;
         }
 
+        public void CreateSupervisor(Supervisor supervisor)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+                    string sql = "INSERT INTO Companies " +
+                                 "(SupervisorID, UserID) " +
+                                 "VALUES (@supervisorID, @userID)";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@supervisorID", supervisor.supervisorID);
+                        command.Parameters.AddWithValue("@userID", supervisor.userID);
+
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+        }
+
         private Supervisor getSupervisorFromReader(SqlDataReader reader)
         {
             Supervisor supervisor = new Supervisor();

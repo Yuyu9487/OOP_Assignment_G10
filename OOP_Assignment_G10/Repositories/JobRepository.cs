@@ -19,10 +19,6 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
-                    if (connection == null)
-                    {
-                        connectionFail();
-                    }
                     connection.Open();
 
                     string sql = "SELECT * FROM Jobs";
@@ -48,7 +44,7 @@ namespace OOP_Assignment_G10.Repositories
             return jobs;
         }
 
-        public List<Job> GetJobsWithOpen(bool open = true)
+        public List<Job> GetJobsWithStatus(bool open = true)
         {
             var jobs = new List<Job>();
 
@@ -56,10 +52,6 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
-                    if (connection == null)
-                    {
-                        connectionFail();
-                    }
                     connection.Open();
                     string sql = "";
                     if (!open)
@@ -87,6 +79,70 @@ namespace OOP_Assignment_G10.Repositories
             }
 
             return jobs;
+        }
+
+        public List<Job> GetJobsWithCompany(string companyID)
+        {
+            var jobs = new List<Job>();
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Jobs Where CompanyID = @companyID";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@companyID", companyID);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                Job job = getJobFromReader(reader);
+
+                                jobs.Add(job);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+
+            return jobs;
+        }
+
+        public Job GetJob(string jobID)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Jobs WHERE JobID = @jobID";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@jobID", jobID);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                return getJobFromReader(reader);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+
+            return null;
         }
 
         public void CreateJob(Job job)

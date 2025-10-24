@@ -12,7 +12,7 @@ namespace OOP_Assignment_G10.Models
         public string studentID;
         public string jobID;
         public string status;
-        public string Details;
+        public string details;
         public DateTime startDate;
         public int duration;
         public int salary;
