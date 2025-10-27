@@ -18,8 +18,9 @@ namespace OOP_Assignment_G10
     
     public partial class HRForm : Form
     {
+        private readonly string connectionString = "Data Source=LAPTOP-CMMI8H6F\\MSSQLSERVER01;Initial Catalog=OOPGroup10;Integrated Security=True;Encrypt=True;TrustServerCertificate=True";
         public Repository repo = new Repository();
-        public HRForm()
+        public HRForm(User user)
         {
             InitializeComponent();
         }
@@ -134,7 +135,7 @@ namespace OOP_Assignment_G10
             }
 
             // Qualification validation
-            if (string.IsNullOrWhiteSpace(HR_OfferInt_Qualification.Text))
+            if (string.IsNullOrWhiteSpace(HR_OfferInt_Qualification.Text) || double.TryParse(HR_OfferInt_Qualification.Text, out double x))
             {
                 MessageBox.Show("Please enter the required qualification.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 HR_OfferInt_Qualification.Focus();
@@ -142,19 +143,50 @@ namespace OOP_Assignment_G10
             }
 
             //Job Task Validation
-            if (string.IsNullOrWhiteSpace(HR_OfferInt_rtbJobTask.Text))
+            if (string.IsNullOrWhiteSpace(HR_OfferInt_rtbJobTask.Text) || double.TryParse(HR_OfferInt_Qualification.Text, out double a))
             {
-                MessageBox.Show("Please enter something");
+                MessageBox.Show("Job task cannot be an integer or blank!");
                 HR_OfferInt_rtbJobTask.Focus();
                 return false;
             }
             return true;
         }
 
-      
+        private string GenerateNextJobID()
+        {
+            //declare variable
+            string nextID = "J001";
+
+            //connection string
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+
+                //getting the latest JobID from the Job table in SQL
+                string query = "SELECT TOP 1 JobID FROM Jobs ORDER BY JobID DESC";
+
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    var result = cmd.ExecuteScalar();
+
+                    if (result != null)
+                    {
+                        //converting the extracted the latest JobID to string
+                        string lastID = result.ToString(); // e.g. "J008"
+                        int numberPart = int.Parse(lastID.Substring(1)); // remove 'J' from the integer "001" from index[1]
+                        numberPart++; //numberPart + 1
+                        nextID = "J" + numberPart.ToString("D3"); // joining "J" with the new numberPart and store it in nextID
+                    }
+                }
+            }
+
+            return nextID; //return nextID
+        }
+
 
         private void HR_btnSaveInt_Click(object sender, EventArgs e)
         {
+            
 
             if (!string.IsNullOrWhiteSpace(HR_OfferInt_JobRoleBox.Text))
             {
@@ -173,9 +205,55 @@ namespace OOP_Assignment_G10
                     return;
                 }
 
+
             }
+
+            try
+            {
+                // Step 1️⃣: Decide which input to use for the job name
+                string jobName = "";
+
+                // If the textbox is visible and not empty, prioritize it
+                if (HR_OfferInt_AddRoleTextBox.Visible && !string.IsNullOrWhiteSpace(HR_OfferInt_AddRoleTextBox.Text))
+                {
+                    jobName = HR_OfferInt_AddRoleTextBox.Text;
+                }
+                // Else, use ComboBox selection (if any)
+                else if (HR_OfferInt_JobRoleBox.SelectedItem != null)
+                {
+                    jobName = HR_OfferInt_JobRoleBox.SelectedItem.ToString();
+                }
+                else
+                {
+                    MessageBox.Show("Please select or enter a job role.", "Missing Job Role", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                // Step 2️⃣: Create a new Job object
+                Job newJob = new Job
+                {
+                    jobID = GenerateNextJobID(), // if you have this implemented
+                    name = jobName,
+                    companyID = "C001", // you can make this dynamic later
+                    qualification = HR_OfferInt_Qualification.Text,
+                    startSalary = int.Parse(HR_OfferInt_txtStartSalary.Text),
+                    endSalary = int.Parse(HR_OfferInt_txtMaxSalary.Text),
+                    jobTask = HR_OfferInt_rtbJobTask.Text,
+                    status = "Open"
+                };
+
+                // Step 3️⃣: Save to database
+                repo.CreateJob(newJob);
+
+                MessageBox.Show("Job created successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error creating job: " + ex.Message);
+            }
+
             //If all validations pass:
-             MessageBox.Show("All inputs are valid! Proceeding to save...", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show("All inputs are valid! Proceeding to save...", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
         }
 
@@ -196,28 +274,6 @@ namespace OOP_Assignment_G10
             {
                 HR_OfferInt_AddRoleTextBox.Enabled = true;
             }
-        }
-
-        private void HR_OfferInt_txtDuration_TextChanged(object sender, EventArgs e)
-        {
-            DateTime startDate = HR_OfferInt_CalendarStart.SelectionStart;
-            int duration = 0;
-
-            if (HR_OfferInt_txtDuration.Text == " ")
-            {
-                MessageBox.Show("Please enter something");
-            }
-            else if (!int.TryParse(HR_OfferInt_txtDuration.Text, out duration))
-            {
-                MessageBox.Show("Please enter a valid number.");
-            }
-            else
-            {
-                DateTime endDate = startDate.AddDays(duration);
-                HR_OfferInt_lblEndDate.Text = "End Date: " + endDate.ToShortDateString();
-            }
-
-             
         }
 
         private void HR_openMenu_Click_1(object sender, EventArgs e)
@@ -258,38 +314,13 @@ namespace OOP_Assignment_G10
         private int selectedIndex = -1;
         private void HR_UpdOffer_dgvJobID_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            string jobRole = "";
-            string qualification = "";
-            string startSal = "";
-            string maxSal = "";
-            string jobTask = "";
-            string status = "";
+            HR_UpdOffer_dgvJobID.Columns["JobID"].ReadOnly = true;
+            HR_UpdOffer_dgvJobID.Columns["CompanyID"].ReadOnly = true;
 
-            if (HR_UpdOffer_dgvJobID.SelectedRows.Count > 0)
+            if (e.RowIndex >= 0)
             {
-                foreach (DataGridViewRow selectedRow in HR_UpdOffer_dgvJobID.SelectedRows)
-                {
-                    jobRole = selectedRow.Cells[1].Value.ToString();
-                    qualification = selectedRow.Cells[3].Value.ToString();
-                    startSal = selectedRow.Cells[4].Value.ToString();
-                    maxSal = selectedRow.Cells[5].Value.ToString();
-                    jobTask = selectedRow.Cells[6].Value.ToString();
-                    status = selectedRow.Cells[7].Value.ToString();
-
-                }
-                HR_UpdOffer_rtbConfirmUpdate.Text = "Job Role: " + jobRole + "\n" +
-                                                    "Qualification:  " + qualification + "\n" +
-                                                    "Starting Salary: " + startSal + "\n" +
-                                                    "Max Salary: " + maxSal + "\n" +
-                                                    "Job Task: " + jobTask + "\n" +
-                                                    "Status: " + status;
-
+                selectedIndex = e.RowIndex;
             }
-
-        }
-
-        private void HR_UpdOffer_UpdateChanges_Click(object sender, EventArgs e)
-        {
             if (selectedIndex >= 0)
             {
                 DataGridViewRow row = HR_UpdOffer_dgvJobID.Rows[selectedIndex];
@@ -304,6 +335,13 @@ namespace OOP_Assignment_G10
                                                     "Status: " + row.Cells["Status"].Value.ToString();
 
             }
+
+
+        }
+
+        private void HR_UpdOffer_UpdateChanges_Click(object sender, EventArgs e)
+        {
+            
         }
     }
 }
