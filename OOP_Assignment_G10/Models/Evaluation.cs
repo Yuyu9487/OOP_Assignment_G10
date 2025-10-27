@@ -8,7 +8,7 @@ namespace OOP_Assignment_G10.Models
 {
     public class Evaluation
     {
-        public string EvaluationID;
+        public string evaluationID;
         public int marks;
         public string feedback;
         public string supervisorID;
