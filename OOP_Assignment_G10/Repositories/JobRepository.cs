@@ -153,7 +153,7 @@ namespace OOP_Assignment_G10.Repositories
                 {
                     connection.Open();
                     string sql = "INSERT INTO Jobs " +
-                                 "(JobID, [Name], CompanyID, Qualification, StartSalary, EndSalart, JobTask, [Status]) " +
+                                 "(JobID, [Name], CompanyID, Qualification, StartSalary, EndSalary, JobTask, [Status]) " +
                                  "VALUES (@jobID, @name, @companyID, @qualification, @startSalary, @endSalary, @jobTask, @status)";
 
                     using (SqlCommand command = new SqlCommand(sql, connection))

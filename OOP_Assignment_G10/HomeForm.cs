@@ -56,6 +56,12 @@ namespace OOP_Assignment_G10
                 studentForm.ShowDialog();
                 this.Close();
             }
+            if (user.role == "HR")
+            {
+                HRForm HRForm = new HRForm(user);
+                HRForm.ShowDialog();
+                this.Close();
+            }
         }
     }
 }
