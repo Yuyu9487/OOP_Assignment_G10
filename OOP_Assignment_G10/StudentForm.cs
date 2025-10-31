@@ -71,7 +71,7 @@ namespace OOP_Assignment_G10
             ListViewItem selectedItem = stu_lv_applications.SelectedItems[0];
             string applicationID = selectedItem.SubItems[0].Text;
             // Find the application in current list
-            List<ApplicationForm> applications = repo.GetApplication();
+            List<ApplicationForm> applications = repo.GetApplications();
             return applications.FirstOrDefault(a => a.applicationID == applicationID);
         }
         private Job GetSelectedJob()
@@ -531,18 +531,21 @@ namespace OOP_Assignment_G10
         private void stu_btn_internDetail_Click(object sender, EventArgs e)
         {
             TogglePanel(stu_panel_internDetail);
-            ApplicationForm acceptedJob = repo.GetApplication().FirstOrDefault(a => a.studentID == studentID && a.userResponse == "Accepted");
-            Job job = repo.GetJobs().FirstOrDefault(j => j.jobID == acceptedJob.jobID);
-            var (companyName, companyLocation) = GetCompanyInfo(job.companyID);
-            stu_lbl_internDetailCompany.Text = companyName;
-            stu_lbl_internDetailLocation.Text = companyLocation;
-            stu_lbl_internDetailRole.Text = job.name;
-            stu_lbl_internDetailQualification.Text = job.qualification;
-            stu_lbl_internDetailSalary.Text = acceptedJob.salary.ToString();
-            stu_lbl_internDetailStart.Text = acceptedJob.startDate.ToString("yyyy-MM-dd");
-            stu_lbl_internDetailDuration.Text = acceptedJob.duration.ToString();
-            stu_lbl_internDetailEnd.Text = acceptedJob.startDate.AddDays(acceptedJob.duration).ToString("yyyy-MM-dd");
-            stu_rtb_internDetail.Text = job.jobTask;
+            if (studentJob != "")
+            {
+                ApplicationForm acceptedJob = repo.GetApplications().FirstOrDefault(a => a.studentID == studentID && a.userResponse == "Accepted");
+                Job job = repo.GetJobs().FirstOrDefault(j => j.jobID == acceptedJob.jobID);
+                var (companyName, companyLocation) = GetCompanyInfo(job.companyID);
+                stu_lbl_internDetailCompany.Text = companyName;
+                stu_lbl_internDetailLocation.Text = companyLocation;
+                stu_lbl_internDetailRole.Text = job.name;
+                stu_lbl_internDetailQualification.Text = job.qualification;
+                stu_lbl_internDetailSalary.Text = acceptedJob.salary.ToString();
+                stu_lbl_internDetailStart.Text = acceptedJob.startDate.ToString("yyyy-MM-dd");
+                stu_lbl_internDetailDuration.Text = acceptedJob.duration.ToString();
+                stu_lbl_internDetailEnd.Text = acceptedJob.startDate.AddDays(acceptedJob.duration).ToString("yyyy-MM-dd");
+                stu_rtb_internDetail.Text = job.jobTask;
+            }
         }
 
 
@@ -560,7 +563,7 @@ namespace OOP_Assignment_G10
         {
             stu_lv_jobList.Items.Clear();
             
-            List<Job> jobs = repo.GetJobsWithOpen(true);
+            List<Job> jobs = repo.GetJobsWithStatus(true);
             foreach (var job in jobs) 
             {
                 //add all job
@@ -754,7 +757,7 @@ namespace OOP_Assignment_G10
         {
             
             stu_lv_applications.Items.Clear();
-            List<ApplicationForm> applications = repo.GetApplication();
+            List<ApplicationForm> applications = repo.GetApplications();
             List<Job> jobs = repo.GetJobs();
 
             foreach (var app in applications)
@@ -928,7 +931,7 @@ namespace OOP_Assignment_G10
             {
                 List<Supervisor> supervisors = repo.GetSupervisor();
                 List<User> users = repo.GetUsers();
-                List<Evaluation> evaluations = repo.GetEvaluation();
+                List<Evaluation> evaluations = repo.GetEvaluations();
                 User user = users.FirstOrDefault(u => u.userID == GetStudentSupervisor().userID); //join SV table
                 Evaluation evaluation = evaluations.FirstOrDefault(eva => eva.supervisorID == GetStudentSupervisor().supervisorID);
                 SVname = user.name;
