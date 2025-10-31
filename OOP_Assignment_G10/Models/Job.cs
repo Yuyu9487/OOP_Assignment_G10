@@ -8,9 +8,9 @@ namespace OOP_Assignment_G10.Models
 {
     public class Job
     {
-        public string jobID;
+        public int jobID;
         public string name;
-        public string companyID;
+        public int companyID;
         public string qualification;
         public int startSalary;
         public int endSalary;

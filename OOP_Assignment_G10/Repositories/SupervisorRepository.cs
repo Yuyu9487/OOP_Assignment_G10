@@ -77,14 +77,11 @@ namespace OOP_Assignment_G10.Repositories
         private Supervisor getSupervisorFromReader(SqlDataReader reader)
         {
             Supervisor supervisor = new Supervisor();
-            if (reader.IsDBNull(0))
-                supervisor.supervisorID = "";
-            else
-                supervisor.supervisorID = reader.GetString(0);
+            supervisor.supervisorID = reader.GetInt32(0);
             if (reader.IsDBNull(1))
-                supervisor.userID = "";
+                supervisor.userID = 0;
             else
-                supervisor.userID = reader.GetString(1);
+                supervisor.userID = reader.GetInt32(1);
 
             return supervisor;
         }

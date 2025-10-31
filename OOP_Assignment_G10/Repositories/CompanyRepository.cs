@@ -108,10 +108,7 @@ namespace OOP_Assignment_G10.Repositories
         private Company getCompanyFromReader(SqlDataReader reader)
         {
             Company job = new Company();
-            if (reader.IsDBNull(0))
-                job.companyID = "";
-            else
-                job.companyID = reader.GetString(0);
+            job.companyID = reader.GetInt32(0);
             if (reader.IsDBNull(1))
                 job.name = "";
             else

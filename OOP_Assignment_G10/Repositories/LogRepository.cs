@@ -118,14 +118,11 @@ namespace OOP_Assignment_G10.Repositories
         private Logbook GetLogFromReader(SqlDataReader reader)
         {
             Logbook logbook = new Logbook();
-            if (reader.IsDBNull(0))
-                logbook.logID = "";
-            else
-                logbook.logID = reader.GetString(0);
+                logbook.logID = reader.GetInt32(0);
             if (reader.IsDBNull(1))
-                logbook.studentID = "";
+                logbook.studentID = 0;
             else
-                logbook.studentID = reader.GetString(1);
+                logbook.studentID = reader.GetInt32(1);
             if (reader.IsDBNull(2))
                 logbook.week = 0;
             else
