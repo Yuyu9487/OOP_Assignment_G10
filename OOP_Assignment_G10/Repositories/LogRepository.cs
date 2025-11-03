@@ -43,6 +43,7 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
             }
 
             return logbooks;
@@ -81,6 +82,7 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
             }
 
             return logbooks;
@@ -112,6 +114,7 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
             }
         }
 
