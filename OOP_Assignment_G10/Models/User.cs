@@ -8,7 +8,7 @@ namespace OOP_Assignment_G10.Models
 {
     public class User
     {
-        public string userID;
+        public int userID;
         public string name;
         public string email;
         public string password;

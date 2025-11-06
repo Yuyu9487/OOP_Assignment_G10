@@ -176,7 +176,6 @@
             this.stu_lbl_jobList2 = new System.Windows.Forms.Label();
             this.stu_lbl_jobList1 = new System.Windows.Forms.Label();
             this.stu_btn_jobListInfo = new System.Windows.Forms.Button();
-            this.oOPGroup10DataSetBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.stu_panel_applications = new System.Windows.Forms.Panel();
             this.stu_panel_applicationsInfo = new System.Windows.Forms.Panel();
             this.stu_btn_applicationsInfoDelete = new System.Windows.Forms.Button();
@@ -226,7 +225,6 @@
             this.stu_panel_jobList.SuspendLayout();
             this.stu_panel_jobListInfo.SuspendLayout();
             this.stu_panel_jobListApplyDetail.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.oOPGroup10DataSetBindingSource)).BeginInit();
             this.stu_panel_applications.SuspendLayout();
             this.stu_panel_applicationsInfo.SuspendLayout();
             this.SuspendLayout();
@@ -1726,13 +1724,6 @@
             this.stu_btn_jobListInfo.UseVisualStyleBackColor = true;
             this.stu_btn_jobListInfo.Click += new System.EventHandler(this.stu_btn_jobListInfo_Click);
             // 
-            // oOPGroup10DataSetBindingSource
-            // 
-            this.oOPGroup10DataSetBindingSource.Position = 0;
-            // 
-            // oOPGroup10DataSet
-            // 
-            // 
             // stu_panel_applications
             // 
             this.stu_panel_applications.Controls.Add(this.stu_panel_applicationsInfo);
@@ -2117,7 +2108,6 @@
             this.stu_panel_jobListInfo.PerformLayout();
             this.stu_panel_jobListApplyDetail.ResumeLayout(false);
             this.stu_panel_jobListApplyDetail.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.oOPGroup10DataSetBindingSource)).EndInit();
             this.stu_panel_applications.ResumeLayout(false);
             this.stu_panel_applications.PerformLayout();
             this.stu_panel_applicationsInfo.ResumeLayout(false);
@@ -2231,7 +2221,6 @@
         private System.Windows.Forms.ColumnHeader columnHeader2;
         private System.Windows.Forms.ColumnHeader columnHeader3;
         private System.Windows.Forms.ColumnHeader columnHeader4;
-        private System.Windows.Forms.BindingSource oOPGroup10DataSetBindingSource;
         private System.Windows.Forms.Panel stu_panel_jobListApplyDetail;
         private System.Windows.Forms.Label stu_lbl_jobListApplyDetail6;
         private System.Windows.Forms.Label stu_lbl_jobListApplyDetail5;

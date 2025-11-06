@@ -38,6 +38,7 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
             }
 
             return applications;
@@ -70,6 +71,7 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
             }
 
             return applications;
@@ -102,6 +104,7 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
             }
 
             return applications;
@@ -132,6 +135,7 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
             }
 
             return null;
@@ -167,24 +171,22 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
             }
         }
 
         public ApplicationForm getApplicationFromReader(SqlDataReader reader)
         {
             ApplicationForm application = new ApplicationForm();
-            if (reader.IsDBNull(0))
-                application.applicationID = "";
-            else
-                application.applicationID = reader.GetString(0);
+            application.applicationID = reader.GetInt32(0);
             if (reader.IsDBNull(1))
-                application.studentID = "";
+                application.studentID = 0;
             else
-                application.studentID = reader.GetString(1);
+                application.studentID = reader.GetInt32(1);
             if (reader.IsDBNull(2))
-                application.jobID = "";
+                application.jobID = 0;
             else
-                application.jobID = reader.GetString(2);
+                application.jobID = reader.GetInt32(2);
             if (reader.IsDBNull(3))
                 application.status = "";
             else

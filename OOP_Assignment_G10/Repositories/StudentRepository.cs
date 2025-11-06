@@ -42,6 +42,7 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
             }
 
             return students;
@@ -72,6 +73,7 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
             }
 
             return null;
@@ -102,28 +104,26 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
             }
         }
 
         private Student getStudentFromReader(SqlDataReader reader)
         {
             Student student = new Student();
-            if (reader.IsDBNull(0))
-                student.studentID = "";
-            else
-                student.studentID = reader.GetString(0);
+            student.studentID = reader.GetInt32(0);
             if (reader.IsDBNull(1))
-                student.userID = "";
+                student.userID = 0;
             else
-                student.userID = reader.GetString(1);
+                student.userID = reader.GetInt32(1);
             if (reader.IsDBNull(2))
-                student.jobID = "";
+                student.jobID = 0;
             else
-                student.jobID = reader.GetString(2);
+                student.jobID = reader.GetInt32(2);
             if (reader.IsDBNull(3))
-                student.supervisorID = "";
+                student.supervisorID = 0;
             else
-                student.supervisorID = reader.GetString(3);
+                student.supervisorID = reader.GetInt32(3);
 
             return student;
         }

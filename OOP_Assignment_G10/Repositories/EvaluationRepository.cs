@@ -43,6 +43,7 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
             }
 
             return evaluations;
@@ -73,6 +74,7 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
             }
 
             return null;
@@ -104,16 +106,14 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
             }
         }
 
         private Evaluation getEvaluationFromReader(SqlDataReader reader)
         {
             Evaluation evaluation = new Evaluation();
-            if (reader.IsDBNull(0))
-                evaluation.evaluationID = "";
-            else
-                evaluation.evaluationID = reader.GetString(0);
+            evaluation.evaluationID = reader.GetInt32(0);
             if (reader.IsDBNull(1))
                 evaluation.marks = 0;
             else
@@ -123,13 +123,13 @@ namespace OOP_Assignment_G10.Repositories
             else
                 evaluation.feedback = reader.GetString(2);
             if (reader.IsDBNull(3))
-                evaluation.supervisorID = "";
+                evaluation.supervisorID = 0;
             else
-                evaluation.supervisorID = reader.GetString(3);
+                evaluation.supervisorID = reader.GetInt32(3);
             if (reader.IsDBNull(4))
-                evaluation.studentID = "";
+                evaluation.studentID = 0;
             else
-                evaluation.studentID = reader.GetString(4);
+                evaluation.studentID = reader.GetInt32(4);
 
             return evaluation;
         }

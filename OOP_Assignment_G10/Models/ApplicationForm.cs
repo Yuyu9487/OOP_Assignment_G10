@@ -8,9 +8,9 @@ namespace OOP_Assignment_G10.Models
 {
     public class ApplicationForm
     {
-        public string applicationID;
-        public string studentID;
-        public string jobID;
+        public int applicationID;
+        public int studentID;
+        public int jobID;
         public string status;
         public string details;
         public DateTime startDate;

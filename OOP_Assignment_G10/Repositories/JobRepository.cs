@@ -39,6 +39,7 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
             }
 
             return jobs;
@@ -76,6 +77,7 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
             }
 
             return jobs;
@@ -110,6 +112,7 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
             }
 
             return jobs;
@@ -140,6 +143,7 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
             }
 
             return null;
@@ -174,24 +178,22 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
             }
         }
 
         private Job getJobFromReader(SqlDataReader reader)
         {
             Job job = new Job();
-            if (reader.IsDBNull(0))
-                job.jobID = "";
-            else
-                job.jobID = reader.GetString(0);
+            job.jobID = reader.GetInt32(0);
             if (reader.IsDBNull(1))
                 job.name = "";
             else
                 job.name = reader.GetString(1);
             if (reader.IsDBNull(2))
-                job.companyID = "";
+                job.companyID = 0;
             else
-                job.companyID = reader.GetString(2);
+                job.companyID = reader.GetInt32(2);
             if (reader.IsDBNull(3))
                 job.qualification = "";
             else

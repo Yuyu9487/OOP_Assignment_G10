@@ -8,7 +8,7 @@ namespace OOP_Assignment_G10.Models
 {
     public class Supervisor
     {
-        public string supervisorID;
-        public string userID;
+        public int supervisorID;
+        public int userID;
     }
 }

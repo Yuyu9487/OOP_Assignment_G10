@@ -8,10 +8,10 @@ namespace OOP_Assignment_G10.Models
 {
     public class Evaluation
     {
-        public string evaluationID;
+        public int evaluationID;
         public int marks;
         public string feedback;
-        public string supervisorID;
-        public string studentID;
+        public int supervisorID;
+        public int studentID;
     }
 }
