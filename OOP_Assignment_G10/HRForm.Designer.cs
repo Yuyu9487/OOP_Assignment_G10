@@ -339,7 +339,7 @@
             this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_lblMain);
             this.HR_Panel_UpdOffer.Location = new System.Drawing.Point(215, 0);
             this.HR_Panel_UpdOffer.Name = "HR_Panel_UpdOffer";
-            this.HR_Panel_UpdOffer.Size = new System.Drawing.Size(616, 527);
+            this.HR_Panel_UpdOffer.Size = new System.Drawing.Size(614, 527);
             this.HR_Panel_UpdOffer.TabIndex = 38;
             this.HR_Panel_UpdOffer.Visible = false;
             // 
@@ -421,7 +421,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.Gainsboro;
-            this.ClientSize = new System.Drawing.Size(861, 520);
+            this.ClientSize = new System.Drawing.Size(830, 520);
             this.Controls.Add(this.HR_Panel_UpdOffer);
             this.Controls.Add(this.HR_OfferInt_ScrollPanel);
             this.Controls.Add(this.HR_openMenu);

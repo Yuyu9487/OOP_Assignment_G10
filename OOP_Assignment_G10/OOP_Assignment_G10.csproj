@@ -152,12 +152,6 @@
     <None Include="Resources\logo.jpeg" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="OOPGroup10.mdf" />
-    <Content Include="OOPGroup10_log.ldf">
-      <DependentUpon>OOPGroup10.mdf</DependentUpon>
-    </Content>
-  </ItemGroup>
-  <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.8">
       <Visible>False</Visible>
       <ProductName>Microsoft .NET Framework 4.8 %28x86 and x64%29</ProductName>

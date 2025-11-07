@@ -10,6 +10,7 @@ using System.Drawing.Text;
 using System.Linq;
 using System.Runtime.InteropServices.ComTypes;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -20,7 +21,7 @@ namespace OOP_Assignment_G10
     {
         private readonly string connectionString = "Data Source=LAPTOP-CMMI8H6F\\MSSQLSERVER01;Initial Catalog=OOPGroup10;Integrated Security=True;Encrypt=True;TrustServerCertificate=True";
         public Repository repo = new Repository();
-        public HRForm(User user)
+        public HRForm()
         {
             InitializeComponent();
         }
@@ -45,7 +46,7 @@ namespace OOP_Assignment_G10
             DataTable datatable = new DataTable();
 
             //creates different columns in the DataGridView table
-            datatable.Columns.Add("JobID");
+           
             datatable.Columns.Add("Role");
             datatable.Columns.Add("CompanyID");
             datatable.Columns.Add("Qualification");
@@ -152,36 +153,67 @@ namespace OOP_Assignment_G10
             return true;
         }
 
-        private string GenerateNextJobID()
+        public static class SessionData
         {
-            //declare variable
-            string nextID = "J001";
+            public static int UserID { get; set; }
+            public static string Role { get; set; }
+            public static int CompanyID { get; set; }
+        }
 
-            //connection string
+        private bool Login(string email, string password)
+        {
             using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 conn.Open();
 
-                //getting the latest JobID from the Job table in SQL
-                string query = "SELECT TOP 1 JobID FROM Jobs ORDER BY JobID DESC";
+                string query = "SELECT UserID, Role FROM Users WHERE Email = @Email AND Password = @Password";
 
                 using (SqlCommand cmd = new SqlCommand(query, conn))
                 {
-                    var result = cmd.ExecuteScalar();
+                    cmd.Parameters.AddWithValue("@Email", email);
+                    cmd.Parameters.AddWithValue("@Password", password);
 
-                    if (result != null)
+                    using (SqlDataReader reader = cmd.ExecuteReader())
                     {
-                        //converting the extracted the latest JobID to string
-                        string lastID = result.ToString(); // e.g. "J008"
-                        int numberPart = int.Parse(lastID.Substring(1)); // remove 'J' from the integer "001" from index[1]
-                        numberPart++; //numberPart + 1
-                        nextID = "J" + numberPart.ToString("D3"); // joining "J" with the new numberPart and store it in nextID
+                        if (reader.Read())
+                        {
+                            SessionData.UserID = Convert.ToInt32(reader["UserID"]);
+                            SessionData.Role = reader["Role"].ToString();
+
+                            // If the user is HR, get their company
+                            if (SessionData.Role == "HR")
+                                SessionData.CompanyID = GetCompanyIDForHR(SessionData.UserID);
+                            return true;
+                        }
                     }
                 }
             }
-
-            return nextID; //return nextID
+            return false;
         }
+ 
+        private int GetCompanyIDForHR(int userID)
+        {
+            int companyID = 0;
+
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+
+                string query = "SELECT CompanyID FROM Companies WHERE HRID = @UserID";
+
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@UserID", userID);
+                    var result = cmd.ExecuteScalar();
+
+                    if (result != null && result != DBNull.Value)
+                        companyID = Convert.ToInt32(result);
+                }
+            }
+
+            return companyID;
+        }
+
 
 
         private void HR_btnSaveInt_Click(object sender, EventArgs e)
@@ -232,9 +264,9 @@ namespace OOP_Assignment_G10
                 // Step 2️⃣: Create a new Job object
                 Job newJob = new Job
                 {
-                    jobID = GenerateNextJobID(), // if you have this implemented
+                    jobID = 0, // if you have this implemented
                     name = jobName,
-                    companyID = "C001", // you can make this dynamic later
+                    companyID = 0, // you can make this dynamic later
                     qualification = HR_OfferInt_Qualification.Text,
                     startSalary = int.Parse(HR_OfferInt_txtStartSalary.Text),
                     endSalary = int.Parse(HR_OfferInt_txtMaxSalary.Text),
