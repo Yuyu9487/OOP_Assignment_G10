@@ -152,9 +152,12 @@
     <None Include="Resources\logo.jpeg" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="OOPGroup10.mdf" />
+    <Content Include="OOPGroup10.mdf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="OOPGroup10_log.ldf">
       <DependentUpon>OOPGroup10.mdf</DependentUpon>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
   <ItemGroup>
