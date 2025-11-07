@@ -152,6 +152,7 @@
     <None Include="Resources\logo.jpeg" />
   </ItemGroup>
   <ItemGroup>
+<<<<<<< HEAD
     <Content Include="OOPGroup10.mdf">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
@@ -161,6 +162,8 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
+=======
+>>>>>>> 217454e3d9e73667c2ba74200893647a8669c06d
     <BootstrapperPackage Include=".NETFramework,Version=v4.8">
       <Visible>False</Visible>
       <ProductName>Microsoft .NET Framework 4.8 %28x86 and x64%29</ProductName>
