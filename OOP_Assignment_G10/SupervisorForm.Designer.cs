@@ -36,6 +36,7 @@
             this.Check_Assign = new System.Windows.Forms.Button();
             this.TextBox_Assign = new System.Windows.Forms.RichTextBox();
             this.sp_studentList = new System.Windows.Forms.DataGridView();
+            this.circularButton1 = new CircularButton();
             ((System.ComponentModel.ISupportInitialize)(this.dgvStudents)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.sp_studentList)).BeginInit();
             this.SuspendLayout();
@@ -104,7 +105,7 @@
             // 
             // TextBox_Assign
             // 
-            this.TextBox_Assign.Location = new System.Drawing.Point(791, 256);
+            this.TextBox_Assign.Location = new System.Drawing.Point(791, 268);
             this.TextBox_Assign.Name = "TextBox_Assign";
             this.TextBox_Assign.Size = new System.Drawing.Size(197, 202);
             this.TextBox_Assign.TabIndex = 13;
@@ -120,11 +121,27 @@
             this.sp_studentList.Size = new System.Drawing.Size(623, 381);
             this.sp_studentList.TabIndex = 15;
             // 
+            // circularButton1
+            // 
+            this.circularButton1.BorderColor = System.Drawing.Color.Black;
+            this.circularButton1.BorderThickness = 2;
+            this.circularButton1.FlatAppearance.BorderSize = 0;
+            this.circularButton1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.circularButton1.HoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(230)))), ((int)(((byte)(230)))));
+            this.circularButton1.Location = new System.Drawing.Point(217, 460);
+            this.circularButton1.Name = "circularButton1";
+            this.circularButton1.PressedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(210)))), ((int)(((byte)(210)))));
+            this.circularButton1.Size = new System.Drawing.Size(145, 97);
+            this.circularButton1.TabIndex = 16;
+            this.circularButton1.Text = "circularButton1";
+            this.circularButton1.UseVisualStyleBackColor = true;
+            // 
             // SupervisorForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1023, 543);
+            this.Controls.Add(this.circularButton1);
             this.Controls.Add(this.sp_studentList);
             this.Controls.Add(this.Check_Assign);
             this.Controls.Add(this.TextBox_Assign);
@@ -151,5 +168,6 @@
         private System.Windows.Forms.Button Check_Assign;
         private System.Windows.Forms.RichTextBox TextBox_Assign;
         private System.Windows.Forms.DataGridView sp_studentList;
+        private CircularButton circularButton1;
     }
 }

@@ -36,6 +36,10 @@
             this.home_panelLogin = new System.Windows.Forms.Panel();
             this.home_btnToRegister = new System.Windows.Forms.Button();
             this.home_panelRegister = new System.Windows.Forms.Panel();
+            this.label2 = new System.Windows.Forms.Label();
+            this.home_txtContact_r = new System.Windows.Forms.TextBox();
+            this.label1 = new System.Windows.Forms.Label();
+            this.home_txtEmail_r = new System.Windows.Forms.TextBox();
             this.btnToLogin = new System.Windows.Forms.Button();
             this.home_cboRole = new System.Windows.Forms.ComboBox();
             this.home_lblRole = new System.Windows.Forms.Label();
@@ -44,10 +48,6 @@
             this.home_txtPassword_r = new System.Windows.Forms.TextBox();
             this.home_lblName_r = new System.Windows.Forms.Label();
             this.home_txtName_r = new System.Windows.Forms.TextBox();
-            this.label1 = new System.Windows.Forms.Label();
-            this.home_txtEmail_r = new System.Windows.Forms.TextBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.home_txtContact_r = new System.Windows.Forms.TextBox();
             this.home_panelLogin.SuspendLayout();
             this.home_panelRegister.SuspendLayout();
             this.SuspendLayout();
@@ -144,6 +144,42 @@
             this.home_panelRegister.TabIndex = 6;
             this.home_panelRegister.Visible = false;
             // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(12, 90);
+            this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(58, 16);
+            this.label2.TabIndex = 10;
+            this.label2.Text = "Contact :";
+            // 
+            // home_txtContact_r
+            // 
+            this.home_txtContact_r.Location = new System.Drawing.Point(103, 87);
+            this.home_txtContact_r.Margin = new System.Windows.Forms.Padding(2);
+            this.home_txtContact_r.Name = "home_txtContact_r";
+            this.home_txtContact_r.Size = new System.Drawing.Size(146, 22);
+            this.home_txtContact_r.TabIndex = 9;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(12, 38);
+            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(52, 16);
+            this.label1.TabIndex = 8;
+            this.label1.Text = "Email* :";
+            // 
+            // home_txtEmail_r
+            // 
+            this.home_txtEmail_r.Location = new System.Drawing.Point(103, 35);
+            this.home_txtEmail_r.Margin = new System.Windows.Forms.Padding(2);
+            this.home_txtEmail_r.Name = "home_txtEmail_r";
+            this.home_txtEmail_r.Size = new System.Drawing.Size(146, 22);
+            this.home_txtEmail_r.TabIndex = 7;
+            // 
             // btnToLogin
             // 
             this.btnToLogin.Location = new System.Drawing.Point(103, 175);
@@ -221,52 +257,16 @@
             this.home_txtName_r.Size = new System.Drawing.Size(146, 22);
             this.home_txtName_r.TabIndex = 2;
             // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(12, 38);
-            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(52, 16);
-            this.label1.TabIndex = 8;
-            this.label1.Text = "Email* :";
-            // 
-            // home_txtEmail_r
-            // 
-            this.home_txtEmail_r.Location = new System.Drawing.Point(103, 35);
-            this.home_txtEmail_r.Margin = new System.Windows.Forms.Padding(2);
-            this.home_txtEmail_r.Name = "home_txtEmail_r";
-            this.home_txtEmail_r.Size = new System.Drawing.Size(146, 22);
-            this.home_txtEmail_r.TabIndex = 7;
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(12, 90);
-            this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(58, 16);
-            this.label2.TabIndex = 10;
-            this.label2.Text = "Contact :";
-            // 
-            // home_txtContact_r
-            // 
-            this.home_txtContact_r.Location = new System.Drawing.Point(103, 87);
-            this.home_txtContact_r.Margin = new System.Windows.Forms.Padding(2);
-            this.home_txtContact_r.Name = "home_txtContact_r";
-            this.home_txtContact_r.Size = new System.Drawing.Size(146, 22);
-            this.home_txtContact_r.TabIndex = 9;
-            // 
             // HomeForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ControlDark;
-            this.ClientSize = new System.Drawing.Size(533, 288);
+            this.ClientSize = new System.Drawing.Size(514, 265);
             this.Controls.Add(this.home_panelRegister);
             this.Controls.Add(this.home_panelLogin);
             this.Name = "HomeForm";
-            this.Text = "Login";
+            this.Text = " ";
             this.home_panelLogin.ResumeLayout(false);
             this.home_panelLogin.PerformLayout();
             this.home_panelRegister.ResumeLayout(false);
