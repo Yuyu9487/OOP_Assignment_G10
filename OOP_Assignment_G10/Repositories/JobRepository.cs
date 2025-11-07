@@ -182,6 +182,36 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
+        public void UpdateJob(Job job)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+                    string sql = "Update Jobs Set [Name] = @name, Qualification = @qualification, StartSalary = @startSalary" +
+                                 ", EndSalary = @endSalary, JobTask = @jobTask, [Status] = @status";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@name", job.name);
+                        command.Parameters.AddWithValue("@qualification", job.qualification);
+                        command.Parameters.AddWithValue("@startSalary", job.startSalary);
+                        command.Parameters.AddWithValue("@endSalary", job.endSalary);
+                        command.Parameters.AddWithValue("@jobTask", job.jobTask);
+                        command.Parameters.AddWithValue("@status", job.status);
+
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+        }
+
         private Job getJobFromReader(SqlDataReader reader)
         {
             Job job = new Job();

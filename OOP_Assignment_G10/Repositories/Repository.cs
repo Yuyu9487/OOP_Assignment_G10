@@ -9,7 +9,7 @@ namespace OOP_Assignment_G10.Repositories
 {
     public partial class Repository
     {
-        private readonly string connectionString = "Data Source=AYATSUKI\\MSSQLSERVER01;Initial Catalog=OOPGroup10;Integrated Security=True;Connect Timeout=30;Encrypt=False;";
+        private readonly string connectionString = "Data Source=LAPTOP-HLN1BGG5\\MSSQL2022;Initial Catalog=OOPGroup10;Integrated Security=True;Encrypt=True;Trust Server Certificate=True;";
 
         private void connectionFail()
         {
