@@ -40,6 +40,7 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
             }
 
             return users;
@@ -70,6 +71,7 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
             }
 
             return null;
@@ -101,6 +103,7 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
             }
 
             return null;
@@ -133,16 +136,14 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
             }
         }
     
         private User getUserFromReader(SqlDataReader reader)
         {
             User user = new User();
-            if (reader.IsDBNull(0))
-                user.userID = "";
-            else
-                user.userID = reader.GetString(0);
+            user.userID = reader.GetInt32(0);
             if (reader.IsDBNull(1))
                 user.name = "";
             else

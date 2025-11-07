@@ -8,7 +8,7 @@ namespace OOP_Assignment_G10.Models
 {
     public class Company
     {
-        public string companyID;
+        public int companyID;
         public string name;
         public string location;
     }

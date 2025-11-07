@@ -8,9 +8,9 @@ namespace OOP_Assignment_G10.Models
 {
     public class Student
     {
-        public string studentID;
-        public string userID;
-        public string jobID;
-        public string supervisorID;
+        public int studentID;
+        public int userID;
+        public int jobID;
+        public int supervisorID;
     }
 }

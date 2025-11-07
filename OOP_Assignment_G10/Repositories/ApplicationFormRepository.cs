@@ -10,7 +10,7 @@ namespace OOP_Assignment_G10.Repositories
 {
     partial class Repository
     {
-        public List<ApplicationForm> GetApplication()
+        public List<ApplicationForm> GetApplications()
         {
             List<ApplicationForm> applications = new List<ApplicationForm>();
 
@@ -18,10 +18,6 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
-                    if (connection == null)
-                    {
-                        connectionFail();
-                    }
                     connection.Open();
 
                     string sql = "SELECT * FROM Applications";
@@ -42,34 +38,163 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
             }
 
             return applications;
         }
 
+        public List<ApplicationForm> GetApplicationsWithStudentID(string studentID)
+        {
+            List<ApplicationForm> applications = new List<ApplicationForm>();
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Applications WHERE StudentID = @studentID";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@studentID", studentID);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                applications.Add(getApplicationFromReader(reader));
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+
+            return applications;
+        }
+
+        public List<ApplicationForm> GetApplicationsWithJobID(string jobID)
+        {
+            List<ApplicationForm> applications = new List<ApplicationForm>();
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Applications WHERE JobID = @jobID";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@jobID", jobID);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                applications.Add(getApplicationFromReader(reader));
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+
+            return applications;
+        }
+
+        public ApplicationForm GetApplication(string applicationID)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Applications WHERE ApplicationID = @applicationID";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@applicationID", applicationID);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                return getApplicationFromReader(reader);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+
+            return null;
+        }
+
+        public void CreateApplication(ApplicationForm application)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+                    string sql = "INSERT INTO Applications " +
+                                 "(ApplicationID, StudentID, JobID, [Status], Details, StartDate, Duration, Salary, UserResponse) " +
+                                 "VALUES (@applicationID, @studentID, @jobID, @status, @details, @startDate, @duration, @salary, @userResponse)";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@applicationID", application.applicationID);
+                        command.Parameters.AddWithValue("@studentID", application.studentID);
+                        command.Parameters.AddWithValue("@jobID", application.jobID);
+                        command.Parameters.AddWithValue("@status", application.status);
+                        command.Parameters.AddWithValue("@details", application.details);
+                        command.Parameters.AddWithValue("@startDate", application.startDate);
+                        command.Parameters.AddWithValue("@duration", application.duration);
+                        command.Parameters.AddWithValue("@salary", application.salary);
+                        command.Parameters.AddWithValue("@userResponse", application.userResponse);
+
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+        }
+
         public ApplicationForm getApplicationFromReader(SqlDataReader reader)
         {
             ApplicationForm application = new ApplicationForm();
-            if (reader.IsDBNull(0))
-                application.applicationID = "";
-            else
-                application.applicationID = reader.GetString(0);
+            application.applicationID = reader.GetInt32(0);
             if (reader.IsDBNull(1))
-                application.studentID = "";
+                application.studentID = 0;
             else
-                application.studentID = reader.GetString(1);
+                application.studentID = reader.GetInt32(1);
             if (reader.IsDBNull(2))
-                application.jobID = "";
+                application.jobID = 0;
             else
-                application.jobID = reader.GetString(2);
+                application.jobID = reader.GetInt32(2);
             if (reader.IsDBNull(3))
                 application.status = "";
             else
                 application.status = reader.GetString(3);
             if (reader.IsDBNull(4))
-                application.Details = "";
+                application.details = "";
             else
-                application.Details = reader.GetString(4);
+                application.details = reader.GetString(4);
             if (reader.IsDBNull(5))
                 application.startDate = DateTime.MinValue;
             else

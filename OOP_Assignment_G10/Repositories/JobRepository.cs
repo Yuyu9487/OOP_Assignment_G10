@@ -19,10 +19,6 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
-                    if (connection == null)
-                    {
-                        connectionFail();
-                    }
                     connection.Open();
 
                     string sql = "SELECT * FROM Jobs";
@@ -43,12 +39,13 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
             }
 
             return jobs;
         }
 
-        public List<Job> GetJobsWithOpen(bool open = true)
+        public List<Job> GetJobsWithStatus(bool open = true)
         {
             var jobs = new List<Job>();
 
@@ -56,10 +53,6 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
-                    if (connection == null)
-                    {
-                        connectionFail();
-                    }
                     connection.Open();
                     string sql = "";
                     if (!open)
@@ -84,26 +77,123 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
             }
 
             return jobs;
         }
 
+        public List<Job> GetJobsWithCompany(int companyID)
+        {
+            var jobs = new List<Job>();
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Jobs Where CompanyID = @companyID";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@companyID", companyID);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                Job job = getJobFromReader(reader);
+
+                                jobs.Add(job);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+
+            return jobs;
+        }
+
+        public Job GetJob(int jobID)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Jobs WHERE JobID = @jobID";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@jobID", jobID);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                return getJobFromReader(reader);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+
+            return null;
+        }
+
+        public void CreateJob(Job job)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+                    string sql = "INSERT INTO Jobs " +
+                                 "(JobID, [Name], CompanyID, Qualification, StartSalary, EndSalary, JobTask, [Status]) " +
+                                 "VALUES (@jobID, @name, @companyID, @qualification, @startSalary, @endSalary, @jobTask, @status)";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@jobID", job.jobID);
+                        command.Parameters.AddWithValue("@name", job.name);
+                        command.Parameters.AddWithValue("@companyID", job.companyID);
+                        command.Parameters.AddWithValue("@qualification", job.qualification);
+                        command.Parameters.AddWithValue("@startSalary", job.startSalary);
+                        command.Parameters.AddWithValue("@endSalary", job.endSalary);
+                        command.Parameters.AddWithValue("@jobTask", job.jobTask);
+                        command.Parameters.AddWithValue("@status", job.status);
+
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+        }
+
         private Job getJobFromReader(SqlDataReader reader)
         {
             Job job = new Job();
-            if (reader.IsDBNull(0))
-                job.jobID = "";
-            else
-                job.jobID = reader.GetString(0);
+            job.jobID = reader.GetInt32(0);
             if (reader.IsDBNull(1))
                 job.name = "";
             else
                 job.name = reader.GetString(1);
             if (reader.IsDBNull(2))
-                job.companyID = "";
+                job.companyID = 0;
             else
-                job.companyID = reader.GetString(2);
+                job.companyID = reader.GetInt32(2);
             if (reader.IsDBNull(3))
                 job.qualification = "";
             else

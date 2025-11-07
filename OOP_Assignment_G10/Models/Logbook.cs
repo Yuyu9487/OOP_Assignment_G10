@@ -8,8 +8,8 @@ namespace OOP_Assignment_G10.Models
 {
     public class Logbook
     {
-        public string logID;
-        public string studentID;
+        public int logID;
+        public int studentID;
         public int week;
         public string day;
         public string activity;

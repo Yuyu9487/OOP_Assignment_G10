@@ -12,6 +12,21 @@
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -75,14 +90,10 @@
     <Compile Include="Models\Student.cs" />
     <Compile Include="Models\Supervisor.cs" />
     <Compile Include="Models\User.cs" />
-    <Compile Include="OOPGroup10DataSet.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>OOPGroup10DataSet.xsd</DependentUpon>
-    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repositories\ApplicationFormRepository.cs" />
+    <Compile Include="Repositories\EvaluationRepository.cs" />
     <Compile Include="Repositories\SupervisorRepository.cs" />
     <Compile Include="Repositories\CompanyRepository.cs" />
     <Compile Include="Repositories\LogRepository.cs" />
@@ -127,17 +138,6 @@
     <EmbeddedResource Include="SupervisorForm.resx">
       <DependentUpon>SupervisorForm.cs</DependentUpon>
     </EmbeddedResource>
-    <None Include="OOPGroup10DataSet.xsc">
-      <DependentUpon>OOPGroup10DataSet.xsd</DependentUpon>
-    </None>
-    <None Include="OOPGroup10DataSet.xsd">
-      <Generator>MSDataSetGenerator</Generator>
-      <LastGenOutput>OOPGroup10DataSet.Designer.cs</LastGenOutput>
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="OOPGroup10DataSet.xss">
-      <DependentUpon>OOPGroup10DataSet.xsd</DependentUpon>
-    </None>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -153,6 +153,8 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\logo.jpeg" />
+  </ItemGroup>
+  <ItemGroup>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

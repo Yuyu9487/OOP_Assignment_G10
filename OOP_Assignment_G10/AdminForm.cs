@@ -15,11 +15,15 @@ namespace OOP_Assignment_G10
 {
     public partial class AdminForm : Form
     {
+        private int panelIndex = 0;
+        private Panel[] panels;
         public AdminForm()
         {
             InitializeComponent();
+            panels = new Panel[]{ admin_panel_User };
         }
 
+        // Toggle User Panel with Search Functionality
         private void admin_btnSearchUser_Click(object sender, EventArgs e)
         {
             string userID = admin_txtUserID.Text;
@@ -49,6 +53,11 @@ namespace OOP_Assignment_G10
                 datatable.Rows.Add(row);
             }
             admin_usersList.DataSource = datatable;
+        }
+
+        private void admin_btnOpenUserPanel_Click(object sender, EventArgs e)
+        {
+            admin_panel_User.Visible = !admin_panel_User.Visible;
         }
     }
 }
