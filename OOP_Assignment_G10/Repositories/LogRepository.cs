@@ -49,7 +49,7 @@ namespace OOP_Assignment_G10.Repositories
             return logbooks;
         }
 
-        public List<Logbook> GetLogsWithStudentID(string studentID)
+        public List<Logbook> GetLogsWithStudentID(int studentID)
         {
             List<Logbook> logbooks = new List<Logbook>();
 

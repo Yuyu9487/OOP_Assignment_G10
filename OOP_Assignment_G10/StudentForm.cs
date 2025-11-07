@@ -12,9 +12,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
-
-
 
 namespace OOP_Assignment_G10
 {
@@ -25,10 +22,10 @@ namespace OOP_Assignment_G10
         string email = "";
         string password = "";
         string contact = "";
-        string studentID = "";
-        string studentSV = "";
+        int studentID = 0;
+        int studentSV = 0;
         string SVname = "";
-        string studentJob = "";
+        int studentJob = 0;
         private User currentUser;
         private Repository repo = new Repository();
         private List<Job> currentJobList; //stores current job list
@@ -69,7 +66,7 @@ namespace OOP_Assignment_G10
         {
             // Get the selected application id
             ListViewItem selectedItem = stu_lv_applications.SelectedItems[0];
-            string applicationID = selectedItem.SubItems[0].Text;
+            int applicationID = int.Parse(selectedItem.SubItems[0].Text);
             // Find the application in current list
             List<ApplicationForm> applications = repo.GetApplications();
             return applications.FirstOrDefault(a => a.applicationID == applicationID);
@@ -78,12 +75,12 @@ namespace OOP_Assignment_G10
         {
             // Get the selected job id
             ListViewItem selectedItem = stu_lv_jobList.SelectedItems[0];
-            string jobID = selectedItem.SubItems[0].Text;
+            int jobID = int.Parse(selectedItem.SubItems[0].Text);
 
             // Find the job in current list
             return currentJobList.FirstOrDefault(j => j.jobID == jobID);
         }
-        private (string name, string location) GetCompanyInfo(string companyID)
+        private (string name, string location) GetCompanyInfo(int companyID)
         {
             List<Company> companies = repo.GetCompanies();
 
@@ -531,7 +528,7 @@ namespace OOP_Assignment_G10
         private void stu_btn_internDetail_Click(object sender, EventArgs e)
         {
             TogglePanel(stu_panel_internDetail);
-            if (studentJob != "")
+            if (studentJob != 0)
             {
                 ApplicationForm acceptedJob = repo.GetApplications().FirstOrDefault(a => a.studentID == studentID && a.userResponse == "Accepted");
                 Job job = repo.GetJobs().FirstOrDefault(j => j.jobID == acceptedJob.jobID);
@@ -568,7 +565,7 @@ namespace OOP_Assignment_G10
             {
                 //add all job
                 var (companyName, companyLocation) = GetCompanyInfo(job.companyID);
-                ListViewItem item = new ListViewItem(job.jobID);
+                ListViewItem item = new ListViewItem(job.jobID.ToString());
                 item.SubItems.Add(companyName);
                 item.SubItems.Add(job.name);
                 item.SubItems.Add(job.qualification);
@@ -731,7 +728,7 @@ namespace OOP_Assignment_G10
                 stu_lbl_jobListInfoMaxSalary.Text = selectedJob.endSalary.ToString();
                 stu_rtb_jobListInfo.Text = selectedJob.jobTask;
                 ToggleVisibility(stu_panel_jobListInfo);
-                if (studentJob != "")
+                if (studentJob != 0)
                     stu_btn_jobListInfoApply.Enabled = false; //only one job
             }
             else
@@ -768,7 +765,7 @@ namespace OOP_Assignment_G10
                 Job job = jobs.FirstOrDefault(j => j.jobID == app.jobID); //join job table
                 if (job == null) continue;
                 var (companyName, companyLocation) = GetCompanyInfo(job.companyID);
-                ListViewItem item = new ListViewItem(app.applicationID);
+                ListViewItem item = new ListViewItem(app.applicationID.ToString());
                 item.SubItems.Add(companyName);
                 item.SubItems.Add(job.name);
                 item.SubItems.Add(app.salary.ToString());
@@ -844,7 +841,7 @@ namespace OOP_Assignment_G10
                 //        break; //Not allowed to accept more than one internship
                 //    }
                 //}
-                if (studentJob != "")
+                if (studentJob != 0)
                     stu_btn_applicationsInfoAccept.Enabled = false;
 
                 ToggleVisibility(stu_panel_applicationsInfo);
