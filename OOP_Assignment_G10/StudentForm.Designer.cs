@@ -165,8 +165,6 @@
             this.stu_lv_jobList = new System.Windows.Forms.ListView();
             this.columnHeader10 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeader1 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.columnHeader2 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.columnHeader3 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeader4 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.stu_tb_jobListSalary = new System.Windows.Forms.TextBox();
             this.stu_cb_jobListQualification = new System.Windows.Forms.ComboBox();
@@ -176,6 +174,7 @@
             this.stu_lbl_jobList2 = new System.Windows.Forms.Label();
             this.stu_lbl_jobList1 = new System.Windows.Forms.Label();
             this.stu_btn_jobListInfo = new System.Windows.Forms.Button();
+            this.oOPGroup10DataSetBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.stu_panel_applications = new System.Windows.Forms.Panel();
             this.stu_panel_applicationsInfo = new System.Windows.Forms.Panel();
             this.stu_btn_applicationsInfoDelete = new System.Windows.Forms.Button();
@@ -225,6 +224,7 @@
             this.stu_panel_jobList.SuspendLayout();
             this.stu_panel_jobListInfo.SuspendLayout();
             this.stu_panel_jobListApplyDetail.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.oOPGroup10DataSetBindingSource)).BeginInit();
             this.stu_panel_applications.SuspendLayout();
             this.stu_panel_applicationsInfo.SuspendLayout();
             this.SuspendLayout();
@@ -1608,8 +1608,6 @@
             this.stu_lv_jobList.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.columnHeader10,
             this.columnHeader1,
-            this.columnHeader2,
-            this.columnHeader3,
             this.columnHeader4});
             this.stu_lv_jobList.FullRowSelect = true;
             this.stu_lv_jobList.HideSelection = false;
@@ -1630,16 +1628,6 @@
             // 
             this.columnHeader1.Text = "Company";
             this.columnHeader1.Width = 75;
-            // 
-            // columnHeader2
-            // 
-            this.columnHeader2.Text = "JobRole";
-            this.columnHeader2.Width = 100;
-            // 
-            // columnHeader3
-            // 
-            this.columnHeader3.Text = "Qualification";
-            this.columnHeader3.Width = 150;
             // 
             // columnHeader4
             // 
@@ -1721,8 +1709,6 @@
             this.stu_btn_jobListInfo.Size = new System.Drawing.Size(147, 62);
             this.stu_btn_jobListInfo.TabIndex = 39;
             this.stu_btn_jobListInfo.Text = "More info";
-            this.stu_btn_jobListInfo.UseVisualStyleBackColor = true;
-            this.stu_btn_jobListInfo.Click += new System.EventHandler(this.stu_btn_jobListInfo_Click);
             // 
             // stu_panel_applications
             // 
@@ -2108,6 +2094,7 @@
             this.stu_panel_jobListInfo.PerformLayout();
             this.stu_panel_jobListApplyDetail.ResumeLayout(false);
             this.stu_panel_jobListApplyDetail.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.oOPGroup10DataSetBindingSource)).EndInit();
             this.stu_panel_applications.ResumeLayout(false);
             this.stu_panel_applications.PerformLayout();
             this.stu_panel_applicationsInfo.ResumeLayout(false);
@@ -2218,8 +2205,7 @@
         private System.Windows.Forms.TextBox stu_tb_jobListSalary;
         private System.Windows.Forms.ListView stu_lv_jobList;
         private System.Windows.Forms.ColumnHeader columnHeader1;
-        private System.Windows.Forms.ColumnHeader columnHeader2;
-        private System.Windows.Forms.ColumnHeader columnHeader3;
+        private System.Windows.Forms.BindingSource oOPGroup10DataSetBindingSource;
         private System.Windows.Forms.ColumnHeader columnHeader4;
         private System.Windows.Forms.Panel stu_panel_jobListApplyDetail;
         private System.Windows.Forms.Label stu_lbl_jobListApplyDetail6;

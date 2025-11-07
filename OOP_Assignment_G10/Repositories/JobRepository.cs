@@ -83,7 +83,7 @@ namespace OOP_Assignment_G10.Repositories
             return jobs;
         }
 
-        public List<Job> GetJobsWithCompany(string companyID)
+        public List<Job> GetJobsWithCompany(int companyID)
         {
             var jobs = new List<Job>();
 
@@ -118,7 +118,7 @@ namespace OOP_Assignment_G10.Repositories
             return jobs;
         }
 
-        public Job GetJob(string jobID)
+        public Job GetJob(int jobID)
         {
             try
             {
