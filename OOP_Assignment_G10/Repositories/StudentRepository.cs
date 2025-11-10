@@ -108,22 +108,21 @@ namespace OOP_Assignment_G10.Repositories
                 connectionFail();
             }
         }
-        
-        public void UpdateStudentSV(int studentID, int supervisorID)
+
+        public void UpdateStudent(Student student)
         {
             try
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
                     connection.Open();
-                    string sql = "Update Students " +
-                                 "SET SupervisorID = @supervisorID " +
-                                 "WHERE StudentID = @studentID";
+                    string sql = "Update Students Set jobID = @jobID, SupervisorID = @supervisorID Where StudentID = @studentID";
 
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
-                        command.Parameters.AddWithValue("@supervisorID", supervisorID);
-                        command.Parameters.AddWithValue("@studentID", studentID);
+                        command.Parameters.AddWithValue("@jobID", student.jobID);
+                        command.Parameters.AddWithValue("@supervisorID", student.supervisorID);
+                        command.Parameters.AddWithValue("@studentID", student.studentID);
 
                         int rowsAffected = command.ExecuteNonQuery();
 
