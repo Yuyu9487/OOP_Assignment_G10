@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -123,7 +124,12 @@ namespace OOP_Assignment_G10.Repositories
                         command.Parameters.AddWithValue("@supervisorID", student.supervisorID);
                         command.Parameters.AddWithValue("@studentID", student.studentID);
 
-                        command.ExecuteNonQuery();
+                        int rowsAffected = command.ExecuteNonQuery();
+
+                        if (rowsAffected > 0)
+                            Console.WriteLine("Updated successfully.");
+                        else
+                            Console.WriteLine("No logbook found with that LogID.");
                     }
                 }
             }
