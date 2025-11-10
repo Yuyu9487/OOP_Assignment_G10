@@ -530,7 +530,16 @@ namespace OOP_Assignment_G10
                 }
                 email = stu_tb_profileEmail.Text;
                 contact = stu_tb_profileContact.Text;
-                repo.UpdateStudent(currentUser.userID, name, email, password, contact);
+                User update = new User()
+                {
+                    userID = currentUser.userID,
+                    name = name,
+                    email = email,
+                    password = password,
+                    contact = contact,
+                    role = currentUser.role
+                };
+                repo.UpdateUser(update);
                 MessageBox.Show("Profile updated successfully.");
                 stu_profile_Load();
             }
@@ -981,7 +990,14 @@ namespace OOP_Assignment_G10
                     foreach (Supervisor sv in repo.GetSupervisor())
                         if (u.name == stu_cb_evaluationSV.Text)
                         {
-                            repo.UpdateStudentSV(studentID, sv.supervisorID);
+                            Student update = new Student()
+                            {
+                                studentID = studentID,
+                                userID = currentUser.userID,
+                                jobID = studentJob,
+                                supervisorID = sv.supervisorID
+                            };
+                            repo.UpdateStudent(update);
                             TogglePanel(stu_panel_evaluation);
                             break;
                         }
