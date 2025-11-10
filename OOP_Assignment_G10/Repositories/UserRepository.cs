@@ -40,7 +40,7 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
+                //connectionFail();
             }
 
             return users;
@@ -139,6 +139,7 @@ namespace OOP_Assignment_G10.Repositories
                 connectionFail();
             }
         }
+
     
         private User getUserFromReader(SqlDataReader reader)
         {

@@ -25,7 +25,6 @@ namespace OOP_Assignment_G10
         string contact = "";
         int studentID = 0;
         int studentSV = 0;
-        string SVname = "";
         int studentJob = 0;
         private List<Logbook> logbooks;
         private List<Evaluation> evaluations;
@@ -62,11 +61,7 @@ namespace OOP_Assignment_G10
                 }
             }
         }
-        private Supervisor GetStudentSupervisor()
-        {
-            List<Supervisor> supervisors = repo.GetSupervisor();
-            return supervisors.FirstOrDefault(s => s.supervisorID == studentSV);
-        }
+
         private ApplicationForm GetSelectedApplication()
         {
             // Get the selected application id
@@ -535,6 +530,7 @@ namespace OOP_Assignment_G10
                 }
                 email = stu_tb_profileEmail.Text;
                 contact = stu_tb_profileContact.Text;
+                repo.UpdateStudent(currentUser.userID, name, email, password, contact);
                 MessageBox.Show("Profile updated successfully.");
                 stu_profile_Load();
             }
@@ -928,9 +924,11 @@ namespace OOP_Assignment_G10
         private void stu_btn_internEvaluation_Click(object sender, EventArgs e)
         {
             TogglePanel(stu_panel_evaluation);
-            if (repo.GetStudentSupervisor(studentID).Count == 0) //it will return empty list
+            stu_cb_evaluationSV.Enabled = false;
+            if (repo.GetStudentSupervisor(studentID).Count == 0) //user dont have sv
             {
                 stu_cb_evaluationSV.Enabled = true;
+                stu_cb_evaluationSV.Items.Clear();
                 foreach (User u in repo.GetUsers())
                 {
                     foreach (Supervisor sv in repo.GetSupervisor())
@@ -943,23 +941,28 @@ namespace OOP_Assignment_G10
             }
             else
             {
-                foreach (User u in repo.GetUsers())
+                foreach (Supervisor sv in repo.GetSupervisor())
                 {
-                    foreach (Supervisor sv in repo.GetSupervisor())
-                        if (sv.supervisorID == studentSV)
+
+                    if (sv.supervisorID == studentSV)
+                    {
+                        foreach (User u in repo.GetUsers()) //user have sv
                         {
-                            stu_cb_evaluationSV.Text = u.name;
-                            break;
+                            if (sv.userID == u.userID)
+                            {
+                                stu_cb_evaluationSV.Text = u.name;
+                                break;
+                            }
                         }
+                    }
                 }
-                if (repo.GetEvaluationWithStudentID(studentID) != null)
+                Evaluation evaluation = repo.GetEvaluationWithStudentID(studentID);
+                if (evaluation != null) //user has evaluation
                 {
-                    Evaluation evaluation = new Evaluation();
-                    evaluation = repo.GetEvaluationWithStudentID(studentID);
                     stu_lbl_evaluationMarks.Text = evaluation.marks.ToString();
                     stu_rtb_evaluation.Text = evaluation.feedback;
                 }
-                else
+                else //user dont have evaluation
                     MessageBox.Show("Your supervisor has not evaluated you yet.");
             }
         }
@@ -978,12 +981,11 @@ namespace OOP_Assignment_G10
                     foreach (Supervisor sv in repo.GetSupervisor())
                         if (u.name == stu_cb_evaluationSV.Text)
                         {
-                            repo.UpdateStudentJobOrSV(studentID, studentJob, sv.supervisorID);
+                            repo.UpdateStudentSV(studentID, sv.supervisorID);
+                            TogglePanel(stu_panel_evaluation);
                             break;
                         }
                 }
-                
-                //add SV to database
             }
         }
     }

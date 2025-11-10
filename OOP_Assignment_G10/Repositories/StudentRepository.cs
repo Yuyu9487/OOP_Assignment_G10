@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -107,8 +108,8 @@ namespace OOP_Assignment_G10.Repositories
                 connectionFail();
             }
         }
-
-        public void UpdateStudentJobOrSV(int studentID, int jobID, int supervisorID)
+        
+        public void UpdateStudentSV(int studentID, int supervisorID)
         {
             try
             {
@@ -116,17 +117,20 @@ namespace OOP_Assignment_G10.Repositories
                 {
                     connection.Open();
                     string sql = "Update Students " +
-                                 "SET JobID = @jobID " +
                                  "SET SupervisorID = @supervisorID " +
                                  "WHERE StudentID = @studentID";
 
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
-                        command.Parameters.AddWithValue("@studentID",studentID);
-                        command.Parameters.AddWithValue("@jobID",jobID);
                         command.Parameters.AddWithValue("@supervisorID", supervisorID);
+                        command.Parameters.AddWithValue("@studentID", studentID);
 
-                        command.ExecuteNonQuery();
+                        int rowsAffected = command.ExecuteNonQuery();
+
+                        if (rowsAffected > 0)
+                            Console.WriteLine("Updated successfully.");
+                        else
+                            Console.WriteLine("No logbook found with that LogID.");
                     }
                 }
             }
