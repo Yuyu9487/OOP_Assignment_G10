@@ -20,6 +20,7 @@ namespace OOP_Assignment_G10
         public HomeForm()
         {
             InitializeComponent();
+            home_txtEmail_l.Focus();
         }
 
         // open rigister panel
