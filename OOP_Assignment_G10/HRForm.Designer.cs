@@ -28,6 +28,12 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.Windows.Forms.ColumnHeader lstJobRole;
+            System.Windows.Forms.ColumnHeader lstStartSalary;
+            System.Windows.Forms.ColumnHeader lstMaxSalary;
+            System.Windows.Forms.ListViewItem listViewItem1 = new System.Windows.Forms.ListViewItem(new string[] {
+            "",
+            "1"}, -1);
             this.HR_mainMenu = new System.Windows.Forms.Panel();
             this.HR_panel_buttons = new System.Windows.Forms.Panel();
             this.HR_btnOfferInt = new System.Windows.Forms.Button();
@@ -53,20 +59,41 @@
             this.HR_OfferInt_JobRoleBox = new System.Windows.Forms.ComboBox();
             this.HR_OfferInt_lblJobRole = new System.Windows.Forms.Label();
             this.HR_Panel_UpdOffer = new System.Windows.Forms.Panel();
+            this.HR_UpdOff_lstviewJobOffer = new System.Windows.Forms.ListView();
+            this.lstQuali = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.lstJobTask = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.lstStatus = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.HR_UpdOffer_UpdateChanges = new System.Windows.Forms.Button();
-            this.HR_UpdOffer_dgvJobID = new System.Windows.Forms.DataGridView();
             this.HR_UpdOffer_rtbConfirmUpdate = new System.Windows.Forms.RichTextBox();
             this.HR_UpdOffer_lblTest = new System.Windows.Forms.Label();
             this.HR_UpdOffer_lblJobOffers = new System.Windows.Forms.Label();
             this.HR_UpdOffer_lblMain = new System.Windows.Forms.Label();
             this.HR_OfferInt_ScrollPanel = new System.Windows.Forms.Panel();
+            this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
+            lstJobRole = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            lstStartSalary = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            lstMaxSalary = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.HR_mainMenu.SuspendLayout();
             this.HR_panel_buttons.SuspendLayout();
             this.HR_OfferInt_PanelMain.SuspendLayout();
             this.HR_Panel_UpdOffer.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.HR_UpdOffer_dgvJobID)).BeginInit();
             this.HR_OfferInt_ScrollPanel.SuspendLayout();
             this.SuspendLayout();
+            // 
+            // lstJobRole
+            // 
+            lstJobRole.Text = "JobRole";
+            lstJobRole.Width = 101;
+            // 
+            // lstStartSalary
+            // 
+            lstStartSalary.Text = "StartSalary";
+            lstStartSalary.Width = 109;
+            // 
+            // lstMaxSalary
+            // 
+            lstMaxSalary.Text = "MaxSalary";
+            lstMaxSalary.Width = 104;
             // 
             // HR_mainMenu
             // 
@@ -118,7 +145,7 @@
             this.HR_UpdOffer_btnUpd.TabIndex = 2;
             this.HR_UpdOffer_btnUpd.Text = "Update Offers";
             this.HR_UpdOffer_btnUpd.UseVisualStyleBackColor = true;
-            this.HR_UpdOffer_btnUpd.Click += new System.EventHandler(this.HR_btnUpdOff_Click);
+            this.HR_UpdOffer_btnUpd.Click += new System.EventHandler(this.HR_UpdOffer_btnUpd_Click);
             // 
             // HR_ReviewApp_btnReview
             // 
@@ -331,8 +358,8 @@
             // 
             // HR_Panel_UpdOffer
             // 
+            this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOff_lstviewJobOffer);
             this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_UpdateChanges);
-            this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_dgvJobID);
             this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_rtbConfirmUpdate);
             this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_lblTest);
             this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_lblJobOffers);
@@ -342,6 +369,41 @@
             this.HR_Panel_UpdOffer.Size = new System.Drawing.Size(614, 527);
             this.HR_Panel_UpdOffer.TabIndex = 38;
             this.HR_Panel_UpdOffer.Visible = false;
+            // 
+            // HR_UpdOff_lstviewJobOffer
+            // 
+            this.HR_UpdOff_lstviewJobOffer.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            lstJobRole,
+            lstStartSalary,
+            lstMaxSalary,
+            this.lstQuali,
+            this.lstJobTask,
+            this.lstStatus});
+            this.HR_UpdOff_lstviewJobOffer.HideSelection = false;
+            this.HR_UpdOff_lstviewJobOffer.Items.AddRange(new System.Windows.Forms.ListViewItem[] {
+            listViewItem1});
+            this.HR_UpdOff_lstviewJobOffer.Location = new System.Drawing.Point(17, 86);
+            this.HR_UpdOff_lstviewJobOffer.Name = "HR_UpdOff_lstviewJobOffer";
+            this.HR_UpdOff_lstviewJobOffer.Size = new System.Drawing.Size(586, 152);
+            this.HR_UpdOff_lstviewJobOffer.TabIndex = 8;
+            this.HR_UpdOff_lstviewJobOffer.UseCompatibleStateImageBehavior = false;
+            this.HR_UpdOff_lstviewJobOffer.View = System.Windows.Forms.View.Details;
+            this.HR_UpdOff_lstviewJobOffer.SelectedIndexChanged += new System.EventHandler(this.listView1_SelectedIndexChanged);
+            // 
+            // lstQuali
+            // 
+            this.lstQuali.Text = "Qualification";
+            this.lstQuali.Width = 99;
+            // 
+            // lstJobTask
+            // 
+            this.lstJobTask.Text = "JobTask";
+            this.lstJobTask.Width = 93;
+            // 
+            // lstStatus
+            // 
+            this.lstStatus.Text = "Status";
+            this.lstStatus.Width = 68;
             // 
             // HR_UpdOffer_UpdateChanges
             // 
@@ -354,18 +416,6 @@
             this.HR_UpdOffer_UpdateChanges.Text = "Update Changes";
             this.HR_UpdOffer_UpdateChanges.UseVisualStyleBackColor = false;
             this.HR_UpdOffer_UpdateChanges.Click += new System.EventHandler(this.HR_UpdOffer_UpdateChanges_Click);
-            // 
-            // HR_UpdOffer_dgvJobID
-            // 
-            this.HR_UpdOffer_dgvJobID.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.HR_UpdOffer_dgvJobID.Location = new System.Drawing.Point(13, 80);
-            this.HR_UpdOffer_dgvJobID.Name = "HR_UpdOffer_dgvJobID";
-            this.HR_UpdOffer_dgvJobID.RowHeadersWidth = 62;
-            this.HR_UpdOffer_dgvJobID.RowTemplate.Height = 28;
-            this.HR_UpdOffer_dgvJobID.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.HR_UpdOffer_dgvJobID.Size = new System.Drawing.Size(586, 162);
-            this.HR_UpdOffer_dgvJobID.TabIndex = 6;
-            this.HR_UpdOffer_dgvJobID.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.HR_UpdOffer_dgvJobID_CellContentClick);
             // 
             // HR_UpdOffer_rtbConfirmUpdate
             // 
@@ -384,7 +434,6 @@
             this.HR_UpdOffer_lblTest.Size = new System.Drawing.Size(158, 25);
             this.HR_UpdOffer_lblTest.TabIndex = 4;
             this.HR_UpdOffer_lblTest.Text = "New Information:";
-            this.HR_UpdOffer_lblTest.Click += new System.EventHandler(this.HR_UpdOffer_lblTest_Click);
             // 
             // HR_UpdOffer_lblJobOffers
             // 
@@ -416,6 +465,10 @@
             this.HR_OfferInt_ScrollPanel.Size = new System.Drawing.Size(645, 527);
             this.HR_OfferInt_ScrollPanel.TabIndex = 3;
             // 
+            // backgroundWorker1
+            // 
+            this.backgroundWorker1.DoWork += new System.ComponentModel.DoWorkEventHandler(this.backgroundWorker1_DoWork);
+            // 
             // HRForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
@@ -434,7 +487,6 @@
             this.HR_OfferInt_PanelMain.PerformLayout();
             this.HR_Panel_UpdOffer.ResumeLayout(false);
             this.HR_Panel_UpdOffer.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.HR_UpdOffer_dgvJobID)).EndInit();
             this.HR_OfferInt_ScrollPanel.ResumeLayout(false);
             this.HR_OfferInt_ScrollPanel.PerformLayout();
             this.ResumeLayout(false);
@@ -472,8 +524,12 @@
         private System.Windows.Forms.Label HR_UpdOffer_lblJobOffers;
         private System.Windows.Forms.RichTextBox HR_UpdOffer_rtbConfirmUpdate;
         private System.Windows.Forms.Label HR_UpdOffer_lblTest;
-        private System.Windows.Forms.DataGridView HR_UpdOffer_dgvJobID;
         private System.Windows.Forms.Label HR_OfferInt_lblMain;
         private System.Windows.Forms.Button HR_UpdOffer_UpdateChanges;
+        private System.Windows.Forms.ListView HR_UpdOff_lstviewJobOffer;
+        private System.ComponentModel.BackgroundWorker backgroundWorker1;
+        private System.Windows.Forms.ColumnHeader lstQuali;
+        private System.Windows.Forms.ColumnHeader lstJobTask;
+        private System.Windows.Forms.ColumnHeader lstStatus;
     }
 }

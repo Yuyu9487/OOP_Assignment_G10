@@ -30,61 +30,6 @@ namespace OOP_Assignment_G10
             humanResource = repo.GetHumanResource(this.user.userID);
             
         }
-     
-
-        private void HR_btnUpdOff_Click(object sender, EventArgs e)
-        {
-            //When the panel is active when the button is pressed, it hides.
-            //If the panel is inactive, then shows panel.
-            if (HR_Panel_UpdOffer.Visible)
-            {
-                HR_Panel_UpdOffer.Hide();
-            }
-            else
-            {
-                HR_Panel_UpdOffer.Show();
-            }
-
-            
-            HR_OfferInt_PanelMain.Hide();
-
-            // automatically show all job offers when Update Offer button is pressed
-            DataTable datatable = new DataTable();
-
-            //creates different columns in the DataGridView table
-           
-            datatable.Columns.Add("Role");
-            datatable.Columns.Add("CompanyID");
-            datatable.Columns.Add("Qualification");
-            datatable.Columns.Add("Starting Salary");
-            datatable.Columns.Add("Max Salary");
-            datatable.Columns.Add("Job Task");
-            datatable.Columns.Add("Status");
-
-            //using the file "Repository" to enable connection to the SQL Server
-            Repository repo = new Repository();
-
-            //using file JobRepository.cs to extract the information from SQL server
-            List<Job> jobs = repo.GetJobs();
-
-            
-            foreach (Job job in jobs)
-            {
-                var row = datatable.NewRow();
-                row["JobID"] = job.jobID;
-                row["Role"] = job.name;
-                row["CompanyID"] = job.companyID;
-                row["Qualification"] = job.qualification;
-                row["Starting Salary"] = job.startSalary;
-                row["Max Salary"] = job.endSalary;
-                row["Job Task"] = job.jobTask;
-                row["Status"] = job.status;
-
-                datatable.Rows.Add(row);
-
-            }
-            HR_UpdOffer_dgvJobID.DataSource = datatable;
-        }
 
         private void HR_btnReview_Click(object sender, EventArgs e)
         {
@@ -280,42 +225,54 @@ namespace OOP_Assignment_G10
             HR_Panel_UpdOffer.Hide();
         }
 
-        private void HR_UpdOffer_lblTest_Click(object sender, EventArgs e)
-        {
-            string HR_DGVCoord = Convert.ToString(HR_UpdOffer_dgvJobID.CurrentCellAddress);
-
-            MessageBox.Show("Selected column index: " + HR_DGVCoord);
-        }
-        private int selectedIndex = -1;
-        private void HR_UpdOffer_dgvJobID_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-            HR_UpdOffer_dgvJobID.Columns["JobID"].ReadOnly = true;
-            HR_UpdOffer_dgvJobID.Columns["CompanyID"].ReadOnly = true;
-
-            if (e.RowIndex >= 0)
-            {
-                selectedIndex = e.RowIndex;
-            }
-            if (selectedIndex >= 0)
-            {
-                DataGridViewRow row = HR_UpdOffer_dgvJobID.Rows[selectedIndex];
-
-                HR_UpdOffer_rtbConfirmUpdate.Text = "Job ID: " + row.Cells["JobID"].Value.ToString() + "\n" +
-                                                    "Job Role: " + row.Cells["Role"].Value.ToString() + "\n" +
-                                                    "CompanyID: " + row.Cells["CompanyID"].Value.ToString() + "\n" +
-                                                    "Qualification:  " + row.Cells["Qualification"].Value.ToString() + "\n" +
-                                                    "Starting Salary: " + row.Cells["Starting Salary"].Value.ToString() + "\n" +
-                                                    "Max Salary: " + row.Cells["Max Salary"].Value.ToString() + "\n" +
-                                                    "Job Task: " + row.Cells["Job Task"].Value.ToString() + "\n" +
-                                                    "Status: " + row.Cells["Status"].Value.ToString();
-            }
-
-
-        }
+      
 
         private void HR_UpdOffer_UpdateChanges_Click(object sender, EventArgs e)
         {
             
+        }
+
+        private void listView1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void backgroundWorker1_DoWork(object sender, DoWorkEventArgs e)
+        {
+
+        }
+
+        private void HR_UpdOffer_btnUpd_Click(object sender, EventArgs e)
+        {
+            if (HR_Panel_UpdOffer.Visible)
+            {
+                HR_Panel_UpdOffer.Hide();
+            }
+            else
+            {
+                HR_Panel_UpdOffer.Show();
+            }
+            HR_OfferInt_PanelMain.Hide();
+
+            try
+            {
+                var jobs = repo.GetJobsWithCompany(humanResource.companyID);
+                foreach (var job in jobs)
+                {
+                    ListViewItem item = new ListViewItem(job.name);
+                    item.SubItems.Add(job.startSalary.ToString());
+                    item.SubItems.Add(job.endSalary.ToString());
+                    item.SubItems.Add(job.qualification);
+                    item.SubItems.Add(job.jobTask);
+                    item.SubItems.Add(job.status);
+                    item.Tag = job; // store the full job object for later reference
+                    HR_UpdOff_lstviewJobOffer.Items.Add(item);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Failed to load job listings: " + ex.Message);
+            }
         }
     }
 }
