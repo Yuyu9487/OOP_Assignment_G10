@@ -118,6 +118,36 @@ namespace OOP_Assignment_G10.Repositories
             return jobs;
         }
 
+        public Job GetJobWithApplication(int applicationID)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Jobs j join Applications a on a.JobID = j.JobID where a.ApplicationID = @applicationID";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@applicationID", applicationID);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                return getJobFromReader(reader);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+
+            return null;
+        }
         public Job GetJob(int jobID)
         {
             try
