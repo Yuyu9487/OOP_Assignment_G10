@@ -78,7 +78,7 @@ namespace OOP_Assignment_G10.Repositories
 
             return null;
         }
-
+        
         public void CreateStudent(Student student)
         {
             try
@@ -96,6 +96,35 @@ namespace OOP_Assignment_G10.Repositories
                         command.Parameters.AddWithValue("@userID", student.userID);
                         command.Parameters.AddWithValue("@jobID", student.jobID);
                         command.Parameters.AddWithValue("@supervisorID", student.supervisorID);
+
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+        }
+
+        public void UpdateStudentJobOrSV(int studentID, int jobID, int supervisorID)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+                    string sql = "Update Students " +
+                                 "SET JobID = @jobID " +
+                                 "SET SupervisorID = @supervisorID " +
+                                 "WHERE StudentID = @studentID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@studentID",studentID);
+                        command.Parameters.AddWithValue("@jobID",jobID);
+                        command.Parameters.AddWithValue("@supervisorID", supervisorID);
 
                         command.ExecuteNonQuery();
                     }
