@@ -232,9 +232,9 @@ namespace OOP_Assignment_G10
                 // Step 2️⃣: Create a new Job object
                 Job newJob = new Job
                 {
-                    jobID = GenerateNextJobID(), // if you have this implemented
+                    //jobID = GenerateNextJobID(), // if you have this implemented
                     name = jobName,
-                    companyID = "C001", // you can make this dynamic later
+                    //companyID = "C001", // you can make this dynamic later
                     qualification = HR_OfferInt_Qualification.Text,
                     startSalary = int.Parse(HR_OfferInt_txtStartSalary.Text),
                     endSalary = int.Parse(HR_OfferInt_txtMaxSalary.Text),

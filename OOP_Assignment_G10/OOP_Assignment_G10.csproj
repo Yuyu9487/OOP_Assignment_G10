@@ -67,6 +67,9 @@
     <Compile Include="AdminForm.Designer.cs">
       <DependentUpon>AdminForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Circular Progress BR.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="circularbutton.cs">
       <SubType>Component</SubType>
     </Compile>
