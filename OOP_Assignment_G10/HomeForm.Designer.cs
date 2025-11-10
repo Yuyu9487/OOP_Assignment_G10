@@ -264,12 +264,12 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ControlDark;
-            this.ClientSize = new System.Drawing.Size(600, 360);
+            this.ClientSize = new System.Drawing.Size(533, 288);
             this.Controls.Add(this.home_panelRegister);
             this.Controls.Add(this.home_panelLogin);
             this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.Name = "HomeForm";
-            this.Text = "Login";
+            this.Text = " ";
             this.home_panelLogin.ResumeLayout(false);
             this.home_panelLogin.PerformLayout();
             this.home_panelRegister.ResumeLayout(false);
