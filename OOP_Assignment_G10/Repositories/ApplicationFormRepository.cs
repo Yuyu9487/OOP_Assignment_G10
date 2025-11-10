@@ -214,5 +214,10 @@ namespace OOP_Assignment_G10.Repositories
 
             return application;
         }
+
+        internal object GetApplication(object application)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

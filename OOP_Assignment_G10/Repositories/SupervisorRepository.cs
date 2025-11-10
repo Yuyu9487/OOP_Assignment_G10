@@ -33,6 +33,7 @@ namespace OOP_Assignment_G10.Repositories
                             while (reader.Read())
                             {
                                 Supervisor supervisor = getSupervisorFromReader(reader);
+                               
 
                                 supervisors.Add(supervisor);
                             }

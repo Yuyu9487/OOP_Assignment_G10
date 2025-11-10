@@ -11,17 +11,26 @@ using System.Data.SqlClient;
 using System.Data;
 using OOP_Assignment_G10.Models;
 using OOP_Assignment_G10.Repositories;
-
+using System.Security.Cryptography.X509Certificates;
+using System.Threading;
 
 namespace OOP_Assignment_G10
 {
+
     public partial class SupervisorForm : Form
 
     {
+        
+        public readonly string connectionString = "Data Source=DESKTOP-UJ4UFMF\\MSSQLSERVER03;Initial Catalog=OOPGroup10;Integrated Security=True;";
+        private readonly string application;
+
         public SupervisorForm()
         {
+           
             InitializeComponent();
+
         }
+
 
         private string supervisorID;
         private Repository repo = new Repository();
@@ -40,15 +49,12 @@ namespace OOP_Assignment_G10
                 DataTable dt = new DataTable();
                 da.Fill(dt);
                 //display in DataGridView
-                dgvStudents.DataSource = dt; 
+               
 
             }
         }
 
-        private void ANS_Click(object sender, EventArgs e)
-        {
-            ANS.Text = "Accept";
-        }
+      
         private void sp_btnListStudent_Click(object sender, EventArgs e)
         {
             DataTable dataTable = new DataTable();
@@ -77,44 +83,59 @@ namespace OOP_Assignment_G10
                 dataTable.Rows.Add(row);
             }
 
-            sp_studentList.DataSource = dataTable;
-
-            //cmd = command )
-            // private readonly string connectionString = "Data Source=LAPTOP-HLN1BGG5\\MSSQL2022;Initial Catalog=OOPGroup10;Integrated Security=True";
-            //using (SqlConnection connection = new SqlConnection(connectionString))
-            //string ANS_Final = ANS.Text; // ANS_Final is to let student see their final intern pass/fail
-            //if (ANS_Final == "Accept")
-            //{
-            //    MessageBox.Show("You are require for this job");
-            //}
-            //else if (ANS_Final == "Reject")
-            //{
-            //    MessageBox.Show("U are not required, need upskill more,I believe U, Keep it up");
-            //}
-            //else
-            //{
-            //    MessageBox.Show("Still Pending");
-            //}
-            //ANS.ForeColor = Color.Blue;
-            //ANS.Font = new Font("Mongolian Baiti", 16, FontStyle.Underline);
-            //ANS.Text = "Lets gooooooo";
+            sp_studentList.DataSource = dataTable;    
 
         }
+    
 
-        private void Check_Assign_Click(object sender, EventArgs e)
+   
+
+        private void circularBtn1_Click(object sender, EventArgs e)
         {
-            //this is to lete student check whether
-            //they have successfully assign to any of the company
-            //Select studentID, Name, Company,Qualification From Students where supervisor = @id
-                // qualifcaiton = check wehther pending / accepted / rejected
+            for (int i = 1; i <= 100; i++)
+            {
+                Thread.Sleep(5);
+                circularProgressBar1.Value = i;
+                circularProgressBar1.Update();
+            }
+
         }
 
-        private void dgvStudents_CellContentClick(object sender, DataGridViewCellEventArgs e)
+
+        private void circularBtn2_Click(object sender, EventArgs e)
+        {
+            for ( int t = 0; t < 100; t++)
+            {
+                Thread.Sleep(10);
+                circularProgressBar1.Value = t;
+                circularProgressBar1.Update();
+            }
+            rtb1.ResetText();
+
+           
+
+
+            List<ApplicationForm> applicationForms = repo.GetApplications();
+            foreach(ApplicationForm af in applicationForms)
+            {
+                rtb1.Text += "Application Status: " + af.status + "\n" +
+                        "Student ID: " + af.studentID + "\n";
+            }
+            // rtb1.Text = repo.GetApplications()[0].status;
+        }
+
+        private void circularProgressBar1_Click(object sender, EventArgs e)
         {
 
         }
 
-        //To view HR remarks , HR might give some commetns 
-
+        private void SupervisorForm_Load(object sender, EventArgs e)
+        {
+            circularProgressBar1.Value = 0;   //Start Position
+            circularProgressBar1.Minimum = 0;  //Lowest possible value( the bar is empty)
+            circularProgressBar1.Maximum = 100; //Highest (the bar is full)
+            // 0 -100 , 50 is half full
+            
+        }
     }
 }
