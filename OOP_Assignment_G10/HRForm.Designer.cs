@@ -31,9 +31,6 @@
             System.Windows.Forms.ColumnHeader lstJobRole;
             System.Windows.Forms.ColumnHeader lstStartSalary;
             System.Windows.Forms.ColumnHeader lstMaxSalary;
-            System.Windows.Forms.ListViewItem listViewItem1 = new System.Windows.Forms.ListViewItem(new string[] {
-            "",
-            "1"}, -1);
             this.HR_mainMenu = new System.Windows.Forms.Panel();
             this.HR_panel_buttons = new System.Windows.Forms.Panel();
             this.HR_btnOfferInt = new System.Windows.Forms.Button();
@@ -102,7 +99,7 @@
             this.HR_mainMenu.Controls.Add(this.HR_closeMenu);
             this.HR_mainMenu.Location = new System.Drawing.Point(-2, 0);
             this.HR_mainMenu.Name = "HR_mainMenu";
-            this.HR_mainMenu.Size = new System.Drawing.Size(211, 527);
+            this.HR_mainMenu.Size = new System.Drawing.Size(197, 643);
             this.HR_mainMenu.TabIndex = 0;
             this.HR_mainMenu.Visible = false;
             // 
@@ -113,9 +110,9 @@
             this.HR_panel_buttons.Controls.Add(this.HR_Schedule_btnSchedule);
             this.HR_panel_buttons.Controls.Add(this.HR_UpdOffer_btnUpd);
             this.HR_panel_buttons.Controls.Add(this.HR_ReviewApp_btnReview);
-            this.HR_panel_buttons.Location = new System.Drawing.Point(20, 168);
+            this.HR_panel_buttons.Location = new System.Drawing.Point(14, 199);
             this.HR_panel_buttons.Name = "HR_panel_buttons";
-            this.HR_panel_buttons.Size = new System.Drawing.Size(170, 328);
+            this.HR_panel_buttons.Size = new System.Drawing.Size(170, 431);
             this.HR_panel_buttons.TabIndex = 5;
             // 
             // HR_btnOfferInt
@@ -185,6 +182,7 @@
             this.HR_OfferInt_PanelMain.AutoScroll = true;
             this.HR_OfferInt_PanelMain.AutoSize = true;
             this.HR_OfferInt_PanelMain.BackColor = System.Drawing.Color.Gainsboro;
+            this.HR_OfferInt_PanelMain.Controls.Add(this.HR_Panel_UpdOffer);
             this.HR_OfferInt_PanelMain.Controls.Add(this.HR_OfferInt_lblMain);
             this.HR_OfferInt_PanelMain.Controls.Add(this.HR_OfferInt_rtbJobTask);
             this.HR_OfferInt_PanelMain.Controls.Add(this.HR_OfferInt_lblTask);
@@ -202,7 +200,7 @@
             this.HR_OfferInt_PanelMain.Controls.Add(this.HR_OfferInt_lblJobRole);
             this.HR_OfferInt_PanelMain.Location = new System.Drawing.Point(3, 0);
             this.HR_OfferInt_PanelMain.Name = "HR_OfferInt_PanelMain";
-            this.HR_OfferInt_PanelMain.Size = new System.Drawing.Size(614, 524);
+            this.HR_OfferInt_PanelMain.Size = new System.Drawing.Size(767, 643);
             this.HR_OfferInt_PanelMain.TabIndex = 2;
             this.HR_OfferInt_PanelMain.Visible = false;
             // 
@@ -364,9 +362,9 @@
             this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_lblTest);
             this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_lblJobOffers);
             this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_lblMain);
-            this.HR_Panel_UpdOffer.Location = new System.Drawing.Point(215, 0);
+            this.HR_Panel_UpdOffer.Location = new System.Drawing.Point(0, 3);
             this.HR_Panel_UpdOffer.Name = "HR_Panel_UpdOffer";
-            this.HR_Panel_UpdOffer.Size = new System.Drawing.Size(614, 527);
+            this.HR_Panel_UpdOffer.Size = new System.Drawing.Size(749, 637);
             this.HR_Panel_UpdOffer.TabIndex = 38;
             this.HR_Panel_UpdOffer.Visible = false;
             // 
@@ -380,15 +378,13 @@
             this.lstJobTask,
             this.lstStatus});
             this.HR_UpdOff_lstviewJobOffer.HideSelection = false;
-            this.HR_UpdOff_lstviewJobOffer.Items.AddRange(new System.Windows.Forms.ListViewItem[] {
-            listViewItem1});
             this.HR_UpdOff_lstviewJobOffer.Location = new System.Drawing.Point(17, 86);
             this.HR_UpdOff_lstviewJobOffer.Name = "HR_UpdOff_lstviewJobOffer";
-            this.HR_UpdOff_lstviewJobOffer.Size = new System.Drawing.Size(586, 152);
+            this.HR_UpdOff_lstviewJobOffer.Size = new System.Drawing.Size(729, 256);
             this.HR_UpdOff_lstviewJobOffer.TabIndex = 8;
             this.HR_UpdOff_lstviewJobOffer.UseCompatibleStateImageBehavior = false;
             this.HR_UpdOff_lstviewJobOffer.View = System.Windows.Forms.View.Details;
-            this.HR_UpdOff_lstviewJobOffer.SelectedIndexChanged += new System.EventHandler(this.listView1_SelectedIndexChanged);
+            this.HR_UpdOff_lstviewJobOffer.SelectedIndexChanged += new System.EventHandler(this.HR_UpdOff_lstviewJobOffer_SelectedIndexChanged);
             // 
             // lstQuali
             // 
@@ -409,7 +405,7 @@
             // 
             this.HR_UpdOffer_UpdateChanges.AutoSize = true;
             this.HR_UpdOffer_UpdateChanges.BackColor = System.Drawing.SystemColors.Control;
-            this.HR_UpdOffer_UpdateChanges.Location = new System.Drawing.Point(232, 244);
+            this.HR_UpdOffer_UpdateChanges.Location = new System.Drawing.Point(294, 348);
             this.HR_UpdOffer_UpdateChanges.Name = "HR_UpdOffer_UpdateChanges";
             this.HR_UpdOffer_UpdateChanges.Size = new System.Drawing.Size(140, 30);
             this.HR_UpdOffer_UpdateChanges.TabIndex = 7;
@@ -419,9 +415,9 @@
             // 
             // HR_UpdOffer_rtbConfirmUpdate
             // 
-            this.HR_UpdOffer_rtbConfirmUpdate.Location = new System.Drawing.Point(13, 305);
+            this.HR_UpdOffer_rtbConfirmUpdate.Location = new System.Drawing.Point(17, 439);
             this.HR_UpdOffer_rtbConfirmUpdate.Name = "HR_UpdOffer_rtbConfirmUpdate";
-            this.HR_UpdOffer_rtbConfirmUpdate.Size = new System.Drawing.Size(590, 156);
+            this.HR_UpdOffer_rtbConfirmUpdate.Size = new System.Drawing.Size(729, 156);
             this.HR_UpdOffer_rtbConfirmUpdate.TabIndex = 5;
             this.HR_UpdOffer_rtbConfirmUpdate.Text = "";
             // 
@@ -429,7 +425,7 @@
             // 
             this.HR_UpdOffer_lblTest.AutoSize = true;
             this.HR_UpdOffer_lblTest.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.HR_UpdOffer_lblTest.Location = new System.Drawing.Point(12, 277);
+            this.HR_UpdOffer_lblTest.Location = new System.Drawing.Point(12, 409);
             this.HR_UpdOffer_lblTest.Name = "HR_UpdOffer_lblTest";
             this.HR_UpdOffer_lblTest.Size = new System.Drawing.Size(158, 25);
             this.HR_UpdOffer_lblTest.TabIndex = 4;
@@ -462,7 +458,7 @@
             this.HR_OfferInt_ScrollPanel.Controls.Add(this.HR_OfferInt_PanelMain);
             this.HR_OfferInt_ScrollPanel.Location = new System.Drawing.Point(215, 0);
             this.HR_OfferInt_ScrollPanel.Name = "HR_OfferInt_ScrollPanel";
-            this.HR_OfferInt_ScrollPanel.Size = new System.Drawing.Size(645, 527);
+            this.HR_OfferInt_ScrollPanel.Size = new System.Drawing.Size(770, 643);
             this.HR_OfferInt_ScrollPanel.TabIndex = 3;
             // 
             // backgroundWorker1
@@ -474,8 +470,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.Gainsboro;
-            this.ClientSize = new System.Drawing.Size(830, 520);
-            this.Controls.Add(this.HR_Panel_UpdOffer);
+            this.ClientSize = new System.Drawing.Size(982, 642);
             this.Controls.Add(this.HR_OfferInt_ScrollPanel);
             this.Controls.Add(this.HR_openMenu);
             this.Controls.Add(this.HR_mainMenu);

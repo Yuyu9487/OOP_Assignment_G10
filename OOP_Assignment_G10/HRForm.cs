@@ -156,7 +156,7 @@ namespace OOP_Assignment_G10
                 Job job = new Job
                 {
                     name = jobName,
-                    companyID = "C001", // you can make this dynamic later
+                    companyID = humanResource.companyID,
                     qualification = HR_OfferInt_Qualification.Text,
                     startSalary = Convert.ToInt32(HR_OfferInt_txtStartSalary.Text),
                     endSalary = Convert.ToInt32(HR_OfferInt_txtMaxSalary.Text),
@@ -232,11 +232,6 @@ namespace OOP_Assignment_G10
             
         }
 
-        private void listView1_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
         private void backgroundWorker1_DoWork(object sender, DoWorkEventArgs e)
         {
 
@@ -273,6 +268,11 @@ namespace OOP_Assignment_G10
             {
                 MessageBox.Show("Failed to load job listings: " + ex.Message);
             }
+        }
+
+        private void HR_UpdOff_lstviewJobOffer_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
