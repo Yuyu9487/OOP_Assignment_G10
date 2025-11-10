@@ -41,6 +41,7 @@
             this.admin_pb_menu = new System.Windows.Forms.PictureBox();
             this.admin_btn_hideMenu = new System.Windows.Forms.Button();
             this.admin_panel_User = new System.Windows.Forms.Panel();
+            this.panel1 = new System.Windows.Forms.Panel();
             ((System.ComponentModel.ISupportInitialize)(this.admin_usersList)).BeginInit();
             this.admin_panel_menu.SuspendLayout();
             this.admin_panel_buttons.SuspendLayout();
@@ -117,6 +118,7 @@
             this.admin_btn_exit.TabIndex = 3;
             this.admin_btn_exit.Text = "Log Out";
             this.admin_btn_exit.UseVisualStyleBackColor = true;
+            this.admin_btn_exit.Click += new System.EventHandler(this.admin_btn_exit_Click);
             // 
             // admin_btnOpenStudentPanel
             // 
@@ -148,6 +150,7 @@
             this.admin_btnOpenProfile.TabIndex = 0;
             this.admin_btnOpenProfile.Text = "Profile";
             this.admin_btnOpenProfile.UseVisualStyleBackColor = true;
+            this.admin_btnOpenProfile.Click += new System.EventHandler(this.admin_btnOpenProfile_Click);
             // 
             // admin_pb_menu
             // 
@@ -181,11 +184,19 @@
             this.admin_panel_User.Size = new System.Drawing.Size(624, 443);
             this.admin_panel_User.TabIndex = 6;
             // 
+            // panel1
+            // 
+            this.panel1.Location = new System.Drawing.Point(173, 4);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(624, 443);
+            this.panel1.TabIndex = 7;
+            // 
             // AdminForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.panel1);
             this.Controls.Add(this.admin_panel_menu);
             this.Controls.Add(this.admin_panel_User);
             this.Name = "AdminForm";
@@ -215,5 +226,6 @@
         private System.Windows.Forms.PictureBox admin_pb_menu;
         private System.Windows.Forms.Button admin_btn_hideMenu;
         private System.Windows.Forms.Panel admin_panel_User;
+        private System.Windows.Forms.Panel panel1;
     }
 }
