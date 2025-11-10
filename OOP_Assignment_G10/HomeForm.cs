@@ -62,6 +62,7 @@ namespace OOP_Assignment_G10
                 HRForm.ShowDialog();
                 this.Close();
             }
+
         }
     }
 }
