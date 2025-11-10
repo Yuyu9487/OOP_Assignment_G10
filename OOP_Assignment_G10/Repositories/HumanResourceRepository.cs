@@ -1,0 +1,126 @@
+﻿using OOP_Assignment_G10.Models;
+using System;
+using System.Collections.Generic;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace OOP_Assignment_G10.Repositories
+{
+    partial class Repository
+    {
+        public List<HumanResource> GetHumanResources()
+        {
+            List<HumanResource> humanResources = new List<HumanResource>();
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null)
+                    {
+                        connectionFail();
+                    }
+                    connection.Open();
+
+                    string sql = "SELECT * FROM HumanResources";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                HumanResource humanResource = getHumanResourceFromReader(reader);
+
+                                humanResources.Add(humanResource);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+
+            return humanResources;
+        }
+
+        public HumanResource GetHumanResource(int userID)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = "SELECT * FROM HumanResources WHERE UserID = @userID";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@userID", userID);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                return getHumanResourceFromReader(reader);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+
+            return null;
+        }
+
+        public void CreateHumanResource(HumanResource humanResource)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+                    string sql = "INSERT INTO HumanResources " +
+                                 "(HRID, UserID, CompanyID) " +
+                                 "VALUES (@HRID, @userID, @companyID)";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@HRID", humanResource.HRID);
+                        command.Parameters.AddWithValue("@userID", humanResource.userID);
+                        command.Parameters.AddWithValue("@companyID", humanResource.companyID);
+
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+        }
+
+        private HumanResource getHumanResourceFromReader(SqlDataReader reader)
+        {
+            HumanResource HR = new HumanResource();
+            HR.HRID = reader.GetInt32(0);
+            if (reader.IsDBNull(1))
+                HR.userID = 0;
+            else
+                HR.userID = reader.GetInt32(1);
+            if (reader.IsDBNull(2))
+                HR.companyID = 0;
+            else
+                HR.companyID = reader.GetInt32(2);
+
+            return HR;
+        }
+    }
+}

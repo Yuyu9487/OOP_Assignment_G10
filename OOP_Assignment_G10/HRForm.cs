@@ -10,6 +10,7 @@ using System.Drawing.Text;
 using System.Linq;
 using System.Runtime.InteropServices.ComTypes;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -18,13 +19,19 @@ namespace OOP_Assignment_G10
     
     public partial class HRForm : Form
     {
-        private readonly string connectionString = "Data Source=LAPTOP-CMMI8H6F\\MSSQLSERVER01;Initial Catalog=OOPGroup10;Integrated Security=True;Encrypt=True;TrustServerCertificate=True";
         public Repository repo = new Repository();
+        private User user;
+        private HumanResource humanResource;
+        
         public HRForm(User user)
         {
             InitializeComponent();
+            this.user = user;
+            humanResource = repo.GetHumanResource(this.user.userID);
+            
         }
-       
+     
+
         private void HR_btnUpdOff_Click(object sender, EventArgs e)
         {
             //When the panel is active when the button is pressed, it hides.
@@ -45,7 +52,7 @@ namespace OOP_Assignment_G10
             DataTable datatable = new DataTable();
 
             //creates different columns in the DataGridView table
-            datatable.Columns.Add("JobID");
+           
             datatable.Columns.Add("Role");
             datatable.Columns.Add("CompanyID");
             datatable.Columns.Add("Qualification");
@@ -103,12 +110,6 @@ namespace OOP_Assignment_G10
             HR_OfferInt_btnAddJob.Show();
         }
 
-    
-
-        private void HR_CalendarStart_DateChanged(object sender, DateRangeEventArgs e)
-        {
-            
-        }
 
         private bool HR_OfferInt_Validation()
         {
@@ -152,36 +153,13 @@ namespace OOP_Assignment_G10
             return true;
         }
 
-        private string GenerateNextJobID()
+        public static class SessionData
         {
-            //declare variable
-            string nextID = "J001";
-
-            //connection string
-            using (SqlConnection conn = new SqlConnection(connectionString))
-            {
-                conn.Open();
-
-                //getting the latest JobID from the Job table in SQL
-                string query = "SELECT TOP 1 JobID FROM Jobs ORDER BY JobID DESC";
-
-                using (SqlCommand cmd = new SqlCommand(query, conn))
-                {
-                    var result = cmd.ExecuteScalar();
-
-                    if (result != null)
-                    {
-                        //converting the extracted the latest JobID to string
-                        string lastID = result.ToString(); // e.g. "J008"
-                        int numberPart = int.Parse(lastID.Substring(1)); // remove 'J' from the integer "001" from index[1]
-                        numberPart++; //numberPart + 1
-                        nextID = "J" + numberPart.ToString("D3"); // joining "J" with the new numberPart and store it in nextID
-                    }
-                }
-            }
-
-            return nextID; //return nextID
+            public static int UserID { get; set; }
+            public static string Role { get; set; }
+            public static int CompanyID { get; set; }
         }
+
 
 
         private void HR_btnSaveInt_Click(object sender, EventArgs e)
@@ -229,31 +207,28 @@ namespace OOP_Assignment_G10
                     return;
                 }
 
-                // Step 2️⃣: Create a new Job object
-                Job newJob = new Job
+                Repository repo = new Repository();
+                Job job = new Job
                 {
-                    //jobID = GenerateNextJobID(), // if you have this implemented
                     name = jobName,
-                    //companyID = "C001", // you can make this dynamic later
+                    companyID = "C001", // you can make this dynamic later
                     qualification = HR_OfferInt_Qualification.Text,
-                    startSalary = int.Parse(HR_OfferInt_txtStartSalary.Text),
-                    endSalary = int.Parse(HR_OfferInt_txtMaxSalary.Text),
+                    startSalary = Convert.ToInt32(HR_OfferInt_txtStartSalary.Text),
+                    endSalary = Convert.ToInt32(HR_OfferInt_txtMaxSalary.Text),
                     jobTask = HR_OfferInt_rtbJobTask.Text,
                     status = "Open"
                 };
 
-                // Step 3️⃣: Save to database
-                repo.CreateJob(newJob);
+                repo.CreateJob(job);
 
-                MessageBox.Show("Job created successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                MessageBox.Show("All inputs are valid! Proceeding to save..." + "\nJob created successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Error creating job: " + ex.Message);
             }
 
-            //If all validations pass:
-            MessageBox.Show("All inputs are valid! Proceeding to save...", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
         }
 
@@ -333,7 +308,6 @@ namespace OOP_Assignment_G10
                                                     "Max Salary: " + row.Cells["Max Salary"].Value.ToString() + "\n" +
                                                     "Job Task: " + row.Cells["Job Task"].Value.ToString() + "\n" +
                                                     "Status: " + row.Cells["Status"].Value.ToString();
-
             }
 
 

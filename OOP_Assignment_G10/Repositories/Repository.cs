@@ -13,7 +13,7 @@ namespace OOP_Assignment_G10.Repositories
 
         private void connectionFail()
         {
-            MessageBox.Show("Connection Fail, please check you 'connectionString' varial Ok or not (its in Repositories folder, Repository.cs)");
+            MessageBox.Show("Connection Fail, please check your 'connectionString' varial Ok or not (its in Repositories folder, Repository.cs)");
         }
     }
 }
