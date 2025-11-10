@@ -50,44 +50,6 @@ namespace OOP_Assignment_G10.Repositories
             return supervisors;
         }
 
-        public List<Supervisor> GetSupervisorName(int userID)
-        {
-            List<Supervisor> supervisors = new List<Supervisor>();
-
-            try
-            {
-                using (SqlConnection connection = new SqlConnection(connectionString))
-                {
-                    if (connection == null)
-                    {
-                        connectionFail();
-                    }
-                    connection.Open();
-
-                    string sql = "select * from users u join supervisors s on s.UserID = u.UserID Where s.UserID = @userID";
-                    using (SqlCommand command = new SqlCommand(sql, connection))
-                    {
-                        command.Parameters.AddWithValue("@userID", userID);
-
-                        using (SqlDataReader reader = command.ExecuteReader())
-                        {
-                            while (reader.Read())
-                            {
-                                Supervisor supervisor = getSupervisorFromReader(reader);
-                                supervisors.Add(supervisor);
-                            }
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
-            }
-
-            return supervisors;
-        }
         public List<Supervisor> GetStudentSupervisor(int studentID)
         {
             List<Supervisor> supervisors = new List<Supervisor>();
