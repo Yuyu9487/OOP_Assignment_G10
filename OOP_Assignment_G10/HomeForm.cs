@@ -50,17 +50,29 @@ namespace OOP_Assignment_G10
                 MessageBox.Show("can't found user");
                 return;
             }
-            if(user.role == "Student")
+            if (user.role == "Admin")
             {
+                this.Hide();
+                AdminForm adminForm = new AdminForm(user);
+                adminForm.ShowDialog();
+            }
+            if (user.role == "Student")
+            {
+                this.Hide();
                 StudentForm studentForm = new StudentForm(user);
                 studentForm.ShowDialog();
-                this.Close();
+            }
+            if (user.role == "Supervisor")
+            {
+                this.Hide();
+                SupervisorForm supervisorForm = new SupervisorForm();
+                supervisorForm.ShowDialog();
             }
             if (user.role == "HR")
             {
-                HRForm HRForm = new HRForm(user);
-                HRForm.ShowDialog();
-                this.Close();
+                this.Hide();
+                HRForm _HRForm = new HRForm();
+                _HRForm.ShowDialog();
             }
         }
     }

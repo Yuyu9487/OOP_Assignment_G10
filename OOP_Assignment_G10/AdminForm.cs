@@ -15,12 +15,14 @@ namespace OOP_Assignment_G10
 {
     public partial class AdminForm : Form
     {
+        private User user;
         private int panelIndex = 0;
         private Panel[] panels;
-        public AdminForm()
+        public AdminForm(User user)
         {
             InitializeComponent();
             panels = new Panel[]{ admin_panel_User };
+            this.user = user;
         }
 
         // Toggle User Panel with Search Functionality
@@ -58,6 +60,18 @@ namespace OOP_Assignment_G10
         private void admin_btnOpenUserPanel_Click(object sender, EventArgs e)
         {
             admin_panel_User.Visible = !admin_panel_User.Visible;
+        }
+
+        private void admin_btnOpenProfile_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void admin_btn_exit_Click(object sender, EventArgs e)
+        {
+            this.Close();
+            HomeForm homeForm = new HomeForm();
+            homeForm.Show();
         }
     }
 }
