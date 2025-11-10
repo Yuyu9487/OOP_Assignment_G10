@@ -156,7 +156,7 @@ namespace OOP_Assignment_G10
                 Job job = new Job
                 {
                     name = jobName,
-                    companyID = "C001", // you can make this dynamic later
+                    companyID = humanResource.companyID,
                     qualification = HR_OfferInt_Qualification.Text,
                     startSalary = Convert.ToInt32(HR_OfferInt_txtStartSalary.Text),
                     endSalary = Convert.ToInt32(HR_OfferInt_txtMaxSalary.Text),
