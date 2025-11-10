@@ -923,7 +923,7 @@
             // 
             // stu_btn_profileHidePass
             // 
-            this.stu_btn_profileHidePass.Location = new System.Drawing.Point(771, 263);
+            this.stu_btn_profileHidePass.Location = new System.Drawing.Point(771, 260);
             this.stu_btn_profileHidePass.Name = "stu_btn_profileHidePass";
             this.stu_btn_profileHidePass.Size = new System.Drawing.Size(103, 37);
             this.stu_btn_profileHidePass.TabIndex = 22;
@@ -966,6 +966,7 @@
             this.stu_tb_profilePass.Name = "stu_tb_profilePass";
             this.stu_tb_profilePass.Size = new System.Drawing.Size(577, 31);
             this.stu_tb_profilePass.TabIndex = 18;
+            this.stu_tb_profilePass.UseSystemPasswordChar = true;
             // 
             // stu_lbl_profile5
             // 
@@ -2059,12 +2060,12 @@
             this.BackColor = System.Drawing.SystemColors.ControlLight;
             this.ClientSize = new System.Drawing.Size(1200, 703);
             this.Controls.Add(this.stu_panel_profile);
+            this.Controls.Add(this.stu_panel_internDetail);
             this.Controls.Add(this.stu_panel_evaluation);
             this.Controls.Add(this.stu_panel_logMain);
             this.Controls.Add(this.stu_panel_internSub);
             this.Controls.Add(this.stu_panel_menu);
             this.Controls.Add(this.stu_btn_showMenu);
-            this.Controls.Add(this.stu_panel_internDetail);
             this.Controls.Add(this.stu_panel_applications);
             this.Controls.Add(this.stu_panel_jobList);
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);

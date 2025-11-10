@@ -19,10 +19,6 @@ namespace OOP_Assignment_G10
     public partial class StudentForm : Form
     {
         Control stu_activePanel = null;
-        string name = "";
-        string email = "";
-        string password = "";
-        string contact = "";
         int studentID = 0;
         int studentSV = 0;
         int studentJob = 0;
@@ -442,24 +438,10 @@ namespace OOP_Assignment_G10
             stu_tb_profilePass.Enabled = false;
             stu_tb_profileContact.Enabled = false;
             
-            foreach (User u in repo.GetUsers())
-            {
-                if (u.userID == currentUser.userID)
-                {
-                    name = u.name;
-                    email = u.email;
-                    password = u.password;
-                    contact = u.contact;
-                    break;
-                }
-            }
-            stu_tb_profileName.Text = name;
-            stu_tb_profileEmail.Text = email;
-            stu_tb_profilePass.Text = "********";
-            stu_tb_profileContact.Text = contact;
-            stu_btn_profileShowPass.Text = "Show";
-            stu_btn_profileShowPass.Visible = true;
-            stu_btn_profileHidePass.Visible = false;
+            stu_tb_profileName.Text = currentUser.name;
+            stu_tb_profileEmail.Text = currentUser.email;
+            stu_tb_profilePass.Text = currentUser.password;
+            stu_tb_profileContact.Text = currentUser.contact;
             stu_btn_profileEdit.Visible = true;
             stu_btn_profileEditSave.Visible = false;
             stu_btn_profileEditCancel.Visible = false;
@@ -468,42 +450,33 @@ namespace OOP_Assignment_G10
         {
             ToggleEnabled(stu_tb_profileName);
             ToggleEnabled(stu_tb_profileEmail);
+            ToggleEnabled(stu_tb_profilePass);
             ToggleEnabled(stu_tb_profileContact);
             ToggleVisibility(stu_btn_profileEdit);
             ToggleVisibility(stu_btn_profileEditSave);
             ToggleVisibility(stu_btn_profileEditCancel);
-            stu_btn_profileShowPass.Visible = true;
-            stu_btn_profileShowPass.Text = "Edit";
-            stu_btn_profileHidePass.Visible = false;
-            stu_tb_profileName.Text = name;
-            stu_tb_profileEmail.Text = email;
-            stu_tb_profilePass.Text = "********";
-            stu_tb_profileContact.Text = contact;
+            stu_tb_profileName.Text = currentUser.name;
+            stu_tb_profileEmail.Text = currentUser.email;
+            stu_tb_profilePass.Text = currentUser.password;
+            stu_tb_profileContact.Text = currentUser.contact;
 
         }
 
         private void stu_btn_profileShowPass_Click(object sender, EventArgs e)
         {
-            if (stu_btn_profileShowPass.Text == "Edit")
-            {
-                ToggleEnabled(stu_tb_profilePass);
-            }
+            
             ToggleVisibility(stu_btn_profileShowPass);
             ToggleVisibility(stu_btn_profileHidePass);
-            stu_tb_profilePass.Text = password;
+            stu_tb_profilePass.UseSystemPasswordChar = false;
 
 
         }
 
         private void stu_btn_profileHidePass_Click(object sender, EventArgs e)
         {
-            if (stu_btn_profileShowPass.Text == "Edit")
-            {
-                ToggleEnabled(stu_tb_profilePass);
-            }
             ToggleVisibility(stu_btn_profileShowPass);
             ToggleVisibility(stu_btn_profileHidePass);
-            stu_tb_profilePass.Text = "********";
+            stu_tb_profilePass.UseSystemPasswordChar = true;
         }
 
         private void stu_btn_profileEditCancel_Click(object sender, EventArgs e)
@@ -523,14 +496,11 @@ namespace OOP_Assignment_G10
                 MessageBox.Show("Contact must be numeric.");
             else
             {
-                name = stu_tb_profileName.Text;
-                if (stu_tb_profilePass.Enabled)//only change password if textbox is enabled
-                {
-                    password = stu_tb_profilePass.Text;
-                }
-                email = stu_tb_profileEmail.Text;
-                contact = stu_tb_profileContact.Text;
-                repo.UpdateStudent(currentUser.userID, name, email, password, contact);
+                currentUser.name = stu_tb_profileName.Text;
+                currentUser.email = stu_tb_profileEmail.Text;
+                currentUser.password = stu_tb_profilePass.Text;
+                currentUser.contact = stu_tb_profileContact.Text;
+                repo.UpdateUserWithPassword(currentUser);
                 MessageBox.Show("Profile updated successfully.");
                 stu_profile_Load();
             }
@@ -545,11 +515,12 @@ namespace OOP_Assignment_G10
             TogglePanel(stu_panel_internDetail);
             if (studentJob != 0)
             {
-                ApplicationForm acceptedJob = repo.GetApplications().FirstOrDefault(a => a.studentID == studentID && a.userResponse == "Accepted");
-                Job job = repo.GetJobs().FirstOrDefault(j => j.jobID == acceptedJob.jobID);
-                var (companyName, companyLocation) = GetCompanyInfo(job.companyID);
-                stu_lbl_internDetailCompany.Text = companyName;
-                stu_lbl_internDetailLocation.Text = companyLocation;
+                ApplicationForm acceptedJob = repo.GetAcceptedApplicationWithStudentID(studentID);
+                Job job = repo.GetJobWithApplication(acceptedJob.applicationID);
+                Company company = repo.GetCompanyWithJob(job.jobID);
+                
+                stu_lbl_internDetailCompany.Text = company.name;
+                stu_lbl_internDetailLocation.Text = company.location;
                 stu_lbl_internDetailRole.Text = job.name;
                 stu_lbl_internDetailQualification.Text = job.qualification;
                 stu_lbl_internDetailSalary.Text = acceptedJob.salary.ToString();
@@ -981,7 +952,14 @@ namespace OOP_Assignment_G10
                     foreach (Supervisor sv in repo.GetSupervisor())
                         if (u.name == stu_cb_evaluationSV.Text)
                         {
-                            repo.UpdateStudentSV(studentID, sv.supervisorID);
+                            Student update = new Student()
+                            {
+                                studentID = studentID,
+                                userID = currentUser.userID,
+                                jobID = studentJob,
+                                supervisorID = sv.supervisorID
+                            };
+                            repo.UpdateStudent(update);
                             TogglePanel(stu_panel_evaluation);
                             break;
                         }
