@@ -7,6 +7,7 @@ using System.ComponentModel;
 using System.ComponentModel.Design;
 using System.Data;
 using System.Data.SqlClient;
+using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -26,8 +27,12 @@ namespace OOP_Assignment_G10
         int studentSV = 0;
         string SVname = "";
         int studentJob = 0;
+        private List<Logbook> logbooks;
+        private List<Evaluation> evaluations;
+        private List<Supervisor> supervisors;
         private User currentUser;
         private Repository repo = new Repository();
+        
         private List<Job> currentJobList; //stores current job list
         public StudentForm(User user)
         {
@@ -159,7 +164,24 @@ namespace OOP_Assignment_G10
         private void importLogBook()
         {
             stu_lv_logView.Items.Clear();
-            List<Logbook> logbooks = repo.GetLogsWithStudentID(studentID);
+            logbooks = repo.GetLogsWithStudentID(studentID);
+
+            string[] days = { "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday" };
+            logbooks.Sort((a, b) =>
+            {
+                int weekA = a.week;
+                int weekB = b.week;
+
+                //compare week
+                int result = weekA.CompareTo(weekB); //return -1,0,1
+                if (result != 0)
+                    return result; //different week, -1 is A<B 0 is A=B, 1 is A>B
+
+                //same week, compare day
+                int dayA = Array.IndexOf(days, a.day);
+                int dayB = Array.IndexOf(days, b.day);
+                return dayA.CompareTo(dayB);
+            });
 
             foreach (var log in logbooks)
             {
@@ -219,38 +241,24 @@ namespace OOP_Assignment_G10
                 item.SubItems.Add(stu_cb_logAddDay.Text);
                 item.SubItems.Add(stu_rtb_logAdd.Text);
                 stu_lv_logView.Items.Add(item);
-                SortLogbook();
+                Logbook log = new Logbook()
+                {
+                    studentID = studentID,
+                    week = week,
+                    day = stu_cb_logAddDay.Text,
+                    activity = stu_rtb_logAdd.Text
+                };
+
+                repo.CreateLogbook(log);
+
                 MessageBox.Show("Log entry added successfully.");
-                
+                importLogBook();
                 ToggleVisibility(stu_panel_logAdd);
                 stu_tb_logAddWeek.Text = "";
                 stu_cb_logAddDay.SelectedIndex = -1;
                 stu_rtb_logAdd.Text = "";
             }
         }
-        private void SortLogbook()
-        {
-            string[] days = {"Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"};
-            //reset first, because by default it sorts by alphabetical order, make like 1, 10 instead of 1, 2
-            stu_lv_logView.Sorting = System.Windows.Forms.SortOrder.None; 
-            stu_lv_logView.ListViewItemSorter = Comparer<ListViewItem>.Create((a, b) =>
-            {
-                int weekA = int.Parse(a.Text);
-                int weekB = int.Parse(b.Text);
-
-                //compare week
-                int result = weekA.CompareTo(weekB); //return -1,0,1
-                if (result != 0) 
-                    return result; //different week, -1 is A<B 0 is A=B, 1 is A>B
-
-                //same week, compare day
-                int dayA = Array.IndexOf(days, a.SubItems[1].Text);
-                int dayB = Array.IndexOf(days, b.SubItems[1].Text);
-                return dayA.CompareTo(dayB);
-            });
-            stu_lv_logView.Sort(); //sort using new sorter
-        } //Sort the logbook according to week,day
-
 
         private void stu_btn_logAddExit_Click(object sender, EventArgs e)
         {
@@ -265,7 +273,7 @@ namespace OOP_Assignment_G10
         private void stu_btn_logRemove_Click(object sender, EventArgs e)
         {
             ToggleVisibility(stu_panel_logDlt);
-            if (stu_lv_logView.SelectedItems != null && stu_lv_logView.SelectedItems.Count > 0)
+            if (stu_lv_logView.SelectedIndices != null && stu_lv_logView.SelectedItems.Count > 0)
             {
                 ListViewItem selectedItem = stu_lv_logView.SelectedItems[0];
                 stu_tb_logDltWeek.Text = selectedItem.Text;
@@ -287,14 +295,23 @@ namespace OOP_Assignment_G10
 
         private void stu_btn_logDlt_Click(object sender, EventArgs e)
         {
-            
-            if (EntryExists(stu_tb_logDltWeek.Text, stu_cb_logDltDay.Text))
+            if(stu_lv_logView.SelectedIndices != null && stu_lv_logView.SelectedIndices.Count > 0) //select from list view
+            {
+                int logID = logbooks[stu_lv_logView.SelectedItems[0].Index].logID;
+                repo.DeleteLogbook(logID); //log and lv is sorted the same way, so index is the same
+                ToggleVisibility(stu_panel_logDlt);
+                stu_tb_logDltWeek.Text = "";
+                stu_cb_logAddDay.SelectedIndex = -1;
+            }
+            else if (EntryExists(stu_tb_logDltWeek.Text, stu_cb_logDltDay.Text)) //manual input
             {
                 foreach (ListViewItem item in stu_lv_logView.Items)
                 {
                     if (item.Text == stu_tb_logDltWeek.Text && item.SubItems[1].Text == stu_cb_logDltDay.Text)
                     {
-                        stu_lv_logView.Items.Remove(item);
+                        int index = stu_lv_logView.Items.IndexOf(item);
+                        int logID = logbooks[index].logID;
+                        repo.DeleteLogbook(logID); //get the current item index based on week and day
                         MessageBox.Show($"Entry of Week {stu_tb_logDltWeek.Text} on {stu_cb_logDltDay.Text} deleted successfully.");
                         break; // Exit the loop after removing the item
                     }
@@ -307,7 +324,7 @@ namespace OOP_Assignment_G10
             {
                 MessageBox.Show("Entry does not exist.");
             }
-            
+            importLogBook();
         }
 
         private void stu_btn_logEditSearch_Click(object sender, EventArgs e)
@@ -356,11 +373,13 @@ namespace OOP_Assignment_G10
                         MessageBox.Show("Activity cannot be empty.");
                         return;
                     }
-                    oldRecord.SubItems[2].Text = stu_rtb_logEdit.Text;
+                    int index = stu_lv_logView.Items.IndexOf(oldRecord);
+                    int logID = logbooks[index].logID;
+                    repo.UpdateLogbook(logID, stu_rtb_logEdit.Text);
                     break; // Exit the loop after removing the item
                 }
             }
-            SortLogbook();
+            importLogBook();
             MessageBox.Show("Log entry edited successfully.");
 
             //reset every thing
@@ -909,32 +928,39 @@ namespace OOP_Assignment_G10
         private void stu_btn_internEvaluation_Click(object sender, EventArgs e)
         {
             TogglePanel(stu_panel_evaluation);
-            if (GetStudentSupervisor() == null)
+            if (repo.GetStudentSupervisor(studentID).Count == 0) //it will return empty list
             {
                 stu_cb_evaluationSV.Enabled = true;
-                List<Supervisor> supervisors = repo.GetSupervisor();
-                List<User> users = repo.GetUsers();
-                foreach (Supervisor supervisor in supervisors) 
+                foreach (User u in repo.GetUsers())
                 {
-                    User user = users.FirstOrDefault(u => u.userID == supervisor.userID); //join SV table
-
-                    if (stu_cb_evaluationSV.Items.Contains(user.name) == false)
-                    {
-                        stu_cb_evaluationSV.Items.Add(user.name);
-                    }
+                    foreach (Supervisor sv in repo.GetSupervisor())
+                        if (u.userID == sv.userID)
+                        {
+                            stu_cb_evaluationSV.Items.Add(u.name);
+                            break;
+                        }
                 }
             }
             else
             {
-                List<Supervisor> supervisors = repo.GetSupervisor();
-                List<User> users = repo.GetUsers();
-                List<Evaluation> evaluations = repo.GetEvaluations();
-                User user = users.FirstOrDefault(u => u.userID == GetStudentSupervisor().userID); //join SV table
-                Evaluation evaluation = evaluations.FirstOrDefault(eva => eva.supervisorID == GetStudentSupervisor().supervisorID);
-                SVname = user.name;
-                stu_cb_evaluationSV.Text = SVname;
-                stu_lbl_evaluationMarks.Text = evaluation.marks.ToString();
-                stu_rtb_evaluation.Text = evaluation.feedback;
+                foreach (User u in repo.GetUsers())
+                {
+                    foreach (Supervisor sv in repo.GetSupervisor())
+                        if (sv.supervisorID == studentSV)
+                        {
+                            stu_cb_evaluationSV.Text = u.name;
+                            break;
+                        }
+                }
+                if (repo.GetEvaluationWithStudentID(studentID) != null)
+                {
+                    Evaluation evaluation = new Evaluation();
+                    evaluation = repo.GetEvaluationWithStudentID(studentID);
+                    stu_lbl_evaluationMarks.Text = evaluation.marks.ToString();
+                    stu_rtb_evaluation.Text = evaluation.feedback;
+                }
+                else
+                    MessageBox.Show("Your supervisor has not evaluated you yet.");
             }
         }
         private void stu_cb_evaluationSV_SelectedIndexChanged(object sender, EventArgs e)
@@ -947,6 +973,16 @@ namespace OOP_Assignment_G10
             if (result == DialogResult.Yes) // choose SV
             {
                 MessageBox.Show($"You have chosen {stu_cb_evaluationSV.Text} as your supervisor!");
+                foreach (User u in repo.GetUsers())
+                {
+                    foreach (Supervisor sv in repo.GetSupervisor())
+                        if (u.name == stu_cb_evaluationSV.Text)
+                        {
+                            repo.UpdateStudentJobOrSV(studentID, studentJob, sv.supervisorID);
+                            break;
+                        }
+                }
+                
                 //add SV to database
             }
         }

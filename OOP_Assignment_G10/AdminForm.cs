@@ -18,6 +18,7 @@ namespace OOP_Assignment_G10
         private User user;
         private int panelIndex = 0;
         private Panel[] panels;
+        private Repository repo = new Repository();
         public AdminForm(User user)
         {
             InitializeComponent();
@@ -25,11 +26,10 @@ namespace OOP_Assignment_G10
             this.user = user;
         }
 
-        // Toggle User Panel with Search Functionality
-        private void admin_btnSearchUser_Click(object sender, EventArgs e)
+        private void displayUserInUserList()
         {
             string userID = admin_txtUserID.Text;
-            
+
             DataTable datatable = new DataTable();
 
             datatable.Columns.Add("ID");
@@ -39,7 +39,6 @@ namespace OOP_Assignment_G10
             datatable.Columns.Add("Contact");
             datatable.Columns.Add("Role");
 
-            Repository repo = new Repository();
             List<User> users = repo.GetUsers();
 
             foreach (User user in users)
@@ -57,9 +56,15 @@ namespace OOP_Assignment_G10
             admin_usersList.DataSource = datatable;
         }
 
+        private void admin_btnSearchUser_Click(object sender, EventArgs e)
+        {
+            displayUserInUserList();
+        }
+
         private void admin_btnOpenUserPanel_Click(object sender, EventArgs e)
         {
             admin_panel_User.Visible = !admin_panel_User.Visible;
+            if(admin_panel_User.Visible) displayUserInUserList();
         }
 
         private void admin_btnOpenProfile_Click(object sender, EventArgs e)
@@ -72,6 +77,21 @@ namespace OOP_Assignment_G10
             this.Close();
             HomeForm homeForm = new HomeForm();
             homeForm.Show();
+        }
+
+        private void admin_btn_DeleteUser_Click(object sender, EventArgs e)
+        {
+            //find the selected user ID from the datagridview
+            if(admin_usersList.SelectedRows != null && admin_usersList.SelectedRows.Count > 0)
+            {
+                int userID = Convert.ToInt32(admin_usersList.SelectedRows[0].Cells[0].Value);
+                repo.DeleteUser(userID);
+            }
+        }
+
+        private void admin_btn_DeleteStudent_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

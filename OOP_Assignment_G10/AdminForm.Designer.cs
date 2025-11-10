@@ -41,12 +41,18 @@
             this.admin_pb_menu = new System.Windows.Forms.PictureBox();
             this.admin_btn_hideMenu = new System.Windows.Forms.Button();
             this.admin_panel_User = new System.Windows.Forms.Panel();
-            this.panel1 = new System.Windows.Forms.Panel();
+            this.admin_panel_Student = new System.Windows.Forms.Panel();
+            this.admin_lbl_student = new System.Windows.Forms.Label();
+            this.admin_studentList = new System.Windows.Forms.DataGridView();
+            this.admin_btn_DeleteStudent = new System.Windows.Forms.Button();
+            this.admin_btn_DeleteUser = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.admin_usersList)).BeginInit();
             this.admin_panel_menu.SuspendLayout();
             this.admin_panel_buttons.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.admin_pb_menu)).BeginInit();
             this.admin_panel_User.SuspendLayout();
+            this.admin_panel_Student.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.admin_studentList)).BeginInit();
             this.SuspendLayout();
             // 
             // admin_lblUserID
@@ -78,11 +84,11 @@
             // admin_usersList
             // 
             this.admin_usersList.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.admin_usersList.Location = new System.Drawing.Point(6, 28);
+            this.admin_usersList.Location = new System.Drawing.Point(6, 51);
             this.admin_usersList.Name = "admin_usersList";
             this.admin_usersList.RowHeadersWidth = 51;
             this.admin_usersList.RowTemplate.Height = 24;
-            this.admin_usersList.Size = new System.Drawing.Size(615, 412);
+            this.admin_usersList.Size = new System.Drawing.Size(615, 349);
             this.admin_usersList.TabIndex = 4;
             // 
             // admin_panel_menu
@@ -175,6 +181,7 @@
             // 
             // admin_panel_User
             // 
+            this.admin_panel_User.Controls.Add(this.admin_btn_DeleteUser);
             this.admin_panel_User.Controls.Add(this.admin_usersList);
             this.admin_panel_User.Controls.Add(this.admin_lblUserID);
             this.admin_panel_User.Controls.Add(this.admin_btnSearchUser);
@@ -184,19 +191,62 @@
             this.admin_panel_User.Size = new System.Drawing.Size(624, 443);
             this.admin_panel_User.TabIndex = 6;
             // 
-            // panel1
+            // admin_panel_Student
             // 
-            this.panel1.Location = new System.Drawing.Point(173, 4);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(624, 443);
-            this.panel1.TabIndex = 7;
+            this.admin_panel_Student.Controls.Add(this.admin_btn_DeleteStudent);
+            this.admin_panel_Student.Controls.Add(this.admin_lbl_student);
+            this.admin_panel_Student.Controls.Add(this.admin_studentList);
+            this.admin_panel_Student.Location = new System.Drawing.Point(803, 4);
+            this.admin_panel_Student.Name = "admin_panel_Student";
+            this.admin_panel_Student.Size = new System.Drawing.Size(624, 443);
+            this.admin_panel_Student.TabIndex = 7;
+            // 
+            // admin_lbl_student
+            // 
+            this.admin_lbl_student.AutoSize = true;
+            this.admin_lbl_student.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.admin_lbl_student.Location = new System.Drawing.Point(13, 8);
+            this.admin_lbl_student.Name = "admin_lbl_student";
+            this.admin_lbl_student.Size = new System.Drawing.Size(127, 25);
+            this.admin_lbl_student.TabIndex = 6;
+            this.admin_lbl_student.Text = "Student List";
+            // 
+            // admin_studentList
+            // 
+            this.admin_studentList.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.admin_studentList.Location = new System.Drawing.Point(6, 56);
+            this.admin_studentList.Name = "admin_studentList";
+            this.admin_studentList.RowHeadersWidth = 51;
+            this.admin_studentList.RowTemplate.Height = 24;
+            this.admin_studentList.Size = new System.Drawing.Size(615, 306);
+            this.admin_studentList.TabIndex = 5;
+            // 
+            // admin_btn_DeleteStudent
+            // 
+            this.admin_btn_DeleteStudent.Location = new System.Drawing.Point(516, 390);
+            this.admin_btn_DeleteStudent.Name = "admin_btn_DeleteStudent";
+            this.admin_btn_DeleteStudent.Size = new System.Drawing.Size(84, 27);
+            this.admin_btn_DeleteStudent.TabIndex = 7;
+            this.admin_btn_DeleteStudent.Text = "Delete";
+            this.admin_btn_DeleteStudent.UseVisualStyleBackColor = true;
+            this.admin_btn_DeleteStudent.Click += new System.EventHandler(this.admin_btn_DeleteStudent_Click);
+            // 
+            // admin_btn_DeleteUser
+            // 
+            this.admin_btn_DeleteUser.Location = new System.Drawing.Point(528, 406);
+            this.admin_btn_DeleteUser.Name = "admin_btn_DeleteUser";
+            this.admin_btn_DeleteUser.Size = new System.Drawing.Size(84, 27);
+            this.admin_btn_DeleteUser.TabIndex = 8;
+            this.admin_btn_DeleteUser.Text = "Delete";
+            this.admin_btn_DeleteUser.UseVisualStyleBackColor = true;
+            this.admin_btn_DeleteUser.Click += new System.EventHandler(this.admin_btn_DeleteUser_Click);
             // 
             // AdminForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Controls.Add(this.panel1);
+            this.ClientSize = new System.Drawing.Size(1428, 450);
+            this.Controls.Add(this.admin_panel_Student);
             this.Controls.Add(this.admin_panel_menu);
             this.Controls.Add(this.admin_panel_User);
             this.Name = "AdminForm";
@@ -207,6 +257,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.admin_pb_menu)).EndInit();
             this.admin_panel_User.ResumeLayout(false);
             this.admin_panel_User.PerformLayout();
+            this.admin_panel_Student.ResumeLayout(false);
+            this.admin_panel_Student.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.admin_studentList)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -226,6 +279,10 @@
         private System.Windows.Forms.PictureBox admin_pb_menu;
         private System.Windows.Forms.Button admin_btn_hideMenu;
         private System.Windows.Forms.Panel admin_panel_User;
-        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Panel admin_panel_Student;
+        private System.Windows.Forms.DataGridView admin_studentList;
+        private System.Windows.Forms.Label admin_lbl_student;
+        private System.Windows.Forms.Button admin_btn_DeleteStudent;
+        private System.Windows.Forms.Button admin_btn_DeleteUser;
     }
 }

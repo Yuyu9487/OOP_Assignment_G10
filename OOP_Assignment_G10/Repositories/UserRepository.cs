@@ -139,7 +139,57 @@ namespace OOP_Assignment_G10.Repositories
                 connectionFail();
             }
         }
-    
+
+        public void UpdateUser(User user)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+                    string sql = "Update Users Set [Name] = @name, [Email] = @email, [Contact] = @contact Where UserID = @userID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@name", user.name);
+                        command.Parameters.AddWithValue("@email", user.email);
+                        command.Parameters.AddWithValue("@contact", user.contact);
+                        command.Parameters.AddWithValue("@userID", user.userID);
+
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+        }
+
+        public void DeleteUser(int userID)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+                    string sql = "Delete From Users Where UserID = @userID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@userID", userID);
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+        }
+
         private User getUserFromReader(SqlDataReader reader)
         {
             User user = new User();
