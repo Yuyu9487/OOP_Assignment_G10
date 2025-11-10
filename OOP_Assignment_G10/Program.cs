@@ -20,6 +20,7 @@ namespace OOP_Assignment_G10
             //Application.Run(new SupervisorForm());
             //Application.Run(new HRForm());
             //Application.Run(new StudentForm());
+            Application.Run(new HomeForm());
         }
     }
 }
