@@ -232,11 +232,6 @@ namespace OOP_Assignment_G10
             
         }
 
-        private void listView1_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
         private void backgroundWorker1_DoWork(object sender, DoWorkEventArgs e)
         {
 
@@ -273,6 +268,11 @@ namespace OOP_Assignment_G10
             {
                 MessageBox.Show("Failed to load job listings: " + ex.Message);
             }
+        }
+
+        private void HR_UpdOff_lstviewJobOffer_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
