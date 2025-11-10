@@ -19,13 +19,19 @@ namespace OOP_Assignment_G10
     
     public partial class HRForm : Form
     {
-        private readonly string connectionString = "Data Source=LAPTOP-CMMI8H6F\\MSSQLSERVER01;Initial Catalog=OOPGroup10;Integrated Security=True;Encrypt=True;TrustServerCertificate=True";
         public Repository repo = new Repository();
-        public HRForm()
+        private User user;
+        private HumanResource humanResource;
+        
+        public HRForm(User user)
         {
             InitializeComponent();
+            this.user = user;
+            humanResource = repo.GetHumanResource(this.user.userID);
+            
         }
-       
+     
+
         private void HR_btnUpdOff_Click(object sender, EventArgs e)
         {
             //When the panel is active when the button is pressed, it hides.
@@ -104,12 +110,6 @@ namespace OOP_Assignment_G10
             HR_OfferInt_btnAddJob.Show();
         }
 
-    
-
-        private void HR_CalendarStart_DateChanged(object sender, DateRangeEventArgs e)
-        {
-            
-        }
 
         private bool HR_OfferInt_Validation()
         {
@@ -160,60 +160,6 @@ namespace OOP_Assignment_G10
             public static int CompanyID { get; set; }
         }
 
-        private bool Login(string email, string password)
-        {
-            using (SqlConnection conn = new SqlConnection(connectionString))
-            {
-                conn.Open();
-
-                string query = "SELECT UserID, Role FROM Users WHERE Email = @Email AND Password = @Password";
-
-                using (SqlCommand cmd = new SqlCommand(query, conn))
-                {
-                    cmd.Parameters.AddWithValue("@Email", email);
-                    cmd.Parameters.AddWithValue("@Password", password);
-
-                    using (SqlDataReader reader = cmd.ExecuteReader())
-                    {
-                        if (reader.Read())
-                        {
-                            SessionData.UserID = Convert.ToInt32(reader["UserID"]);
-                            SessionData.Role = reader["Role"].ToString();
-
-                            // If the user is HR, get their company
-                            if (SessionData.Role == "HR")
-                                SessionData.CompanyID = GetCompanyIDForHR(SessionData.UserID);
-                            return true;
-                        }
-                    }
-                }
-            }
-            return false;
-        }
- 
-        private int GetCompanyIDForHR(int userID)
-        {
-            int companyID = 0;
-
-            using (SqlConnection conn = new SqlConnection(connectionString))
-            {
-                conn.Open();
-
-                string query = "SELECT CompanyID FROM Companies WHERE HRID = @UserID";
-
-                using (SqlCommand cmd = new SqlCommand(query, conn))
-                {
-                    cmd.Parameters.AddWithValue("@UserID", userID);
-                    var result = cmd.ExecuteScalar();
-
-                    if (result != null && result != DBNull.Value)
-                        companyID = Convert.ToInt32(result);
-                }
-            }
-
-            return companyID;
-        }
-
 
 
         private void HR_btnSaveInt_Click(object sender, EventArgs e)
@@ -261,31 +207,28 @@ namespace OOP_Assignment_G10
                     return;
                 }
 
-                // Step 2️⃣: Create a new Job object
-                Job newJob = new Job
+                Repository repo = new Repository();
+                Job job = new Job
                 {
-                    jobID = 0, // if you have this implemented
                     name = jobName,
-                    companyID = 0, // you can make this dynamic later
+                    companyID = humanResource.companyID,
                     qualification = HR_OfferInt_Qualification.Text,
-                    startSalary = int.Parse(HR_OfferInt_txtStartSalary.Text),
-                    endSalary = int.Parse(HR_OfferInt_txtMaxSalary.Text),
+                    startSalary = Convert.ToInt32(HR_OfferInt_txtStartSalary.Text),
+                    endSalary = Convert.ToInt32(HR_OfferInt_txtMaxSalary.Text),
                     jobTask = HR_OfferInt_rtbJobTask.Text,
                     status = "Open"
                 };
 
-                // Step 3️⃣: Save to database
-                repo.CreateJob(newJob);
+                repo.CreateJob(job);
 
-                MessageBox.Show("Job created successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                MessageBox.Show("All inputs are valid! Proceeding to save..." + "\nJob created successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Error creating job: " + ex.Message);
             }
 
-            //If all validations pass:
-            MessageBox.Show("All inputs are valid! Proceeding to save...", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
         }
 
@@ -365,7 +308,6 @@ namespace OOP_Assignment_G10
                                                     "Max Salary: " + row.Cells["Max Salary"].Value.ToString() + "\n" +
                                                     "Job Task: " + row.Cells["Job Task"].Value.ToString() + "\n" +
                                                     "Status: " + row.Cells["Status"].Value.ToString();
-
             }
 
 

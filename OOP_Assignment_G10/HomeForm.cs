@@ -71,9 +71,11 @@ namespace OOP_Assignment_G10
             if (user.role == "HR")
             {
                 this.Hide();
-                HRForm _HRForm = new HRForm();
+                HRForm _HRForm = new HRForm(user);
                 _HRForm.ShowDialog();
             }
+
         }
+
     }
 }
