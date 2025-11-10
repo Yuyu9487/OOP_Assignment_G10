@@ -21,10 +21,11 @@ namespace OOP_Assignment_G10
         Control stu_activePanel = null;
         int studentID = 0;
         int studentSV = 0;
-        int studentJob = 0;
         private List<Logbook> logbooks;
-        private List<Evaluation> evaluations;
-        private List<Supervisor> supervisors;
+        private List<ApplicationForm> applications; //for lists of applications
+        private ApplicationForm selectedApplication; //for when just one
+        private Job selectedJob; //for when just one
+        private List<Job> jobs; //stores current job list
         private User currentUser;
         private Repository repo = new Repository();
         
@@ -52,20 +53,9 @@ namespace OOP_Assignment_G10
                 {
                     studentID = stu.studentID;
                     studentSV = stu.supervisorID;
-                    studentJob = stu.jobID;
                     break;
                 }
             }
-        }
-
-        private ApplicationForm GetSelectedApplication()
-        {
-            // Get the selected application id
-            ListViewItem selectedItem = stu_lv_applications.SelectedItems[0];
-            int applicationID = int.Parse(selectedItem.SubItems[0].Text);
-            // Find the application in current list
-            List<ApplicationForm> applications = repo.GetApplications();
-            return applications.FirstOrDefault(a => a.applicationID == applicationID);
         }
         private Job GetSelectedJob()
         {
@@ -187,7 +177,6 @@ namespace OOP_Assignment_G10
         {
             TogglePanel(stu_panel_logMain);
             importLogBook();
-
         }
         private bool EntryExists(string week, string day) //for checking in logbook
         {
@@ -423,7 +412,6 @@ namespace OOP_Assignment_G10
             stu_rtb_logEdit.Text = "";
         }
 
-
         //profile
         private void stu_btn_profile_Click(object sender, EventArgs e)
         {
@@ -468,8 +456,6 @@ namespace OOP_Assignment_G10
             ToggleVisibility(stu_btn_profileShowPass);
             ToggleVisibility(stu_btn_profileHidePass);
             stu_tb_profilePass.UseSystemPasswordChar = false;
-
-
         }
 
         private void stu_btn_profileHidePass_Click(object sender, EventArgs e)
@@ -488,7 +474,7 @@ namespace OOP_Assignment_G10
         {
             if (stu_tb_profileName.Text == "")
                 MessageBox.Show("Name cannot be empty.");
-            else if (stu_tb_profileEmail.Text == "") //need check with db!!
+            else if (stu_tb_profileEmail.Text == "") 
                 MessageBox.Show("Email cannot be empty.");
             else if (stu_tb_profilePass.Text == "")
                 MessageBox.Show("Password cannot be empty.");
@@ -507,27 +493,26 @@ namespace OOP_Assignment_G10
                 
         }
 
-        
-
+       
         //Intern Detail
         private void stu_btn_internDetail_Click(object sender, EventArgs e)
         {
             TogglePanel(stu_panel_internDetail);
-            if (studentJob != 0)
+            if (repo.GetAcceptedApplicationWithStudentID(studentID) != null)
             {
-                ApplicationForm acceptedJob = repo.GetAcceptedApplicationWithStudentID(studentID);
-                Job job = repo.GetJobWithApplication(acceptedJob.applicationID);
-                Company company = repo.GetCompanyWithJob(job.jobID);
+                selectedApplication = repo.GetAcceptedApplicationWithStudentID(studentID);
+                selectedJob = repo.GetJobWithApplication(selectedApplication.applicationID);
+                Company company = repo.GetCompanyWithJob(selectedJob.jobID);
                 
                 stu_lbl_internDetailCompany.Text = company.name;
                 stu_lbl_internDetailLocation.Text = company.location;
-                stu_lbl_internDetailRole.Text = job.name;
-                stu_lbl_internDetailQualification.Text = job.qualification;
-                stu_lbl_internDetailSalary.Text = acceptedJob.salary.ToString();
-                stu_lbl_internDetailStart.Text = acceptedJob.startDate.ToString("yyyy-MM-dd");
-                stu_lbl_internDetailDuration.Text = acceptedJob.duration.ToString();
-                stu_lbl_internDetailEnd.Text = acceptedJob.startDate.AddDays(acceptedJob.duration).ToString("yyyy-MM-dd");
-                stu_rtb_internDetail.Text = job.jobTask;
+                stu_lbl_internDetailRole.Text = selectedJob.name;
+                stu_lbl_internDetailQualification.Text = selectedJob.qualification;
+                stu_lbl_internDetailSalary.Text = selectedApplication.salary.ToString();
+                stu_lbl_internDetailStart.Text = selectedApplication.startDate.ToString("yyyy-MM-dd");
+                stu_lbl_internDetailDuration.Text = selectedApplication.duration.ToString();
+                stu_lbl_internDetailEnd.Text = selectedApplication.startDate.AddDays(selectedApplication.duration).ToString("yyyy-MM-dd");
+                stu_rtb_internDetail.Text = selectedJob.jobTask;
             }
         }
 
@@ -714,7 +699,7 @@ namespace OOP_Assignment_G10
                 stu_lbl_jobListInfoMaxSalary.Text = selectedJob.endSalary.ToString();
                 stu_rtb_jobListInfo.Text = selectedJob.jobTask;
                 ToggleVisibility(stu_panel_jobListInfo);
-                if (studentJob != 0)
+                if (repo.GetAcceptedApplicationWithStudentID(studentID) != null)
                     stu_btn_jobListInfoApply.Enabled = false; //only one job
             }
             else
@@ -738,38 +723,46 @@ namespace OOP_Assignment_G10
         //Intern Status
         private void importApplications()
         {
-            
             stu_lv_applications.Items.Clear();
-            List<ApplicationForm> applications = repo.GetApplications();
-            List<Job> jobs = repo.GetJobs();
+            applications = repo.GetApplicationsWithStudentID(studentID);
+            jobs = repo.GetAllAppliedJobByStudentID(studentID);
+            
+            Company company = new Company();
+
+            string[] status = { "Accepted", "Pending", "Rejected" }; //custom sorting order
+            applications.Sort((a, b) =>
+            {
+                int statusA = Array.IndexOf(status, a.status);
+                int statusB = Array.IndexOf(status, b.status);
+                return statusA.CompareTo(statusB);
+            });
 
             foreach (var app in applications)
             {
-                if (app.studentID != studentID) //only load current student's application
-                    continue;
-                //add all application
-                Job job = jobs.FirstOrDefault(j => j.jobID == app.jobID); //join job table
-                if (job == null) continue;
-                var (companyName, companyLocation) = GetCompanyInfo(job.companyID);
-                ListViewItem item = new ListViewItem(app.applicationID.ToString());
-                item.SubItems.Add(companyName);
-                item.SubItems.Add(job.name);
-                item.SubItems.Add(app.salary.ToString());
-                item.SubItems.Add(app.status);
-                item.SubItems.Add(app.userResponse);
-                stu_lv_applications.Items.Add(item);
-
-                if (stu_cb_applicationsStatus.SelectedIndex > 0) //filter status
+                foreach (var job in jobs)
                 {
-                    if (app.status != stu_cb_applicationsStatus.SelectedItem.ToString())
+                    if (job.jobID == app.jobID)
                     {
-                        stu_lv_applications.Items.Remove(item);
-                        continue; //skip to next application
+                        company = repo.GetCompanyWithJob(job.jobID);
+                        //add info
+                        ListViewItem item = new ListViewItem(app.applicationID.ToString());
+                        item.SubItems.Add(company.name);
+                        item.SubItems.Add(job.name);
+                        item.SubItems.Add(app.salary.ToString());
+                        item.SubItems.Add(app.status);
+                        item.SubItems.Add(app.userResponse);
+                        stu_lv_applications.Items.Add(item);
+                        if (stu_cb_applicationsStatus.SelectedIndex > 0) //filter status
+                        {
+                            if (app.status != stu_cb_applicationsStatus.SelectedItem.ToString())
+                            {
+                                stu_lv_applications.Items.Remove(item);
+                                continue; //skip to next application
+                            }
+                        }
                     }
                 }
-
             }
-
         }
         private void stu_btn_internStatus_Click(object sender, EventArgs e)
         {
@@ -779,55 +772,36 @@ namespace OOP_Assignment_G10
             
 
         }
-        private void stu_SortApplication()
-        {
-            string[] status = { "Accepted", "Pending", "Rejected" };
-            stu_lv_applications.Sorting = System.Windows.Forms.SortOrder.None;
-            stu_lv_applications.ListViewItemSorter = Comparer<ListViewItem>.Create((a, b) =>
-            {
-                int statusA = Array.IndexOf(status, a.SubItems[3].Text);
-                int statusB = Array.IndexOf(status, b.SubItems[3].Text);
-                return statusA.CompareTo(statusB);
-            });
-            stu_lv_logView.Sort(); //sort using new sorter
-        } //Sort the applications according to status
         private void stu_cb_applicationsStatus_SelectedIndexChanged(object sender, EventArgs e)
         {
             importApplications();
-            stu_SortApplication();
         }
 
         private void stu_btn_applicationsInfo_Click(object sender, EventArgs e)
         {
             if (stu_lv_applications.SelectedItems != null && stu_lv_applications.SelectedItems.Count > 0)
             {
-                ApplicationForm selectedApp = GetSelectedApplication();
-                Job job = repo.GetJobs().FirstOrDefault(j => j.jobID == selectedApp.jobID);
-                var (companyName, companyLocation) = GetCompanyInfo(job.companyID);
-                stu_lbl_applicationsInfoCompany.Text = companyName;
-                stu_lbl_applicationsInfoRole.Text = job.name;
-                stu_lbl_applicationsInfoStatus.Text = selectedApp.status;
-                stu_lbl_applicationsInfoSalary.Text = selectedApp.salary.ToString();
-                stu_lbl_applicationsInfoStart.Text = selectedApp.startDate.ToString("yyyy-MM-dd");
-                stu_lbl_applicationsInfoDuration.Text = selectedApp.duration.ToString();
-                stu_lbl_applicationsInfoEnd.Text = selectedApp.startDate.AddDays(selectedApp.duration).ToString("yyyy-MM-dd");
-                stu_lbl_applicationsInfoResponse.Text = selectedApp.userResponse;
-                stu_rtb_applicationsInfo.Text = job.jobTask;
+                int index = stu_lv_applications.SelectedItems[0].Index;
+                int applicationID = applications[index].applicationID;
+                selectedApplication = repo.GetApplicationWithAppID(applicationID);
+                selectedJob = repo.GetJobWithApplication(applicationID);
+                Company company = repo.GetCompanyWithJob(selectedJob.jobID);
+                stu_lbl_applicationsInfoCompany.Text = company.name;
+                stu_lbl_applicationsInfoRole.Text = selectedJob.name;
+                stu_lbl_applicationsInfoStatus.Text = selectedApplication.status;
+                stu_lbl_applicationsInfoSalary.Text = selectedApplication.salary.ToString();
+                stu_lbl_applicationsInfoStart.Text = selectedApplication.startDate.ToString("yyyy-MM-dd");
+                stu_lbl_applicationsInfoDuration.Text = selectedApplication.duration.ToString();
+                stu_lbl_applicationsInfoEnd.Text = selectedApplication.startDate.AddDays(selectedApplication.duration).ToString("yyyy-MM-dd");
+                stu_lbl_applicationsInfoResponse.Text = selectedApplication.userResponse;
+                stu_rtb_applicationsInfo.Text = selectedJob.jobTask;
 
                 if (stu_lbl_applicationsInfoResponse.Text == "Accepted")//cant delete application that user has accepted
                     stu_btn_applicationsInfoDelete.Enabled = false;
                 if (stu_lbl_applicationsInfoStatus.Text == "Accepted" && stu_lbl_applicationsInfoResponse.Text != "Accepted")
                     stu_btn_applicationsInfoAccept.Enabled = true; //avoid user reapplying accepted application
 
-                //foreach (ListViewItem item in stu_lv_applications.Items)
-                //{
-                //    if (item.SubItems[5].ToString() == "Accepted")
-                //    {
-                //        stu_btn_applicationsInfoAccept.Enabled = false;
-                //        break; //Not allowed to accept more than one internship
-                //    }
-                //}
-                if (studentJob != 0)
+                if (repo.GetAcceptedApplicationWithStudentID(studentID) != null)
                     stu_btn_applicationsInfoAccept.Enabled = false;
 
                 ToggleVisibility(stu_panel_applicationsInfo);
@@ -855,7 +829,9 @@ namespace OOP_Assignment_G10
             MessageBoxIcon.Warning);
             if (result == DialogResult.Yes) // Proceed with deletion
             {
+                repo.DeleteApplication(selectedApplication.applicationID);
                 MessageBox.Show("Application deleted successfully.");
+                importApplications();
                 ToggleVisibility(stu_panel_applicationsInfo);
                 //delete record from db
             }
@@ -870,7 +846,9 @@ namespace OOP_Assignment_G10
             MessageBoxIcon.Warning);
             if (result == DialogResult.Yes) // Accept the application
             {
+                repo.StudentAcceptApplication(selectedApplication.applicationID);
                 MessageBox.Show("Application accepted successfully, congrats!");
+                importApplications();
                 ToggleVisibility(stu_panel_applicationsInfo);
                 //accept record from db
             }
@@ -956,7 +934,7 @@ namespace OOP_Assignment_G10
                             {
                                 studentID = studentID,
                                 userID = currentUser.userID,
-                                jobID = studentJob,
+                                jobID = (repo.GetAcceptedApplicationWithStudentID(studentID)).jobID,
                                 supervisorID = sv.supervisorID
                             };
                             repo.UpdateStudent(update);
@@ -966,5 +944,6 @@ namespace OOP_Assignment_G10
                 }
             }
         }
+
     }
 }
