@@ -85,6 +85,7 @@
             this.home_txtEmail_l.Name = "home_txtEmail_l";
             this.home_txtEmail_l.Size = new System.Drawing.Size(158, 26);
             this.home_txtEmail_l.TabIndex = 2;
+            this.home_txtEmail_l.TextChanged += new System.EventHandler(this.home_txtEmail_l_TextChanged);
             // 
             // home_btnLogin
             // 
@@ -162,7 +163,7 @@
             this.home_txtContact_r.Name = "home_txtContact_r";
             this.home_txtContact_r.Size = new System.Drawing.Size(164, 26);
             this.home_txtContact_r.TabIndex = 9;
-           // 
+            // 
             // label1
             // 
             this.label1.AutoSize = true;
