@@ -1,11 +1,11 @@
-﻿using System;
+﻿using OOP_Assignment_G10.Models;
+using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
-
-using OOP_Assignment_G10.Models;
 
 namespace OOP_Assignment_G10.Repositories
 {
@@ -96,18 +96,79 @@ namespace OOP_Assignment_G10.Repositories
                 {
                     connection.Open();
                     string sql = "INSERT INTO Logbooks " +
-                                 "(LogID, StudentiD, [Week], [Day], Activity) " +
-                                 "VALUES (@logID, @studentID, @week, @day, @activity)";
+                                 "(StudentID, [Week], [Day], Activity) " +
+                                 "VALUES (@studentID, @week, @day, @activity)";
 
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
-                        command.Parameters.AddWithValue("@logID", logbook.logID);
                         command.Parameters.AddWithValue("@studentID", logbook.studentID);
                         command.Parameters.AddWithValue("@week", logbook.week);
                         command.Parameters.AddWithValue("@day", logbook.day);
                         command.Parameters.AddWithValue("@activity", logbook.activity);
 
                         command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+        }
+
+        public void DeleteLogbook(int logID)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+                    string sql = "DELETE FROM Logbooks WHERE LogID =@logID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@logID", logID);
+
+                        int rowsAffected = command.ExecuteNonQuery();
+
+                        if (rowsAffected > 0)
+                            Console.WriteLine("Logbook deleted successfully.");
+                        else
+                            Console.WriteLine("No logbook found with that LogID.");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+        }
+
+        public void UpdateLogbook(int logID, string activity)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = "UPDATE Logbooks " +
+                                 "SET Activity = @activity " +
+                                 "WHERE LogID = @logID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@activity", activity);
+                        command.Parameters.AddWithValue("@logID", logID);
+
+                        int rowsAffected = command.ExecuteNonQuery();
+
+                        if (rowsAffected > 0)
+                            Console.WriteLine("Logbook updated successfully.");
+                        else
+                            Console.WriteLine("No logbook found with that LogID.");
                     }
                 }
             }
