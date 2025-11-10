@@ -108,6 +108,32 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
+        public void UpdateStudent(Student student)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+                    string sql = "Update Students Set jobID = @jobID, SupervisorID = @supervisorID Where StudentID = @studentID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@jobID", student.jobID);
+                        command.Parameters.AddWithValue("@supervisorID", student.supervisorID);
+                        command.Parameters.AddWithValue("@studentID", student.studentID);
+
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+        }
+
         private Student getStudentFromReader(SqlDataReader reader)
         {
             Student student = new Student();

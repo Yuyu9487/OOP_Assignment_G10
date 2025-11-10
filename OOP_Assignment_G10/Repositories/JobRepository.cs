@@ -189,7 +189,7 @@ namespace OOP_Assignment_G10.Repositories
                 {
                     connection.Open();
                     string sql = "Update Jobs Set [Name] = @name, Qualification = @qualification, StartSalary = @startSalary" +
-                                 ", EndSalary = @endSalary, JobTask = @jobTask, [Status] = @status";
+                                 ", EndSalary = @endSalary, JobTask = @jobTask, [Status] = @status Where JobID = @jobID";
 
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
@@ -199,6 +199,7 @@ namespace OOP_Assignment_G10.Repositories
                         command.Parameters.AddWithValue("@endSalary", job.endSalary);
                         command.Parameters.AddWithValue("@jobTask", job.jobTask);
                         command.Parameters.AddWithValue("@status", job.status);
+                        command.Parameters.AddWithValue("@jobID", job.jobID);
 
                         command.ExecuteNonQuery();
                     }
