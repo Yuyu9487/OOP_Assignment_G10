@@ -210,21 +210,6 @@ namespace OOP_Assignment_G10
             HR_openMenu.Show();
         }
 
-        private void HR_btnOfferInt_Click(object sender, EventArgs e)
-        {
-            if (HR_OfferInt_PanelMain.Visible)
-            {
-                HR_OfferInt_PanelMain.Hide();
-            }
-            else
-            {
-                HR_OfferInt_PanelMain.Show();
-            }
-
-
-            HR_Panel_UpdOffer.Hide();
-        }
-
       
 
         private void HR_UpdOffer_UpdateChanges_Click(object sender, EventArgs e)
@@ -246,33 +231,81 @@ namespace OOP_Assignment_G10
             else
             {
                 HR_Panel_UpdOffer.Show();
+                LoadJobsIntoDataGridView();
             }
             HR_OfferInt_PanelMain.Hide();
+        }
 
+        private void LoadJobsIntoDataGridView()
+        {
             try
             {
+                HR_UpdOff_DGVJobOffers.Rows.Clear();
+                HR_UpdOff_DGVJobOffers.Columns.Clear();
+
+                HR_UpdOff_DGVJobOffers.Columns.Add("Name", "Job Role");
+                HR_UpdOff_DGVJobOffers.Columns.Add("Qualification", "Qualification");
+                HR_UpdOff_DGVJobOffers.Columns.Add("StartSalary", "Starting Salary");
+                HR_UpdOff_DGVJobOffers.Columns.Add("EndSalary", "Max Salary");
+                HR_UpdOff_DGVJobOffers.Columns.Add("JobTask", "Job Task");
+                HR_UpdOff_DGVJobOffers.Columns.Add("Status", "Status");
+
                 var jobs = repo.GetJobsWithCompany(humanResource.companyID);
+
                 foreach (var job in jobs)
                 {
-                    ListViewItem item = new ListViewItem(job.name);
-                    item.SubItems.Add(job.startSalary.ToString());
-                    item.SubItems.Add(job.endSalary.ToString());
-                    item.SubItems.Add(job.qualification);
-                    item.SubItems.Add(job.jobTask);
-                    item.SubItems.Add(job.status);
-                    item.Tag = job; // store the full job object for later reference
-                    HR_UpdOff_lstviewJobOffer.Items.Add(item);
+                    HR_UpdOff_DGVJobOffers.Rows.Add(
+                        job.name,
+                        job.qualification,
+                        job.startSalary,
+                        job.endSalary,
+                        job.jobTask,
+                        job.status
+                    );
                 }
+
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Failed to load job listings: " + ex.Message);
+                MessageBox.Show("Failed to load job data: " + ex.Message);
             }
         }
 
-        private void HR_UpdOff_lstviewJobOffer_SelectedIndexChanged(object sender, EventArgs e)
-        {
 
+        private void HR_btnOfferInt_Click(object sender, EventArgs e)
+        {
+            if (HR_OfferInt_PanelMain.Visible)
+            {
+                HR_OfferInt_PanelMain.Hide();
+            }
+            else
+            {
+                HR_OfferInt_PanelMain.Show();
+            }
+
+
+            HR_Panel_UpdOffer.Hide();
+        }
+
+        private void HR_UpdOffer_rtbConfirmUpdate_TextChanged(object sender, EventArgs e)
+        {
+         
+        }
+
+        private void HR_UpdOff_DGVJobOffers_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (HR_UpdOff_DGVJobOffers.SelectedRows.Count > 0)
+            {
+                DataGridViewRow row = HR_UpdOff_DGVJobOffers.SelectedRows[0];
+
+                HR_UpdOffer_rtbConfirmUpdate.Text =
+                    "Job Role: " + row.Cells["Name"].Value.ToString() + "\n" +
+                    "Qualification: " + row.Cells["Qualification"].Value.ToString() + "\n" +
+                    "Starting Salary: " + row.Cells["StartSalary"].Value.ToString() + "\n" +
+                    "Max Salary: " + row.Cells["EndSalary"].Value.ToString() + "\n" +
+                    "Job Task: " + row.Cells["JobTask"].Value.ToString() + "\n" +
+                    "Status: " + row.Cells["Status"].Value.ToString();
+            }
         }
     }
 }
