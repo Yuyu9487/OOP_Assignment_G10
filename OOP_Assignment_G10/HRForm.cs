@@ -21,13 +21,17 @@ namespace OOP_Assignment_G10
     {
         public Repository repo = new Repository();
         private User user;
-        private HR
+        private HumanResource humanResource;
+        
         public HRForm(User user)
         {
             InitializeComponent();
+            this.user = user;
+            humanResource = repo.GetHumanResource(this.user.userID);
             
         }
-       
+     
+
         private void HR_btnUpdOff_Click(object sender, EventArgs e)
         {
             //When the panel is active when the button is pressed, it hides.
@@ -207,7 +211,7 @@ namespace OOP_Assignment_G10
                 Job job = new Job
                 {
                     name = jobName,
-                    companyID = 0,
+                    companyID = humanResource.companyID,
                     qualification = HR_OfferInt_Qualification.Text,
                     startSalary = Convert.ToInt32(HR_OfferInt_txtStartSalary.Text),
                     endSalary = Convert.ToInt32(HR_OfferInt_txtMaxSalary.Text),

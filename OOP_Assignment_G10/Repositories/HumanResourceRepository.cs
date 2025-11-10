@@ -48,7 +48,7 @@ namespace OOP_Assignment_G10.Repositories
             return humanResources;
         }
 
-        public HumanResource humanResource(string userID)
+        public HumanResource GetHumanResource(int userID)
         {
             try
             {
