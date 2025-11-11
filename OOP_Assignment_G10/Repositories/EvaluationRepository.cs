@@ -19,10 +19,6 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
-                    if (connection == null)
-                    {
-                        connectionFail();
-                    }
                     connection.Open();
 
                     string sql = "SELECT * FROM Evaluations";
@@ -117,7 +113,7 @@ namespace OOP_Assignment_G10.Repositories
             if (reader.IsDBNull(1))
                 evaluation.marks = 0;
             else
-                evaluation.marks = reader.GetInt32(1);
+                evaluation.marks = reader.GetDecimal(1);
             if (reader.IsDBNull(2))
                 evaluation.feedback = "";
             else

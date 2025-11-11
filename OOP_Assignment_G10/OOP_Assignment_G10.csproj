@@ -67,10 +67,10 @@
     <Compile Include="AdminForm.Designer.cs">
       <DependentUpon>AdminForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Circular Progress BR.cs">
+    <Compile Include="Lee Creative\Circular Progress BR.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="circularbutton.cs">
+    <Compile Include="Lee Creative\circularbutton.cs">
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="HomeForm.cs">
@@ -84,6 +84,12 @@
     </Compile>
     <Compile Include="HRForm.Designer.cs">
       <DependentUpon>HRForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Lee Creative\GhostButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Lee Creative\Link Button.cs">
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Models\ApplicationForm.cs" />
     <Compile Include="Models\Company.cs" />
@@ -106,6 +112,9 @@
     <Compile Include="Repositories\Repository.cs" />
     <Compile Include="Repositories\StudentRepository.cs" />
     <Compile Include="Repositories\UserRepository.cs" />
+    <Compile Include="Lee Creative\Rounded Pill Button.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="StudentForm.cs">
       <SubType>Form</SubType>
     </Compile>

@@ -950,5 +950,10 @@ namespace OOP_Assignment_G10
                 //add SV to database
             }
         }
+
+        private void stu_panel_menu_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }
