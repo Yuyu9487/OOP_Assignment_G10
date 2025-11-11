@@ -1,11 +1,11 @@
-﻿using System;
+﻿using OOP_Assignment_G10.Models;
+using System;
 using System.Collections.Generic;
+using System.ComponentModel.Design;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
-using OOP_Assignment_G10.Models;
 
 namespace OOP_Assignment_G10.Repositories
 {
@@ -117,7 +117,39 @@ namespace OOP_Assignment_G10.Repositories
 
             return jobs;
         }
+        public List<Job> GetAllAppliedJobByStudentID(int studentID)
+        {
+            var jobs = new List<Job>();
 
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Jobs j join Applications a on a.JobID = j.JobID join students s on a.StudentID = s.studentID where s.StudentID = @studentID";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@studentID", studentID);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                Job job = getJobFromReader(reader);
+
+                                jobs.Add(job);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+            return jobs;
+        }
         public Job GetJobWithApplication(int applicationID)
         {
             try

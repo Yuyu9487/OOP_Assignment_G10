@@ -1,6 +1,7 @@
 ﻿using OOP_Assignment_G10.Models;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
@@ -139,7 +140,7 @@ namespace OOP_Assignment_G10.Repositories
             return applications;
         }
 
-        public ApplicationForm GetApplication(int applicationID)
+        public ApplicationForm GetApplicationWithAppID(int applicationID)
         {
             try
             {
@@ -169,7 +170,67 @@ namespace OOP_Assignment_G10.Repositories
 
             return null;
         }
+        public void DeleteApplication(int ApplicationID)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+                    string sql = "DELETE FROM Applications WHERE ApplicationID = @ApplicationID";
 
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@ApplicationID", ApplicationID);
+
+                        int rowsAffected = command.ExecuteNonQuery();
+
+                        if (rowsAffected > 0)
+                            Console.WriteLine("Application deleted successfully.");
+                        else
+                            Console.WriteLine("No logbook found with that LogID.");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+        }
+
+        public void StudentAcceptApplication(int ApplicationID)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = "UPDATE applications " +
+                                 "SET UserResponse = @UserResponse " +
+                                 "WHERE ApplicationID = @ApplicationID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@UserResponse", "Accepted");
+                        command.Parameters.AddWithValue("@ApplicationID", ApplicationID);
+
+                        int rowsAffected = command.ExecuteNonQuery();
+
+                        if (rowsAffected > 0)
+                            Console.WriteLine("Logbook updated successfully.");
+                        else
+                            Console.WriteLine("No logbook found with that LogID.");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+        }
         public void CreateApplication(ApplicationForm application)
         {
             try
@@ -203,6 +264,8 @@ namespace OOP_Assignment_G10.Repositories
                 connectionFail();
             }
         }
+
+
 
         public ApplicationForm getApplicationFromReader(SqlDataReader reader)
         {
