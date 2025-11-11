@@ -30,7 +30,6 @@ namespace OOP_Assignment_G10
             InitializeComponent();
             this.user = user;
             humanResource = repo.GetHumanResource(this.user.userID);
-            
         }
 
         public static class SessionData
@@ -357,15 +356,14 @@ namespace OOP_Assignment_G10
             }
             else
             {
+                HR_RevApp_cbJobRole.Items.Clear();
+                var roles = repo.GetJobRolesForCombo(humanResource.companyID);
+                HR_RevApp_cbJobRole.Items.AddRange(roles.ToArray());
                 HR_RevApp_panel.Show();
                 LoadApplicationsIntoDGV(null);
             }
             HR_OfferInt_PanelMain.Hide();
             HR_Panel_UpdOffer.Hide();
-
-            HR_RevApp_cbJobRole.Items.Clear();
-            var roles = repo.GetJobRolesForCombo(humanResource.companyID);
-            HR_RevApp_cbJobRole.Items.AddRange(roles.ToArray());
         }
 
         private void LoadApplicationsIntoDGV(string roleFilter)
@@ -382,10 +380,6 @@ namespace OOP_Assignment_G10
             {
                 HR_RevApp_DGVApplication.DataSource = dt;
             }
-        }
-        private void HR_RevApp_DGVApplication_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
         }
 
         private void HRForm_Load(object sender, EventArgs e)
