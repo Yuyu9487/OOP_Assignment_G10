@@ -1,6 +1,7 @@
 ﻿using OOP_Assignment_G10.Models;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
@@ -106,7 +107,7 @@ namespace OOP_Assignment_G10.Repositories
             return applications;
         }
 
-        public List<ApplicationForm> GetApplicationsWithJobID(string jobID)
+        public List<ApplicationForm> GetApplicationsWithJobID(int jobID)
         {
             List<ApplicationForm> applications = new List<ApplicationForm>();
 
@@ -262,6 +263,8 @@ namespace OOP_Assignment_G10.Repositories
                 connectionFail();
             }
         }
+
+
 
         public ApplicationForm getApplicationFromReader(SqlDataReader reader)
         {
