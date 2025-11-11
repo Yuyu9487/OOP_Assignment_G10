@@ -15,20 +15,26 @@ namespace OOP_Assignment_G10
 {
     public partial class AdminForm : Form
     {
+        public static string[] userRoles = new string[] { "Student", "Supervisor", "HumanResource", "Admin" };
+
         private User user;
         private int panelIndex = 0;
         private Panel[] panels;
         private Repository repo = new Repository();
+
+        private int currentRoleIndex = 0;
         public AdminForm(User user)
         {
             InitializeComponent();
             panels = new Panel[]{ admin_panel_User };
             this.user = user;
+            admin_cmbUserRole.SelectedIndex = 0;
         }
 
         private void displayUserInUserList()
         {
-            string userID = admin_txtUserID.Text;
+            string userNameFilter = admin_txtUserName.Text.Trim();
+            if (string.IsNullOrEmpty(userNameFilter)) userNameFilter = "";
 
             DataTable datatable = new DataTable();
 
@@ -39,7 +45,7 @@ namespace OOP_Assignment_G10
             datatable.Columns.Add("Contact");
             datatable.Columns.Add("Role");
 
-            List<User> users = repo.GetUsers();
+            List<User> users = repo.GetUsers(userNameFilter, userRoles[currentRoleIndex]);
 
             foreach (User user in users)
             {
@@ -72,7 +78,7 @@ namespace OOP_Assignment_G10
 
         }
 
-        private void admin_btn_exit_Click(object sender, EventArgs e)
+        private void admin_btnExit_Click(object sender, EventArgs e)
         {
             this.Close();
             HomeForm homeForm = new HomeForm();
@@ -90,6 +96,16 @@ namespace OOP_Assignment_G10
         }
 
         private void admin_btn_DeleteStudent_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void admin_cmbUserRole_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            currentRoleIndex = admin_cmbUserRole.SelectedIndex;
+        }
+
+        private void admin_btnSearch_Click(object sender, EventArgs e)
         {
 
         }

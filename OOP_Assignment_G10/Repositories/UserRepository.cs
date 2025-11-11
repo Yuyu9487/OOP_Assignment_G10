@@ -40,7 +40,42 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                //connectionFail();
+                connectionFail();
+            }
+
+            return users;
+        }
+
+        public List<User> GetUsers(string name, string role)
+        {
+            var users = new List<User>();
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Users WHERE [Name] like '%@name%' AND [Role] = @role";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@name", name);
+                        command.Parameters.AddWithValue("@role", role);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                User user = getUserFromReader(reader);
+                                users.Add(user);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
             }
 
             return users;
@@ -166,7 +201,33 @@ namespace OOP_Assignment_G10.Repositories
                 connectionFail();
             }
         }
+        public void UpdateUserWithPassword(User user)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+                    string sql = "Update Users Set [Name] = @name, [Email] = @email, [Password] = @password, [Contact] = @contact Where UserID = @userID";
 
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@name", user.name);
+                        command.Parameters.AddWithValue("@email", user.email);
+                        command.Parameters.AddWithValue("@password", user.password);
+                        command.Parameters.AddWithValue("@contact", user.contact);
+                        command.Parameters.AddWithValue("@userID", user.userID);
+
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+        }
         public void DeleteUser(int userID)
         {
             try

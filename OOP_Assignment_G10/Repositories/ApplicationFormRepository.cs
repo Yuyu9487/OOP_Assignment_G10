@@ -44,7 +44,36 @@ namespace OOP_Assignment_G10.Repositories
 
             return applications;
         }
+        public ApplicationForm GetAcceptedApplicationWithStudentID(int studentID)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
 
+                    string sql = "SELECT * FROM Applications WHERE StudentID = @studentID and UserResponse = @UserResponse";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@studentID", studentID);
+                        command.Parameters.AddWithValue("@UserResponse", "Accepted");
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                return getApplicationFromReader(reader);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                //connectionFail();
+            }
+            return null;
+        }
         public List<ApplicationForm> GetApplicationsWithStudentID(string studentID)
         {
             List<ApplicationForm> applications = new List<ApplicationForm>();
