@@ -6,6 +6,7 @@ using System.ComponentModel;
 using System.ComponentModel.Design;
 using System.Data;
 using System.Data.SqlClient;
+using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Text;
 using System.Linq;
@@ -32,22 +33,46 @@ namespace OOP_Assignment_G10
             
         }
 
-        private void HR_btnReview_Click(object sender, EventArgs e)
+        public static class SessionData
         {
-            if (HR_RevApp_panel.Visible)
+            public static int UserID { get; set; }
+            public static string Role { get; set; }
+            public static int CompanyID { get; set; }
+        }
+
+        // button to open/close side panel
+        private void HR_openMenu_Click_1(object sender, EventArgs e)
+        {
+            HR_closeMenu.Show();
+            HR_mainMenu.Show();
+            HR_openMenu.Hide();
+        }
+
+        //function to close side panel
+        private void HR_closeMenu_Click(object sender, EventArgs e)
+        {
+            HR_closeMenu.Hide();
+            HR_mainMenu.Hide();
+            HR_openMenu.Show();
+        }
+
+        //button to display/close Offer Internship panel
+        private void HR_btnOfferInt_Click(object sender, EventArgs e)
+        {
+            if (HR_OfferInt_PanelMain.Visible)
             {
-                HR_RevApp_panel.Hide();
+                HR_OfferInt_PanelMain.Hide();
             }
             else
             {
-                HR_RevApp_panel.Show();
-                LoadStuAppIntoDataGridView();
+                HR_OfferInt_PanelMain.Show();
             }
-            HR_OfferInt_PanelMain.Hide();
-            HR_RevApp_panel.Hide();
 
+            HR_RevApp_panel.Hide();
+            HR_Panel_UpdOffer.Hide();
         }
 
+        // A "+" button located beside The combobox that functions to display a textbox if the desired job isn't included in combobox
         private void HR_btnAddJob_Click_1(object sender, EventArgs e)
         {
             //UI button functions/behavior
@@ -58,6 +83,8 @@ namespace OOP_Assignment_G10
             HR_OfferInt_btnAddJob.Hide();
         }
 
+        // A"-" button stacked on top of the "+" button that is initially hidden and is displayed when the "+" button is pressed to Add job,
+        // while "-" button functions to cancel the "Add role" textbox incase users dont want to manually add job titles anymore.
         private void HR_btnCancelAddJob_Click_1(object sender, EventArgs e)
         {
             HR_OfferInt_AddRoleTextBox.Hide();
@@ -67,9 +94,26 @@ namespace OOP_Assignment_G10
             HR_OfferInt_btnAddJob.Show();
         }
 
+        // automatically clears the content in AddRoleTextBox if JobRole(combobox) index doesnt equal to -1 (nothing)
+        //else, the AddRoleTextBox will be enabled.
+        private void HR_JobRoleBox_SelectedIndexChanged_1(object sender, EventArgs e)
+        {
+            if (HR_OfferInt_JobRoleBox.SelectedIndex != -1)
+            {
+                HR_OfferInt_AddRoleTextBox.Visible = false;
+                HR_OfferInt_AddRoleTextBox.Clear();
+                HR_OfferInt_AddRoleTextBox.Enabled = false;
+            }
+            else
+            {
+                HR_OfferInt_AddRoleTextBox.Enabled = true;
+            }
+        }
 
+        //validation function for Offer Intern inputs
         private bool HR_OfferInt_Validation()
         {
+            // start salary validation
             if (!decimal.TryParse(HR_OfferInt_txtStartSalary.Text, out decimal startSalary) || startSalary <= 0)
             {
                 MessageBox.Show("Please enter a valid positive number for Starting Salary.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -84,7 +128,7 @@ namespace OOP_Assignment_G10
                 HR_OfferInt_txtMaxSalary.Focus();
                 return false;
             }
-
+            // making sure the max salary is always greater or equals to the start salary
             if (maxSalary < startSalary)
             {
                 MessageBox.Show("Max Salary must be greater than or equal to Starting Salary.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -109,16 +153,7 @@ namespace OOP_Assignment_G10
             }
             return true;
         }
-
-        public static class SessionData
-        {
-            public static int UserID { get; set; }
-            public static string Role { get; set; }
-            public static int CompanyID { get; set; }
-        }
-
-
-
+        // Button to Create and Save the validated inputs in Offer Internship panel
         private void HR_btnSaveInt_Click(object sender, EventArgs e)
         {
             
@@ -185,45 +220,80 @@ namespace OOP_Assignment_G10
             {
                 MessageBox.Show("Error creating job: " + ex.Message);
             }
-
-
         }
 
-        private void HR_OfferInt_AddRoleTextBox_TextChanged(object sender, EventArgs e)
+        //Button to display Update Offer panel and call function LoadJobsIntoDataGridView()
+        private void HR_UpdOffer_btnUpd_Click(object sender, EventArgs e)
         {
-                
-        }
-
-        private void HR_JobRoleBox_SelectedIndexChanged_1(object sender, EventArgs e)
-        {
-            if (HR_OfferInt_JobRoleBox.SelectedIndex != -1)
+            if (HR_Panel_UpdOffer.Visible)
             {
-                HR_OfferInt_AddRoleTextBox.Visible = false;
-                HR_OfferInt_AddRoleTextBox.Clear();
-                HR_OfferInt_AddRoleTextBox.Enabled = false;
+                HR_Panel_UpdOffer.Hide();
             }
             else
             {
-                HR_OfferInt_AddRoleTextBox.Enabled = true;
+                HR_Panel_UpdOffer.Show();
+                LoadJobsIntoDataGridView();
+            }
+            HR_OfferInt_PanelMain.Hide();
+            HR_RevApp_panel.Hide();
+        }
+
+        // function to load SQL data from Microsoft SQL file into DataGridView table via GetJobsWithCompany() in JobsRepository.cs
+        private void LoadJobsIntoDataGridView()
+        {
+            try
+            {
+                HR_UpdOff_DGVJobOffers.Rows.Clear();
+                HR_UpdOff_DGVJobOffers.Columns.Clear();
+                HR_UpdOff_DGVJobOffers.Columns.Add("JobID", "JobID");
+                HR_UpdOff_DGVJobOffers.Columns.Add("Name", "Job Role");
+                HR_UpdOff_DGVJobOffers.Columns.Add("Qualification", "Qualification");
+                HR_UpdOff_DGVJobOffers.Columns.Add("StartSalary", "Starting Salary");
+                HR_UpdOff_DGVJobOffers.Columns.Add("EndSalary", "Max Salary");
+                HR_UpdOff_DGVJobOffers.Columns.Add("JobTask", "Job Task");
+                HR_UpdOff_DGVJobOffers.Columns.Add("Status", "Status");
+
+                var jobs = repo.GetJobsWithCompany(humanResource.companyID);
+
+                foreach (var job in jobs)
+                {
+                    HR_UpdOff_DGVJobOffers.Rows.Add(
+                        job.jobID,
+                        job.name,
+                        job.qualification,
+                        job.startSalary,
+                        job.endSalary,
+                        job.jobTask,
+                        job.status
+                    );
+                }
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Failed to load job data: " + ex.Message);
             }
         }
 
-        private void HR_openMenu_Click_1(object sender, EventArgs e)
+        // when a row is selected in the DataGridView table, the data within the selected row
+        // will be display in the Richtextbox for edit purpose
+        private void HR_UpdOff_DGVJobOffers_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            HR_closeMenu.Show();
-            HR_mainMenu.Show();
-            HR_openMenu.Hide();
+            if (HR_UpdOff_DGVJobOffers.SelectedRows.Count > 0)
+            {
+                DataGridViewRow row = HR_UpdOff_DGVJobOffers.SelectedRows[0];
+
+                HR_UpdOffer_rtbConfirmUpdate.Text =
+                    "Job Role: " + row.Cells["Name"].Value.ToString() + "\n" +
+                    "Qualification: " + row.Cells["Qualification"].Value.ToString() + "\n" +
+                    "Starting Salary: " + row.Cells["StartSalary"].Value.ToString() + "\n" +
+                    "Max Salary: " + row.Cells["EndSalary"].Value.ToString() + "\n" +
+                    "Job Task: " + row.Cells["JobTask"].Value.ToString() + "\n" +
+                    "Status: " + row.Cells["Status"].Value.ToString();
+            }
         }
 
-        private void HR_closeMenu_Click(object sender, EventArgs e)
-        {
-            HR_closeMenu.Hide();
-            HR_mainMenu.Hide();
-            HR_openMenu.Show();
-        }
-
-      
-
+        // Save the updated Job into the Microsoft SQL via UpdateJob() and reloads the new SQL table into the DataGridView
         private void HR_UpdOffer_UpdateChanges_Click(object sender, EventArgs e)
         {
             if (HR_UpdOff_DGVJobOffers.SelectedRows.Count == 0)
@@ -265,14 +335,13 @@ namespace OOP_Assignment_G10
                     else if (line.StartsWith("Status:"))
                         job.status = line.Replace("Status:", "").Trim();
                 }
-
                 // Call your existing function in JobRepository
                 repo.UpdateJob(job);
 
                 MessageBox.Show("Job updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                
+
                 // Refresh DataGridView
-                HR_UpdOff_DGVJobOffers.DataSource = repo.GetJobsWithCompany(humanResource.companyID);
+                LoadJobsIntoDataGridView();
             }
             catch (Exception ex)
             {
@@ -280,98 +349,57 @@ namespace OOP_Assignment_G10
             }
         }
 
-        private void HR_UpdOffer_btnUpd_Click(object sender, EventArgs e)
+        private void HR_btnReview_Click(object sender, EventArgs e)
         {
-            if (HR_Panel_UpdOffer.Visible)
+            if (HR_RevApp_panel.Visible)
             {
-                HR_Panel_UpdOffer.Hide();
+                HR_RevApp_panel.Hide();
             }
             else
             {
-                HR_Panel_UpdOffer.Show();
-                LoadStuAppIntoDataGridView();
+                HR_RevApp_panel.Show();
+                LoadApplicationsIntoDGV(null);
             }
             HR_OfferInt_PanelMain.Hide();
-            HR_RevApp_panel.Hide();
+            HR_Panel_UpdOffer.Hide();
 
-            
-
+            HR_RevApp_cbJobRole.Items.Clear();
+            var roles = repo.GetJobRolesForCombo(humanResource.companyID);
+            HR_RevApp_cbJobRole.Items.AddRange(roles.ToArray());
         }
 
-        private void LoadStuAppIntoDataGridView()
+        private void LoadApplicationsIntoDGV(string roleFilter)
         {
-            try
+            var dt = repo.GetApplicationsWithJobRole(humanResource.companyID);
+
+            if (!string.IsNullOrEmpty(roleFilter))
             {
-                HR_UpdOff_DGVJobOffers.Rows.Clear();
-                HR_UpdOff_DGVJobOffers.Columns.Clear();
-                HR_UpdOff_DGVJobOffers.Columns.Add("JobID", "JobID");
-                HR_UpdOff_DGVJobOffers.Columns.Add("Name", "Job Role");
-                HR_UpdOff_DGVJobOffers.Columns.Add("Qualification", "Qualification");
-                HR_UpdOff_DGVJobOffers.Columns.Add("StartSalary", "Starting Salary");
-                HR_UpdOff_DGVJobOffers.Columns.Add("EndSalary", "Max Salary");
-                HR_UpdOff_DGVJobOffers.Columns.Add("JobTask", "Job Task");
-                HR_UpdOff_DGVJobOffers.Columns.Add("Status", "Status");
-
-                var jobs = repo.GetJobsWithCompany(humanResource.companyID);
-
-                foreach (var job in jobs)
-                {
-                    HR_UpdOff_DGVJobOffers.Rows.Add(
-                        job.jobID,
-                        job.name,
-                        job.qualification,
-                        job.startSalary,
-                        job.endSalary,
-                        job.jobTask,
-                        job.status
-                    );
-                }
-
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Failed to load job data: " + ex.Message);
-            }
-        }
-
-
-        private void HR_btnOfferInt_Click(object sender, EventArgs e)
-        {
-            if (HR_OfferInt_PanelMain.Visible)
-            {
-                HR_OfferInt_PanelMain.Hide();
+                DataView dv = dt.DefaultView;
+                dv.RowFilter = $"JobRole = '{roleFilter.Replace("'", "''")}'";
+                HR_RevApp_DGVApplication.DataSource = dv.ToTable();
             }
             else
             {
-                HR_OfferInt_PanelMain.Show();
-            }
-
-            HR_RevApp_panel.Hide();
-            HR_Panel_UpdOffer.Hide();
-        }
-
-        private void HR_UpdOffer_rtbConfirmUpdate_TextChanged(object sender, EventArgs e)
-        {
-         
-        }
-
-        private void HR_UpdOff_DGVJobOffers_CellClick(object sender, DataGridViewCellEventArgs e)
-        {
-            if (HR_UpdOff_DGVJobOffers.SelectedRows.Count > 0)
-            {
-                DataGridViewRow row = HR_UpdOff_DGVJobOffers.SelectedRows[0];
-
-                HR_UpdOffer_rtbConfirmUpdate.Text =
-                    "Job Role: " + row.Cells["Name"].Value.ToString() + "\n" +
-                    "Qualification: " + row.Cells["Qualification"].Value.ToString() + "\n" +
-                    "Starting Salary: " + row.Cells["StartSalary"].Value.ToString() + "\n" +
-                    "Max Salary: " + row.Cells["EndSalary"].Value.ToString() + "\n" +
-                    "Job Task: " + row.Cells["JobTask"].Value.ToString() + "\n" +
-                    "Status: " + row.Cells["Status"].Value.ToString();
+                HR_RevApp_DGVApplication.DataSource = dt;
             }
         }
-
         private void HR_RevApp_DGVApplication_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void HRForm_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void HR_RevApp_btnFilter_Click(object sender, EventArgs e)
+        {
+            string selectedRole = HR_RevApp_cbJobRole.SelectedItem?.ToString();
+            LoadApplicationsIntoDGV(selectedRole);
+        }
+
+        private void HR_RevApp_cbJobRole_SelectedIndexChanged(object sender, EventArgs e)
         {
 
         }
