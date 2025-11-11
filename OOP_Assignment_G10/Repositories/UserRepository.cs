@@ -46,7 +46,7 @@ namespace OOP_Assignment_G10.Repositories
             return users;
         }
 
-        public List<User> GetUsers(string name, string role)
+        public List<User> GetUsers(string nameFilter, string role = null)
         {
             var users = new List<User>();
 
@@ -56,11 +56,12 @@ namespace OOP_Assignment_G10.Repositories
                 {
                     connection.Open();
 
-                    string sql = "SELECT * FROM Users WHERE [Name] like '%@name%' AND [Role] = @role";
+                    string sql = "SELECT * FROM Users WHERE [Name] like @name";
+                    if (role != null) sql += " AND [Role] = @role";
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
-                        command.Parameters.AddWithValue("@name", name);
-                        command.Parameters.AddWithValue("@role", role);
+                        command.Parameters.AddWithValue("@name", "%" + nameFilter + "%");
+                        if (role != null) command.Parameters.AddWithValue("@role", role);
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
                             while (reader.Read())
@@ -81,7 +82,7 @@ namespace OOP_Assignment_G10.Repositories
             return users;
         }
 
-        public User GetUser(string id)
+        public User GetUser(int id)
         {
             try
             {

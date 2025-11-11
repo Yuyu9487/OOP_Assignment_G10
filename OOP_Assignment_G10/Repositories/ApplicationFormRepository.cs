@@ -74,7 +74,7 @@ namespace OOP_Assignment_G10.Repositories
             }
             return null;
         }
-        public List<ApplicationForm> GetApplicationsWithStudentID(string studentID)
+        public List<ApplicationForm> GetApplicationsWithStudentID(int studentID)
         {
             List<ApplicationForm> applications = new List<ApplicationForm>();
 
@@ -107,7 +107,7 @@ namespace OOP_Assignment_G10.Repositories
             return applications;
         }
 
-        public List<ApplicationForm> GetApplicationsWithJobID(string jobID)
+        public List<ApplicationForm> GetApplicationsWithJobID(int jobID)
         {
             List<ApplicationForm> applications = new List<ApplicationForm>();
 
@@ -140,7 +140,7 @@ namespace OOP_Assignment_G10.Repositories
             return applications;
         }
 
-        public ApplicationForm GetApplication(string applicationID)
+        public ApplicationForm GetApplicationWithAppID(int applicationID)
         {
             try
             {
@@ -170,7 +170,67 @@ namespace OOP_Assignment_G10.Repositories
 
             return null;
         }
+        public void DeleteApplication(int ApplicationID)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+                    string sql = "DELETE FROM Applications WHERE ApplicationID = @ApplicationID";
 
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@ApplicationID", ApplicationID);
+
+                        int rowsAffected = command.ExecuteNonQuery();
+
+                        if (rowsAffected > 0)
+                            Console.WriteLine("Application deleted successfully.");
+                        else
+                            Console.WriteLine("No logbook found with that LogID.");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+        }
+
+        public void StudentAcceptApplication(int ApplicationID)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = "UPDATE applications " +
+                                 "SET UserResponse = @UserResponse " +
+                                 "WHERE ApplicationID = @ApplicationID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@UserResponse", "Accepted");
+                        command.Parameters.AddWithValue("@ApplicationID", ApplicationID);
+
+                        int rowsAffected = command.ExecuteNonQuery();
+
+                        if (rowsAffected > 0)
+                            Console.WriteLine("Logbook updated successfully.");
+                        else
+                            Console.WriteLine("No logbook found with that LogID.");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+        }
         public void CreateApplication(ApplicationForm application)
         {
             try
@@ -179,12 +239,11 @@ namespace OOP_Assignment_G10.Repositories
                 {
                     connection.Open();
                     string sql = "INSERT INTO Applications " +
-                                 "(ApplicationID, StudentID, JobID, [Status], Details, StartDate, Duration, Salary, UserResponse) " +
-                                 "VALUES (@applicationID, @studentID, @jobID, @status, @details, @startDate, @duration, @salary, @userResponse)";
+                                 "(StudentID, JobID, [Status], Details, StartDate, Duration, Salary, UserResponse) " +
+                                 "VALUES (@studentID, @jobID, @status, @details, @startDate, @duration, @salary, @userResponse)";
 
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
-                        command.Parameters.AddWithValue("@applicationID", application.applicationID);
                         command.Parameters.AddWithValue("@studentID", application.studentID);
                         command.Parameters.AddWithValue("@jobID", application.jobID);
                         command.Parameters.AddWithValue("@status", application.status);

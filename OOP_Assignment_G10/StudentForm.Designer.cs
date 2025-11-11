@@ -165,6 +165,8 @@
             this.stu_lv_jobList = new System.Windows.Forms.ListView();
             this.columnHeader10 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeader1 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.columnHeader2 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.columnHeader3 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeader4 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.stu_tb_jobListSalary = new System.Windows.Forms.TextBox();
             this.stu_cb_jobListQualification = new System.Windows.Forms.ComboBox();
@@ -547,7 +549,7 @@
             "Monday",
             "Tuesday",
             "Wednesday",
-            "Thurday",
+            "Thursday",
             "Friday",
             "Saturday",
             "Sunday"});
@@ -1609,6 +1611,8 @@
             this.stu_lv_jobList.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.columnHeader10,
             this.columnHeader1,
+            this.columnHeader2,
+            this.columnHeader3,
             this.columnHeader4});
             this.stu_lv_jobList.FullRowSelect = true;
             this.stu_lv_jobList.HideSelection = false;
@@ -1629,6 +1633,16 @@
             // 
             this.columnHeader1.Text = "Company";
             this.columnHeader1.Width = 75;
+            // 
+            // columnHeader2
+            // 
+            this.columnHeader2.Text = "Job Role";
+            this.columnHeader2.Width = 100;
+            // 
+            // columnHeader3
+            // 
+            this.columnHeader3.Text = "Qualification";
+            this.columnHeader3.Width = 100;
             // 
             // columnHeader4
             // 
@@ -1710,6 +1724,7 @@
             this.stu_btn_jobListInfo.Size = new System.Drawing.Size(147, 62);
             this.stu_btn_jobListInfo.TabIndex = 39;
             this.stu_btn_jobListInfo.Text = "More info";
+            this.stu_btn_jobListInfo.Click += new System.EventHandler(this.stu_btn_jobListInfo_Click);
             // 
             // stu_panel_applications
             // 
@@ -2059,15 +2074,15 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ControlLight;
             this.ClientSize = new System.Drawing.Size(1200, 703);
-            this.Controls.Add(this.stu_panel_profile);
-            this.Controls.Add(this.stu_panel_internDetail);
-            this.Controls.Add(this.stu_panel_evaluation);
             this.Controls.Add(this.stu_panel_logMain);
             this.Controls.Add(this.stu_panel_internSub);
             this.Controls.Add(this.stu_panel_menu);
             this.Controls.Add(this.stu_btn_showMenu);
-            this.Controls.Add(this.stu_panel_applications);
             this.Controls.Add(this.stu_panel_jobList);
+            this.Controls.Add(this.stu_panel_applications);
+            this.Controls.Add(this.stu_panel_profile);
+            this.Controls.Add(this.stu_panel_internDetail);
+            this.Controls.Add(this.stu_panel_evaluation);
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "StudentForm";
             this.Text = "StudentForm";
@@ -2287,5 +2302,7 @@
         private System.Windows.Forms.Button stu_btn_applicationsInfoCancel;
         private System.Windows.Forms.ColumnHeader columnHeader10;
         private System.Windows.Forms.ColumnHeader columnHeader11;
+        private System.Windows.Forms.ColumnHeader columnHeader2;
+        private System.Windows.Forms.ColumnHeader columnHeader3;
     }
 }
