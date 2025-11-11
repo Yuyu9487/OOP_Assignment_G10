@@ -56,10 +56,10 @@ namespace OOP_Assignment_G10.Repositories
                 {
                     connection.Open();
 
-                    string sql = "SELECT * FROM Users WHERE [Name] like '%@name%' AND [Role] = @role";
+                    string sql = "SELECT * FROM Users WHERE [Name] like @name AND [Role] = @role";
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
-                        command.Parameters.AddWithValue("@name", name);
+                        command.Parameters.AddWithValue("@name", "%" + name + "%");
                         command.Parameters.AddWithValue("@role", role);
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
@@ -81,7 +81,7 @@ namespace OOP_Assignment_G10.Repositories
             return users;
         }
 
-        public User GetUser(string id)
+        public User GetUser(int id)
         {
             try
             {

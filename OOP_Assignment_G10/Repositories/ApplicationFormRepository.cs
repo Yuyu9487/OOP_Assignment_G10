@@ -73,7 +73,7 @@ namespace OOP_Assignment_G10.Repositories
             }
             return null;
         }
-        public List<ApplicationForm> GetApplicationsWithStudentID(string studentID)
+        public List<ApplicationForm> GetApplicationsWithStudentID(int studentID)
         {
             List<ApplicationForm> applications = new List<ApplicationForm>();
 
@@ -106,7 +106,7 @@ namespace OOP_Assignment_G10.Repositories
             return applications;
         }
 
-        public List<ApplicationForm> GetApplicationsWithJobID(string jobID)
+        public List<ApplicationForm> GetApplicationsWithJobID(int jobID)
         {
             List<ApplicationForm> applications = new List<ApplicationForm>();
 
@@ -139,7 +139,7 @@ namespace OOP_Assignment_G10.Repositories
             return applications;
         }
 
-        public ApplicationForm GetApplication(string applicationID)
+        public ApplicationForm GetApplication(int applicationID)
         {
             try
             {

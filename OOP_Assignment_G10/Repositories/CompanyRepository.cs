@@ -50,7 +50,7 @@ namespace OOP_Assignment_G10.Repositories
             return companies;
         }
 
-        public Company GetCompany(string companyID)
+        public Company GetCompany(int companyID)
         {
             try
             {

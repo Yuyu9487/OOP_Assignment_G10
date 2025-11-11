@@ -49,7 +49,7 @@ namespace OOP_Assignment_G10.Repositories
             return students;
         }
 
-        public Student GetStudent(string userID)
+        public Student GetStudent(int userID)
         {
             try
             {

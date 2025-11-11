@@ -50,7 +50,7 @@ namespace OOP_Assignment_G10.Repositories
             return evaluations;
         }
 
-        public Evaluation GetEvaluation(string evaluationID)
+        public Evaluation GetEvaluation(int evaluationID)
         {
             try
             {
