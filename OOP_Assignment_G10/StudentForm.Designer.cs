@@ -65,6 +65,14 @@
             this.stu_lbl_logEdit3 = new System.Windows.Forms.Label();
             this.stu_lbl_logEdit2 = new System.Windows.Forms.Label();
             this.stu_lbl_logEdit1 = new System.Windows.Forms.Label();
+            this.stu_panel_logDlt = new System.Windows.Forms.Panel();
+            this.stu_btn_logDlt = new System.Windows.Forms.Button();
+            this.stu_tb_logDltWeek = new System.Windows.Forms.TextBox();
+            this.stu_cb_logDltDay = new System.Windows.Forms.ComboBox();
+            this.stu_lbl_logDlt3 = new System.Windows.Forms.Label();
+            this.stu_lbl_logDlt2 = new System.Windows.Forms.Label();
+            this.stu_btn_logDltExit = new System.Windows.Forms.Button();
+            this.stu_lbl_logDlt1 = new System.Windows.Forms.Label();
             this.stu_panel_logAdd = new System.Windows.Forms.Panel();
             this.stu_btn_logAddSave = new System.Windows.Forms.Button();
             this.stu_tb_logAddWeek = new System.Windows.Forms.TextBox();
@@ -75,14 +83,6 @@
             this.stu_lbl_logAdd3 = new System.Windows.Forms.Label();
             this.stu_lbl_logAdd2 = new System.Windows.Forms.Label();
             this.stu_lbl_logAdd1 = new System.Windows.Forms.Label();
-            this.stu_panel_logDlt = new System.Windows.Forms.Panel();
-            this.stu_btn_logDlt = new System.Windows.Forms.Button();
-            this.stu_tb_logDltWeek = new System.Windows.Forms.TextBox();
-            this.stu_cb_logDltDay = new System.Windows.Forms.ComboBox();
-            this.stu_lbl_logDlt3 = new System.Windows.Forms.Label();
-            this.stu_lbl_logDlt2 = new System.Windows.Forms.Label();
-            this.stu_btn_logDltExit = new System.Windows.Forms.Button();
-            this.stu_lbl_logDlt1 = new System.Windows.Forms.Label();
             this.stu_btn_logEdit = new System.Windows.Forms.Button();
             this.stu_btn_logRemove = new System.Windows.Forms.Button();
             this.stu_btn_logAdd = new System.Windows.Forms.Button();
@@ -165,6 +165,8 @@
             this.stu_lv_jobList = new System.Windows.Forms.ListView();
             this.columnHeader10 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeader1 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.columnHeader2 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.columnHeader3 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeader4 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.stu_tb_jobListSalary = new System.Windows.Forms.TextBox();
             this.stu_cb_jobListQualification = new System.Windows.Forms.ComboBox();
@@ -217,8 +219,8 @@
             this.stu_panel_internSub.SuspendLayout();
             this.stu_panel_logMain.SuspendLayout();
             this.stu_panel_logEdit.SuspendLayout();
-            this.stu_panel_logAdd.SuspendLayout();
             this.stu_panel_logDlt.SuspendLayout();
+            this.stu_panel_logAdd.SuspendLayout();
             this.stu_panel_profile.SuspendLayout();
             this.stu_panel_internDetail.SuspendLayout();
             this.stu_panel_jobList.SuspendLayout();
@@ -489,8 +491,8 @@
             // stu_panel_logMain
             // 
             this.stu_panel_logMain.Controls.Add(this.stu_panel_logEdit);
-            this.stu_panel_logMain.Controls.Add(this.stu_panel_logAdd);
             this.stu_panel_logMain.Controls.Add(this.stu_panel_logDlt);
+            this.stu_panel_logMain.Controls.Add(this.stu_panel_logAdd);
             this.stu_panel_logMain.Controls.Add(this.stu_btn_logEdit);
             this.stu_panel_logMain.Controls.Add(this.stu_btn_logRemove);
             this.stu_panel_logMain.Controls.Add(this.stu_btn_logAdd);
@@ -574,7 +576,7 @@
             "Monday",
             "Tuesday",
             "Wednesday",
-            "Thurday",
+            "Thursday",
             "Friday",
             "Saturday",
             "Sunday"});
@@ -645,6 +647,93 @@
             this.stu_lbl_logEdit1.Size = new System.Drawing.Size(228, 20);
             this.stu_lbl_logEdit1.TabIndex = 0;
             this.stu_lbl_logEdit1.Text = "Edit existing entry to logbook:";
+            // 
+            // stu_panel_logDlt
+            // 
+            this.stu_panel_logDlt.Controls.Add(this.stu_btn_logDlt);
+            this.stu_panel_logDlt.Controls.Add(this.stu_tb_logDltWeek);
+            this.stu_panel_logDlt.Controls.Add(this.stu_cb_logDltDay);
+            this.stu_panel_logDlt.Controls.Add(this.stu_lbl_logDlt3);
+            this.stu_panel_logDlt.Controls.Add(this.stu_lbl_logDlt2);
+            this.stu_panel_logDlt.Controls.Add(this.stu_btn_logDltExit);
+            this.stu_panel_logDlt.Controls.Add(this.stu_lbl_logDlt1);
+            this.stu_panel_logDlt.Location = new System.Drawing.Point(30, 60);
+            this.stu_panel_logDlt.Name = "stu_panel_logDlt";
+            this.stu_panel_logDlt.Size = new System.Drawing.Size(900, 550);
+            this.stu_panel_logDlt.TabIndex = 5;
+            this.stu_panel_logDlt.Visible = false;
+            // 
+            // stu_btn_logDlt
+            // 
+            this.stu_btn_logDlt.Location = new System.Drawing.Point(741, 436);
+            this.stu_btn_logDlt.Name = "stu_btn_logDlt";
+            this.stu_btn_logDlt.Size = new System.Drawing.Size(116, 54);
+            this.stu_btn_logDlt.TabIndex = 12;
+            this.stu_btn_logDlt.Text = "Delete";
+            this.stu_btn_logDlt.UseVisualStyleBackColor = true;
+            this.stu_btn_logDlt.Click += new System.EventHandler(this.stu_btn_logDlt_Click);
+            // 
+            // stu_tb_logDltWeek
+            // 
+            this.stu_tb_logDltWeek.Location = new System.Drawing.Point(149, 77);
+            this.stu_tb_logDltWeek.Name = "stu_tb_logDltWeek";
+            this.stu_tb_logDltWeek.Size = new System.Drawing.Size(121, 31);
+            this.stu_tb_logDltWeek.TabIndex = 11;
+            // 
+            // stu_cb_logDltDay
+            // 
+            this.stu_cb_logDltDay.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.stu_cb_logDltDay.FormattingEnabled = true;
+            this.stu_cb_logDltDay.Items.AddRange(new object[] {
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thurday",
+            "Friday",
+            "Saturday",
+            "Sunday"});
+            this.stu_cb_logDltDay.Location = new System.Drawing.Point(220, 135);
+            this.stu_cb_logDltDay.Name = "stu_cb_logDltDay";
+            this.stu_cb_logDltDay.Size = new System.Drawing.Size(199, 33);
+            this.stu_cb_logDltDay.TabIndex = 10;
+            // 
+            // stu_lbl_logDlt3
+            // 
+            this.stu_lbl_logDlt3.AutoSize = true;
+            this.stu_lbl_logDlt3.Location = new System.Drawing.Point(13, 140);
+            this.stu_lbl_logDlt3.Name = "stu_lbl_logDlt3";
+            this.stu_lbl_logDlt3.Size = new System.Drawing.Size(190, 25);
+            this.stu_lbl_logDlt3.TabIndex = 9;
+            this.stu_lbl_logDlt3.Text = "Enter day of week:";
+            // 
+            // stu_lbl_logDlt2
+            // 
+            this.stu_lbl_logDlt2.AutoSize = true;
+            this.stu_lbl_logDlt2.Location = new System.Drawing.Point(13, 77);
+            this.stu_lbl_logDlt2.Name = "stu_lbl_logDlt2";
+            this.stu_lbl_logDlt2.Size = new System.Drawing.Size(130, 25);
+            this.stu_lbl_logDlt2.TabIndex = 8;
+            this.stu_lbl_logDlt2.Text = "Enter Week:";
+            // 
+            // stu_btn_logDltExit
+            // 
+            this.stu_btn_logDltExit.Location = new System.Drawing.Point(807, 13);
+            this.stu_btn_logDltExit.Name = "stu_btn_logDltExit";
+            this.stu_btn_logDltExit.Size = new System.Drawing.Size(50, 50);
+            this.stu_btn_logDltExit.TabIndex = 6;
+            this.stu_btn_logDltExit.Text = "X";
+            this.stu_btn_logDltExit.UseVisualStyleBackColor = true;
+            this.stu_btn_logDltExit.Click += new System.EventHandler(this.stu_btn_logDltExit_Click);
+            // 
+            // stu_lbl_logDlt1
+            // 
+            this.stu_lbl_logDlt1.AutoSize = true;
+            this.stu_lbl_logDlt1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.stu_lbl_logDlt1.Location = new System.Drawing.Point(12, 13);
+            this.stu_lbl_logDlt1.Name = "stu_lbl_logDlt1";
+            this.stu_lbl_logDlt1.Size = new System.Drawing.Size(332, 31);
+            this.stu_lbl_logDlt1.TabIndex = 1;
+            this.stu_lbl_logDlt1.Text = "Delete entry from logbook:";
             // 
             // stu_panel_logAdd
             // 
@@ -761,101 +850,6 @@
             this.stu_lbl_logAdd1.Size = new System.Drawing.Size(215, 20);
             this.stu_lbl_logAdd1.TabIndex = 0;
             this.stu_lbl_logAdd1.Text = "Add a new entry to logbook:";
-            // 
-            // stu_panel_logDlt
-            // 
-            this.stu_panel_logDlt.Controls.Add(this.stu_btn_logDlt);
-            this.stu_panel_logDlt.Controls.Add(this.stu_tb_logDltWeek);
-            this.stu_panel_logDlt.Controls.Add(this.stu_cb_logDltDay);
-            this.stu_panel_logDlt.Controls.Add(this.stu_lbl_logDlt3);
-            this.stu_panel_logDlt.Controls.Add(this.stu_lbl_logDlt2);
-            this.stu_panel_logDlt.Controls.Add(this.stu_btn_logDltExit);
-            this.stu_panel_logDlt.Controls.Add(this.stu_lbl_logDlt1);
-            this.stu_panel_logDlt.Location = new System.Drawing.Point(20, 38);
-            this.stu_panel_logDlt.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.stu_panel_logDlt.Name = "stu_panel_logDlt";
-            this.stu_panel_logDlt.Size = new System.Drawing.Size(600, 352);
-            this.stu_panel_logDlt.TabIndex = 5;
-            this.stu_panel_logDlt.Visible = false;
-            // 
-            // stu_btn_logDlt
-            // 
-            this.stu_btn_logDlt.Location = new System.Drawing.Point(494, 279);
-            this.stu_btn_logDlt.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.stu_btn_logDlt.Name = "stu_btn_logDlt";
-            this.stu_btn_logDlt.Size = new System.Drawing.Size(77, 35);
-            this.stu_btn_logDlt.TabIndex = 12;
-            this.stu_btn_logDlt.Text = "Delete";
-            this.stu_btn_logDlt.UseVisualStyleBackColor = true;
-            this.stu_btn_logDlt.Click += new System.EventHandler(this.stu_btn_logDlt_Click);
-            // 
-            // stu_tb_logDltWeek
-            // 
-            this.stu_tb_logDltWeek.Location = new System.Drawing.Point(99, 49);
-            this.stu_tb_logDltWeek.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.stu_tb_logDltWeek.Name = "stu_tb_logDltWeek";
-            this.stu_tb_logDltWeek.Size = new System.Drawing.Size(82, 22);
-            this.stu_tb_logDltWeek.TabIndex = 11;
-            // 
-            // stu_cb_logDltDay
-            // 
-            this.stu_cb_logDltDay.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.stu_cb_logDltDay.FormattingEnabled = true;
-            this.stu_cb_logDltDay.Items.AddRange(new object[] {
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thurday",
-            "Friday",
-            "Saturday",
-            "Sunday"});
-            this.stu_cb_logDltDay.Location = new System.Drawing.Point(147, 86);
-            this.stu_cb_logDltDay.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.stu_cb_logDltDay.Name = "stu_cb_logDltDay";
-            this.stu_cb_logDltDay.Size = new System.Drawing.Size(134, 24);
-            this.stu_cb_logDltDay.TabIndex = 10;
-            // 
-            // stu_lbl_logDlt3
-            // 
-            this.stu_lbl_logDlt3.AutoSize = true;
-            this.stu_lbl_logDlt3.Location = new System.Drawing.Point(9, 90);
-            this.stu_lbl_logDlt3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.stu_lbl_logDlt3.Name = "stu_lbl_logDlt3";
-            this.stu_lbl_logDlt3.Size = new System.Drawing.Size(116, 16);
-            this.stu_lbl_logDlt3.TabIndex = 9;
-            this.stu_lbl_logDlt3.Text = "Enter day of week:";
-            // 
-            // stu_lbl_logDlt2
-            // 
-            this.stu_lbl_logDlt2.AutoSize = true;
-            this.stu_lbl_logDlt2.Location = new System.Drawing.Point(9, 49);
-            this.stu_lbl_logDlt2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.stu_lbl_logDlt2.Name = "stu_lbl_logDlt2";
-            this.stu_lbl_logDlt2.Size = new System.Drawing.Size(80, 16);
-            this.stu_lbl_logDlt2.TabIndex = 8;
-            this.stu_lbl_logDlt2.Text = "Enter Week:";
-            // 
-            // stu_btn_logDltExit
-            // 
-            this.stu_btn_logDltExit.Location = new System.Drawing.Point(538, 8);
-            this.stu_btn_logDltExit.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.stu_btn_logDltExit.Name = "stu_btn_logDltExit";
-            this.stu_btn_logDltExit.Size = new System.Drawing.Size(33, 32);
-            this.stu_btn_logDltExit.TabIndex = 6;
-            this.stu_btn_logDltExit.Text = "X";
-            this.stu_btn_logDltExit.UseVisualStyleBackColor = true;
-            this.stu_btn_logDltExit.Click += new System.EventHandler(this.stu_btn_logDltExit_Click);
-            // 
-            // stu_lbl_logDlt1
-            // 
-            this.stu_lbl_logDlt1.AutoSize = true;
-            this.stu_lbl_logDlt1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.stu_lbl_logDlt1.Location = new System.Drawing.Point(8, 8);
-            this.stu_lbl_logDlt1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.stu_lbl_logDlt1.Name = "stu_lbl_logDlt1";
-            this.stu_lbl_logDlt1.Size = new System.Drawing.Size(206, 20);
-            this.stu_lbl_logDlt1.TabIndex = 1;
-            this.stu_lbl_logDlt1.Text = "Delete entry from logbook:";
             // 
             // stu_btn_logEdit
             // 
@@ -983,8 +977,7 @@
             // 
             // stu_btn_profileHidePass
             // 
-            this.stu_btn_profileHidePass.Location = new System.Drawing.Point(514, 168);
-            this.stu_btn_profileHidePass.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.stu_btn_profileHidePass.Location = new System.Drawing.Point(771, 260);
             this.stu_btn_profileHidePass.Name = "stu_btn_profileHidePass";
             this.stu_btn_profileHidePass.Size = new System.Drawing.Size(69, 24);
             this.stu_btn_profileHidePass.TabIndex = 22;
@@ -1031,6 +1024,7 @@
             this.stu_tb_profilePass.Name = "stu_tb_profilePass";
             this.stu_tb_profilePass.Size = new System.Drawing.Size(386, 22);
             this.stu_tb_profilePass.TabIndex = 18;
+            this.stu_tb_profilePass.UseSystemPasswordChar = true;
             // 
             // stu_lbl_profile5
             // 
@@ -1736,6 +1730,8 @@
             this.stu_lv_jobList.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.columnHeader10,
             this.columnHeader1,
+            this.columnHeader2,
+            this.columnHeader3,
             this.columnHeader4});
             this.stu_lv_jobList.FullRowSelect = true;
             this.stu_lv_jobList.HideSelection = false;
@@ -1757,6 +1753,16 @@
             // 
             this.columnHeader1.Text = "Company";
             this.columnHeader1.Width = 75;
+            // 
+            // columnHeader2
+            // 
+            this.columnHeader2.Text = "Job Role";
+            this.columnHeader2.Width = 100;
+            // 
+            // columnHeader3
+            // 
+            this.columnHeader3.Text = "Qualification";
+            this.columnHeader3.Width = 100;
             // 
             // columnHeader4
             // 
@@ -1846,6 +1852,7 @@
             this.stu_btn_jobListInfo.Size = new System.Drawing.Size(98, 40);
             this.stu_btn_jobListInfo.TabIndex = 39;
             this.stu_btn_jobListInfo.Text = "More info";
+            this.stu_btn_jobListInfo.Click += new System.EventHandler(this.stu_btn_jobListInfo_Click);
             // 
             // stu_panel_applications
             // 
@@ -2223,16 +2230,17 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ControlLight;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(1200, 703);
+            this.Controls.Add(this.stu_panel_logMain);
             this.Controls.Add(this.stu_panel_internSub);
             this.Controls.Add(this.stu_panel_menu);
             this.Controls.Add(this.stu_btn_showMenu);
-            this.Controls.Add(this.stu_panel_evaluation);
-            this.Controls.Add(this.stu_panel_logMain);
-            this.Controls.Add(this.stu_panel_internDetail);
-            this.Controls.Add(this.stu_panel_applications);
             this.Controls.Add(this.stu_panel_jobList);
+            this.Controls.Add(this.stu_panel_applications);
             this.Controls.Add(this.stu_panel_profile);
+            this.Controls.Add(this.stu_panel_internDetail);
+            this.Controls.Add(this.stu_panel_evaluation);
+            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "StudentForm";
             this.Text = "StudentForm";
             this.stu_panel_menu.ResumeLayout(false);
@@ -2245,10 +2253,10 @@
             this.stu_panel_logMain.PerformLayout();
             this.stu_panel_logEdit.ResumeLayout(false);
             this.stu_panel_logEdit.PerformLayout();
-            this.stu_panel_logAdd.ResumeLayout(false);
-            this.stu_panel_logAdd.PerformLayout();
             this.stu_panel_logDlt.ResumeLayout(false);
             this.stu_panel_logDlt.PerformLayout();
+            this.stu_panel_logAdd.ResumeLayout(false);
+            this.stu_panel_logAdd.PerformLayout();
             this.stu_panel_profile.ResumeLayout(false);
             this.stu_panel_profile.PerformLayout();
             this.stu_panel_internDetail.ResumeLayout(false);
@@ -2451,5 +2459,7 @@
         private System.Windows.Forms.Button stu_btn_applicationsInfoCancel;
         private System.Windows.Forms.ColumnHeader columnHeader10;
         private System.Windows.Forms.ColumnHeader columnHeader11;
+        private System.Windows.Forms.ColumnHeader columnHeader2;
+        private System.Windows.Forms.ColumnHeader columnHeader3;
     }
 }

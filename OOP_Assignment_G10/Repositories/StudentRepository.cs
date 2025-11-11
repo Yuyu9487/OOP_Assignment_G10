@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -48,7 +49,7 @@ namespace OOP_Assignment_G10.Repositories
             return students;
         }
 
-        public Student GetStudent(string userID)
+        public Student GetStudent(int userID)
         {
             try
             {
@@ -78,7 +79,7 @@ namespace OOP_Assignment_G10.Repositories
 
             return null;
         }
-
+        
         public void CreateStudent(Student student)
         {
             try
@@ -98,6 +99,40 @@ namespace OOP_Assignment_G10.Repositories
                         command.Parameters.AddWithValue("@supervisorID", student.supervisorID);
 
                         command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+        }
+
+        public void UpdateStudent(Student student)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+                    string sql = "Update Students Set jobID = @jobID, SupervisorID = @supervisorID Where StudentID = @studentID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        if (student.jobID == 0)
+                            command.Parameters.AddWithValue("@jobID", DBNull.Value);
+                        else
+                            command.Parameters.AddWithValue("@jobID", student.jobID);
+                        command.Parameters.AddWithValue("@supervisorID", student.supervisorID);
+                        command.Parameters.AddWithValue("@studentID", student.studentID);
+
+                        int rowsAffected = command.ExecuteNonQuery();
+
+                        if (rowsAffected > 0)
+                            Console.WriteLine("Updated successfully.");
+                        else
+                            Console.WriteLine("No logbook found with that LogID.");
                     }
                 }
             }

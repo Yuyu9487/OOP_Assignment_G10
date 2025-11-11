@@ -5,6 +5,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 
 namespace OOP_Assignment_G10.Repositories
@@ -45,7 +46,7 @@ namespace OOP_Assignment_G10.Repositories
             return evaluations;
         }
 
-        public Evaluation GetEvaluation(string evaluationID)
+        public Evaluation GetEvaluation(int evaluationID)
         {
             try
             {
@@ -76,6 +77,35 @@ namespace OOP_Assignment_G10.Repositories
             return null;
         }
 
+        public Evaluation GetEvaluationWithStudentID(int studentID)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Evaluations WHERE StudentID = @studentID";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@studentID", studentID);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                return getEvaluationFromReader(reader);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                //connectionFail();
+            }
+            return null;
+        }
         public void CreateEvaluation(Evaluation evaluation)
         {
             try

@@ -1,11 +1,12 @@
-﻿using System;
+﻿using OOP_Assignment_G10.Models;
+using System;
 using System.Collections.Generic;
+using System.ComponentModel.Design;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
-using OOP_Assignment_G10.Models;
+using System.Windows.Forms;
 
 namespace OOP_Assignment_G10.Repositories
 {
@@ -45,6 +46,7 @@ namespace OOP_Assignment_G10.Repositories
             return jobs;
         }
 
+        
         public List<Job> GetJobsWithStatus(bool open = true)
         {
             var jobs = new List<Job>();
@@ -117,7 +119,69 @@ namespace OOP_Assignment_G10.Repositories
 
             return jobs;
         }
+        public List<Job> GetAllAppliedJobByStudentID(int studentID)
+        {
+            var jobs = new List<Job>();
 
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Jobs j join Applications a on a.JobID = j.JobID join students s on a.StudentID = s.studentID where s.StudentID = @studentID";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@studentID", studentID);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                Job job = getJobFromReader(reader);
+
+                                jobs.Add(job);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+            return jobs;
+        }
+        public Job GetJobWithApplication(int applicationID)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Jobs j join Applications a on a.JobID = j.JobID where a.ApplicationID = @applicationID";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@applicationID", applicationID);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                return getJobFromReader(reader);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+
+            return null;
+        }
         public Job GetJob(int jobID)
         {
             try
@@ -189,7 +253,7 @@ namespace OOP_Assignment_G10.Repositories
                 {
                     connection.Open();
                     string sql = "Update Jobs Set [Name] = @name, Qualification = @qualification, StartSalary = @startSalary" +
-                                 ", EndSalary = @endSalary, JobTask = @jobTask, [Status] = @status";
+                                 ", EndSalary = @endSalary, JobTask = @jobTask, [Status] = @status Where JobID = @jobID";
 
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
@@ -199,6 +263,7 @@ namespace OOP_Assignment_G10.Repositories
                         command.Parameters.AddWithValue("@endSalary", job.endSalary);
                         command.Parameters.AddWithValue("@jobTask", job.jobTask);
                         command.Parameters.AddWithValue("@status", job.status);
+                        command.Parameters.AddWithValue("@jobID", job.jobID);
 
                         command.ExecuteNonQuery();
                     }

@@ -3,6 +3,7 @@ using OOP_Assignment_G10.Repositories;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.ComponentModel.Design;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
@@ -33,6 +34,17 @@ namespace OOP_Assignment_G10
 
         private void HR_btnReview_Click(object sender, EventArgs e)
         {
+            if (HR_RevApp_panel.Visible)
+            {
+                HR_RevApp_panel.Hide();
+            }
+            else
+            {
+                HR_RevApp_panel.Show();
+                LoadStuAppIntoDataGridView();
+            }
+            HR_OfferInt_PanelMain.Hide();
+            HR_RevApp_panel.Hide();
 
         }
 
@@ -133,7 +145,7 @@ namespace OOP_Assignment_G10
 
             try
             {
-                // Step 1️⃣: Decide which input to use for the job name
+                // decide which input to use for the job name
                 string jobName = "";
 
                 // If the textbox is visible and not empty, prioritize it
@@ -156,7 +168,7 @@ namespace OOP_Assignment_G10
                 Job job = new Job
                 {
                     name = jobName,
-                    // companyID = "C001", // you can make this dynamic later
+                    companyID = humanResource.companyID,
                     qualification = HR_OfferInt_Qualification.Text,
                     startSalary = Convert.ToInt32(HR_OfferInt_txtStartSalary.Text),
                     endSalary = Convert.ToInt32(HR_OfferInt_txtMaxSalary.Text),
@@ -210,36 +222,62 @@ namespace OOP_Assignment_G10
             HR_openMenu.Show();
         }
 
-        private void HR_btnOfferInt_Click(object sender, EventArgs e)
-        {
-            if (HR_OfferInt_PanelMain.Visible)
-            {
-                HR_OfferInt_PanelMain.Hide();
-            }
-            else
-            {
-                HR_OfferInt_PanelMain.Show();
-            }
-
-
-            HR_Panel_UpdOffer.Hide();
-        }
-
       
 
         private void HR_UpdOffer_UpdateChanges_Click(object sender, EventArgs e)
         {
-            
-        }
+            if (HR_UpdOff_DGVJobOffers.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select a job from the list first.");
+                return;
+            }
 
-        private void listView1_SelectedIndexChanged(object sender, EventArgs e)
-        {
+            // Get the selected job ID from the DGV
+            DataGridViewRow row = HR_UpdOff_DGVJobOffers.SelectedRows[0];
+            int jobID = Convert.ToInt32(row.Cells["JobID"].Value);
 
-        }
+            // Read edited text from RichTextBox
+            string[] lines = HR_UpdOffer_rtbConfirmUpdate.Text.Split('\n');
 
-        private void backgroundWorker1_DoWork(object sender, DoWorkEventArgs e)
-        {
+            // Prepare a new Job object
+            Job job = new Job();
+            job.jobID = jobID;  // forms a connection to GetUpdate() and inserts the validated data after the below functions
 
+            try
+            {
+                foreach (string line in lines)
+                {
+                    if (line.StartsWith("Job Role:"))
+                        job.name = line.Replace("Job Role:", "").Trim();
+
+                    else if (line.StartsWith("Qualification:"))
+                        job.qualification = line.Replace("Qualification:", "").Trim();
+
+                    else if (line.StartsWith("Starting Salary:"))
+                        job.startSalary = int.Parse(line.Replace("Starting Salary:", "").Trim());
+
+                    else if (line.StartsWith("Max Salary:"))
+                        job.endSalary = int.Parse(line.Replace("Max Salary:", "").Trim());
+
+                    else if (line.StartsWith("Job Task:"))
+                        job.jobTask = line.Replace("Job Task:", "").Trim();
+
+                    else if (line.StartsWith("Status:"))
+                        job.status = line.Replace("Status:", "").Trim();
+                }
+
+                // Call your existing function in JobRepository
+                repo.UpdateJob(job);
+
+                MessageBox.Show("Job updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                
+                // Refresh DataGridView
+                HR_UpdOff_DGVJobOffers.DataSource = repo.GetJobsWithCompany(humanResource.companyID);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error updating job: " + ex.Message);
+            }
         }
 
         private void HR_UpdOffer_btnUpd_Click(object sender, EventArgs e)
@@ -251,28 +289,91 @@ namespace OOP_Assignment_G10
             else
             {
                 HR_Panel_UpdOffer.Show();
+                LoadStuAppIntoDataGridView();
             }
             HR_OfferInt_PanelMain.Hide();
+            HR_RevApp_panel.Hide();
 
+            
+
+        }
+
+        private void LoadStuAppIntoDataGridView()
+        {
             try
             {
+                HR_UpdOff_DGVJobOffers.Rows.Clear();
+                HR_UpdOff_DGVJobOffers.Columns.Clear();
+                HR_UpdOff_DGVJobOffers.Columns.Add("JobID", "JobID");
+                HR_UpdOff_DGVJobOffers.Columns.Add("Name", "Job Role");
+                HR_UpdOff_DGVJobOffers.Columns.Add("Qualification", "Qualification");
+                HR_UpdOff_DGVJobOffers.Columns.Add("StartSalary", "Starting Salary");
+                HR_UpdOff_DGVJobOffers.Columns.Add("EndSalary", "Max Salary");
+                HR_UpdOff_DGVJobOffers.Columns.Add("JobTask", "Job Task");
+                HR_UpdOff_DGVJobOffers.Columns.Add("Status", "Status");
+
                 var jobs = repo.GetJobsWithCompany(humanResource.companyID);
+
                 foreach (var job in jobs)
                 {
-                    ListViewItem item = new ListViewItem(job.name);
-                    item.SubItems.Add(job.startSalary.ToString());
-                    item.SubItems.Add(job.endSalary.ToString());
-                    item.SubItems.Add(job.qualification);
-                    item.SubItems.Add(job.jobTask);
-                    item.SubItems.Add(job.status);
-                    item.Tag = job; // store the full job object for later reference
-                    HR_UpdOff_lstviewJobOffer.Items.Add(item);
+                    HR_UpdOff_DGVJobOffers.Rows.Add(
+                        job.jobID,
+                        job.name,
+                        job.qualification,
+                        job.startSalary,
+                        job.endSalary,
+                        job.jobTask,
+                        job.status
+                    );
                 }
+
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Failed to load job listings: " + ex.Message);
+                MessageBox.Show("Failed to load job data: " + ex.Message);
             }
+        }
+
+
+        private void HR_btnOfferInt_Click(object sender, EventArgs e)
+        {
+            if (HR_OfferInt_PanelMain.Visible)
+            {
+                HR_OfferInt_PanelMain.Hide();
+            }
+            else
+            {
+                HR_OfferInt_PanelMain.Show();
+            }
+
+            HR_RevApp_panel.Hide();
+            HR_Panel_UpdOffer.Hide();
+        }
+
+        private void HR_UpdOffer_rtbConfirmUpdate_TextChanged(object sender, EventArgs e)
+        {
+         
+        }
+
+        private void HR_UpdOff_DGVJobOffers_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (HR_UpdOff_DGVJobOffers.SelectedRows.Count > 0)
+            {
+                DataGridViewRow row = HR_UpdOff_DGVJobOffers.SelectedRows[0];
+
+                HR_UpdOffer_rtbConfirmUpdate.Text =
+                    "Job Role: " + row.Cells["Name"].Value.ToString() + "\n" +
+                    "Qualification: " + row.Cells["Qualification"].Value.ToString() + "\n" +
+                    "Starting Salary: " + row.Cells["StartSalary"].Value.ToString() + "\n" +
+                    "Max Salary: " + row.Cells["EndSalary"].Value.ToString() + "\n" +
+                    "Job Task: " + row.Cells["JobTask"].Value.ToString() + "\n" +
+                    "Status: " + row.Cells["Status"].Value.ToString();
+            }
+        }
+
+        private void HR_RevApp_DGVApplication_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 }
