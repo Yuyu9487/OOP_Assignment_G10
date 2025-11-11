@@ -835,7 +835,7 @@ namespace OOP_Assignment_G10
                 stu_cb_evaluationSV.Items.Clear();
                 foreach (User u in repo.GetUsers())
                 {
-                    foreach (Supervisor sv in repo.GetSupervisor())
+                    foreach (Supervisor sv in repo.GetSupervisors())
                         if (u.userID == sv.userID)
                         {
                             stu_cb_evaluationSV.Items.Add(u.name);
@@ -845,7 +845,7 @@ namespace OOP_Assignment_G10
             }
             else
             {
-                foreach (Supervisor sv in repo.GetSupervisor())
+                foreach (Supervisor sv in repo.GetSupervisors())
                 {
 
                     if (sv.supervisorID == studentInfo.supervisorID)
@@ -882,7 +882,7 @@ namespace OOP_Assignment_G10
                 MessageBox.Show($"You have chosen {stu_cb_evaluationSV.Text} as your supervisor!");
                 foreach (User u in repo.GetUsers())
                 {
-                    foreach (Supervisor sv in repo.GetSupervisor())
+                    foreach (Supervisor sv in repo.GetSupervisors())
                         if (u.name == stu_cb_evaluationSV.Text)
                         {
                             Student update = new Student()
