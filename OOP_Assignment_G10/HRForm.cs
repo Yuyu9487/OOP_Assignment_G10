@@ -145,7 +145,7 @@ namespace OOP_Assignment_G10
 
             try
             {
-                // Step 1️⃣: Decide which input to use for the job name
+                // decide which input to use for the job name
                 string jobName = "";
 
                 // If the textbox is visible and not empty, prioritize it
@@ -236,12 +236,12 @@ namespace OOP_Assignment_G10
             DataGridViewRow row = HR_UpdOff_DGVJobOffers.SelectedRows[0];
             int jobID = Convert.ToInt32(row.Cells["JobID"].Value);
 
-            // Read user-edited text from RichTextBox
+            // Read edited text from RichTextBox
             string[] lines = HR_UpdOffer_rtbConfirmUpdate.Text.Split('\n');
 
             // Prepare a new Job object
             Job job = new Job();
-            job.jobID = jobID;  // this ensures UpdateJob() updates the correct record
+            job.jobID = jobID;  // forms a connection to GetUpdate() and inserts the validated data after the below functions
 
             try
             {
@@ -266,7 +266,7 @@ namespace OOP_Assignment_G10
                         job.status = line.Replace("Status:", "").Trim();
                 }
 
-                // ✅ Call your existing function in JobRepository
+                // Call your existing function in JobRepository
                 repo.UpdateJob(job);
 
                 MessageBox.Show("Job updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
