@@ -16,27 +16,25 @@ using System.Threading;
 
 namespace OOP_Assignment_G10
 {
-    
+
     public partial class SupervisorForm : Form
 
     {
-
+        
         public readonly string connectionString = "Data Source=DESKTOP-UJ4UFMF\\MSSQLSERVER03;Initial Catalog=OOPGroup10;Integrated Security=True;";
         private readonly string application;
-        
 
         public SupervisorForm()
         {
-
+           
             InitializeComponent();
 
         }
 
-       
 
-        private string supervisorID;                   // private = only use in this class , 
-        private Repository repo = new Repository();    // this two is a variables declarations
- 
+        private string supervisorID;
+        private Repository repo = new Repository();
+
         private void btn_view_student_Click(object sender, EventArgs e)
         {
             using (SqlConnection database_connection = new SqlConnection("OOPGroup10"))
@@ -51,12 +49,12 @@ namespace OOP_Assignment_G10
                 DataTable dt = new DataTable();
                 da.Fill(dt);
                 //display in DataGridView
-
+               
 
             }
         }
 
-
+      
         private void sp_btnListStudent_Click(object sender, EventArgs e)
         {
             DataTable dataTable = new DataTable();
@@ -73,9 +71,9 @@ namespace OOP_Assignment_G10
                 DataRow row = dataTable.NewRow();
                 row["ID"] = student.studentID;
                 row["UID"] = student.userID;
-                foreach (Job job in jobs)
+                foreach(Job job in jobs)
                 {
-                    if (job.jobID == student.jobID)
+                    if(job.jobID == student.jobID)
                     {
                         row["JobName"] = job.name;
                         break;
@@ -85,45 +83,46 @@ namespace OOP_Assignment_G10
                 dataTable.Rows.Add(row);
             }
 
-
+            sp_studentList.DataSource = dataTable;    
 
         }
+    
 
-
-
+   
 
         private void circularBtn1_Click(object sender, EventArgs e)
         {
-            List<Evaluation> evaluations = repo.GetEvaluations();
-            if (evaluations.Count > 0)
+            for (int i = 1; i <= 100; i++)
             {
-                rtb2.Text = "Marks" + repo.GetEvaluations()[0].marks;
+                Thread.Sleep(5);
+                circularProgressBar1.Value = i;
+                circularProgressBar1.Update();
             }
-            else
-            {
-                MessageBox.Show("Zero evaluations.");
-            }
+
         }
 
 
         private void circularBtn2_Click(object sender, EventArgs e)
         {
+            for ( int t = 0; t < 100; t++)
+            {
+                Thread.Sleep(10);
+                circularProgressBar1.Value = t;
+                circularProgressBar1.Update();
+            }
+            rtb1.ResetText();
 
+           
 
 
             List<ApplicationForm> applicationForms = repo.GetApplications();
-            foreach (ApplicationForm af in applicationForms)
+            foreach(ApplicationForm af in applicationForms)
             {
                 rtb1.Text += "Application Status: " + af.status + "\n" +
-                        "Student ID: " + af.studentID + "\n" +
-                        "User Response: " + af.userResponse;
+                        "Student ID: " + af.studentID + "\n";
             }
             // rtb1.Text = repo.GetApplications()[0].status;
         }
-
-
-
-
 
         private void circularProgressBar1_Click(object sender, EventArgs e)
         {
@@ -132,53 +131,11 @@ namespace OOP_Assignment_G10
 
         private void SupervisorForm_Load(object sender, EventArgs e)
         {
-            cpb1.Value = 0;     //initial loading value is 0% for the 'Progress Bar'
-            cpb1.Minimum = 0;
-            cpb1.Maximum = 100;
-
-
-        }
-
-
-        private void linkButton1_Click(object sender, EventArgs e)
-        {
-            linkButton1.Enabled = false;    //it prevent users click multiple times so it will keep loading after a laoding 
-            cpb1.Visible = true;           //make the 'Progress Bar' visible when starts loading
-            for (int i=0; i<=100; i++)
-            {
-                Thread.Sleep(2);
-                cpb1.Value = i;
-                cpb1.Update();                        
-            }
-            MessageBox.Show("Load Complete!");
-            linkButton1.Enabled = true;
-            cpb1.Visible = false;
-
-
-
-            Repository repo = new Repository();
-
-
+            circularProgressBar1.Value = 0;   //Start Position
+            circularProgressBar1.Minimum = 0;  //Lowest possible value( the bar is empty)
+            circularProgressBar1.Maximum = 100; //Highest (the bar is full)
+            // 0 -100 , 50 is half full
             
-
-            List<ApplicationForm> applicationForms = repo.GetApplications();
-            foreach (ApplicationForm af in applicationForms)
-            {
-               
-               
-
-
-
-
-            }
-        }
-
-        private void SPV_stu_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            repo.
         }
     }
 }
-
-     
-    
