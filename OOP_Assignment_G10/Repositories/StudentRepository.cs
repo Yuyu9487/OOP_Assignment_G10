@@ -120,7 +120,10 @@ namespace OOP_Assignment_G10.Repositories
 
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
-                        command.Parameters.AddWithValue("@jobID", student.jobID);
+                        if (student.jobID == 0)
+                            command.Parameters.AddWithValue("@jobID", DBNull.Value);
+                        else
+                            command.Parameters.AddWithValue("@jobID", student.jobID);
                         command.Parameters.AddWithValue("@supervisorID", student.supervisorID);
                         command.Parameters.AddWithValue("@studentID", student.studentID);
 
