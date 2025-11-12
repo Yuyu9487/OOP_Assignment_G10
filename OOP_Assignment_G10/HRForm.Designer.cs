@@ -31,7 +31,7 @@
             this.HR_mainMenu = new System.Windows.Forms.Panel();
             this.HR_panel_buttons = new System.Windows.Forms.Panel();
             this.HR_btnOfferInt = new System.Windows.Forms.Button();
-            this.HR_Schedule_btnSchedule = new System.Windows.Forms.Button();
+            this.HR_CheckHired_btnHired = new System.Windows.Forms.Button();
             this.HR_UpdOffer_btnUpd = new System.Windows.Forms.Button();
             this.HR_RevApp_btnReview = new System.Windows.Forms.Button();
             this.HR_closeMenu = new System.Windows.Forms.Button();
@@ -60,13 +60,22 @@
             this.HR_UpdOffer_lblJobOffers = new System.Windows.Forms.Label();
             this.HR_UpdOffer_lblMain = new System.Windows.Forms.Label();
             this.HR_RevApp_panel = new System.Windows.Forms.Panel();
+            this.HR_RevApp_btnViewDeets = new System.Windows.Forms.Button();
+            this.HR_RevApp_rtbDetails = new System.Windows.Forms.RichTextBox();
+            this.HR_RevApp_lblDetails = new System.Windows.Forms.Label();
+            this.HR_RevApp_lblStatus = new System.Windows.Forms.Label();
+            this.HR_RevApp_lblJob = new System.Windows.Forms.Label();
+            this.HR_RevApp_lblStuName = new System.Windows.Forms.Label();
+            this.HR_RevApp_btnClearFilter = new System.Windows.Forms.Button();
+            this.HR_RevApp_DGVApplication = new System.Windows.Forms.DataGridView();
             this.HR_RevApp_btnFilter = new System.Windows.Forms.Button();
             this.HR_RevApp_cbJobRole = new System.Windows.Forms.ComboBox();
             this.HR_RevApp_lblFilter = new System.Windows.Forms.Label();
             this.HR_RevApp_lblStuApp = new System.Windows.Forms.Label();
             this.HR_OfferInt_ScrollPanel = new System.Windows.Forms.Panel();
             this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
-            this.HR_RevApp_DGVApplication = new System.Windows.Forms.DataGridView();
+            this.HR_RevApp_btnAccept = new System.Windows.Forms.Button();
+            this.HR_RevApp_btnReject = new System.Windows.Forms.Button();
             this.HR_mainMenu.SuspendLayout();
             this.HR_panel_buttons.SuspendLayout();
             this.HR_OfferInt_PanelMain.SuspendLayout();
@@ -91,7 +100,7 @@
             // 
             this.HR_panel_buttons.BackColor = System.Drawing.Color.White;
             this.HR_panel_buttons.Controls.Add(this.HR_btnOfferInt);
-            this.HR_panel_buttons.Controls.Add(this.HR_Schedule_btnSchedule);
+            this.HR_panel_buttons.Controls.Add(this.HR_CheckHired_btnHired);
             this.HR_panel_buttons.Controls.Add(this.HR_UpdOffer_btnUpd);
             this.HR_panel_buttons.Controls.Add(this.HR_RevApp_btnReview);
             this.HR_panel_buttons.Location = new System.Drawing.Point(14, 199);
@@ -109,14 +118,14 @@
             this.HR_btnOfferInt.UseVisualStyleBackColor = true;
             this.HR_btnOfferInt.Click += new System.EventHandler(this.HR_btnOfferInt_Click);
             // 
-            // HR_Schedule_btnSchedule
+            // HR_CheckHired_btnHired
             // 
-            this.HR_Schedule_btnSchedule.Location = new System.Drawing.Point(8, 191);
-            this.HR_Schedule_btnSchedule.Name = "HR_Schedule_btnSchedule";
-            this.HR_Schedule_btnSchedule.Size = new System.Drawing.Size(151, 50);
-            this.HR_Schedule_btnSchedule.TabIndex = 4;
-            this.HR_Schedule_btnSchedule.Text = "Schedule";
-            this.HR_Schedule_btnSchedule.UseVisualStyleBackColor = true;
+            this.HR_CheckHired_btnHired.Location = new System.Drawing.Point(8, 191);
+            this.HR_CheckHired_btnHired.Name = "HR_CheckHired_btnHired";
+            this.HR_CheckHired_btnHired.Size = new System.Drawing.Size(151, 50);
+            this.HR_CheckHired_btnHired.TabIndex = 4;
+            this.HR_CheckHired_btnHired.Text = "Schedule";
+            this.HR_CheckHired_btnHired.UseVisualStyleBackColor = true;
             // 
             // HR_UpdOffer_btnUpd
             // 
@@ -355,6 +364,7 @@
             this.HR_UpdOff_DGVJobOffers.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.HR_UpdOff_DGVJobOffers.Location = new System.Drawing.Point(18, 79);
             this.HR_UpdOff_DGVJobOffers.Name = "HR_UpdOff_DGVJobOffers";
+            this.HR_UpdOff_DGVJobOffers.ReadOnly = true;
             this.HR_UpdOff_DGVJobOffers.RowHeadersWidth = 62;
             this.HR_UpdOff_DGVJobOffers.RowTemplate.Height = 28;
             this.HR_UpdOff_DGVJobOffers.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
@@ -414,6 +424,15 @@
             // 
             // HR_RevApp_panel
             // 
+            this.HR_RevApp_panel.Controls.Add(this.HR_RevApp_btnReject);
+            this.HR_RevApp_panel.Controls.Add(this.HR_RevApp_btnAccept);
+            this.HR_RevApp_panel.Controls.Add(this.HR_RevApp_btnViewDeets);
+            this.HR_RevApp_panel.Controls.Add(this.HR_RevApp_rtbDetails);
+            this.HR_RevApp_panel.Controls.Add(this.HR_RevApp_lblDetails);
+            this.HR_RevApp_panel.Controls.Add(this.HR_RevApp_lblStatus);
+            this.HR_RevApp_panel.Controls.Add(this.HR_RevApp_lblJob);
+            this.HR_RevApp_panel.Controls.Add(this.HR_RevApp_lblStuName);
+            this.HR_RevApp_panel.Controls.Add(this.HR_RevApp_btnClearFilter);
             this.HR_RevApp_panel.Controls.Add(this.HR_RevApp_DGVApplication);
             this.HR_RevApp_panel.Controls.Add(this.HR_RevApp_btnFilter);
             this.HR_RevApp_panel.Controls.Add(this.HR_RevApp_cbJobRole);
@@ -425,11 +444,93 @@
             this.HR_RevApp_panel.Size = new System.Drawing.Size(781, 640);
             this.HR_RevApp_panel.TabIndex = 9;
             // 
+            // HR_RevApp_btnViewDeets
+            // 
+            this.HR_RevApp_btnViewDeets.AutoSize = true;
+            this.HR_RevApp_btnViewDeets.Location = new System.Drawing.Point(311, 351);
+            this.HR_RevApp_btnViewDeets.Name = "HR_RevApp_btnViewDeets";
+            this.HR_RevApp_btnViewDeets.Size = new System.Drawing.Size(129, 35);
+            this.HR_RevApp_btnViewDeets.TabIndex = 12;
+            this.HR_RevApp_btnViewDeets.Text = "View Details";
+            this.HR_RevApp_btnViewDeets.UseVisualStyleBackColor = true;
+            this.HR_RevApp_btnViewDeets.Click += new System.EventHandler(this.HR_RevApp_btnViewDeets_Click);
+            // 
+            // HR_RevApp_rtbDetails
+            // 
+            this.HR_RevApp_rtbDetails.Location = new System.Drawing.Point(438, 407);
+            this.HR_RevApp_rtbDetails.Name = "HR_RevApp_rtbDetails";
+            this.HR_RevApp_rtbDetails.ReadOnly = true;
+            this.HR_RevApp_rtbDetails.Size = new System.Drawing.Size(312, 151);
+            this.HR_RevApp_rtbDetails.TabIndex = 11;
+            this.HR_RevApp_rtbDetails.Text = "";
+            // 
+            // HR_RevApp_lblDetails
+            // 
+            this.HR_RevApp_lblDetails.AutoSize = true;
+            this.HR_RevApp_lblDetails.Location = new System.Drawing.Point(355, 407);
+            this.HR_RevApp_lblDetails.Name = "HR_RevApp_lblDetails";
+            this.HR_RevApp_lblDetails.Size = new System.Drawing.Size(77, 25);
+            this.HR_RevApp_lblDetails.TabIndex = 10;
+            this.HR_RevApp_lblDetails.Text = "Details:";
+            // 
+            // HR_RevApp_lblStatus
+            // 
+            this.HR_RevApp_lblStatus.AutoSize = true;
+            this.HR_RevApp_lblStatus.Location = new System.Drawing.Point(20, 524);
+            this.HR_RevApp_lblStatus.Name = "HR_RevApp_lblStatus";
+            this.HR_RevApp_lblStatus.Size = new System.Drawing.Size(68, 25);
+            this.HR_RevApp_lblStatus.TabIndex = 9;
+            this.HR_RevApp_lblStatus.Text = "Status";
+            // 
+            // HR_RevApp_lblJob
+            // 
+            this.HR_RevApp_lblJob.AutoSize = true;
+            this.HR_RevApp_lblJob.Location = new System.Drawing.Point(20, 463);
+            this.HR_RevApp_lblJob.Name = "HR_RevApp_lblJob";
+            this.HR_RevApp_lblJob.Size = new System.Drawing.Size(100, 25);
+            this.HR_RevApp_lblJob.TabIndex = 8;
+            this.HR_RevApp_lblJob.Text = "Job Role: ";
+            // 
+            // HR_RevApp_lblStuName
+            // 
+            this.HR_RevApp_lblStuName.AutoSize = true;
+            this.HR_RevApp_lblStuName.Location = new System.Drawing.Point(20, 407);
+            this.HR_RevApp_lblStuName.Name = "HR_RevApp_lblStuName";
+            this.HR_RevApp_lblStuName.Size = new System.Drawing.Size(143, 25);
+            this.HR_RevApp_lblStuName.TabIndex = 7;
+            this.HR_RevApp_lblStuName.Text = "Student Name:";
+            // 
+            // HR_RevApp_btnClearFilter
+            // 
+            this.HR_RevApp_btnClearFilter.AutoSize = true;
+            this.HR_RevApp_btnClearFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.HR_RevApp_btnClearFilter.Location = new System.Drawing.Point(344, 50);
+            this.HR_RevApp_btnClearFilter.Name = "HR_RevApp_btnClearFilter";
+            this.HR_RevApp_btnClearFilter.Size = new System.Drawing.Size(75, 35);
+            this.HR_RevApp_btnClearFilter.TabIndex = 6;
+            this.HR_RevApp_btnClearFilter.Text = "Clear";
+            this.HR_RevApp_btnClearFilter.UseVisualStyleBackColor = true;
+            this.HR_RevApp_btnClearFilter.Click += new System.EventHandler(this.HR_RevApp_btnClearFilter_Click);
+            // 
+            // HR_RevApp_DGVApplication
+            // 
+            this.HR_RevApp_DGVApplication.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.HR_RevApp_DGVApplication.Location = new System.Drawing.Point(25, 94);
+            this.HR_RevApp_DGVApplication.MultiSelect = false;
+            this.HR_RevApp_DGVApplication.Name = "HR_RevApp_DGVApplication";
+            this.HR_RevApp_DGVApplication.ReadOnly = true;
+            this.HR_RevApp_DGVApplication.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
+            this.HR_RevApp_DGVApplication.RowHeadersWidth = 62;
+            this.HR_RevApp_DGVApplication.RowTemplate.Height = 28;
+            this.HR_RevApp_DGVApplication.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.HR_RevApp_DGVApplication.Size = new System.Drawing.Size(725, 251);
+            this.HR_RevApp_DGVApplication.TabIndex = 5;
+            // 
             // HR_RevApp_btnFilter
             // 
             this.HR_RevApp_btnFilter.AutoSize = true;
             this.HR_RevApp_btnFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.HR_RevApp_btnFilter.Location = new System.Drawing.Point(249, 51);
+            this.HR_RevApp_btnFilter.Location = new System.Drawing.Point(263, 50);
             this.HR_RevApp_btnFilter.Name = "HR_RevApp_btnFilter";
             this.HR_RevApp_btnFilter.Size = new System.Drawing.Size(75, 35);
             this.HR_RevApp_btnFilter.TabIndex = 4;
@@ -441,10 +542,11 @@
             // 
             this.HR_RevApp_cbJobRole.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.HR_RevApp_cbJobRole.FormattingEnabled = true;
-            this.HR_RevApp_cbJobRole.Location = new System.Drawing.Point(122, 54);
+            this.HR_RevApp_cbJobRole.Location = new System.Drawing.Point(129, 53);
             this.HR_RevApp_cbJobRole.Name = "HR_RevApp_cbJobRole";
-            this.HR_RevApp_cbJobRole.Size = new System.Drawing.Size(121, 28);
+            this.HR_RevApp_cbJobRole.Size = new System.Drawing.Size(128, 28);
             this.HR_RevApp_cbJobRole.TabIndex = 3;
+            this.HR_RevApp_cbJobRole.Text = "Select A Job";
             this.HR_RevApp_cbJobRole.SelectedIndexChanged += new System.EventHandler(this.HR_RevApp_cbJobRole_SelectedIndexChanged);
             // 
             // HR_RevApp_lblFilter
@@ -476,15 +578,27 @@
             this.HR_OfferInt_ScrollPanel.Size = new System.Drawing.Size(770, 643);
             this.HR_OfferInt_ScrollPanel.TabIndex = 3;
             // 
-            // HR_RevApp_DGVApplication
+            // HR_RevApp_btnAccept
             // 
-            this.HR_RevApp_DGVApplication.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.HR_RevApp_DGVApplication.Location = new System.Drawing.Point(25, 94);
-            this.HR_RevApp_DGVApplication.Name = "HR_RevApp_DGVApplication";
-            this.HR_RevApp_DGVApplication.RowHeadersWidth = 62;
-            this.HR_RevApp_DGVApplication.RowTemplate.Height = 28;
-            this.HR_RevApp_DGVApplication.Size = new System.Drawing.Size(725, 251);
-            this.HR_RevApp_DGVApplication.TabIndex = 5;
+            this.HR_RevApp_btnAccept.AutoSize = true;
+            this.HR_RevApp_btnAccept.Location = new System.Drawing.Point(185, 581);
+            this.HR_RevApp_btnAccept.Name = "HR_RevApp_btnAccept";
+            this.HR_RevApp_btnAccept.Size = new System.Drawing.Size(83, 35);
+            this.HR_RevApp_btnAccept.TabIndex = 13;
+            this.HR_RevApp_btnAccept.Text = "Accept";
+            this.HR_RevApp_btnAccept.UseVisualStyleBackColor = true;
+            this.HR_RevApp_btnAccept.Click += new System.EventHandler(this.HR_RevApp_btnAccept_Click);
+            // 
+            // HR_RevApp_btnReject
+            // 
+            this.HR_RevApp_btnReject.AutoSize = true;
+            this.HR_RevApp_btnReject.Location = new System.Drawing.Point(467, 581);
+            this.HR_RevApp_btnReject.Name = "HR_RevApp_btnReject";
+            this.HR_RevApp_btnReject.Size = new System.Drawing.Size(83, 35);
+            this.HR_RevApp_btnReject.TabIndex = 14;
+            this.HR_RevApp_btnReject.Text = "Reject";
+            this.HR_RevApp_btnReject.UseVisualStyleBackColor = true;
+            this.HR_RevApp_btnReject.Click += new System.EventHandler(this.HR_RevApp_btnReject_Click);
             // 
             // HRForm
             // 
@@ -525,7 +639,7 @@
         private System.Windows.Forms.Panel HR_OfferInt_PanelMain;
         private System.Windows.Forms.Button HR_RevApp_btnReview;
         private System.Windows.Forms.Button HR_UpdOffer_btnUpd;
-        private System.Windows.Forms.Button HR_Schedule_btnSchedule;
+        private System.Windows.Forms.Button HR_CheckHired_btnHired;
         private System.Windows.Forms.Panel HR_panel_buttons;
         private System.Windows.Forms.TextBox HR_OfferInt_Qualification;
         private System.Windows.Forms.Label HR_OfferInt_Quali;
@@ -557,5 +671,14 @@
         private System.Windows.Forms.ComboBox HR_RevApp_cbJobRole;
         private System.Windows.Forms.Label HR_RevApp_lblFilter;
         private System.Windows.Forms.DataGridView HR_RevApp_DGVApplication;
+        private System.Windows.Forms.Button HR_RevApp_btnClearFilter;
+        private System.Windows.Forms.Label HR_RevApp_lblDetails;
+        private System.Windows.Forms.Label HR_RevApp_lblStatus;
+        private System.Windows.Forms.Label HR_RevApp_lblJob;
+        private System.Windows.Forms.Label HR_RevApp_lblStuName;
+        private System.Windows.Forms.Button HR_RevApp_btnViewDeets;
+        private System.Windows.Forms.RichTextBox HR_RevApp_rtbDetails;
+        private System.Windows.Forms.Button HR_RevApp_btnAccept;
+        private System.Windows.Forms.Button HR_RevApp_btnReject;
     }
 }

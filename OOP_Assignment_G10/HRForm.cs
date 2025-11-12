@@ -15,16 +15,17 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Microsoft.VisualBasic;
 
 namespace OOP_Assignment_G10
 {
-    
+
     public partial class HRForm : Form
     {
         public Repository repo = new Repository();
         private User user;
         private HumanResource humanResource;
-        
+
         public HRForm(User user)
         {
             InitializeComponent();
@@ -37,6 +38,18 @@ namespace OOP_Assignment_G10
             public static int UserID { get; set; }
             public static string Role { get; set; }
             public static int CompanyID { get; set; }
+        }
+
+        private void Button_MouseEnter(object sender, EventArgs e)
+        {
+            Button btn = sender as Button;
+            btn.BackColor = Color.Gainsboro;
+        }
+
+        private void Button_MouseLeave(object sender, EventArgs e)
+        {
+            Button btn = sender as Button;
+            btn.BackColor = Color.White; // your normal color
         }
 
         // button to open/close side panel
@@ -69,6 +82,11 @@ namespace OOP_Assignment_G10
 
             HR_RevApp_panel.Hide();
             HR_Panel_UpdOffer.Hide();
+        }
+
+        private void HRForm_MouseEnter(object sender, EventArgs e)
+        {
+            throw new NotImplementedException();
         }
 
         // A "+" button located beside The combobox that functions to display a textbox if the desired job isn't included in combobox
@@ -155,12 +173,12 @@ namespace OOP_Assignment_G10
         // Button to Create and Save the validated inputs in Offer Internship panel
         private void HR_btnSaveInt_Click(object sender, EventArgs e)
         {
-            
+
 
             if (!string.IsNullOrWhiteSpace(HR_OfferInt_JobRoleBox.Text))
             {
 
-               if (!HR_OfferInt_Validation())
+                if (!HR_OfferInt_Validation())
                 {
                     return;
                 }
@@ -334,17 +352,53 @@ namespace OOP_Assignment_G10
                     else if (line.StartsWith("Status:"))
                         job.status = line.Replace("Status:", "").Trim();
                 }
-                // Call your existing function in JobRepository
+
+                // --- VALIDATION SECTION ---
+                // validate Job Role
+                if (string.IsNullOrWhiteSpace(job.name) || job.name.Length < 2)
+                    throw new Exception("Job Role cannot be empty or too short.");
+
+                if (!Regex.IsMatch(job.name, @"^[a-zA-Z\s]+$"))
+                    throw new Exception("Job Role must contain only letters and spaces.");
+
+                // validate Qualification
+                if (string.IsNullOrWhiteSpace(job.qualification))
+                    throw new Exception("Qualification cannot be empty.");
+
+                if (job.qualification.Length < 2 || job.qualification.Length > 100)
+                    throw new Exception("Qualification must be between 2–100 characters.");
+
+                // start and end salary validation
+                if (!decimal.TryParse(job.startSalary.ToString(), out _))
+                    throw new Exception("Starting Salary must be a numeric value.");
+
+
+                if (!decimal.TryParse(job.endSalary.ToString(), out _))
+                    throw new Exception("Maximum Salary must be a numeric value.");
+
+                if (job.endSalary < job.startSalary)
+                    throw new Exception("Maximum salary cannot be lower than starting salary.");
+
+                // validate Job Task
+                if (string.IsNullOrWhiteSpace(job.jobTask))
+                    throw new Exception("Job Task cannot be empty.");
+
+                if (job.jobTask.Length < 5)
+                    throw new Exception("Job Task must be at least 5 characters long.");
+
+                // validate Status
+                string[] allowedStatus = { "Open", "Closed" };
+                if (!allowedStatus.Contains(job.status, StringComparer.OrdinalIgnoreCase))
+                    throw new Exception("Status must be one of: Open or Closed only.");
+
+                // if all the inputs have been validated and passed
                 repo.UpdateJob(job);
-
                 MessageBox.Show("Job updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                // Refresh DataGridView
                 LoadJobsIntoDataGridView();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error updating job: " + ex.Message);
+                MessageBox.Show("Error updating job: " + ex.Message, "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -396,6 +450,131 @@ namespace OOP_Assignment_G10
         private void HR_RevApp_cbJobRole_SelectedIndexChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void HR_RevApp_btnClearFilter_Click(object sender, EventArgs e)
+        {
+            // Clear combo selection
+            HR_RevApp_cbJobRole.SelectedIndex = -1;
+            // Reload all applications (no filter)
+            LoadApplicationsIntoDGV(null);
+        }
+
+        private void HR_RevApp_btnViewDeets_Click(object sender, EventArgs e)
+        {
+            if (HR_RevApp_DGVApplication.SelectedRows.Count > 0)
+            {
+                DataGridViewRow row = HR_RevApp_DGVApplication.SelectedRows[0];
+
+                HR_RevApp_lblStuName.Text = "Student Name: " + row.Cells["StudentName"].Value.ToString();
+                HR_RevApp_lblJob.Text = "Job Role: " + row.Cells["JobRole"].Value.ToString();
+                HR_RevApp_lblStatus.Text = "Status: " + row.Cells["Status"].Value.ToString();
+                HR_RevApp_rtbDetails.Text = row.Cells["Details"].Value.ToString();
+            }
+            else
+            {
+                MessageBox.Show("Please select a row first.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
+        private void HR_RevApp_btnAccept_Click(object sender, EventArgs e)
+        {
+            // Make sure a row is selected
+            if (HR_RevApp_DGVApplication.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select an applicant first.", "No Selection",MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // get selected applicationID
+            DataGridViewRow selectedRow = HR_RevApp_DGVApplication.SelectedRows[0];
+            int applicationID = Convert.ToInt32(selectedRow.Cells["ApplicationID"].Value);
+
+
+            // ask HR to assign (input) a salary for student via inputbox
+            string input = Microsoft.VisualBasic.Interaction.InputBox("Enter the salary for this applicant:","Confirm Acceptance","0");
+
+            // checks if salary input from user equals to NULL or whitespace
+            if (string.IsNullOrWhiteSpace(input))
+            {
+                MessageBox.Show("Invalid input!. No salary entered.", "Cancelled",MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            // validates if input equals to a Digit
+            if (!int.TryParse(input, out int salary) || salary <= 0)
+            {
+                MessageBox.Show("Please enter a valid numeric salary greater than 0.","Invalid Salary", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            // accept applicant confirmation
+            DialogResult confirm = MessageBox.Show("Are you sure you want to accept this applicant?", "Confirm Acceptance",
+                                                   MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (confirm != DialogResult.Yes)
+                return;
+
+            try
+            {
+                bool success = repo.HRAcceptApplication(salary, applicationID);
+
+                if (success)
+                {
+                    MessageBox.Show("Applicant accepted successfully!", "Success",MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    LoadApplicationsIntoDGV(null);
+                }
+                else
+                {
+                    MessageBox.Show("No rows were updated. Please check your data.","Update Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error updating database:\n" + ex.Message,"Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void HR_RevApp_btnReject_Click(object sender, EventArgs e)
+        {
+            // make sure a row is selected
+            if (HR_RevApp_DGVApplication.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select an applicant first.", "No Selection",
+                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // get selected applicationID
+            DataGridViewRow selectedRow = HR_RevApp_DGVApplication.SelectedRows[0];
+            int applicationID = Convert.ToInt32(selectedRow.Cells["ApplicationID"].Value);
+
+            // applicant rejection confirmation
+            DialogResult confirm = MessageBox.Show("Are you sure you want to reject this applicant?","Confirm Rejection",
+                                                    MessageBoxButtons.YesNo,MessageBoxIcon.Question);
+
+            if (confirm != DialogResult.Yes)
+                return;
+
+            try
+            {
+                bool success = repo.HRRejectApplication(applicationID);
+
+                if (success)
+                {
+                    MessageBox.Show("Applicant rejected successfully!", "Success",MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    LoadApplicationsIntoDGV(null); // refresh grid
+                }
+                else
+                {
+                    MessageBox.Show("No rows were updated. Please check your data.","Update Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error updating database:\n" + ex.Message,
+                                "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

@@ -264,60 +264,6 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
-        public DataTable GetApplicationsWithJobRole(int companyID)
-        {
-            DataTable dt = new DataTable();
-
-            using (SqlConnection connection = new SqlConnection(connectionString))
-            {
-                connection.Open();
-                string sql = @"SELECT j.Name AS JobRole, 
-                              a.StartDate, 
-                              a.Duration
-                       FROM Applications a
-                       INNER JOIN Jobs j ON a.JobID = j.JobID
-                       WHERE j.CompanyID = @companyID";
-
-                using (SqlCommand command = new SqlCommand(sql, connection))
-                {
-                    command.Parameters.AddWithValue("@companyID", companyID);
-                    using (SqlDataAdapter adapter = new SqlDataAdapter(command))
-                    {
-                        adapter.Fill(dt);
-                    }
-                }
-            }
-
-            return dt;
-        }
-
-        public List<string> GetJobRolesForCombo(int companyID)
-        {
-            List<string> roles = new List<string>();
-
-            using (SqlConnection connection = new SqlConnection(connectionString))
-            {
-                connection.Open();
-                string sql = @"SELECT DISTINCT j.Name 
-                       FROM Applications a
-                       INNER JOIN Jobs j ON a.JobID = j.JobID
-                       WHERE j.CompanyID = @companyID";
-
-                using (SqlCommand command = new SqlCommand(sql, connection))
-                {
-                    command.Parameters.AddWithValue("@companyID", companyID);
-                    using (SqlDataReader reader = command.ExecuteReader())
-                    {
-                        while (reader.Read())
-                        {
-                            roles.Add(reader.GetString(0));
-                        }
-                    }
-                }
-            }
-
-            return roles;
-        }
 
         public ApplicationForm getApplicationFromReader(SqlDataReader reader)
         {
