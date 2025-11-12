@@ -389,7 +389,7 @@ namespace OOP_Assignment_G10
                     throw new Exception("Job Task must be at least 5 characters long.");
 
                 // validate Status
-                string[] allowedStatus = { "Open", "Closed" };
+                string[] allowedStatus = { "Open", "Close" };
                 if (!allowedStatus.Contains(job.status, StringComparer.OrdinalIgnoreCase))
                     throw new Exception("Status must be one of: Open or Closed only.");
 
@@ -623,7 +623,7 @@ namespace OOP_Assignment_G10
 
                 MessageBox.Show("Student Name: " + row.Cells["StudentName"].Value.ToString() + "\n" +
                                 "Job Role: " + row.Cells["JobRole"].Value.ToString() + "\n" +
-                                "Salary: " + row.Cells["Salary"].Value.ToString() + "\n" +
+                                "Salary: RM" + row.Cells["Salary"].Value.ToString() + "\n" +
                                 "Email: " + row.Cells["Email"].Value.ToString() + "\n" +
                                 "Contact: " + row.Cells["Contact"].Value.ToString()
                                 );
