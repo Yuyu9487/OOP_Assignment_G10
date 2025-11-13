@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Xml.Linq;
 
 namespace OOP_Assignment_G10.Repositories
 {
@@ -120,6 +121,44 @@ namespace OOP_Assignment_G10.Repositories
 
             return jobs;
         }
+
+        public List<Job> GetJobs(string nameFilter, int companyID = 0)
+        {
+            var jobs = new List<Job>();
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Jobs Where [Name] like @name";
+                    if (companyID != 0) sql += " AND CompanyID = @companyID";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@name", $"%{nameFilter}%");
+                        if (companyID != 0) command.Parameters.AddWithValue("@companyID", companyID);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                Job job = getJobFromReader(reader);
+
+                                jobs.Add(job);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+
+            return jobs;
+        }
+
         public List<Job> GetAllAppliedJobByStudentID(int studentID)
         {
             var jobs = new List<Job>();
@@ -329,43 +368,6 @@ namespace OOP_Assignment_G10.Repositories
             return dt;
         }
 
-        // HR accept and assign salary function
-        public bool HRAcceptApplication(int salary, int applicationID)
-        {
-            using (SqlConnection connection = new SqlConnection(connectionString))
-            {
-                connection.Open();
-
-                string query = @"UPDATE Applications SET Status = 'Accepted', Salary = @Salary WHERE ApplicationID = @ApplicationID";
-
-                using (SqlCommand cmd = new SqlCommand(query, connection))
-                {
-                    cmd.Parameters.AddWithValue("@Salary", salary);
-                    cmd.Parameters.AddWithValue("@ApplicationID", applicationID);
-
-                    int rows = cmd.ExecuteNonQuery();
-                    return rows > 0; // this will return true if update successful
-                }
-            }
-        }
-
-        //HR rejects an applicant
-        public bool HRRejectApplication(int applicationID)
-        {
-            using (SqlConnection connection = new SqlConnection(connectionString))
-            {
-                connection.Open();
-
-                string query = @"UPDATE Applications SET Status = 'Rejected', Salary = 0 WHERE ApplicationID = @ApplicationID";
-
-                using (SqlCommand cmd = new SqlCommand(query, connection))
-                {
-                    cmd.Parameters.AddWithValue("@ApplicationID", applicationID);
-                    int rows = cmd.ExecuteNonQuery();
-                    return rows > 0; // this will return true if successful
-                }
-            }
-        }
         private Job getJobFromReader(SqlDataReader reader)
         {
             Job job = new Job();

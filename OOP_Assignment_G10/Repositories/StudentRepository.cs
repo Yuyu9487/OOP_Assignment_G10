@@ -1,4 +1,5 @@
-﻿using OOP_Assignment_G10.Models;
+﻿using Microsoft.VisualBasic.ApplicationServices;
+using OOP_Assignment_G10.Models;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -28,6 +29,45 @@ namespace OOP_Assignment_G10.Repositories
                     string sql = "SELECT * FROM Students";
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                Student student = getStudentFromReader(reader);
+
+                                students.Add(student);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+
+            return students;
+        }
+
+        public List<Student> GetStudentsWithSupervisorID(int supervisorID)
+        {
+            List<Student> students = new List<Student>();
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null)
+                    {
+                        connectionFail();
+                    }
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Students Where SupervisorID = @supervisorID";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@supervisorID", supervisorID);
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
                             while (reader.Read())

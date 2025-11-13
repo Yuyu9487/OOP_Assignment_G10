@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -120,6 +121,40 @@ namespace OOP_Assignment_G10.Repositories
                     string sql = "SELECT * FROM Applications WHERE JobID = @jobID";
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
+                        command.Parameters.AddWithValue("@jobID", jobID);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                applications.Add(getApplicationFromReader(reader));
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+
+            return applications;
+        }
+
+        public List<ApplicationForm> GetApplications(int studentID, int jobID)
+        {
+            List<ApplicationForm> applications = new List<ApplicationForm>();
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Applications WHERE StudentID = @studentID AND JobID = @jobID";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@studentID", studentID);
                         command.Parameters.AddWithValue("@jobID", jobID);
                         using (SqlDataReader reader = command.ExecuteReader())
                         {

@@ -7,7 +7,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-
+using Microsoft.VisualBasic;
+using OOP_Assignment_G10.AdminInputForm;
 using OOP_Assignment_G10.Models;
 using OOP_Assignment_G10.Repositories;
 
@@ -15,7 +16,7 @@ namespace OOP_Assignment_G10
 {
     public partial class AdminForm : Form
     {
-        public static string[] userRoles = new string[] { null, "Student", "Supervisor", "HumanResource", "Admin" };
+        public static string[] userRoles = new string[] { null, "Student", "Supervisor", "HR", "Admin" };
 
         private User _user;
         private int panelIndex = 0;
@@ -30,28 +31,38 @@ namespace OOP_Assignment_G10
         public AdminForm(User user)
         {
             InitializeComponent();
-            panels = new Panel[]{ admin_panel_User };
+            panels = new Panel[]{ admin_panelProfile, admin_panel_User, admin_panel_Company };
             this._user = user;
             cmbUserRole.SelectedIndex = 0;
         }
 
         // Main Admin Menu
 
+        private void switchPanel(int index)
+        {
+            for(int i = 0; i < panels.Length; i++)
+            {
+                if (index == i) panels[i].Show();
+                else panels[i].Hide();
+            }
+        }
+
         private void admin_btnOpenProfile_Click(object sender, EventArgs e)
         {
-
+            switchPanel(0);
+            setUp_profile();
         }
 
         private void admin_btnOpenUserPanel_Click(object sender, EventArgs e)
         {
-            admin_panel_User.Visible = !admin_panel_User.Visible;
-            if (admin_panel_User.Visible) displayUser_dgvUsers();
+            switchPanel(1);
+            displayUser_dgvUsers();
         }
 
         private void admin_btnOpenCompanyPanel_Click(object sender, EventArgs e)
         {
-            admin_panel_Company.Visible = !admin_panel_Company.Visible;
-            if (admin_panel_Company.Visible) displayCompany_dgvCompanies();
+            switchPanel(2);
+            displayCompany_dgvCompanies();
         }
 
         private void admin_btnExit_Click(object sender, EventArgs e)
@@ -59,6 +70,57 @@ namespace OOP_Assignment_G10
             this.Close();
             HomeForm homeForm = new HomeForm();
             homeForm.Show();
+        }
+
+        // Profile
+
+        private void setUp_profile()
+        {
+            txtProfileName.Text = _user.name;
+            txtProfileEmail.Text = _user.email;
+            txtProfileContact.Text = _user.contact;
+        }
+
+        private void btnProfileEdit_Click(object sender, EventArgs e)
+        {
+            if(btnProfileEdit.Text == "Edit")
+            {
+                txtProfileName.ReadOnly = false;
+                txtProfileEmail.ReadOnly = false;
+                txtProfileContact.ReadOnly = false;
+                btnProfileEdit.Text = "Save";
+            }
+            else
+            {
+                string name = txtProfileName.Text.Trim();
+                string email = txtProfileEmail.Text.Trim();
+                string contact = txtProfileContact.Text.Trim();
+                if(string.IsNullOrEmpty(name) || string.IsNullOrEmpty(email) || string.IsNullOrEmpty(contact))
+                {
+                    MessageBox.Show("Please Enter your profile detail.");
+                    return;
+                }
+                User user = new User()
+                {
+                    userID = _user.userID,
+                    name = name,
+                    email = email,
+                    contact = contact
+                };
+                txtProfileName.ReadOnly = true;
+                txtProfileEmail.ReadOnly = true;
+                txtProfileContact.ReadOnly = true;
+                repo.UpdateUser(user);
+                _user = repo.GetUser(_user.userID);
+            }
+        }
+
+        private void btnProfileChangePassword_Click(object sender, EventArgs e)
+        {
+            string password = Interaction.InputBox("Enter new password.", "Change Your Password", null).Trim();
+            if (string.IsNullOrEmpty(password)) return;
+            repo.UpdateUserPassword(_user.userID, password);
+            _user = repo.GetUser(_user.userID);
         }
 
         // User Management
@@ -81,10 +143,10 @@ namespace OOP_Assignment_G10
 
             foreach (User user in users)
             {
-                var row = datatable.NewRow();
+                DataRow row = datatable.NewRow();
                 row["ID"] = user.userID;
                 row["Name"] = user.name;
-                row["Email"] = user.name;
+                row["Email"] = user.email;
                 row["Password"] = user.password;
                 row["Contact"] = user.contact;
                 row["Role"] = user.role;
@@ -117,7 +179,6 @@ namespace OOP_Assignment_G10
         private void btnUserList_EditUser_Click(object sender, EventArgs e)
         {
             if (dgvUsers.SelectedRows == null || dgvUsers.SelectedRows.Count < 1) return;
-            MessageBox.Show(dgvUsers.SelectedRows[0].Cells["Role"].Value.ToString());
             switch (dgvUsers.SelectedRows[0].Cells["Role"].Value.ToString())
             {
                 case "Student":
@@ -125,114 +186,13 @@ namespace OOP_Assignment_G10
                     Student student = repo.GetStudent(userID);
                     if (student != null)
                     {
-                        this._student = student;
+                        StudentProfileForm studentProfileForm = new StudentProfileForm(student);
+                        studentProfileForm.Show();
                     }
-                    loadStudentProfile();
                     break;
                 default:
                     break;
             }
-        }
-
-        // Student Management
-
-        private void clearStudentProfile()
-        {
-            txtStudentUserID.ResetText();
-            txtStudentName.ResetText();
-            txtStudentEmail.ResetText();
-            txtStudentContact.ResetText();
-            txtStudent_JobID.ResetText();
-            txtStudent_JobName.ResetText();
-            txtStudent_JobSalary.ResetText();
-            txtStudent_JobCompanyName.ResetText();
-            txtStudent_JobStartDate.ResetText();
-            txtStudent_JobEndDate.ResetText();
-            txtStudent_SupervisorName.ResetText();
-            txtStudent_SupervisorID.ResetText();
-            txtStudent_SupervisorEmail.ResetText();
-            txtStudent_SupervisorContact.ResetText();
-        }
-
-        private void loadStudentProfile()
-        {
-            if (_student == null) return;
-            clearStudentProfile();
-            admin_panelStudentProfile.Show();
-            User studentUser = repo.GetUser(_student.userID);
-            Job studentJob = repo.GetJob(_student.jobID);
-            Supervisor studentSupervisor = repo.GetSupervisor(_student.supervisorID);
-            txtStudentUserID.Text = studentUser.userID.ToString();
-            txtStudentName.Text = studentUser.name;
-            txtStudentEmail.Text = studentUser.email;
-            txtStudentContact.Text = studentUser.contact;
-            if (studentJob != null)
-            {
-                ApplicationForm studentApplication = repo.GetAcceptedApplicationWithStudentID(_student.studentID);
-                Company studentCompany = repo.GetCompany(studentJob.companyID);
-                txtStudent_JobID.Text = studentJob.jobID.ToString();
-                txtStudent_JobName.Text = studentJob.name;
-                txtStudent_JobSalary.Text = studentApplication.salary.ToString();
-                txtStudent_JobCompanyName.Text = studentCompany.name;
-                txtStudent_JobStartDate.Text = studentApplication.startDate.ToString("yyyy-MM-dd");
-                txtStudent_JobEndDate.Text = studentApplication.startDate.AddDays(studentApplication.duration).ToString("yyyy-MM-dd");
-            }
-            if (studentSupervisor != null)
-            {
-                User supervisorUser = repo.GetUser(studentSupervisor.userID);
-                txtStudent_SupervisorName.Text = supervisorUser.name;
-                txtStudent_SupervisorID.Text = supervisorUser.userID.ToString();
-                txtStudent_SupervisorEmail.Text = supervisorUser.email;
-                txtStudent_SupervisorContact.Text = supervisorUser.contact;
-            }
-        }
-
-        private void admin_btnStudentClose_Click(object sender, EventArgs e)
-        {
-            admin_panelStudentProfile.Visible = false;
-        }
-
-        private void btnStudentProfileReset_Click(object sender, EventArgs e)
-        {
-            loadStudentProfile();
-        }
-
-        private void btnStudentProfileSave_Click(object sender, EventArgs e)
-        {
-            int studentUserID = 0, studentJobID = 0, studentSupervisorID = 0;
-            int.TryParse(txtStudentUserID.Text.Trim(), out studentUserID);
-            int.TryParse(txtStudentUserID.Text.Trim(), out studentJobID);
-            int.TryParse(txtStudentUserID.Text.Trim(), out studentSupervisorID);
-            string studentName = txtStudentName.Text.Trim();
-            string studentEmail = txtStudentEmail.Text.Trim();
-            string studentContact = txtStudentContact.Text.Trim();
-            if (studentUserID == 0 || string.IsNullOrEmpty(studentName) || string.IsNullOrEmpty(studentEmail) || string.IsNullOrEmpty(studentContact))
-            {
-                MessageBox.Show("Please fill in all student details.");
-                return;
-            }
-
-            User updateUser = new User()
-            {
-                userID = _student.userID,
-                name = studentName,
-                email = studentEmail,
-                contact = studentContact
-            };
-            Student updateStudent = new Student()
-            {
-                studentID = _student.studentID,
-                userID = studentUserID,
-                jobID = studentJobID,
-                supervisorID = studentSupervisorID
-            };
-            repo.UpdateUser(updateUser);
-            repo.UpdateStudent(updateStudent);
-        }
-
-        private void btnStudentChangeJob_Click(object sender, EventArgs e)
-        {
-
         }
 
         // company management

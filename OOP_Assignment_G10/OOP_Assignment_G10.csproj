@@ -68,6 +68,24 @@
     <Compile Include="AdminForm.Designer.cs">
       <DependentUpon>AdminForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="AdminInputForm\ChangeJobForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AdminInputForm\ChangeJobForm.Designer.cs">
+      <DependentUpon>ChangeJobForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AdminInputForm\ChangeSupervisorForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AdminInputForm\ChangeSupervisorForm.Designer.cs">
+      <DependentUpon>ChangeSupervisorForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AdminInputForm\StudentProfileForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AdminInputForm\StudentProfileForm.Designer.cs">
+      <DependentUpon>StudentProfileForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Lee Creative\Circular Progress BR.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -131,6 +149,15 @@
     </Compile>
     <EmbeddedResource Include="AdminForm.resx">
       <DependentUpon>AdminForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AdminInputForm\ChangeJobForm.resx">
+      <DependentUpon>ChangeJobForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AdminInputForm\ChangeSupervisorForm.resx">
+      <DependentUpon>ChangeSupervisorForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AdminInputForm\StudentProfileForm.resx">
+      <DependentUpon>StudentProfileForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="HomeForm.resx">
       <DependentUpon>HomeForm.cs</DependentUpon>
