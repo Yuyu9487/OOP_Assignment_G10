@@ -48,6 +48,43 @@ namespace OOP_Assignment_G10.Repositories
             return supervisors;
         }
 
+        public List<Supervisor> GetSupervisors(string NameFilter)
+        {
+            List<Supervisor> supervisors = new List<Supervisor>();
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null)
+                    {
+                        connectionFail();
+                    }
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Supervisors Where [Name] like @nameFilter";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                Supervisor supervisor = getSupervisorFromReader(reader);
+                                supervisors.Add(supervisor);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+
+            return supervisors;
+        }
+
         public Supervisor GetSupervisor(int supervisorID)
         {
             try
