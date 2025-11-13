@@ -7,7 +7,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-
+using Microsoft.VisualBasic;
+using OOP_Assignment_G10.AdminInputForm;
 using OOP_Assignment_G10.Models;
 using OOP_Assignment_G10.Repositories;
 
@@ -15,7 +16,7 @@ namespace OOP_Assignment_G10
 {
     public partial class AdminForm : Form
     {
-        public static string[] userRoles = new string[] { null, "Student", "Supervisor", "HumanResource", "Admin" };
+        public static string[] userRoles = new string[] { null, "Student", "Supervisor", "HR", "Admin" };
 
         private User _user;
         private int panelIndex = 0;
@@ -81,10 +82,10 @@ namespace OOP_Assignment_G10
 
             foreach (User user in users)
             {
-                var row = datatable.NewRow();
+                DataRow row = datatable.NewRow();
                 row["ID"] = user.userID;
                 row["Name"] = user.name;
-                row["Email"] = user.name;
+                row["Email"] = user.email;
                 row["Password"] = user.password;
                 row["Contact"] = user.contact;
                 row["Role"] = user.role;
@@ -117,7 +118,6 @@ namespace OOP_Assignment_G10
         private void btnUserList_EditUser_Click(object sender, EventArgs e)
         {
             if (dgvUsers.SelectedRows == null || dgvUsers.SelectedRows.Count < 1) return;
-            MessageBox.Show(dgvUsers.SelectedRows[0].Cells["Role"].Value.ToString());
             switch (dgvUsers.SelectedRows[0].Cells["Role"].Value.ToString())
             {
                 case "Student":
@@ -134,7 +134,7 @@ namespace OOP_Assignment_G10
             }
         }
 
-        // Student Management
+        // Student Profile
 
         private void clearStudentProfile()
         {
@@ -232,7 +232,25 @@ namespace OOP_Assignment_G10
 
         private void btnStudentChangeJob_Click(object sender, EventArgs e)
         {
+            ChangeJobForm changeJobForm = new ChangeJobForm();
+            changeJobForm.ShowDialog(this);
+            if(changeJobForm.DialogResult == DialogResult.OK)
+            {
+                int jobID = changeJobForm.jobIDResult;
+                repo.GetJob(jobID);
+                Job studentJob = repo.GetJob(jobID);
+                Company studentCompany = repo.GetCompany(studentJob.companyID);
+                txtStudent_JobID.Text = studentJob.jobID.ToString();
+                txtStudent_JobName.Text = studentJob.name;
+                txtStudent_JobCompanyName.Text = studentCompany.name;
+            }
+        }
 
+        private void btnStudent_ChangePassword_Click(object sender, EventArgs e)
+        {
+            string password = Interaction.InputBox("Enter new password.", "Change Student '" + txtStudentName.Text.Trim() + "' Password", null);
+            if (string.IsNullOrEmpty(password)) return;
+            repo.UpdateUserPassword(_student.userID, password);
         }
 
         // company management

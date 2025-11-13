@@ -316,6 +316,7 @@
             this.btnStudent_ChangePassword.TabIndex = 34;
             this.btnStudent_ChangePassword.Text = "Change Password";
             this.btnStudent_ChangePassword.UseVisualStyleBackColor = true;
+            this.btnStudent_ChangePassword.Click += new System.EventHandler(this.btnStudent_ChangePassword_Click);
             // 
             // btnStudentProfileReset
             // 

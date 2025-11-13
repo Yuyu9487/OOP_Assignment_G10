@@ -16,7 +16,7 @@ using System.Threading;
 
 namespace OOP_Assignment_G10
 {
-    
+
     public partial class SupervisorForm : Form
 
     {
@@ -29,7 +29,7 @@ namespace OOP_Assignment_G10
 
         public SupervisorForm()
         {
-
+           
             InitializeComponent();
             List<Student> students = repo.GetStudents();
             foreach (Student stu in students)
@@ -67,12 +67,12 @@ namespace OOP_Assignment_G10
                 DataTable dt = new DataTable();
                 da.Fill(dt);
                 //display in DataGridView
-
+               
 
             }
         }
 
-
+      
         private void sp_btnListStudent_Click(object sender, EventArgs e)
         {
             DataTable dataTable = new DataTable();
@@ -89,9 +89,9 @@ namespace OOP_Assignment_G10
                 DataRow row = dataTable.NewRow();
                 row["ID"] = student.studentID;
                 row["UID"] = student.userID;
-                foreach (Job job in jobs)
+                foreach(Job job in jobs)
                 {
-                    if (job.jobID == student.jobID)
+                    if(job.jobID == student.jobID)
                     {
                         row["JobName"] = job.name;
                         break;
@@ -101,24 +101,20 @@ namespace OOP_Assignment_G10
                 dataTable.Rows.Add(row);
             }
 
-
+            sp_studentList.DataSource = dataTable;    
 
         }
+    
 
-
-
+   
 
         private void circularBtn1_Click(object sender, EventArgs e)
         {
-            List<Evaluation> evaluations = repo.GetEvaluations();
-            if (evaluations.Count > 0)
+            for (int i = 1; i <= 100; i++)
             {
                 SPV_rtb2.Text = "Marks" + repo.GetEvaluations()[0].marks;
             }
-            else
-            {
-                MessageBox.Show("Zero evaluations.");
-            }
+
         }
 
 
@@ -139,7 +135,7 @@ namespace OOP_Assignment_G10
 
 
             List<ApplicationForm> applicationForms = repo.GetApplications();
-            foreach (ApplicationForm af in applicationForms)
+            foreach(ApplicationForm af in applicationForms)
             {
                 SPV_rtb1.Text += "Application Status: " + af.status + "\n" +
                         "Student ID: " + af.studentID + "\n" +
@@ -147,10 +143,6 @@ namespace OOP_Assignment_G10
             }
             // rtb1.Text = repo.GetApplications()[0].status;
         }
-
-
-
-
 
         private void circularProgressBar1_Click(object sender, EventArgs e)
         {
@@ -257,6 +249,3 @@ namespace OOP_Assignment_G10
     }
     
 }
-
-     
-    

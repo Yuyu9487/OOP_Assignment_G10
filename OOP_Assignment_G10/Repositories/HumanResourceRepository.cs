@@ -1,6 +1,7 @@
 ﻿using OOP_Assignment_G10.Models;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Text;

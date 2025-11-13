@@ -943,10 +943,5 @@ namespace OOP_Assignment_G10
                 MessageBox.Show("Please select a job listing to view details.","Warning",MessageBoxButtons.OK,MessageBoxIcon.Warning);
             }
         }
-
-        private void stu_panel_menu_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
     }
 }

@@ -202,6 +202,7 @@ namespace OOP_Assignment_G10.Repositories
                 connectionFail();
             }
         }
+
         public void UpdateUserWithPassword(User user)
         {
             try
@@ -229,6 +230,31 @@ namespace OOP_Assignment_G10.Repositories
                 connectionFail();
             }
         }
+        public void UpdateUserPassword(int userID, string password)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+                    string sql = "Update Users Set [Password] = @password Where UserID = @userID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@password", password);
+                        command.Parameters.AddWithValue("@userID", userID);
+
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+        }
+
         public void DeleteUser(int userID)
         {
             try

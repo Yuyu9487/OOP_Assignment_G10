@@ -83,11 +83,11 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(10, 221);
+            this.label2.Location = new System.Drawing.Point(25, 29);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(90, 16);
+            this.label2.Size = new System.Drawing.Size(126, 16);
             this.label2.TabIndex = 20;
-            this.label2.Text = "Application ID";
+            this.label2.Text = "Duration and Status:";
             // 
             // SPV__ApplicationID
             // 
@@ -275,7 +275,7 @@
             this.circularBtn2.PressedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(210)))), ((int)(((byte)(210)))));
             this.circularBtn2.Size = new System.Drawing.Size(186, 58);
             this.circularBtn2.TabIndex = 22;
-            this.circularBtn2.Text = "Search";
+            this.circularBtn2.Text = "&G";
             this.circularBtn2.UseVisualStyleBackColor = true;
             this.circularBtn2.Click += new System.EventHandler(this.circularBtn2_Click);
             // 
@@ -328,6 +328,8 @@
         #endregion
         private CircularButton circularBtn1;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.RichTextBox rtb1;
         private CircularButton circularBtn2;
         private System.Windows.Forms.RichTextBox SPV_rtb2;
         private System.Windows.Forms.RichTextBox SPV_rtb1;

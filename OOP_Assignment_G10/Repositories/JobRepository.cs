@@ -2,11 +2,13 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.Design;
+using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Xml.Linq;
 
 namespace OOP_Assignment_G10.Repositories
 {
@@ -119,6 +121,44 @@ namespace OOP_Assignment_G10.Repositories
 
             return jobs;
         }
+
+        public List<Job> GetJobs(string nameFilter, int companyID = 0)
+        {
+            var jobs = new List<Job>();
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Jobs Where [Name] like @name";
+                    if (companyID != 0) sql += " AND CompanyID = @companyID";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@name", $"%{nameFilter}%");
+                        if (companyID != 0) command.Parameters.AddWithValue("@companyID", companyID);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                Job job = getJobFromReader(reader);
+
+                                jobs.Add(job);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+
+            return jobs;
+        }
+
         public List<Job> GetAllAppliedJobByStudentID(int studentID)
         {
             var jobs = new List<Job>();
@@ -274,6 +314,58 @@ namespace OOP_Assignment_G10.Repositories
                 Console.WriteLine("Exception: " + ex.ToString());
                 connectionFail();
             }
+        }
+
+        public List<string> GetJobRolesForCombo(int companyID)
+        {
+            List<string> roles = new List<string>();
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+                string sql = @"SELECT DISTINCT j.Name 
+                       FROM Applications a
+                       INNER JOIN Jobs j ON a.JobID = j.JobID
+                       WHERE j.CompanyID = @companyID";
+
+                using (SqlCommand command = new SqlCommand(sql, connection))
+                {
+                    command.Parameters.AddWithValue("@companyID", companyID);
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            roles.Add(reader.GetString(0));
+                        }
+                    }
+                }
+            }
+
+            return roles;
+        }
+
+        public DataTable GetApplicationsWithJobRole(int companyID)
+        {
+            DataTable dt = new DataTable();
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+                string sql = @"SELECT a.ApplicationID, u.Name AS StudentName, j.Name AS JobRole, a.Status, a.Details, a.StartDate, a.Duration,
+                             a.Salary, a.UserResponse FROM Applications a INNER JOIN Jobs j ON a.JobID = j.JobID 
+                             INNER JOIN Users u ON a.StudentID = u.UserID WHERE j.CompanyID = @companyID";
+
+                using (SqlCommand command = new SqlCommand(sql, connection))
+                {
+                    command.Parameters.AddWithValue("@companyID", companyID);
+                    using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                    {
+                        adapter.Fill(dt);
+                    }
+                }
+            }
+
+            return dt;
         }
 
         private Job getJobFromReader(SqlDataReader reader)

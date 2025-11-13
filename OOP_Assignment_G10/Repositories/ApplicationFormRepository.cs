@@ -265,7 +265,6 @@ namespace OOP_Assignment_G10.Repositories
         }
 
 
-
         public ApplicationForm getApplicationFromReader(SqlDataReader reader)
         {
             ApplicationForm application = new ApplicationForm();
