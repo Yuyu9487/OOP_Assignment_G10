@@ -82,6 +82,7 @@ namespace OOP_Assignment_G10
 
             HR_RevApp_panel.Hide();
             HR_Panel_UpdOffer.Hide();
+            HR_CheckHired_panel.Hide();
         }
 
         private void HRForm_MouseEnter(object sender, EventArgs e)
@@ -253,6 +254,7 @@ namespace OOP_Assignment_G10
             }
             HR_OfferInt_PanelMain.Hide();
             HR_RevApp_panel.Hide();
+            HR_CheckHired_panel.Hide();
         }
 
         // function to load SQL data from Microsoft SQL file into DataGridView table via GetJobsWithCompany() in JobsRepository.cs
@@ -387,7 +389,7 @@ namespace OOP_Assignment_G10
                     throw new Exception("Job Task must be at least 5 characters long.");
 
                 // validate Status
-                string[] allowedStatus = { "Open", "Closed" };
+                string[] allowedStatus = { "Open", "Close" };
                 if (!allowedStatus.Contains(job.status, StringComparer.OrdinalIgnoreCase))
                     throw new Exception("Status must be one of: Open or Closed only.");
 
@@ -418,6 +420,7 @@ namespace OOP_Assignment_G10
             }
             HR_OfferInt_PanelMain.Hide();
             HR_Panel_UpdOffer.Hide();
+            HR_CheckHired_panel.Hide();
         }
 
         private void LoadApplicationsIntoDGV(string roleFilter)
@@ -575,6 +578,77 @@ namespace OOP_Assignment_G10
                 MessageBox.Show("Error updating database:\n" + ex.Message,
                                 "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void HR_panel_buttons_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void HR_CheckHired_btnHired_Click(object sender, EventArgs e)
+        {
+            if (HR_CheckHired_panel.Visible)
+            {
+                HR_CheckHired_panel.Hide();
+            }
+            else
+            {
+                HR_CheckHired_panel.Show();
+            }
+            HR_OfferInt_PanelMain.Hide();
+            HR_Panel_UpdOffer.Hide();
+            HR_RevApp_panel.Hide();
+
+
+            Company company = repo.GetCompany(humanResource.companyID);
+            if (company != null)
+            {
+                HR_CheckHired_lblCompanyName.Text = $"This table shows list of hired students for {company.name}";
+            }
+            else
+            {
+                HR_CheckHired_lblCompanyName.Text = "Unable to retrieve company information.";
+            }
+
+
+            DataTable dt = repo.GetHiredStudentsByCompany(humanResource.companyID);
+            HR_CheckHired_DGVHiredStudents.DataSource = dt;
+        }
+
+        private void HR_CheckHired_btnViewAllDetails_Click(object sender, EventArgs e)
+        {
+            if (HR_CheckHired_DGVHiredStudents.SelectedRows.Count > 0)
+            {
+                DataGridViewRow row = HR_CheckHired_DGVHiredStudents.SelectedRows[0];
+
+                MessageBox.Show("Student Name: " + row.Cells["StudentName"].Value.ToString() + "\n" +
+                                "Job Role: " + row.Cells["JobRole"].Value.ToString() + "\n" +
+                                "Salary: RM" + row.Cells["Salary"].Value.ToString() + "\n" +
+                                "Email: " + row.Cells["Email"].Value.ToString() + "\n" +
+                                "Contact: " + row.Cells["Contact"].Value.ToString()
+                                );
+            }
+            else
+            {
+                MessageBox.Show("Please select a row first.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
+        private void HR_btnLogout_Click(object sender, EventArgs e)
+        {
+            var result = MessageBox.Show("Are you sure you want to logout?","Logout Confirmation",MessageBoxButtons.YesNo,MessageBoxIcon.Question);
+
+            if (result == DialogResult.Yes)
+            {
+                // go back to HomeForm()
+                HomeForm loginForm = new HomeForm();
+                loginForm.Show();
+
+                // close the current form
+                this.Close();
+                
+            }
+
         }
     }
 }
