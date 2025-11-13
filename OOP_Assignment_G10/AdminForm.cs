@@ -82,10 +82,10 @@ namespace OOP_Assignment_G10
 
             foreach (User user in users)
             {
-                var row = datatable.NewRow();
+                DataRow row = datatable.NewRow();
                 row["ID"] = user.userID;
                 row["Name"] = user.name;
-                row["Email"] = user.name;
+                row["Email"] = user.email;
                 row["Password"] = user.password;
                 row["Contact"] = user.contact;
                 row["Role"] = user.role;
