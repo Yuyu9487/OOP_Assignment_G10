@@ -122,5 +122,43 @@ namespace OOP_Assignment_G10.Repositories
 
             return HR;
         }
+
+        // HR accept and assign salary function
+        public bool HRAcceptApplication(int salary, int applicationID)
+        {
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+
+                string query = @"UPDATE Applications SET Status = 'Accepted', Salary = @Salary WHERE ApplicationID = @ApplicationID";
+
+                using (SqlCommand cmd = new SqlCommand(query, connection))
+                {
+                    cmd.Parameters.AddWithValue("@Salary", salary);
+                    cmd.Parameters.AddWithValue("@ApplicationID", applicationID);
+
+                    int rows = cmd.ExecuteNonQuery();
+                    return rows > 0; // this will return true if update successful
+                }
+            }
+        }
+
+        //HR rejects an applicant
+        public bool HRRejectApplication(int applicationID)
+        {
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+
+                string query = @"UPDATE Applications SET Status = 'Rejected', Salary = 0 WHERE ApplicationID = @ApplicationID";
+
+                using (SqlCommand cmd = new SqlCommand(query, connection))
+                {
+                    cmd.Parameters.AddWithValue("@ApplicationID", applicationID);
+                    int rows = cmd.ExecuteNonQuery();
+                    return rows > 0; // this will return true if successful
+                }
+            }
+        }
     }
 }
