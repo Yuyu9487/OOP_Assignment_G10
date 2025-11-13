@@ -81,7 +81,7 @@ namespace OOP_Assignment_G10.Repositories
             return null;
         }
 
-        public List<Evaluation> GetEvaluationWithStudentID(int studentID)
+        public List<Evaluation> GetEvaluationsWithSupervisorID(int supervisorID)
         {
             List<Evaluation> evaluations = new List<Evaluation>();
 
@@ -89,6 +89,43 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Evaluations WHERE SupervisorID = @supervisorID";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@supervisorID", supervisorID);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                Evaluation evaluation = getEvaluationFromReader(reader);
+
+                                evaluations.Add(evaluation);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+
+            return evaluations;
+        }
+
+        public Evaluation GetEvaluationsWithStudentID(int studentID)
+        {
+            List<Evaluation> evaluations = new List<Evaluation>();
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
                     connection.Open();
 
                     string sql = "SELECT * FROM Evaluations WHERE StudentID = @studentID";
@@ -110,7 +147,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                //connectionFail();
             }
             return evaluations;
         }
@@ -146,6 +182,7 @@ namespace OOP_Assignment_G10.Repositories
             }
             return null;
         }
+
         public void CreateEvaluation(Evaluation evaluation)
         {
             try
@@ -165,6 +202,29 @@ namespace OOP_Assignment_G10.Repositories
                         command.Parameters.AddWithValue("@supervisorID", evaluation.supervisorID);
                         command.Parameters.AddWithValue("@studentID", evaluation.studentID);
 
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+        }
+
+        public void DeleteEvaluation(int evaluationID)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+                    string sql = "Delete From Evaluations Where EvaluationID = @evaluationID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@evaluationID", evaluationID);
                         command.ExecuteNonQuery();
                     }
                 }

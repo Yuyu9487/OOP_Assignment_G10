@@ -20,10 +20,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
-                    if (connection == null)
-                    {
-                        connectionFail();
-                    }
+                    if (connection == null) connectionFail();
                     connection.Open();
 
                     string sql = "SELECT * FROM Students";
@@ -44,7 +41,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
 
             return students;
@@ -58,10 +54,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
-                    if (connection == null)
-                    {
-                        connectionFail();
-                    }
+                    if (connection == null) connectionFail();
                     connection.Open();
 
                     string sql = "SELECT * FROM Students Where SupervisorID = @supervisorID";
@@ -83,7 +76,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
 
             return students;
@@ -95,6 +87,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
 
                     string sql = "SELECT * FROM Students WHERE UserID = @userID";
@@ -114,18 +107,49 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
 
             return null;
         }
-        
+
+        public Student GetStudentWithStudentID(int studentID)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Students WHERE StudentID = @studentID";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@studentID", studentID);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                return getStudentFromReader(reader);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+
+            return null;
+        }
+
         public void CreateStudent(Student student)
         {
             try
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
                     string sql = "INSERT INTO Students " +
                                  "(StudentID, UserID, JobID, SupervisorID) " +
@@ -145,7 +169,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
         }
 
@@ -155,6 +178,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
                     string sql = "Update Students Set jobID = @jobID, SupervisorID = @supervisorID Where StudentID = @studentID";
 
@@ -164,22 +188,19 @@ namespace OOP_Assignment_G10.Repositories
                             command.Parameters.AddWithValue("@jobID", DBNull.Value);
                         else
                             command.Parameters.AddWithValue("@jobID", student.jobID);
-                        command.Parameters.AddWithValue("@supervisorID", student.supervisorID);
+                        if(student.supervisorID == 0)
+                            command.Parameters.AddWithValue("@supervisorID", DBNull.Value);
+                        else
+                            command.Parameters.AddWithValue("@supervisorID", student.supervisorID);
                         command.Parameters.AddWithValue("@studentID", student.studentID);
 
-                        int rowsAffected = command.ExecuteNonQuery();
-
-                        if (rowsAffected > 0)
-                            Console.WriteLine("Updated successfully.");
-                        else
-                            Console.WriteLine("No logbook found with that LogID.");
+                        command.ExecuteNonQuery();
                     }
                 }
             }
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
         }
 

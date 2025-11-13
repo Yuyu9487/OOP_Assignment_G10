@@ -135,7 +135,7 @@ namespace OOP_Assignment_G10.Repositories
                     string sql = "SELECT * FROM Supervisors Where UserID = @userID";
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
-                        command.Parameters.AddWithValue("@UserID", userID);
+                        command.Parameters.AddWithValue("@userID", userID);
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
                             while (reader.Read())
