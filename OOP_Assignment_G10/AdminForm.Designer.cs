@@ -35,6 +35,7 @@
             this.admin_btnOpenCompanyPanel = new System.Windows.Forms.Button();
             this.admin_btnOpenUserPanel = new System.Windows.Forms.Button();
             this.admin_btnOpenProfile = new System.Windows.Forms.Button();
+            this.admin_pb_menu = new System.Windows.Forms.PictureBox();
             this.admin_btnHideMenu = new System.Windows.Forms.Button();
             this.admin_panel_User = new System.Windows.Forms.Panel();
             this.btnEditUser = new System.Windows.Forms.Button();
@@ -51,24 +52,23 @@
             this.cmbCompanyLocation = new System.Windows.Forms.ComboBox();
             this.btnDeleteCompany = new System.Windows.Forms.Button();
             this.dgvCompanies = new System.Windows.Forms.DataGridView();
-            this.admin_pb_menu = new System.Windows.Forms.PictureBox();
             this.admin_panelProfile = new System.Windows.Forms.Panel();
-            this.lblAdminProfile = new System.Windows.Forms.Label();
-            this.txtProfileName = new System.Windows.Forms.TextBox();
-            this.lblProfileName = new System.Windows.Forms.Label();
-            this.lblProfileEmail = new System.Windows.Forms.Label();
-            this.txtProfileEmail = new System.Windows.Forms.TextBox();
+            this.btnProfileChangePassword = new System.Windows.Forms.Button();
+            this.btnProfileEdit = new System.Windows.Forms.Button();
             this.lblProfileContact = new System.Windows.Forms.Label();
             this.txtProfileContact = new System.Windows.Forms.TextBox();
-            this.btnProfileEdit = new System.Windows.Forms.Button();
-            this.btnProfileChangePassword = new System.Windows.Forms.Button();
+            this.lblProfileEmail = new System.Windows.Forms.Label();
+            this.txtProfileEmail = new System.Windows.Forms.TextBox();
+            this.lblProfileName = new System.Windows.Forms.Label();
+            this.txtProfileName = new System.Windows.Forms.TextBox();
+            this.lblAdminProfile = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUsers)).BeginInit();
             this.admin_panel_menu.SuspendLayout();
             this.admin_panel_buttons.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.admin_pb_menu)).BeginInit();
             this.admin_panel_User.SuspendLayout();
             this.admin_panel_Company.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCompanies)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.admin_pb_menu)).BeginInit();
             this.admin_panelProfile.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -152,6 +152,17 @@
             this.admin_btnOpenProfile.Text = "Profile";
             this.admin_btnOpenProfile.UseVisualStyleBackColor = true;
             this.admin_btnOpenProfile.Click += new System.EventHandler(this.admin_btnOpenProfile_Click);
+            // 
+            // admin_pb_menu
+            // 
+            this.admin_pb_menu.Image = global::OOP_Assignment_G10.Properties.Resources.logo;
+            this.admin_pb_menu.Location = new System.Drawing.Point(33, 32);
+            this.admin_pb_menu.Margin = new System.Windows.Forms.Padding(2);
+            this.admin_pb_menu.Name = "admin_pb_menu";
+            this.admin_pb_menu.Size = new System.Drawing.Size(100, 96);
+            this.admin_pb_menu.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.admin_pb_menu.TabIndex = 0;
+            this.admin_pb_menu.TabStop = false;
             // 
             // admin_btnHideMenu
             // 
@@ -263,6 +274,7 @@
             this.btnEditCompany.TabIndex = 13;
             this.btnEditCompany.Text = "Edit";
             this.btnEditCompany.UseVisualStyleBackColor = true;
+            this.btnEditCompany.Click += new System.EventHandler(this.btnEditCompany_Click);
             // 
             // btnCompanySearch
             // 
@@ -327,17 +339,6 @@
             this.dgvCompanies.Size = new System.Drawing.Size(615, 361);
             this.dgvCompanies.TabIndex = 4;
             // 
-            // admin_pb_menu
-            // 
-            this.admin_pb_menu.Image = global::OOP_Assignment_G10.Properties.Resources.logo;
-            this.admin_pb_menu.Location = new System.Drawing.Point(33, 32);
-            this.admin_pb_menu.Margin = new System.Windows.Forms.Padding(2);
-            this.admin_pb_menu.Name = "admin_pb_menu";
-            this.admin_pb_menu.Size = new System.Drawing.Size(100, 96);
-            this.admin_pb_menu.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.admin_pb_menu.TabIndex = 0;
-            this.admin_pb_menu.TabStop = false;
-            // 
             // admin_panelProfile
             // 
             this.admin_panelProfile.Controls.Add(this.btnProfileChangePassword);
@@ -355,55 +356,27 @@
             this.admin_panelProfile.TabIndex = 15;
             this.admin_panelProfile.Visible = false;
             // 
-            // lblAdminProfile
+            // btnProfileChangePassword
             // 
-            this.lblAdminProfile.AutoSize = true;
-            this.lblAdminProfile.BackColor = System.Drawing.SystemColors.MenuHighlight;
-            this.lblAdminProfile.Font = new System.Drawing.Font("Microsoft Sans Serif", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblAdminProfile.ForeColor = System.Drawing.Color.White;
-            this.lblAdminProfile.Location = new System.Drawing.Point(215, 12);
-            this.lblAdminProfile.Name = "lblAdminProfile";
-            this.lblAdminProfile.Size = new System.Drawing.Size(233, 39);
-            this.lblAdminProfile.TabIndex = 14;
-            this.lblAdminProfile.Text = "Admin Profile";
+            this.btnProfileChangePassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnProfileChangePassword.Location = new System.Drawing.Point(287, 245);
+            this.btnProfileChangePassword.Name = "btnProfileChangePassword";
+            this.btnProfileChangePassword.Size = new System.Drawing.Size(209, 34);
+            this.btnProfileChangePassword.TabIndex = 20;
+            this.btnProfileChangePassword.Text = "Change Password";
+            this.btnProfileChangePassword.UseVisualStyleBackColor = true;
+            this.btnProfileChangePassword.Click += new System.EventHandler(this.btnProfileChangePassword_Click);
             // 
-            // txtProfileName
+            // btnProfileEdit
             // 
-            this.txtProfileName.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtProfileName.Location = new System.Drawing.Point(265, 69);
-            this.txtProfileName.Name = "txtProfileName";
-            this.txtProfileName.ReadOnly = true;
-            this.txtProfileName.Size = new System.Drawing.Size(231, 30);
-            this.txtProfileName.TabIndex = 15;
-            // 
-            // lblProfileName
-            // 
-            this.lblProfileName.AutoSize = true;
-            this.lblProfileName.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblProfileName.Location = new System.Drawing.Point(179, 72);
-            this.lblProfileName.Name = "lblProfileName";
-            this.lblProfileName.Size = new System.Drawing.Size(70, 25);
-            this.lblProfileName.TabIndex = 14;
-            this.lblProfileName.Text = "Name:";
-            // 
-            // lblProfileEmail
-            // 
-            this.lblProfileEmail.AutoSize = true;
-            this.lblProfileEmail.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblProfileEmail.Location = new System.Drawing.Point(183, 130);
-            this.lblProfileEmail.Name = "lblProfileEmail";
-            this.lblProfileEmail.Size = new System.Drawing.Size(66, 25);
-            this.lblProfileEmail.TabIndex = 16;
-            this.lblProfileEmail.Text = "Email:";
-            // 
-            // txtProfileEmail
-            // 
-            this.txtProfileEmail.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtProfileEmail.Location = new System.Drawing.Point(265, 127);
-            this.txtProfileEmail.Name = "txtProfileEmail";
-            this.txtProfileEmail.ReadOnly = true;
-            this.txtProfileEmail.Size = new System.Drawing.Size(231, 30);
-            this.txtProfileEmail.TabIndex = 17;
+            this.btnProfileEdit.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnProfileEdit.Location = new System.Drawing.Point(165, 245);
+            this.btnProfileEdit.Name = "btnProfileEdit";
+            this.btnProfileEdit.Size = new System.Drawing.Size(84, 34);
+            this.btnProfileEdit.TabIndex = 14;
+            this.btnProfileEdit.Text = "Edit";
+            this.btnProfileEdit.UseVisualStyleBackColor = true;
+            this.btnProfileEdit.Click += new System.EventHandler(this.btnProfileEdit_Click);
             // 
             // lblProfileContact
             // 
@@ -424,27 +397,55 @@
             this.txtProfileContact.Size = new System.Drawing.Size(231, 30);
             this.txtProfileContact.TabIndex = 19;
             // 
-            // btnProfileEdit
+            // lblProfileEmail
             // 
-            this.btnProfileEdit.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnProfileEdit.Location = new System.Drawing.Point(165, 245);
-            this.btnProfileEdit.Name = "btnProfileEdit";
-            this.btnProfileEdit.Size = new System.Drawing.Size(84, 34);
-            this.btnProfileEdit.TabIndex = 14;
-            this.btnProfileEdit.Text = "Edit";
-            this.btnProfileEdit.UseVisualStyleBackColor = true;
-            this.btnProfileEdit.Click += new System.EventHandler(this.btnProfileEdit_Click);
+            this.lblProfileEmail.AutoSize = true;
+            this.lblProfileEmail.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblProfileEmail.Location = new System.Drawing.Point(183, 130);
+            this.lblProfileEmail.Name = "lblProfileEmail";
+            this.lblProfileEmail.Size = new System.Drawing.Size(66, 25);
+            this.lblProfileEmail.TabIndex = 16;
+            this.lblProfileEmail.Text = "Email:";
             // 
-            // btnProfileChangePassword
+            // txtProfileEmail
             // 
-            this.btnProfileChangePassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnProfileChangePassword.Location = new System.Drawing.Point(287, 245);
-            this.btnProfileChangePassword.Name = "btnProfileChangePassword";
-            this.btnProfileChangePassword.Size = new System.Drawing.Size(209, 34);
-            this.btnProfileChangePassword.TabIndex = 20;
-            this.btnProfileChangePassword.Text = "Change Password";
-            this.btnProfileChangePassword.UseVisualStyleBackColor = true;
-            this.btnProfileChangePassword.Click += new System.EventHandler(this.btnProfileChangePassword_Click);
+            this.txtProfileEmail.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtProfileEmail.Location = new System.Drawing.Point(265, 127);
+            this.txtProfileEmail.Name = "txtProfileEmail";
+            this.txtProfileEmail.ReadOnly = true;
+            this.txtProfileEmail.Size = new System.Drawing.Size(231, 30);
+            this.txtProfileEmail.TabIndex = 17;
+            // 
+            // lblProfileName
+            // 
+            this.lblProfileName.AutoSize = true;
+            this.lblProfileName.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblProfileName.Location = new System.Drawing.Point(179, 72);
+            this.lblProfileName.Name = "lblProfileName";
+            this.lblProfileName.Size = new System.Drawing.Size(70, 25);
+            this.lblProfileName.TabIndex = 14;
+            this.lblProfileName.Text = "Name:";
+            // 
+            // txtProfileName
+            // 
+            this.txtProfileName.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtProfileName.Location = new System.Drawing.Point(265, 69);
+            this.txtProfileName.Name = "txtProfileName";
+            this.txtProfileName.ReadOnly = true;
+            this.txtProfileName.Size = new System.Drawing.Size(231, 30);
+            this.txtProfileName.TabIndex = 15;
+            // 
+            // lblAdminProfile
+            // 
+            this.lblAdminProfile.AutoSize = true;
+            this.lblAdminProfile.BackColor = System.Drawing.SystemColors.MenuHighlight;
+            this.lblAdminProfile.Font = new System.Drawing.Font("Microsoft Sans Serif", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblAdminProfile.ForeColor = System.Drawing.Color.White;
+            this.lblAdminProfile.Location = new System.Drawing.Point(215, 12);
+            this.lblAdminProfile.Name = "lblAdminProfile";
+            this.lblAdminProfile.Size = new System.Drawing.Size(223, 38);
+            this.lblAdminProfile.TabIndex = 14;
+            this.lblAdminProfile.Text = "Admin Profile";
             // 
             // AdminForm
             // 
@@ -460,12 +461,12 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvUsers)).EndInit();
             this.admin_panel_menu.ResumeLayout(false);
             this.admin_panel_buttons.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.admin_pb_menu)).EndInit();
             this.admin_panel_User.ResumeLayout(false);
             this.admin_panel_User.PerformLayout();
             this.admin_panel_Company.ResumeLayout(false);
             this.admin_panel_Company.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCompanies)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.admin_pb_menu)).EndInit();
             this.admin_panelProfile.ResumeLayout(false);
             this.admin_panelProfile.PerformLayout();
             this.ResumeLayout(false);

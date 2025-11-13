@@ -45,6 +45,8 @@ namespace OOP_Assignment_G10.Repositories
 
             return applications;
         }
+
+
         public ApplicationForm GetAcceptedApplicationWithStudentID(int studentID)
         {
             try
@@ -75,6 +77,7 @@ namespace OOP_Assignment_G10.Repositories
             }
             return null;
         }
+
         public List<ApplicationForm> GetApplicationsWithStudentID(int studentID)
         {
             List<ApplicationForm> applications = new List<ApplicationForm>();

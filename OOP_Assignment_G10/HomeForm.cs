@@ -66,7 +66,7 @@ namespace OOP_Assignment_G10
             if (user.role == "Supervisor")
             {
                 this.Hide();
-                SupervisorForm supervisorForm = new SupervisorForm();
+                SupervisorForm supervisorForm = new SupervisorForm(user);
                 supervisorForm.ShowDialog();
             }
             if (user.role == "HR")
@@ -75,6 +75,11 @@ namespace OOP_Assignment_G10
                 HRForm _HRForm = new HRForm(user);
                 _HRForm.ShowDialog();
             }
+
+        }
+
+        private void HomeForm_Load(object sender, EventArgs e)
+        {
 
         }
     }
