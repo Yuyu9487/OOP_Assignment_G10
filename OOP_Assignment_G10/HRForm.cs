@@ -31,6 +31,7 @@ namespace OOP_Assignment_G10
             InitializeComponent();
             this.user = user;
             humanResource = repo.GetHumanResource(this.user.userID);
+            HoverEffect.Apply(this);
         }
 
         public static class SessionData
