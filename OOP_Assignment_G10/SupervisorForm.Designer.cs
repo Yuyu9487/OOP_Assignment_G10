@@ -333,7 +333,7 @@
         private CircularButton circularBtn2;
         private System.Windows.Forms.RichTextBox SPV_rtb2;
         private System.Windows.Forms.RichTextBox SPV_rtb1;
-        private System.Windows.Forms.Label label2;
+        //private System.Windows.Forms.Label label2;
         private System.Windows.Forms.RichTextBox SPV__ApplicationID;
         private System.Windows.Forms.RichTextBox SPV_status;
         private System.Windows.Forms.Label label3;

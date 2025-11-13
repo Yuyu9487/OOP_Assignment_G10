@@ -101,7 +101,7 @@ namespace OOP_Assignment_G10
                 dataTable.Rows.Add(row);
             }
 
-            sp_studentList.DataSource = dataTable;    
+            //sp_studentList.DataSource = dataTable;    
 
         }
     
@@ -242,7 +242,6 @@ namespace OOP_Assignment_G10
             {
                 DataRow row = datatable.NewRow();
                 row["StudentID"] = af.studentID;
-                row
 
             }
         }
