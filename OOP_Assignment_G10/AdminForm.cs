@@ -232,5 +232,10 @@ namespace OOP_Assignment_G10
         {
 
         }
+
+        private void btnEditCompany_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
