@@ -20,6 +20,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
 
                     string sql = "SELECT * FROM Users";
@@ -54,6 +55,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
 
                     string sql = "SELECT * FROM Users WHERE [Name] like @name";
@@ -88,6 +90,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
 
                     string sql = "SELECT * FROM Users WHERE UserID = @id";
@@ -119,6 +122,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
 
                     string sql = "SELECT * FROM Users WHERE Email = @email AND [Password] = @password";
@@ -151,6 +155,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
                     string sql = "INSERT INTO Users " +
                                  "(UserID, Name, Email, Password, Contact, Role) " +
@@ -182,6 +187,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
                     string sql = "Update Users Set [Name] = @name, [Email] = @email, [Contact] = @contact Where UserID = @userID";
 
@@ -199,7 +205,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
         }
 
@@ -209,6 +214,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
                     string sql = "Update Users Set [Name] = @name, [Email] = @email, [Password] = @password, [Contact] = @contact Where UserID = @userID";
 
@@ -236,6 +242,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
                     string sql = "Update Users Set [Password] = @password Where UserID = @userID";
 
@@ -261,6 +268,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
                     string sql = "Delete From Users Where UserID = @userID";
 

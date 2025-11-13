@@ -21,6 +21,7 @@ namespace OOP_Assignment_G10.AdminInputForm
         {
             InitializeComponent();
             _student = student;
+            loadStudentProfile();
         }
 
         private void clearStudentProfile()
@@ -108,7 +109,7 @@ namespace OOP_Assignment_G10.AdminInputForm
             Student updateStudent = new Student()
             {
                 studentID = _student.studentID,
-                userID = studentUserID,
+                userID = _student.userID,
                 jobID = studentJobID,
                 supervisorID = studentSupervisorID
             };

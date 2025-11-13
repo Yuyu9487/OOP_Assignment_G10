@@ -68,7 +68,7 @@ namespace OOP_Assignment_G10.AdminInputForm
                 var row = datatable.NewRow();
                 row["ID"] = job.jobID;
                 row["Name"] = job.name;
-                row["Status"] = job.name;
+                row["Status"] = job.status;
                 row["Qualification"] = job.qualification;
                 row["Start Salary"] = job.startSalary;
                 row["End Salary"] = job.endSalary;
