@@ -101,7 +101,7 @@ namespace OOP_Assignment_G10
                 dataTable.Rows.Add(row);
             }
 
-            sp_studentList.DataSource = dataTable;    
+             
 
         }
     
@@ -163,17 +163,6 @@ namespace OOP_Assignment_G10
         {
 
 
-            
-          
-            
-            
-
-
-
-            
-
-
-
             Repository repo = new Repository();
 
 
@@ -227,6 +216,13 @@ namespace OOP_Assignment_G10
         {
            
 
+             
+
+            
+        }
+
+        private void linkButton2_Click(object sender, EventArgs e)
+        {
             DataTable datatable = new DataTable();
             datatable.Columns.Add("StudentID");
             datatable.Columns.Add("JobID");
@@ -235,16 +231,41 @@ namespace OOP_Assignment_G10
             datatable.Columns.Add("StartDate");
             datatable.Columns.Add("Duration");
             datatable.Columns.Add("Salary");
+            datatable.Columns.Add("UserResponse");
 
             List<ApplicationForm> info = repo.GetApplications();
 
             foreach (ApplicationForm af in info)
             {
-                DataRow row = datatable.NewRow();
-                row["StudentID"] = af.studentID;
-                row
+                DataRow row = datatable.NewRow();   // this is to clarify that we are creating a new row for each iteration
 
+                row["StudentID"] = af.studentID;
+                row["JobID"] = af.jobID;
+                row["Status"] = af.status;
+                row["Details"] = af.details;
+                row["StartDate"] = af.duration;
+                row["Salary"] = af.salary;
+                row["UserResponse"] = af.userResponse;
+
+                datatable.Rows.Add(row);           // executing new row for each iteration
+                                                   // finally ex: datatable.Rows[0]
+
+                SPV_dgv.DataSource = datatable;
+                SPV_panel1.Visible = true;
             }
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            if (SPV_dgv.SelectedRows !=null && SPV_dgv.SelectedRows.Count > 0)
+            {
+                int U = Convert.ToInt32(SPV_dgv.SelectedRows[0].Cells[0].Value);
+               //Cells[0] means 1st column of the datagridview so here meaning 
+            }
+
+
+
+
         }
     }
     

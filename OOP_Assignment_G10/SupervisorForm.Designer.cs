@@ -31,7 +31,6 @@
             this.label1 = new System.Windows.Forms.Label();
             this.SPV_rtb2 = new System.Windows.Forms.RichTextBox();
             this.SPV_rtb1 = new System.Windows.Forms.RichTextBox();
-            this.label2 = new System.Windows.Forms.Label();
             this.SPV__ApplicationID = new System.Windows.Forms.RichTextBox();
             this.SPV_status = new System.Windows.Forms.RichTextBox();
             this.label3 = new System.Windows.Forms.Label();
@@ -45,14 +44,18 @@
             this.label7 = new System.Windows.Forms.Label();
             this.SPV_duration = new System.Windows.Forms.RichTextBox();
             this.label8 = new System.Windows.Forms.Label();
-            this.panel2 = new System.Windows.Forms.Panel();
+            this.SPV_panel1 = new System.Windows.Forms.Panel();
+            this.SPV_dgv = new System.Windows.Forms.DataGridView();
+            this.SPV_panel = new System.Windows.Forms.Panel();
+            this.linkButton2 = new LinkButton();
+            this.circularBtn2 = new CircularButton();
             this.linkButton1 = new LinkButton();
             this.SPV_cpb1 = new CircularProgressBar();
-            this.circularBtn2 = new CircularButton();
             this.circularBtn1 = new CircularButton();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.panel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            this.button1 = new System.Windows.Forms.Button();
+            this.SPV_panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.SPV_dgv)).BeginInit();
+            this.SPV_panel.SuspendLayout();
             this.SuspendLayout();
             // 
             // label1
@@ -79,15 +82,6 @@
             this.SPV_rtb1.Size = new System.Drawing.Size(155, 116);
             this.SPV_rtb1.TabIndex = 25;
             this.SPV_rtb1.Text = "";
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(25, 29);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(126, 16);
-            this.label2.TabIndex = 20;
-            this.label2.Text = "Duration and Status:";
             // 
             // SPV__ApplicationID
             // 
@@ -199,32 +193,86 @@
             this.label8.TabIndex = 40;
             this.label8.Text = "Duraition(Days): ";
             // 
-            // panel2
+            // SPV_panel1
             // 
-            this.panel2.BackColor = System.Drawing.SystemColors.ActiveBorder;
-            this.panel2.Controls.Add(this.SPV_status);
-            this.panel2.Controls.Add(this.label1);
-            this.panel2.Controls.Add(this.circularBtn2);
-            this.panel2.Controls.Add(this.linkButton1);
-            this.panel2.Controls.Add(this.label2);
-            this.panel2.Controls.Add(this.SPV_cpb1);
-            this.panel2.Controls.Add(this.SPV__ApplicationID);
-            this.panel2.Controls.Add(this.SPV_rtb1);
-            this.panel2.Controls.Add(this.label8);
-            this.panel2.Controls.Add(this.label3);
-            this.panel2.Controls.Add(this.SPV_duration);
-            this.panel2.Controls.Add(this.label4);
-            this.panel2.Controls.Add(this.SPV_endDate);
-            this.panel2.Controls.Add(this.label5);
-            this.panel2.Controls.Add(this.label7);
-            this.panel2.Controls.Add(this.SPV_studentID);
-            this.panel2.Controls.Add(this.SPV_startDate);
-            this.panel2.Controls.Add(this.SPV_jobID);
-            this.panel2.Controls.Add(this.label6);
-            this.panel2.Location = new System.Drawing.Point(59, 39);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(545, 371);
-            this.panel2.TabIndex = 44;
+            this.SPV_panel1.BackColor = System.Drawing.SystemColors.ActiveBorder;
+            this.SPV_panel1.Controls.Add(this.SPV_status);
+            this.SPV_panel1.Controls.Add(this.label1);
+            this.SPV_panel1.Controls.Add(this.circularBtn2);
+            this.SPV_panel1.Controls.Add(this.linkButton1);
+            this.SPV_panel1.Controls.Add(this.SPV_cpb1);
+            this.SPV_panel1.Controls.Add(this.SPV__ApplicationID);
+            this.SPV_panel1.Controls.Add(this.SPV_rtb1);
+            this.SPV_panel1.Controls.Add(this.label8);
+            this.SPV_panel1.Controls.Add(this.label3);
+            this.SPV_panel1.Controls.Add(this.SPV_duration);
+            this.SPV_panel1.Controls.Add(this.label4);
+            this.SPV_panel1.Controls.Add(this.SPV_endDate);
+            this.SPV_panel1.Controls.Add(this.label5);
+            this.SPV_panel1.Controls.Add(this.label7);
+            this.SPV_panel1.Controls.Add(this.SPV_studentID);
+            this.SPV_panel1.Controls.Add(this.SPV_startDate);
+            this.SPV_panel1.Controls.Add(this.SPV_jobID);
+            this.SPV_panel1.Controls.Add(this.label6);
+            this.SPV_panel1.Location = new System.Drawing.Point(12, 218);
+            this.SPV_panel1.Name = "SPV_panel1";
+            this.SPV_panel1.Size = new System.Drawing.Size(545, 371);
+            this.SPV_panel1.TabIndex = 44;
+            this.SPV_panel1.Visible = false;
+            // 
+            // SPV_dgv
+            // 
+            this.SPV_dgv.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.SPV_dgv.Location = new System.Drawing.Point(7, 39);
+            this.SPV_dgv.Name = "SPV_dgv";
+            this.SPV_dgv.RowHeadersWidth = 51;
+            this.SPV_dgv.RowTemplate.Height = 24;
+            this.SPV_dgv.Size = new System.Drawing.Size(689, 155);
+            this.SPV_dgv.TabIndex = 45;
+            this.SPV_dgv.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
+            // 
+            // SPV_panel
+            // 
+            this.SPV_panel.Controls.Add(this.button1);
+            this.SPV_panel.Controls.Add(this.SPV_dgv);
+            this.SPV_panel.Controls.Add(this.linkButton2);
+            this.SPV_panel.Location = new System.Drawing.Point(3, 4);
+            this.SPV_panel.Name = "SPV_panel";
+            this.SPV_panel.Size = new System.Drawing.Size(727, 208);
+            this.SPV_panel.TabIndex = 46;
+            // 
+            // linkButton2
+            // 
+            this.linkButton2.BackColor = System.Drawing.Color.Transparent;
+            this.linkButton2.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.linkButton2.FlatAppearance.BorderSize = 0;
+            this.linkButton2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.linkButton2.ForeColor = System.Drawing.Color.DodgerBlue;
+            this.linkButton2.HoverColor = System.Drawing.Color.RoyalBlue;
+            this.linkButton2.Location = new System.Drawing.Point(7, 10);
+            this.linkButton2.Name = "linkButton2";
+            this.linkButton2.Size = new System.Drawing.Size(250, 23);
+            this.linkButton2.TabIndex = 44;
+            this.linkButton2.Text = "Press me to see Applications Info";
+            this.linkButton2.UnderlineOnHover = true;
+            this.linkButton2.UseVisualStyleBackColor = false;
+            this.linkButton2.Click += new System.EventHandler(this.linkButton2_Click);
+            // 
+            // circularBtn2
+            // 
+            this.circularBtn2.BorderColor = System.Drawing.Color.Black;
+            this.circularBtn2.BorderThickness = 2;
+            this.circularBtn2.FlatAppearance.BorderSize = 0;
+            this.circularBtn2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.circularBtn2.HoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(230)))), ((int)(((byte)(230)))));
+            this.circularBtn2.Location = new System.Drawing.Point(411, 276);
+            this.circularBtn2.Name = "circularBtn2";
+            this.circularBtn2.PressedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(210)))), ((int)(((byte)(210)))));
+            this.circularBtn2.Size = new System.Drawing.Size(186, 58);
+            this.circularBtn2.TabIndex = 22;
+            this.circularBtn2.Text = "&G";
+            this.circularBtn2.UseVisualStyleBackColor = true;
+            this.circularBtn2.Click += new System.EventHandler(this.circularBtn2_Click);
             // 
             // linkButton1
             // 
@@ -263,22 +311,6 @@
             this.SPV_cpb1.Value = 0;
             this.SPV_cpb1.Visible = false;
             // 
-            // circularBtn2
-            // 
-            this.circularBtn2.BorderColor = System.Drawing.Color.Black;
-            this.circularBtn2.BorderThickness = 2;
-            this.circularBtn2.FlatAppearance.BorderSize = 0;
-            this.circularBtn2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.circularBtn2.HoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(230)))), ((int)(((byte)(230)))));
-            this.circularBtn2.Location = new System.Drawing.Point(411, 276);
-            this.circularBtn2.Name = "circularBtn2";
-            this.circularBtn2.PressedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(210)))), ((int)(((byte)(210)))));
-            this.circularBtn2.Size = new System.Drawing.Size(186, 58);
-            this.circularBtn2.TabIndex = 22;
-            this.circularBtn2.Text = "&G";
-            this.circularBtn2.UseVisualStyleBackColor = true;
-            this.circularBtn2.Click += new System.EventHandler(this.circularBtn2_Click);
-            // 
             // circularBtn1
             // 
             this.circularBtn1.BorderColor = System.Drawing.Color.Black;
@@ -295,32 +327,32 @@
             this.circularBtn1.UseVisualStyleBackColor = true;
             this.circularBtn1.Click += new System.EventHandler(this.circularBtn1_Click);
             // 
-            // dataGridView1
+            // button1
             // 
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(621, 164);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowHeadersWidth = 51;
-            this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(380, 194);
-            this.dataGridView1.TabIndex = 45;
-            this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
+            this.button1.Location = new System.Drawing.Point(22, 164);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(100, 21);
+            this.button1.TabIndex = 47;
+            this.button1.Text = "Delete";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // SupervisorForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1548, 554);
-            this.Controls.Add(this.dataGridView1);
-            this.Controls.Add(this.panel2);
+            this.Controls.Add(this.SPV_panel);
+            this.Controls.Add(this.SPV_panel1);
             this.Controls.Add(this.circularBtn1);
             this.Controls.Add(this.SPV_rtb2);
             this.Name = "SupervisorForm";
             this.Text = "Supervisor";
             this.Load += new System.EventHandler(this.SupervisorForm_Load);
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            this.SPV_panel1.ResumeLayout(false);
+            this.SPV_panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.SPV_dgv)).EndInit();
+            this.SPV_panel.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -333,7 +365,7 @@
         private CircularButton circularBtn2;
         private System.Windows.Forms.RichTextBox SPV_rtb2;
         private System.Windows.Forms.RichTextBox SPV_rtb1;
-        private System.Windows.Forms.Label label2;
+    
         private System.Windows.Forms.RichTextBox SPV__ApplicationID;
         private System.Windows.Forms.RichTextBox SPV_status;
         private System.Windows.Forms.Label label3;
@@ -349,7 +381,10 @@
         private System.Windows.Forms.Label label8;
         private CircularProgressBar SPV_cpb1;
         private LinkButton linkButton1;
-        private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.Panel SPV_panel1;
+        private System.Windows.Forms.DataGridView SPV_dgv;
+        private LinkButton linkButton2;
+        private System.Windows.Forms.Panel SPV_panel;
+        private System.Windows.Forms.Button button1;
     }
 }
