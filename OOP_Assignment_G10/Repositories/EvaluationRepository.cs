@@ -81,8 +81,10 @@ namespace OOP_Assignment_G10.Repositories
             return null;
         }
 
-        public Evaluation GetEvaluationWithStudentID(int studentID)
+        public List<Evaluation> GetEvaluationWithStudentID(int studentID)
         {
+            List<Evaluation> evaluations = new List<Evaluation>();
+
             try
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
@@ -95,7 +97,41 @@ namespace OOP_Assignment_G10.Repositories
                         command.Parameters.AddWithValue("@studentID", studentID);
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
-                            if (reader.Read())
+                            while (reader.Read())
+                            {
+                                Evaluation evaluation = getEvaluationFromReader(reader);
+
+                                evaluations.Add(evaluation);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                //connectionFail();
+            }
+            return evaluations;
+        }
+
+        public Evaluation GetEvaluationWithStudentIDAndSVID(int studentID, int supervisorID)
+        {
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Evaluations WHERE StudentID = @studentID and SupervisorID = @supervisorID";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@studentID", studentID);
+                        command.Parameters.AddWithValue("@supervisorID", supervisorID);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
                             {
                                 return getEvaluationFromReader(reader);
                             }

@@ -120,6 +120,40 @@ namespace OOP_Assignment_G10.Repositories
             return null;
         }
 
+        public Supervisor GetSupervisorWithUserID(int userID)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null)
+                    {
+                        connectionFail();
+                    }
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Supervisors Where UserID = @userID";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@UserID", userID);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                return getSupervisorFromReader(reader);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                connectionFail();
+            }
+            return null;
+        }
+
         public List<Supervisor> GetStudentSupervisor(int studentID)
         {
             List<Supervisor> supervisors = new List<Supervisor>();
