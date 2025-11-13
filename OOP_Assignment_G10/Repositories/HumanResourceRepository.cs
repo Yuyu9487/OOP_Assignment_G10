@@ -146,6 +146,34 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
+        public DataTable GetHiredStudentsByCompany(int companyID)
+        {
+            DataTable dt = new DataTable();
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+
+                string sql = @"SELECT u.Name AS StudentName, u.Email, u.Contact, j.Name AS JobRole, a.Salary FROM Applications a
+                             INNER JOIN Jobs j ON a.JobID = j.JobID
+                             INNER JOIN Users u ON a.StudentID = u.UserID
+                             WHERE j.CompanyID = @companyID
+                             AND a.Status = 'Accepted'
+                             AND a.UserResponse = 'Accepted'";
+
+                using (SqlCommand command = new SqlCommand(sql, connection))
+                {
+                    command.Parameters.AddWithValue("@companyID", companyID);
+                    using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                    {
+                        adapter.Fill(dt);
+                    }
+                }
+            }
+
+            return dt;
+        }
+
         private HumanResource getHumanResourceFromReader(SqlDataReader reader)
         {
             HumanResource HR = new HumanResource();
