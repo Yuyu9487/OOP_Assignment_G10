@@ -20,10 +20,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
-                    if (connection == null)
-                    {
-                        connectionFail();
-                    }
+                    if (connection == null) connectionFail();
                     connection.Open();
 
                     string sql = "SELECT * FROM Evaluations";
@@ -44,7 +41,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
 
             return evaluations;
@@ -56,6 +52,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
 
                     string sql = "SELECT * FROM Evaluations WHERE EvaluationID = @evaluationID";
@@ -75,7 +72,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
 
             return null;
@@ -111,7 +107,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
 
             return evaluations;
@@ -158,6 +153,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
 
                     string sql = "SELECT * FROM Evaluations WHERE StudentID = @studentID and SupervisorID = @supervisorID";
@@ -178,7 +174,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                //connectionFail();
             }
             return null;
         }
@@ -189,6 +184,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
                     string sql = "INSERT INTO Evaluations " +
                                  "(EvaluationID, Marks, Feedback, SupervisorID, StudentID) " +
@@ -209,7 +205,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
         }
 
@@ -219,6 +214,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
                     string sql = "Delete From Evaluations Where EvaluationID = @evaluationID";
 
@@ -232,7 +228,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
         }
 
