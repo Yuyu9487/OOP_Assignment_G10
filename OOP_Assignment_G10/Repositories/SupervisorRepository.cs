@@ -48,7 +48,7 @@ namespace OOP_Assignment_G10.Repositories
             return supervisors;
         }
 
-        public List<Supervisor> GetSupervisors(string NameFilter)
+        public List<Supervisor> GetSupervisors(string nameFilter)
         {
             List<Supervisor> supervisors = new List<Supervisor>();
 
@@ -65,6 +65,7 @@ namespace OOP_Assignment_G10.Repositories
                     string sql = "SELECT * FROM Supervisors Where [Name] like @nameFilter";
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
+                        command.Parameters.AddWithValue("@nameFilter", nameFilter);
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
                             while (reader.Read())

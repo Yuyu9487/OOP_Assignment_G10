@@ -15,53 +15,57 @@ namespace OOP_Assignment_G10.AdminInputForm
     public partial class ChangeSupervisorForm : Form
     {
         private Repository repo = new Repository();
-        Dictionary<int, Supervisor> _supervisors = new Dictionary<int, Supervisor>();
 
-        public int supervisorIDResult;
+        public int supervisorUserIDResult;
         public ChangeSupervisorForm()
         {
             InitializeComponent();
+            setUp_dgvJobs();
         }
 
         private void setUp_dgvJobs()
         {
             string name = txtNameFilter.Text;
             if (string.IsNullOrEmpty(name)) name = "";
-            List<Supervisor> supervisors = repo.GetSupervisors(name);
+            List<User> supervisors = repo.GetUsers(name, "Supervisor");
 
             DataTable datatable = new DataTable();
             datatable.Columns.Add("ID");
             datatable.Columns.Add("Name");
-            datatable.Columns.Add("Company");
-            datatable.Columns.Add("Status");
-            datatable.Columns.Add("Qualification");
-            datatable.Columns.Add("Start Salary");
-            datatable.Columns.Add("End Salary");
+            datatable.Columns.Add("Email");
+            datatable.Columns.Add("Contact");
 
-            foreach (Job job in jobs)
+            foreach (User supervisor in supervisors)
             {
                 var row = datatable.NewRow();
-                row["ID"] = job.jobID;
-                row["Name"] = job.name;
-                row["Status"] = job.name;
-                row["Qualification"] = job.qualification;
-                row["Start Salary"] = job.startSalary;
-                row["End Salary"] = job.endSalary;
-                row["Company"] = _companies[job.jobID].name;
+                row["ID"] = supervisor.userID;
+                row["Name"] = supervisor.name;
+                row["Email"] = supervisor.email;
+                row["Contact"] = supervisor.contact;
 
                 datatable.Rows.Add(row);
             }
-            dgvJobs.DataSource = datatable;
+            dgvSupervisors.DataSource = datatable;
         }
 
         private void btnComfirm_Click(object sender, EventArgs e)
         {
-
+            if (dgvSupervisors.SelectedRows.Count < 1) return;
+            supervisorUserIDResult = Convert.ToInt32(dgvSupervisors.SelectedRows[0].Cells[0].Value);
+            this.DialogResult = DialogResult.OK;
+            Close();
         }
 
         private void btnCancel_Click(object sender, EventArgs e)
         {
+            supervisorUserIDResult = 0;
+            this.DialogResult = DialogResult.Cancel;
+            Close();
+        }
 
+        private void btnSearch_Click(object sender, EventArgs e)
+        {
+            setUp_dgvJobs();
         }
     }
 }

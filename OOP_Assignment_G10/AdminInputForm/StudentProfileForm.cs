@@ -123,7 +123,6 @@ namespace OOP_Assignment_G10.AdminInputForm
             if (changeJobForm.DialogResult == DialogResult.OK)
             {
                 int jobID = changeJobForm.jobIDResult;
-                repo.GetJob(jobID);
                 Job studentJob = repo.GetJob(jobID);
                 Company studentCompany = repo.GetCompany(studentJob.companyID);
                 txtStudent_JobID.Text = studentJob.jobID.ToString();
@@ -134,7 +133,17 @@ namespace OOP_Assignment_G10.AdminInputForm
 
         private void btnStudentChangeSupervisor_Click(object sender, EventArgs e)
         {
-
+            ChangeSupervisorForm changeSupervisorForm = new ChangeSupervisorForm();
+            changeSupervisorForm.ShowDialog(this);
+            if(changeSupervisorForm.DialogResult == DialogResult.OK)
+            {
+                int supervisorUserID = changeSupervisorForm.supervisorUserIDResult;
+                User supervisorUser = repo.GetUser(supervisorUserID);
+                txtStudent_SupervisorName.Text = supervisorUser.name;
+                txtStudent_SupervisorID.Text = supervisorUser.userID.ToString();
+                txtStudent_SupervisorEmail.Text = supervisorUser.email;
+                txtStudent_SupervisorContact.Text = supervisorUser.contact;
+            }
         }
 
         private void btnStudent_ChangePassword_Click(object sender, EventArgs e)
