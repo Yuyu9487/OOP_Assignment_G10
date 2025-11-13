@@ -117,7 +117,7 @@ namespace OOP_Assignment_G10.Repositories
             return evaluations;
         }
 
-        public Evaluation GetEvaluationsWithStudentID(int studentID)
+        public List<Evaluation> GetEvaluationsWithStudentID(int studentID)
         {
             List<Evaluation> evaluations = new List<Evaluation>();
 

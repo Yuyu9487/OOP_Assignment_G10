@@ -875,14 +875,14 @@ namespace OOP_Assignment_G10
 
         private void importEvaluationSupervisor()
         {
-            if (repo.GetEvaluationWithStudentID(studentInfo.studentID).Count > 1)
+            if (repo.GetEvaluationsWithStudentID(studentInfo.studentID).Count > 1)
             {
                 stu_cb_evaluationSV.Items.Clear();
 
                 Evaluation selectedEvaluation = repo.GetEvaluationWithStudentIDAndSVID(studentInfo.studentID, repo.GetSupervisorWithUserID(repo.GetUserWithName(stu_cb_evaluationSV.Text).userID).supervisorID);
                 stu_lbl_evaluationMarks.Text = selectedEvaluation.marks.ToString();
                 stu_rtb_evaluation.Text = selectedEvaluation.feedback;
-                foreach (var evaluation in repo.GetEvaluationWithStudentID(studentInfo.studentID))
+                foreach (var evaluation in repo.GetEvaluationsWithStudentID(studentInfo.studentID))
                 {
                     stu_cb_evaluationSV.Enabled = true;
                     stu_cb_evaluationSV.Items.Add(repo.GetUser((repo.GetSupervisor(evaluation.supervisorID).userID)).name.ToString());
