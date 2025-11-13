@@ -20,8 +20,6 @@ namespace OOP_Assignment_G10.Repositories
                 if (ctrl is Button btn)
                 {
                     btn.BackColor = NormalColor;
-                    btn.FlatStyle = FlatStyle.Flat;
-                    btn.FlatAppearance.BorderSize = 1;
 
                     btn.MouseEnter += (s, e) =>
                     {
