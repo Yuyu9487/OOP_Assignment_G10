@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.Design;
+using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
@@ -276,6 +277,95 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
+        public List<string> GetJobRolesForCombo(int companyID)
+        {
+            List<string> roles = new List<string>();
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+                string sql = @"SELECT DISTINCT j.Name 
+                       FROM Applications a
+                       INNER JOIN Jobs j ON a.JobID = j.JobID
+                       WHERE j.CompanyID = @companyID";
+
+                using (SqlCommand command = new SqlCommand(sql, connection))
+                {
+                    command.Parameters.AddWithValue("@companyID", companyID);
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            roles.Add(reader.GetString(0));
+                        }
+                    }
+                }
+            }
+
+            return roles;
+        }
+
+        public DataTable GetApplicationsWithJobRole(int companyID)
+        {
+            DataTable dt = new DataTable();
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+                string sql = @"SELECT a.ApplicationID, u.Name AS StudentName, j.Name AS JobRole, a.Status, a.Details, a.StartDate, a.Duration,
+                             a.Salary, a.UserResponse FROM Applications a INNER JOIN Jobs j ON a.JobID = j.JobID 
+                             INNER JOIN Users u ON a.StudentID = u.UserID WHERE j.CompanyID = @companyID";
+
+                using (SqlCommand command = new SqlCommand(sql, connection))
+                {
+                    command.Parameters.AddWithValue("@companyID", companyID);
+                    using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                    {
+                        adapter.Fill(dt);
+                    }
+                }
+            }
+
+            return dt;
+        }
+
+        // HR accept and assign salary function
+        public bool HRAcceptApplication(int salary, int applicationID)
+        {
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+
+                string query = @"UPDATE Applications SET Status = 'Accepted', Salary = @Salary WHERE ApplicationID = @ApplicationID";
+
+                using (SqlCommand cmd = new SqlCommand(query, connection))
+                {
+                    cmd.Parameters.AddWithValue("@Salary", salary);
+                    cmd.Parameters.AddWithValue("@ApplicationID", applicationID);
+
+                    int rows = cmd.ExecuteNonQuery();
+                    return rows > 0; // this will return true if update successful
+                }
+            }
+        }
+
+        //HR rejects an applicant
+        public bool HRRejectApplication(int applicationID)
+        {
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+
+                string query = @"UPDATE Applications SET Status = 'Rejected', Salary = 0 WHERE ApplicationID = @ApplicationID";
+
+                using (SqlCommand cmd = new SqlCommand(query, connection))
+                {
+                    cmd.Parameters.AddWithValue("@ApplicationID", applicationID);
+                    int rows = cmd.ExecuteNonQuery();
+                    return rows > 0; // this will return true if successful
+                }
+            }
+        }
         private Job getJobFromReader(SqlDataReader reader)
         {
             Job job = new Job();
