@@ -77,5 +77,24 @@ namespace OOP_Assignment_G10
             }
 
         }
+
+        private void home_txtPassword_Show_Click(object sender, EventArgs e)
+        {
+            home_txtPassword_l.UseSystemPasswordChar = false;
+            home_txtPassword_Hide.Visible = true;
+            home_txtPassword_Show.Visible = false;
+        }
+
+        private void home_txtPassword_Hide_Click(object sender, EventArgs e)
+        {
+            home_txtPassword_l.UseSystemPasswordChar = true;
+            home_txtPassword_Hide.Visible = false;
+            home_txtPassword_Show.Visible = true;
+        }
+
+        private void home_txtPassword_Forget_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Please contact admin to reset your password.");
+        }
     }
 }
