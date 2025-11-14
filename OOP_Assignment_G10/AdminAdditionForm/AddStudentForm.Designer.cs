@@ -34,6 +34,7 @@
             this.dgvStudents = new System.Windows.Forms.DataGridView();
             this.btnCancel = new System.Windows.Forms.Button();
             this.btnComfirm = new System.Windows.Forms.Button();
+            this.cmbSupervisorFilter = new System.Windows.Forms.ComboBox();
             ((System.ComponentModel.ISupportInitialize)(this.dgvStudents)).BeginInit();
             this.SuspendLayout();
             // 
@@ -50,7 +51,7 @@
             // lblNameFilter
             // 
             this.lblNameFilter.AutoSize = true;
-            this.lblNameFilter.Location = new System.Drawing.Point(12, 18);
+            this.lblNameFilter.Location = new System.Drawing.Point(229, 18);
             this.lblNameFilter.Name = "lblNameFilter";
             this.lblNameFilter.Size = new System.Drawing.Size(47, 16);
             this.lblNameFilter.TabIndex = 27;
@@ -58,9 +59,9 @@
             // 
             // txtNameFilter
             // 
-            this.txtNameFilter.Location = new System.Drawing.Point(75, 15);
+            this.txtNameFilter.Location = new System.Drawing.Point(292, 15);
             this.txtNameFilter.Name = "txtNameFilter";
-            this.txtNameFilter.Size = new System.Drawing.Size(172, 22);
+            this.txtNameFilter.Size = new System.Drawing.Size(189, 22);
             this.txtNameFilter.TabIndex = 26;
             // 
             // dgvStudents
@@ -96,11 +97,24 @@
             this.btnComfirm.UseVisualStyleBackColor = true;
             this.btnComfirm.Click += new System.EventHandler(this.btnComfirm_Click);
             // 
+            // cmbSupervisorFilter
+            // 
+            this.cmbSupervisorFilter.FormattingEnabled = true;
+            this.cmbSupervisorFilter.Items.AddRange(new object[] {
+            "Don\'t has Supervisor",
+            "Has Supervisor"});
+            this.cmbSupervisorFilter.Location = new System.Drawing.Point(12, 15);
+            this.cmbSupervisorFilter.Name = "cmbSupervisorFilter";
+            this.cmbSupervisorFilter.Size = new System.Drawing.Size(211, 24);
+            this.cmbSupervisorFilter.TabIndex = 29;
+            this.cmbSupervisorFilter.SelectedIndexChanged += new System.EventHandler(this.cmbSupervisorFilter_SelectedIndexChanged);
+            // 
             // AddStudentForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(609, 450);
+            this.Controls.Add(this.cmbSupervisorFilter);
             this.Controls.Add(this.btnSearch);
             this.Controls.Add(this.lblNameFilter);
             this.Controls.Add(this.txtNameFilter);
@@ -123,5 +137,6 @@
         private System.Windows.Forms.DataGridView dgvStudents;
         private System.Windows.Forms.Button btnCancel;
         private System.Windows.Forms.Button btnComfirm;
+        private System.Windows.Forms.ComboBox cmbSupervisorFilter;
     }
 }

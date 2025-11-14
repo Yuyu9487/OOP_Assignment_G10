@@ -21,6 +21,7 @@ namespace OOP_Assignment_G10.AdminAdditionForm
         {
             InitializeComponent();
             _supervisorID = supervisorID;
+            cmbSupervisorFilter.SelectedIndex = 0;
             setUp_dgvStudents();
         }
 
@@ -29,7 +30,8 @@ namespace OOP_Assignment_G10.AdminAdditionForm
             List<User> students;
             string name = txtNameFilter.Text;
             if (string.IsNullOrEmpty(name)) name = "";
-            students = repo.GetUsers(name, "Student");
+            if(cmbSupervisorFilter.SelectedIndex == 1) students = repo.GetUsersFormStudentsWithHasSupervisor(true, name);
+            else students = repo.GetUsersFormStudentsWithHasSupervisor(false, name);
 
             DataTable datatable = new DataTable();
             datatable.Columns.Add("ID");
@@ -66,6 +68,11 @@ namespace OOP_Assignment_G10.AdminAdditionForm
         }
 
         private void btnSearch_Click(object sender, EventArgs e)
+        {
+            setUp_dgvStudents();
+        }
+
+        private void cmbSupervisorFilter_SelectedIndexChanged(object sender, EventArgs e)
         {
             setUp_dgvStudents();
         }

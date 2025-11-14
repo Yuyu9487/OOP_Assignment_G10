@@ -41,6 +41,15 @@
             this.btnHRProfileReset = new System.Windows.Forms.Button();
             this.btnHRProfileSave = new System.Windows.Forms.Button();
             this.btnHR_ChangePassword = new System.Windows.Forms.Button();
+            this.lblCompany = new System.Windows.Forms.Label();
+            this.txtCompanyID = new System.Windows.Forms.TextBox();
+            this.grpCompany = new System.Windows.Forms.GroupBox();
+            this.lblCompanyName = new System.Windows.Forms.Label();
+            this.txtCompanyName = new System.Windows.Forms.TextBox();
+            this.lblCompanyLocation = new System.Windows.Forms.Label();
+            this.txtCompanyLocation = new System.Windows.Forms.TextBox();
+            this.btnChangeCompany = new System.Windows.Forms.Button();
+            this.grpCompany.SuspendLayout();
             this.SuspendLayout();
             // 
             // txtHRUserID
@@ -64,7 +73,7 @@
             // 
             this.txtHRContact.Location = new System.Drawing.Point(87, 105);
             this.txtHRContact.Name = "txtHRContact";
-            this.txtHRContact.Size = new System.Drawing.Size(477, 22);
+            this.txtHRContact.Size = new System.Drawing.Size(498, 22);
             this.txtHRContact.TabIndex = 53;
             // 
             // lblHRContact
@@ -80,7 +89,7 @@
             // 
             this.txtHREmail.Location = new System.Drawing.Point(87, 74);
             this.txtHREmail.Name = "txtHREmail";
-            this.txtHREmail.Size = new System.Drawing.Size(477, 22);
+            this.txtHREmail.Size = new System.Drawing.Size(498, 22);
             this.txtHREmail.TabIndex = 51;
             // 
             // lblHREmail
@@ -96,7 +105,7 @@
             // 
             this.txtHRName.Location = new System.Drawing.Point(342, 44);
             this.txtHRName.Name = "txtHRName";
-            this.txtHRName.Size = new System.Drawing.Size(222, 22);
+            this.txtHRName.Size = new System.Drawing.Size(243, 22);
             this.txtHRName.TabIndex = 49;
             // 
             // lblHRName
@@ -132,16 +141,17 @@
             // 
             // btnHRProfileReset
             // 
-            this.btnHRProfileReset.Location = new System.Drawing.Point(102, 133);
+            this.btnHRProfileReset.Location = new System.Drawing.Point(102, 233);
             this.btnHRProfileReset.Name = "btnHRProfileReset";
             this.btnHRProfileReset.Size = new System.Drawing.Size(84, 27);
             this.btnHRProfileReset.TabIndex = 57;
             this.btnHRProfileReset.Text = "Reset";
             this.btnHRProfileReset.UseVisualStyleBackColor = true;
+            this.btnHRProfileReset.Click += new System.EventHandler(this.btnHRProfileReset_Click);
             // 
             // btnHRProfileSave
             // 
-            this.btnHRProfileSave.Location = new System.Drawing.Point(12, 133);
+            this.btnHRProfileSave.Location = new System.Drawing.Point(12, 233);
             this.btnHRProfileSave.Name = "btnHRProfileSave";
             this.btnHRProfileSave.Size = new System.Drawing.Size(84, 27);
             this.btnHRProfileSave.TabIndex = 56;
@@ -151,7 +161,7 @@
             // 
             // btnHR_ChangePassword
             // 
-            this.btnHR_ChangePassword.Location = new System.Drawing.Point(192, 133);
+            this.btnHR_ChangePassword.Location = new System.Drawing.Point(192, 233);
             this.btnHR_ChangePassword.Name = "btnHR_ChangePassword";
             this.btnHR_ChangePassword.Size = new System.Drawing.Size(149, 27);
             this.btnHR_ChangePassword.TabIndex = 58;
@@ -159,11 +169,89 @@
             this.btnHR_ChangePassword.UseVisualStyleBackColor = true;
             this.btnHR_ChangePassword.Click += new System.EventHandler(this.btnHR_ChangePassword_Click);
             // 
+            // lblCompany
+            // 
+            this.lblCompany.AutoSize = true;
+            this.lblCompany.Location = new System.Drawing.Point(6, 25);
+            this.lblCompany.Name = "lblCompany";
+            this.lblCompany.Size = new System.Drawing.Size(23, 16);
+            this.lblCompany.TabIndex = 59;
+            this.lblCompany.Text = "ID:";
+            // 
+            // txtCompanyID
+            // 
+            this.txtCompanyID.Location = new System.Drawing.Point(73, 22);
+            this.txtCompanyID.Name = "txtCompanyID";
+            this.txtCompanyID.ReadOnly = true;
+            this.txtCompanyID.Size = new System.Drawing.Size(172, 22);
+            this.txtCompanyID.TabIndex = 60;
+            // 
+            // grpCompany
+            // 
+            this.grpCompany.Controls.Add(this.lblCompanyLocation);
+            this.grpCompany.Controls.Add(this.txtCompanyLocation);
+            this.grpCompany.Controls.Add(this.lblCompanyName);
+            this.grpCompany.Controls.Add(this.txtCompanyName);
+            this.grpCompany.Controls.Add(this.lblCompany);
+            this.grpCompany.Controls.Add(this.txtCompanyID);
+            this.grpCompany.Location = new System.Drawing.Point(14, 133);
+            this.grpCompany.Name = "grpCompany";
+            this.grpCompany.Size = new System.Drawing.Size(577, 83);
+            this.grpCompany.TabIndex = 61;
+            this.grpCompany.TabStop = false;
+            this.grpCompany.Text = "Company";
+            // 
+            // lblCompanyName
+            // 
+            this.lblCompanyName.AutoSize = true;
+            this.lblCompanyName.Location = new System.Drawing.Point(6, 53);
+            this.lblCompanyName.Name = "lblCompanyName";
+            this.lblCompanyName.Size = new System.Drawing.Size(47, 16);
+            this.lblCompanyName.TabIndex = 61;
+            this.lblCompanyName.Text = "Name:";
+            // 
+            // txtCompanyName
+            // 
+            this.txtCompanyName.Location = new System.Drawing.Point(73, 50);
+            this.txtCompanyName.Name = "txtCompanyName";
+            this.txtCompanyName.ReadOnly = true;
+            this.txtCompanyName.Size = new System.Drawing.Size(172, 22);
+            this.txtCompanyName.TabIndex = 62;
+            // 
+            // lblCompanyLocation
+            // 
+            this.lblCompanyLocation.AutoSize = true;
+            this.lblCompanyLocation.Location = new System.Drawing.Point(261, 25);
+            this.lblCompanyLocation.Name = "lblCompanyLocation";
+            this.lblCompanyLocation.Size = new System.Drawing.Size(61, 16);
+            this.lblCompanyLocation.TabIndex = 63;
+            this.lblCompanyLocation.Text = "Location:";
+            // 
+            // txtCompanyLocation
+            // 
+            this.txtCompanyLocation.Location = new System.Drawing.Point(334, 22);
+            this.txtCompanyLocation.Name = "txtCompanyLocation";
+            this.txtCompanyLocation.ReadOnly = true;
+            this.txtCompanyLocation.Size = new System.Drawing.Size(237, 22);
+            this.txtCompanyLocation.TabIndex = 64;
+            // 
+            // btnChangeCompany
+            // 
+            this.btnChangeCompany.Location = new System.Drawing.Point(347, 233);
+            this.btnChangeCompany.Name = "btnChangeCompany";
+            this.btnChangeCompany.Size = new System.Drawing.Size(149, 27);
+            this.btnChangeCompany.TabIndex = 62;
+            this.btnChangeCompany.Text = "Change Company";
+            this.btnChangeCompany.UseVisualStyleBackColor = true;
+            this.btnChangeCompany.Click += new System.EventHandler(this.btnChangeCompany_Click);
+            // 
             // HRProfileForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(603, 168);
+            this.ClientSize = new System.Drawing.Size(603, 272);
+            this.Controls.Add(this.btnChangeCompany);
+            this.Controls.Add(this.grpCompany);
             this.Controls.Add(this.btnHR_ChangePassword);
             this.Controls.Add(this.btnHRProfileReset);
             this.Controls.Add(this.btnHRProfileSave);
@@ -179,6 +267,8 @@
             this.Controls.Add(this.lblHRProfile);
             this.Name = "HRProfileForm";
             this.Text = "HRProfileForm";
+            this.grpCompany.ResumeLayout(false);
+            this.grpCompany.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -199,5 +289,13 @@
         private System.Windows.Forms.Button btnHRProfileReset;
         private System.Windows.Forms.Button btnHRProfileSave;
         private System.Windows.Forms.Button btnHR_ChangePassword;
+        private System.Windows.Forms.Label lblCompany;
+        private System.Windows.Forms.TextBox txtCompanyID;
+        private System.Windows.Forms.GroupBox grpCompany;
+        private System.Windows.Forms.Label lblCompanyLocation;
+        private System.Windows.Forms.TextBox txtCompanyLocation;
+        private System.Windows.Forms.Label lblCompanyName;
+        private System.Windows.Forms.TextBox txtCompanyName;
+        private System.Windows.Forms.Button btnChangeCompany;
     }
 }

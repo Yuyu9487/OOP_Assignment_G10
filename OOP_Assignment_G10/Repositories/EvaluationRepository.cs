@@ -12,7 +12,7 @@ namespace OOP_Assignment_G10.Repositories
 {
     partial class Repository
     {
-        public List<Evaluation> GetEvaluations()
+        public List<Evaluation> GetEvaluations() //Get all evaluations
         {
             List<Evaluation> evaluations = new List<Evaluation>();
 
@@ -46,7 +46,7 @@ namespace OOP_Assignment_G10.Repositories
             return evaluations;
         }
 
-        public Evaluation GetEvaluation(int evaluationID)
+        public Evaluation GetEvaluation(int evaluationID) //Get evaluation by ID
         {
             try
             {
@@ -77,7 +77,7 @@ namespace OOP_Assignment_G10.Repositories
             return null;
         }
 
-        public List<Evaluation> GetEvaluationsWithSupervisorID(int supervisorID)
+        public List<Evaluation> GetEvaluationsWithSupervisorID(int supervisorID) //Get evaluations by supervisor ID
         {
             List<Evaluation> evaluations = new List<Evaluation>();
 
@@ -112,7 +112,7 @@ namespace OOP_Assignment_G10.Repositories
             return evaluations;
         }
 
-        public List<Evaluation> GetEvaluationsWithStudentID(int studentID)
+        public List<Evaluation> GetEvaluationsWithStudentID(int studentID) //Get evaluations by student ID
         {
             List<Evaluation> evaluations = new List<Evaluation>();
 
@@ -146,7 +146,7 @@ namespace OOP_Assignment_G10.Repositories
             return evaluations;
         }
 
-        public Evaluation GetEvaluationWithStudentIDAndSVID(int studentID, int supervisorID)
+        public Evaluation GetEvaluationWithStudentIDAndSVID(int studentID, int supervisorID) //Get evaluation by student ID and supervisor ID
         {
 
             try
@@ -178,7 +178,7 @@ namespace OOP_Assignment_G10.Repositories
             return null;
         }
 
-        public void CreateEvaluation(Evaluation evaluation)
+        public void CreateEvaluation(Evaluation evaluation) //Create a new evaluation
         {
             try
             {
@@ -208,7 +208,7 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
-        public void DeleteEvaluation(int evaluationID)
+        public void DeleteEvaluation(int evaluationID) //Delete an evaluation by ID
         {
             try
             {
@@ -231,7 +231,7 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
-        private Evaluation getEvaluationFromReader(SqlDataReader reader)
+        private Evaluation getEvaluationFromReader(SqlDataReader reader) //Map data from reader to Evaluation object
         {
             Evaluation evaluation = new Evaluation();
             evaluation.evaluationID = reader.GetInt32(0);
