@@ -140,6 +140,12 @@
     <Compile Include="Lee Creative\Link Button.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="Lee_SPV\SPV2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Lee_SPV\SPV2.Designer.cs">
+      <DependentUpon>SPV2.cs</DependentUpon>
+    </Compile>
     <Compile Include="Models\ApplicationForm.cs" />
     <Compile Include="Models\Company.cs" />
     <Compile Include="Models\Evaluation.cs" />
@@ -147,6 +153,7 @@
     <Compile Include="Models\Job.cs" />
     <Compile Include="Models\Logbook.cs" />
     <Compile Include="Models\Student.cs" />
+    <Compile Include="Models\StudentNameResults.cs" />
     <Compile Include="Models\Supervisor.cs" />
     <Compile Include="Models\User.cs" />
     <Compile Include="Program.cs" />
@@ -171,10 +178,10 @@
     <Compile Include="StudentForm.Designer.cs">
       <DependentUpon>StudentForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="SupervisorForm.cs">
+    <Compile Include="Lee_SPV\SupervisorForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="SupervisorForm.Designer.cs">
+    <Compile Include="Lee_SPV\SupervisorForm.Designer.cs">
       <DependentUpon>SupervisorForm.cs</DependentUpon>
     </Compile>
     <EmbeddedResource Include="AdminAdditionForm\AddStudentForm.resx">
@@ -210,6 +217,9 @@
     <EmbeddedResource Include="HRForm.resx">
       <DependentUpon>HRForm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Lee_SPV\SPV2.resx">
+      <DependentUpon>SPV2.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -223,7 +233,7 @@
     <EmbeddedResource Include="StudentForm.resx">
       <DependentUpon>StudentForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="SupervisorForm.resx">
+    <EmbeddedResource Include="Lee_SPV\SupervisorForm.resx">
       <DependentUpon>SupervisorForm.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="packages.config" />
