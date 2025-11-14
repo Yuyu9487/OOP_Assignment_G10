@@ -1,5 +1,7 @@
-﻿using System;
+﻿using OOP_Assignment_G10.Models;
+using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -16,5 +18,24 @@ namespace OOP_Assignment_G10.Repositories
         {
             MessageBox.Show("Connection Fail, please check your 'connectionString' varial Ok or not (its in Repositories folder, Repository.cs)");
         }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+       
+        
+
     }
 }

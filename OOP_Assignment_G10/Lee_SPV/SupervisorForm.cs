@@ -1,18 +1,19 @@
-﻿using System;
+﻿using OOP_Assignment_G10.AdminAdditionForm;
+using OOP_Assignment_G10.Models;
+using OOP_Assignment_G10.Repositories;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Data.SqlClient;
-using System.Data;
-using OOP_Assignment_G10.Models;
-using OOP_Assignment_G10.Repositories;
-using System.Security.Cryptography.X509Certificates;
-using System.Threading;
 
 namespace OOP_Assignment_G10
 {
@@ -32,9 +33,12 @@ namespace OOP_Assignment_G10
         {
            
             InitializeComponent();
+            HoverEffect.Apply(this);
             currentuser = user;
-            supervisorID = repo.GetSupervisor(currentuser.userID);
-            List<Student> students = repo.GetStudentsWithSupervisorID(currentuser);
+            currentsupervisor = repo.GetSupervisorWithUserID(currentuser.userID);
+
+
+            List<Student> students = repo.GetStudentsWithSupervisorID(currentsupervisor.supervisorID);
             foreach (Student stu in students)
             {
                 SPV_studentID.Items.Add(stu.studentID);
@@ -106,22 +110,7 @@ namespace OOP_Assignment_G10
 
    
 
-        private void circularBtn1_Click(object sender, EventArgs e)
-        {
-            
-
-        }
-
-
-        private void circularBtn2_Click(object sender, EventArgs e)
-        {
-         
-        }
-
-        private void circularProgressBar1_Click(object sender, EventArgs e)
-        {
-
-        }
+      
 
         private void SupervisorForm_Load(object sender, EventArgs e)
         {
@@ -135,46 +124,32 @@ namespace OOP_Assignment_G10
 
         private void linkButton1_Click(object sender, EventArgs e)
         {
-
-
-            Repository repo = new Repository();
-
-
-            
-            List<ApplicationForm> applicationForms = repo.GetApplications();  //<ApplicationForm> is an object that we casted our-selves 
-
-            if (string.IsNullOrWhiteSpace(SPV_studentID.Text) || string.IsNullOrWhiteSpace(SPV_jobID.Text))
+            if (string.IsNullOrWhiteSpace(SPV_studentID.Text))
             {
-                MessageBox.Show("Please select StudentI and JobID");
+                MessageBox.Show("Please select StudentID");
                 return;   //stop here.Do not continue running lines below!!
             }
-            int JobID = int.Parse(SPV_jobID.Text);    //to obtain JobID from the comboBox NUMBER and 'int.parse' it to int
-            int stuID = int.Parse(SPV_studentID.Text); 
-            bool found = false;                         //bool = type, found = false
-            
-            
-            foreach (ApplicationForm af in applicationForms)
+
+                //to obtain JobID from the comboBox NUMBER and 'int.parse' it to int
+            int stuID = int.Parse(SPV_studentID.Text);
+            Student student = repo.GetStudentWithStudentID(stuID);
+            User user = repo.GetUser(student.userID);
+            SPV_Name.Text = user.name;
+
+            ApplicationForm applicationForm = repo.GetAcceptedApplicationWithStudentID(stuID);
+            if (applicationForm == null)
             {
-                if (af.jobID == JobID && af.studentID == stuID)    //if both matches = found  -> true 
-                {
-                    SPV_duration.Text = af.duration.ToString();
-                    SPV_Salary.Text = af.salary.ToString();
-                    SPV_startDate.Text = af.startDate.ToString("dd/MM/yyyy");
-                    SPV_status.Text = af.status;
-                    
-                    found = true;     //
-
-                    SPV_endDate.Text = SPV_startDate.Text + SPV_duration.Text;
-                    break;     //stop searching once found
-                }
-                else
-                {
-                    
-
-                }           
-
+                SPV_duration.ResetText();
             }
-            Text += "new line\n";
+            else
+            {
+                SPV_duration.Text = applicationForm.duration.ToString();
+                SPV_Salary.Text = applicationForm.salary.ToString();
+                SPV_startDate.Text = applicationForm.startDate.ToString("dd/MM/yyyy");
+                SPV_status.Text = applicationForm.status;
+                SPV_endDate.Text = SPV_startDate.Text + SPV_duration.Text;
+            }
+            
 
             //string = write on paper,erase it , rewriting again everytime something is added - 'SLOW'
             //StringBiilder = write in a notebook where you can keep adding lines after mayeb 1st line and u will have 2nd,3rd,4th line
@@ -183,6 +158,7 @@ namespace OOP_Assignment_G10
             sb.AppendLine("Available JobID & StudentID:");
             sb.AppendLine("----------------------------------");
 
+            List<ApplicationForm> applicationForms = repo.GetApplications();
             foreach (ApplicationForm af in applicationForms)
             {
                 sb.AppendLine("JobID: " + af.jobID + "   |   StudentID: " + af.studentID);
@@ -192,15 +168,7 @@ namespace OOP_Assignment_G10
 
         }
 
-        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-           
-
-             
-
-            
-        }
-
+  
         private void linkButton2_Click(object sender, EventArgs e)
         {
             DataTable datatable = new DataTable();
@@ -263,6 +231,7 @@ namespace OOP_Assignment_G10
 
         private void button1_Click_1(object sender, EventArgs e)
         {
+         
             SPV_panel.Visible = true;
             SPV_panel1.Visible = true;
         }
@@ -300,6 +269,98 @@ namespace OOP_Assignment_G10
         {
 
         }
+
+        private void label5_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void SPV_Check_Click(object sender, EventArgs e)
+        {
+
+           
+
+             //get student_ID put inside "obtian"
+            if (SPV_studentID.Text == "" || SPV_studentID.Text == null) 
+            {
+                MessageBox.Show("Please select StudentID");
+                return;
+
+            }
+            int obtain = int.Parse(SPV_studentID.Text);
+
+
+
+            Student studentList;
+            studentList = repo.GetStudentWithStudentID(int.Parse(SPV_studentID.Text));
+            User studentNameResult = repo.GetUser(obtain);
+
+            // If you want to show “1 – Ali”, “2 – Siti”, etc.
+
+            SPV_Name.Text = studentNameResult.name;   // '.name' cause 'name' is a variable in User class inside GetUser
+            SPV_studentID.ValueMember = "StudentID";     // internal value
+
+                       
+        }
+
+        private void SPV_studentID_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void circularButton1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            this.SPV_panel_side.Hide();
+            SPV_btn_show.Show();
+            
+
+
+
+        }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            SPV_btn_show.Visible = false;
+            SPV_panel_side.Show();
+
+        }
+
+        private void circularBtn2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void circularBtn1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void SPV_Save_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void SPV_dgv_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void button4_Click_1(object sender, EventArgs e)
+        {
+         /*   if (SPV_btn_Update.SelectedIndex == 0)
+            {
+                AddStudentForm addStudentForm = new AddStudentForm(_supervisor.supervisorID);
+                addStudentForm.Show();
+                load_dgvStuOrEva();
+            }*/
+
+        }
     }
-    
 }
+    
+

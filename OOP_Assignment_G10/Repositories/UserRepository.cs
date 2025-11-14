@@ -46,6 +46,48 @@ namespace OOP_Assignment_G10.Repositories
             return users;
         }
 
+        //added by Lee
+        public List<StudentNameResult> GetNameForUserID(int studentID)
+        {
+            var list = new List<StudentNameResult>();
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = @"SELECT * from students where studentID = @id";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            var item = new StudentNameResult
+                            {
+                                StudentID = reader.GetInt32(reader.GetOrdinal("StudentID")),
+                                Name = reader.GetString(reader.GetOrdinal("StudentName"))
+                            };
+
+                            list.Add(item);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+
+            return list;
+        }
+
+
+
+
+
+
         public List<User> GetUsers(string nameFilter, string role = null)
         {
             var users = new List<User>();
