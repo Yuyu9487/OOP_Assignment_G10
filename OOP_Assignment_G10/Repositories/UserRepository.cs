@@ -12,7 +12,7 @@ namespace OOP_Assignment_G10.Repositories
 {
     partial class Repository
     {
-        public List<User> GetUsers()
+        public List<User> GetUsers() //Get all users
         {
             List<User> users = new List<User>();
 
@@ -46,7 +46,7 @@ namespace OOP_Assignment_G10.Repositories
             return users;
         }
 
-        public List<User> GetUsers(string nameFilter, string role = null)
+        public List<User> GetUsers(string nameFilter, string role = null) //Get users with name filter and optional role filter
         {
             List<User> users = new List<User>();
 
@@ -148,7 +148,7 @@ namespace OOP_Assignment_G10.Repositories
 
             return null;
         }
-        public User GetUser(int id)
+        public User GetUser(int id)//Get user by ID
         {
             try
             {
@@ -179,7 +179,7 @@ namespace OOP_Assignment_G10.Repositories
             return null;
         }
 
-        public User GetUser(string email, string password)
+        public User GetUser(string email, string password) //Get user by email and password (for login)
         {
             try
             {
@@ -211,7 +211,7 @@ namespace OOP_Assignment_G10.Repositories
             return null;
         }
 
-        public void CreateUser(User user)
+        public void CreateUser(User user)//Create a new user
         {
             try
             {
@@ -242,7 +242,7 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
-        public bool UpdateUser(User user)
+        public void UpdateUser(User user)//Update user details without changing password
         {
             try
             {
@@ -271,7 +271,7 @@ namespace OOP_Assignment_G10.Repositories
             return false;
         }
 
-        public void UpdateUserWithPassword(User user)
+        public void UpdateUserWithPassword(User user) //Update user details including password
         {
             try
             {
@@ -298,7 +298,7 @@ namespace OOP_Assignment_G10.Repositories
                 Console.WriteLine("Exception: " + ex.ToString());
             }
         }
-        public void UpdateUserPassword(int userID, string password)
+        public void UpdateUserPassword(int userID, string password) //Update only user password
         {
             try
             {
@@ -323,7 +323,7 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
-        public void DeleteUser(int userID)
+        public void DeleteUser(int userID) //Delete user by ID
         {
             try
             {
@@ -346,7 +346,7 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
-        private User getUserFromReader(SqlDataReader reader)
+        private User getUserFromReader(SqlDataReader reader) //Map data from SqlDataReader to User object
         {
             User user = new User();
             user.userID = reader.GetInt32(0);

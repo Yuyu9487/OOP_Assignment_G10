@@ -12,7 +12,7 @@ namespace OOP_Assignment_G10.Repositories
 {
     partial class Repository
     {
-        public List<HumanResource> GetHumanResources()
+        public List<HumanResource> GetHumanResources() //Get all Human Resources
         {
             List<HumanResource> humanResources = new List<HumanResource>();
 
@@ -46,7 +46,7 @@ namespace OOP_Assignment_G10.Repositories
             return humanResources;
         }
 
-        public HumanResource GetHumanResource(int userID)
+        public HumanResource GetHumanResource(int userID) //Get Human Resource by UserID
         {
             try
             {
@@ -77,7 +77,7 @@ namespace OOP_Assignment_G10.Repositories
             return null;
         }
 
-        public void CreateHumanResource(HumanResource humanResource)
+        public void CreateHumanResource(HumanResource humanResource) //Create a new Human Resource
         {
             try
             {
@@ -161,7 +161,7 @@ namespace OOP_Assignment_G10.Repositories
             return false;
         }
 
-        public DataTable GetHiredStudentsByCompany(int companyID)
+        public DataTable GetHiredStudentsByCompany(int companyID) //Get all hired students for a specific company
         {
             DataTable dt = new DataTable();
             try

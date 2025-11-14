@@ -12,7 +12,7 @@ namespace OOP_Assignment_G10.Repositories
 {
     partial class Repository
     {
-        public List<ApplicationForm> GetApplications()
+        public List<ApplicationForm> GetApplications() // Get all applications
         {
             List<ApplicationForm> applications = new List<ApplicationForm>();
 
@@ -45,7 +45,7 @@ namespace OOP_Assignment_G10.Repositories
 
             return applications;
         }
-        public ApplicationForm GetAcceptedApplicationWithStudentID(int studentID)
+        public ApplicationForm GetAcceptedApplicationWithStudentID(int studentID) //student's job
         {
             try
             {
@@ -75,7 +75,7 @@ namespace OOP_Assignment_G10.Repositories
             }
             return null;
         }
-        public List<ApplicationForm> GetApplicationsWithStudentID(int studentID)
+        public List<ApplicationForm> GetApplicationsWithStudentID(int studentID) //Get applications by student ID
         {
             List<ApplicationForm> applications = new List<ApplicationForm>();
 
@@ -108,7 +108,7 @@ namespace OOP_Assignment_G10.Repositories
             return applications;
         }
 
-        public List<ApplicationForm> GetApplicationsWithJobID(int jobID)
+        public List<ApplicationForm> GetApplicationsWithJobID(int jobID) //Get applications by job ID
         {
             List<ApplicationForm> applications = new List<ApplicationForm>();
 
@@ -141,7 +141,7 @@ namespace OOP_Assignment_G10.Repositories
             return applications;
         }
 
-        public List<ApplicationForm> GetApplications(int studentID, int jobID)
+        public List<ApplicationForm> GetApplications(int studentID, int jobID) //get applications by student ID and job ID
         {
             List<ApplicationForm> applications = new List<ApplicationForm>();
 
@@ -175,7 +175,7 @@ namespace OOP_Assignment_G10.Repositories
             return applications;
         }
 
-        public ApplicationForm GetApplicationWithAppID(int applicationID)
+        public ApplicationForm GetApplicationWithAppID(int applicationID) //Get application by application ID
         {
             try
             {
@@ -205,7 +205,7 @@ namespace OOP_Assignment_G10.Repositories
 
             return null;
         }
-        public void DeleteApplication(int ApplicationID)
+        public void DeleteApplication(int ApplicationID) //Delete application by application ID
         {
             try
             {
@@ -224,7 +224,7 @@ namespace OOP_Assignment_G10.Repositories
                         if (rowsAffected > 0)
                             Console.WriteLine("Application deleted successfully.");
                         else
-                            Console.WriteLine("No logbook found with that LogID.");
+                            Console.WriteLine("No Application    found with that LogID.");
                     }
                 }
             }
@@ -234,7 +234,7 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
-        public void StudentAcceptApplication(int ApplicationID)
+        public void StudentAcceptApplication(int ApplicationID) //Student accept an application, updating UserResponse to "Accepted"
         {
             try
             {
@@ -255,9 +255,9 @@ namespace OOP_Assignment_G10.Repositories
                         int rowsAffected = command.ExecuteNonQuery();
 
                         if (rowsAffected > 0)
-                            Console.WriteLine("Logbook updated successfully.");
+                            Console.WriteLine("Application updated successfully.");
                         else
-                            Console.WriteLine("No logbook found with that LogID.");
+                            Console.WriteLine("No Application found with that LogID.");
                     }
                 }
             }
@@ -266,7 +266,7 @@ namespace OOP_Assignment_G10.Repositories
                 Console.WriteLine("Exception: " + ex.ToString());
             }
         }
-        public void CreateApplication(ApplicationForm application)
+        public void CreateApplication(ApplicationForm application) //Create a new application
         {
             try
             {
@@ -300,7 +300,7 @@ namespace OOP_Assignment_G10.Repositories
         }
 
 
-        public ApplicationForm getApplicationFromReader(SqlDataReader reader)
+        public ApplicationForm getApplicationFromReader(SqlDataReader reader) //Map data from SqlDataReader to ApplicationForm object
         {
             ApplicationForm application = new ApplicationForm();
             application.applicationID = reader.GetInt32(0);
