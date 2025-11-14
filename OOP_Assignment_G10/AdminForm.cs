@@ -137,7 +137,6 @@ namespace OOP_Assignment_G10
             datatable.Columns.Add("Role");
             datatable.Columns.Add("Contact");
             datatable.Columns.Add("Email");
-            datatable.Columns.Add("Password");
 
             List<User> users = repo.GetUsers(userNameFilter, userRoles[currentRoleIndex]);
 
@@ -147,7 +146,6 @@ namespace OOP_Assignment_G10
                 row["ID"] = user.userID;
                 row["Name"] = user.name;
                 row["Email"] = user.email;
-                row["Password"] = user.password;
                 row["Contact"] = user.contact;
                 row["Role"] = user.role;
 
@@ -179,15 +177,23 @@ namespace OOP_Assignment_G10
         private void btnUserList_EditUser_Click(object sender, EventArgs e)
         {
             if (dgvUsers.SelectedRows == null || dgvUsers.SelectedRows.Count < 1) return;
+            int userID = Convert.ToInt32(dgvUsers.SelectedRows[0].Cells[0].Value);
             switch (dgvUsers.SelectedRows[0].Cells["Role"].Value.ToString())
             {
                 case "Student":
-                    int userID = Convert.ToInt32(dgvUsers.SelectedRows[0].Cells[0].Value);
                     Student student = repo.GetStudent(userID);
                     if (student != null)
                     {
                         StudentProfileForm studentProfileForm = new StudentProfileForm(student);
                         studentProfileForm.Show();
+                    }
+                    break;
+                case "Supervisor":
+                    Supervisor supervisor = repo.GetSupervisorWithUserID(userID);
+                    if (supervisor != null)
+                    {
+                        SupervisorProfileForm supervisorProfileForm = new SupervisorProfileForm(supervisor);
+                        supervisorProfileForm.Show();
                     }
                     break;
                 default:
@@ -223,6 +229,11 @@ namespace OOP_Assignment_G10
         }
 
         private void btnCompanySearch_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnEditCompany_Click(object sender, EventArgs e)
         {
 
         }

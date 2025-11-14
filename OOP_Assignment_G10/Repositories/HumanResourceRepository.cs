@@ -19,10 +19,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
-                    if (connection == null)
-                    {
-                        connectionFail();
-                    }
+                    if (connection == null) connectionFail();
                     connection.Open();
 
                     string sql = "SELECT * FROM HumanResources";
@@ -43,7 +40,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
 
             return humanResources;
@@ -55,6 +51,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
 
                     string sql = "SELECT * FROM HumanResources WHERE UserID = @userID";
@@ -74,7 +71,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
 
             return null;
@@ -86,6 +82,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
                     string sql = "INSERT INTO HumanResources " +
                                  "(HRID, UserID, CompanyID) " +
@@ -104,71 +101,95 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
         }
 
         // HR accept and assign salary function
         public bool HRAcceptApplication(int salary, int applicationID)
         {
-            using (SqlConnection connection = new SqlConnection(connectionString))
+            try
             {
-                connection.Open();
-
-                string query = @"UPDATE Applications SET Status = 'Accepted', Salary = @Salary WHERE ApplicationID = @ApplicationID";
-
-                using (SqlCommand cmd = new SqlCommand(query, connection))
+                using (SqlConnection connection = new SqlConnection(connectionString))
                 {
-                    cmd.Parameters.AddWithValue("@Salary", salary);
-                    cmd.Parameters.AddWithValue("@ApplicationID", applicationID);
+                    if (connection == null) connectionFail();
+                    connection.Open();
 
-                    int rows = cmd.ExecuteNonQuery();
-                    return rows > 0; // this will return true if update successful
+                    string query = @"UPDATE Applications SET Status = 'Accepted', Salary = @Salary WHERE ApplicationID = @ApplicationID";
+
+                    using (SqlCommand cmd = new SqlCommand(query, connection))
+                    {
+                        cmd.Parameters.AddWithValue("@Salary", salary);
+                        cmd.Parameters.AddWithValue("@ApplicationID", applicationID);
+
+                        int rows = cmd.ExecuteNonQuery();
+                        return rows > 0; // this will return true if update successful
+                    }
                 }
             }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+            return false;
         }
 
         //HR rejects an applicant
         public bool HRRejectApplication(int applicationID)
         {
-            using (SqlConnection connection = new SqlConnection(connectionString))
+            try
             {
-                connection.Open();
-
-                string query = @"UPDATE Applications SET Status = 'Rejected', Salary = 0 WHERE ApplicationID = @ApplicationID";
-
-                using (SqlCommand cmd = new SqlCommand(query, connection))
+                using (SqlConnection connection = new SqlConnection(connectionString))
                 {
-                    cmd.Parameters.AddWithValue("@ApplicationID", applicationID);
-                    int rows = cmd.ExecuteNonQuery();
-                    return rows > 0; // this will return true if successful
+                    if (connection == null) connectionFail();
+                    connection.Open();
+
+                    string query = @"UPDATE Applications SET Status = 'Rejected', Salary = 0 WHERE ApplicationID = @ApplicationID";
+
+                    using (SqlCommand cmd = new SqlCommand(query, connection))
+                    {
+                        cmd.Parameters.AddWithValue("@ApplicationID", applicationID);
+                        int rows = cmd.ExecuteNonQuery();
+                        return rows > 0; // this will return true if successful
+                    }
                 }
             }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+            return false;
         }
 
         public DataTable GetHiredStudentsByCompany(int companyID)
         {
             DataTable dt = new DataTable();
-
-            using (SqlConnection connection = new SqlConnection(connectionString))
+            try
             {
-                connection.Open();
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
 
-                string sql = @"SELECT u.Name AS StudentName, u.Email, u.Contact, j.Name AS JobRole, a.Salary FROM Applications a
+                    string sql = @"SELECT u.Name AS StudentName, u.Email, u.Contact, j.Name AS JobRole, a.Salary FROM Applications a
                              INNER JOIN Jobs j ON a.JobID = j.JobID
                              INNER JOIN Users u ON a.StudentID = u.UserID
                              WHERE j.CompanyID = @companyID
                              AND a.Status = 'Accepted'
                              AND a.UserResponse = 'Accepted'";
 
-                using (SqlCommand command = new SqlCommand(sql, connection))
-                {
-                    command.Parameters.AddWithValue("@companyID", companyID);
-                    using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                    using (SqlCommand command = new SqlCommand(sql, connection))
                     {
-                        adapter.Fill(dt);
+                        command.Parameters.AddWithValue("@companyID", companyID);
+                        using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                        {
+                            adapter.Fill(dt);
+                        }
                     }
                 }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
             }
 
             return dt;

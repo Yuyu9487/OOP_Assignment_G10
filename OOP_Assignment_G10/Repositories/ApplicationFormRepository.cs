@@ -20,6 +20,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
 
                     string sql = "SELECT * FROM Applications";
@@ -40,7 +41,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
 
             return applications;
@@ -51,6 +51,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
 
                     string sql = "SELECT * FROM Applications WHERE StudentID = @studentID and UserResponse = @UserResponse";
@@ -71,7 +72,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                //connectionFail();
             }
             return null;
         }
@@ -83,6 +83,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
 
                     string sql = "SELECT * FROM Applications WHERE StudentID = @studentID";
@@ -102,7 +103,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
 
             return applications;
@@ -116,6 +116,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
 
                     string sql = "SELECT * FROM Applications WHERE JobID = @jobID";
@@ -135,7 +136,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
 
             return applications;
@@ -149,6 +149,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
 
                     string sql = "SELECT * FROM Applications WHERE StudentID = @studentID AND JobID = @jobID";
@@ -169,7 +170,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
 
             return applications;
@@ -181,6 +181,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
 
                     string sql = "SELECT * FROM Applications WHERE ApplicationID = @applicationID";
@@ -200,7 +201,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
 
             return null;
@@ -211,6 +211,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
                     string sql = "DELETE FROM Applications WHERE ApplicationID = @ApplicationID";
 
@@ -230,7 +231,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
         }
 
@@ -240,6 +240,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
 
                     string sql = "UPDATE applications " +
@@ -263,7 +264,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
         }
         public void CreateApplication(ApplicationForm application)
@@ -272,6 +272,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
                     string sql = "INSERT INTO Applications " +
                                  "(StudentID, JobID, [Status], Details, StartDate, Duration, Salary, UserResponse) " +
@@ -295,7 +296,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
         }
 
@@ -338,11 +338,6 @@ namespace OOP_Assignment_G10.Repositories
                 application.userResponse = reader.GetString(8);
 
             return application;
-        }
-
-        internal object GetApplication(object application)
-        {
-            throw new NotImplementedException();
         }
     }
 }

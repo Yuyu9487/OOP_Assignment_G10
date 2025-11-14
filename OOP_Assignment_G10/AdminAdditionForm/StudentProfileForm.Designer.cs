@@ -39,7 +39,7 @@
             this.txtStudent_SupervisorEmail = new System.Windows.Forms.TextBox();
             this.lblStudent_SupervisorEmail = new System.Windows.Forms.Label();
             this.txtStudent_SupervisorName = new System.Windows.Forms.TextBox();
-            this.label4 = new System.Windows.Forms.Label();
+            this.lblStudent_SupervisorName = new System.Windows.Forms.Label();
             this.txtStudent_SupervisorID = new System.Windows.Forms.TextBox();
             this.lblStudent_SupervisorID = new System.Windows.Forms.Label();
             this.grpStudent_Job = new System.Windows.Forms.GroupBox();
@@ -126,7 +126,7 @@
             this.grpStudent_Supervisor.Controls.Add(this.txtStudent_SupervisorEmail);
             this.grpStudent_Supervisor.Controls.Add(this.lblStudent_SupervisorEmail);
             this.grpStudent_Supervisor.Controls.Add(this.txtStudent_SupervisorName);
-            this.grpStudent_Supervisor.Controls.Add(this.label4);
+            this.grpStudent_Supervisor.Controls.Add(this.lblStudent_SupervisorName);
             this.grpStudent_Supervisor.Controls.Add(this.txtStudent_SupervisorID);
             this.grpStudent_Supervisor.Controls.Add(this.lblStudent_SupervisorID);
             this.grpStudent_Supervisor.Location = new System.Drawing.Point(3, 300);
@@ -178,14 +178,14 @@
             this.txtStudent_SupervisorName.Size = new System.Drawing.Size(172, 22);
             this.txtStudent_SupervisorName.TabIndex = 22;
             // 
-            // label4
+            // lblStudent_SupervisorName
             // 
-            this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(8, 55);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(47, 16);
-            this.label4.TabIndex = 21;
-            this.label4.Text = "Name:";
+            this.lblStudent_SupervisorName.AutoSize = true;
+            this.lblStudent_SupervisorName.Location = new System.Drawing.Point(8, 55);
+            this.lblStudent_SupervisorName.Name = "lblStudent_SupervisorName";
+            this.lblStudent_SupervisorName.Size = new System.Drawing.Size(47, 16);
+            this.lblStudent_SupervisorName.TabIndex = 21;
+            this.lblStudent_SupervisorName.Text = "Name:";
             // 
             // txtStudent_SupervisorID
             // 
@@ -348,7 +348,7 @@
             // 
             this.txtStudentContact.Location = new System.Drawing.Point(83, 103);
             this.txtStudentContact.Name = "txtStudentContact";
-            this.txtStudentContact.Size = new System.Drawing.Size(281, 22);
+            this.txtStudentContact.Size = new System.Drawing.Size(477, 22);
             this.txtStudentContact.TabIndex = 43;
             // 
             // lblStudentContact
@@ -364,7 +364,7 @@
             // 
             this.txtStudentEmail.Location = new System.Drawing.Point(83, 72);
             this.txtStudentEmail.Name = "txtStudentEmail";
-            this.txtStudentEmail.Size = new System.Drawing.Size(281, 22);
+            this.txtStudentEmail.Size = new System.Drawing.Size(477, 22);
             this.txtStudentEmail.TabIndex = 41;
             // 
             // lblStudentEmail
@@ -378,15 +378,15 @@
             // 
             // txtStudentName
             // 
-            this.txtStudentName.Location = new System.Drawing.Point(388, 42);
+            this.txtStudentName.Location = new System.Drawing.Point(338, 42);
             this.txtStudentName.Name = "txtStudentName";
-            this.txtStudentName.Size = new System.Drawing.Size(172, 22);
+            this.txtStudentName.Size = new System.Drawing.Size(222, 22);
             this.txtStudentName.TabIndex = 38;
             // 
             // lblStudentName
             // 
             this.lblStudentName.AutoSize = true;
-            this.lblStudentName.Location = new System.Drawing.Point(307, 45);
+            this.lblStudentName.Location = new System.Drawing.Point(275, 45);
             this.lblStudentName.Name = "lblStudentName";
             this.lblStudentName.Size = new System.Drawing.Size(47, 16);
             this.lblStudentName.TabIndex = 37;
@@ -460,7 +460,7 @@
         private System.Windows.Forms.TextBox txtStudent_SupervisorEmail;
         private System.Windows.Forms.Label lblStudent_SupervisorEmail;
         private System.Windows.Forms.TextBox txtStudent_SupervisorName;
-        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Label lblStudent_SupervisorName;
         private System.Windows.Forms.TextBox txtStudent_SupervisorID;
         private System.Windows.Forms.Label lblStudent_SupervisorID;
         private System.Windows.Forms.GroupBox grpStudent_Job;

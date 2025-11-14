@@ -22,6 +22,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
 
                     string sql = "SELECT * FROM Jobs";
@@ -42,7 +43,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
 
             return jobs;
@@ -57,6 +57,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
                     string sql = "";
                     if (!open)
@@ -81,7 +82,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
 
             return jobs;
@@ -95,6 +95,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
 
                     string sql = "SELECT * FROM Jobs Where CompanyID = @companyID";
@@ -116,7 +117,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
 
             return jobs;
@@ -130,6 +130,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
 
                     string sql = "SELECT * FROM Jobs Where [Name] like @name";
@@ -153,7 +154,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
 
             return jobs;
@@ -167,6 +167,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
 
                     string sql = "SELECT * FROM Jobs j join Applications a on a.JobID = j.JobID join students s on a.StudentID = s.studentID where s.StudentID = @studentID";
@@ -188,7 +189,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
             return jobs;
         }
@@ -198,6 +198,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
 
                     string sql = "SELECT * FROM Jobs j join Applications a on a.JobID = j.JobID where a.ApplicationID = @applicationID";
@@ -217,7 +218,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
 
             return null;
@@ -228,6 +228,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
 
                     string sql = "SELECT * FROM Jobs WHERE JobID = @jobID";
@@ -247,7 +248,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
 
             return null;
@@ -259,6 +259,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
                     string sql = "INSERT INTO Jobs " +
                                  "([Name], CompanyID, Qualification, StartSalary, EndSalary, JobTask, [Status]) " +
@@ -281,7 +282,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
         }
 
@@ -291,6 +291,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
+                    if (connection == null) connectionFail();
                     connection.Open();
                     string sql = "Update Jobs Set [Name] = @name, Qualification = @qualification, StartSalary = @startSalary" +
                                  ", EndSalary = @endSalary, JobTask = @jobTask, [Status] = @status Where JobID = @jobID";
@@ -312,7 +313,6 @@ namespace OOP_Assignment_G10.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-                connectionFail();
             }
         }
 
@@ -322,6 +322,7 @@ namespace OOP_Assignment_G10.Repositories
 
             using (SqlConnection connection = new SqlConnection(connectionString))
             {
+                if (connection == null) connectionFail();
                 connection.Open();
                 string sql = @"SELECT DISTINCT j.Name 
                        FROM Applications a
@@ -350,6 +351,7 @@ namespace OOP_Assignment_G10.Repositories
 
             using (SqlConnection connection = new SqlConnection(connectionString))
             {
+                if (connection == null) connectionFail();
                 connection.Open();
                 string sql = @"SELECT a.ApplicationID, u.Name AS StudentName, j.Name AS JobRole, a.Status, a.Details, a.StartDate, a.Duration,
                              a.Salary, a.UserResponse FROM Applications a INNER JOIN Jobs j ON a.JobID = j.JobID 
