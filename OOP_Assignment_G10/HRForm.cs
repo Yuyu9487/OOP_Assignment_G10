@@ -32,6 +32,7 @@ namespace OOP_Assignment_G10
             this.user = user;
             humanResource = repo.GetHumanResource(this.user.userID);
             HoverEffect.Apply(this);
+            MessageBox.Show($"Welcome, {user.name}!");
         }
 
         public static class SessionData
@@ -59,6 +60,14 @@ namespace OOP_Assignment_G10
             HR_closeMenu.Show();
             HR_mainMenu.Show();
             HR_openMenu.Hide();
+
+            if (!HR_openMenu.Visible)
+            {
+                HR_OfferInt_PanelMain.Location = new Point(140, 0);
+                HR_Panel_UpdOffer.Location = new Point(140, 0);
+                HR_RevApp_panel.Location = new Point(140, 0);
+                HR_CheckHired_panel.Location = new Point(140, 0);
+            }
         }
 
         //function to close side panel
@@ -67,6 +76,14 @@ namespace OOP_Assignment_G10
             HR_closeMenu.Hide();
             HR_mainMenu.Hide();
             HR_openMenu.Show();
+
+            if (!HR_closeMenu.Visible)
+            {
+                HR_OfferInt_PanelMain.Location = new Point(80, 0);
+                HR_Panel_UpdOffer.Location = new Point(80, 0);
+                HR_RevApp_panel.Location = new Point(80, 0);
+                HR_CheckHired_panel.Location = new Point(80, 0);
+            }
         }
 
         //button to display/close Offer Internship panel

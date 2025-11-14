@@ -11,7 +11,7 @@ namespace OOP_Assignment_G10.Repositories
     internal static class HoverEffect
     {
         private static readonly Color NormalColor = Color.White;
-        private static readonly Color HoverColor = Color.LightGoldenrodYellow;
+        private static readonly Color HoverColor = Color.LightCyan;
 
         public static void Apply(Control parent)
         {
