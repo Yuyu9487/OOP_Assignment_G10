@@ -33,6 +33,7 @@ namespace OOP_Assignment_G10
         public StudentForm(User user)
         {
             InitializeComponent();
+            HoverEffect.Apply(this);
             currentUser = user; 
             stu_panel_logMain.Location = new Point(120, 0);
             stu_panel_profile.Location = new Point(120, 0);
