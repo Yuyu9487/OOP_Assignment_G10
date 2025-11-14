@@ -489,10 +489,40 @@ namespace OOP_Assignment_G10
                 stu_lbl_internDetailDuration.Text = selectedApplication.duration.ToString();
                 stu_lbl_internDetailEnd.Text = selectedApplication.startDate.AddDays(selectedApplication.duration).ToString("yyyy-MM-dd");
                 stu_rtb_internDetail.Text = selectedJob.jobTask;
+                //calculate progress bar
+                DateTime today = DateTime.Today;
+                DateTime start = selectedApplication.startDate;
+                int duration = selectedApplication.duration;
+                // Prevent negative progress (before internship starts)
+                if (today < start)
+                {
+                    stu_pb_internDetail.Value = 0;
+                    stu_rtb_internDetailStatus.Text = "Internship has not started yet.";
+                }
+                else
+                {
+                    int daysPassed = (today - start).Days;
+
+                    // Cap daysPassed so progress never exceeds 100%
+                    if (daysPassed > duration)
+                        daysPassed = duration;
+
+                    int progress = (int)((double)daysPassed / duration * 100);
+
+                    // Ensure ProgressBar max is 100
+                    stu_pb_internDetail.Maximum = 100;
+                    stu_pb_internDetail.Value = progress;
+                    if (progress == 100)
+                        stu_rtb_internDetailStatus.Text = "You completed your internship!";
+                    else
+                        stu_rtb_internDetailStatus.Text = $"Internship in progress: {progress}% completed.";
+
+                }
             }
             else //no internship
                 MessageBox.Show("You do not have an active internship yet.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
+
 
         //Intern Job List
         private void stu_btn_internJobList_Click(object sender, EventArgs e) //job list
