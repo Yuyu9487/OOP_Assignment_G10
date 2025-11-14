@@ -832,24 +832,11 @@ namespace OOP_Assignment_G10
             stu_cb_evaluationSV.Enabled = false;
             stu_cb_evaluationSV.Items.Clear();
             stu_lbl_evaluationMarks.Text = "N/A";
-            if (studentInfo.supervisorID == 0)
-                stu_rtb_evaluation.Text = "You don't have a supervisor yet, Please choose only one to evaluate your marks.";
+            if (studentInfo.supervisorID == 0) //no sv
+                stu_rtb_evaluation.Text = "You don't have an assigned supervisor yet. Please wait or contact your supervisor/lecturer.";
             else
                 stu_rtb_evaluation.Text = "Your supervisor has not evaluated you yet.";
-            if (repo.GetStudentSupervisor(studentInfo.studentID).Count == 0) //user dont have sv
-            {
-                stu_cb_evaluationSV.Enabled = true;
-                foreach (User u in repo.GetUsers())
-                {
-                    foreach (Supervisor sv in repo.GetSupervisors())
-                        if (u.userID == sv.userID)
-                        {
-                            stu_cb_evaluationSV.Items.Add(u.name);
-                            break;
-                        }
-                }
-            }
-            else //user have sv
+            if (repo.GetStudentSupervisor(studentInfo.studentID).Count != 0) //user have sv
             {
                 foreach (Supervisor sv in repo.GetSupervisors())
                 {
@@ -906,41 +893,6 @@ namespace OOP_Assignment_G10
                 Evaluation selectedEvaluation = repo.GetEvaluationWithStudentIDAndSVID(studentInfo.studentID, repo.GetSupervisorWithUserID(repo.GetUserWithName(stu_cb_evaluationSV.Text).userID).supervisorID);
                 stu_lbl_evaluationMarks.Text = selectedEvaluation.marks.ToString();
                 stu_rtb_evaluation.Text = selectedEvaluation.feedback;
-            }
-            else
-            {   
-                DialogResult result = MessageBox.Show(
-                $"Choose {stu_cb_evaluationSV.Text} as your supervisor to evaluate your performance?",
-                "Are you sure?",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Warning);
-                if (result == DialogResult.Yes) // choose SV
-                {
-                    MessageBox.Show($"You have chosen {stu_cb_evaluationSV.Text} as your supervisor!");
-                    foreach (User u in repo.GetUsers())
-                    {
-                        foreach (Supervisor sv in repo.GetSupervisors())
-                            if (u.name == stu_cb_evaluationSV.Text)
-                            {
-                                Student update = new Student()
-                                {
-                                    studentID = studentInfo.studentID,
-                                    userID = currentUser.userID,
-                                    jobID = 0,
-                                    supervisorID = sv.supervisorID
-                                };
-                                ApplicationForm HaveJob = repo.GetAcceptedApplicationWithStudentID(studentInfo.studentID);
-                                if (HaveJob != null)
-                                {
-                                    update.jobID = HaveJob.jobID;
-                                }
-                                repo.UpdateStudent(update);
-                                studentInfo = repo.GetStudent(currentUser.userID);
-                                TogglePanel(stu_panel_evaluation);
-                                break;
-                            }
-                    }
-                }
             }
         }
         private void stu_btn_jobListInfo_Click(object sender, EventArgs e)
