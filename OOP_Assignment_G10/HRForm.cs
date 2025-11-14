@@ -33,6 +33,7 @@ namespace OOP_Assignment_G10
             humanResource = repo.GetHumanResource(this.user.userID);
             HoverEffect.Apply(this);
             MessageBox.Show($"Welcome, {user.name}!");
+            HR_closeMenu.PerformClick();
         }
 
         public static class SessionData
