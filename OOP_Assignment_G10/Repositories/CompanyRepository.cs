@@ -12,9 +12,9 @@ namespace OOP_Assignment_G10.Repositories
 {
     partial class Repository
     {
-        public List<Company> GetCompanies()
+        public List<Company> GetCompanies() //get all companies
         {
-            List<Company> companies = new List<Company>();
+            List<Company> companies = new List<Company>(); 
 
             try
             {
@@ -46,7 +46,7 @@ namespace OOP_Assignment_G10.Repositories
             return companies;
         }
 
-        public List<Company> GetCompanies(string nameFilter, string location = null)
+        public List<Company> GetCompanies(string nameFilter, string location = null) //get companies with filter
         {
             List<Company> companies = new List<Company>();
 
@@ -83,7 +83,7 @@ namespace OOP_Assignment_G10.Repositories
             return companies;
         }
 
-        public Company GetCompany(int companyID)
+        public Company GetCompany(int companyID) //get company by ID
         {
             try
             {
@@ -113,7 +113,7 @@ namespace OOP_Assignment_G10.Repositories
 
             return null;
         }
-        public Company GetCompanyWithJob(int jobID)
+        public Company GetCompanyWithJob(int jobID) //get company by job ID
         {
             try
             {
@@ -143,7 +143,7 @@ namespace OOP_Assignment_G10.Repositories
 
             return null;
         }
-        public void CreateCompany(Company company)
+        public void CreateCompany(Company company) //create a new company
         {
             try
             {
@@ -171,7 +171,7 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
-        private Company getCompanyFromReader(SqlDataReader reader)
+        private Company getCompanyFromReader(SqlDataReader reader) //map data from reader to Company object
         {
             Company job = new Company();
             job.companyID = reader.GetInt32(0);

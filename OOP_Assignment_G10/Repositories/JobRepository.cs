@@ -14,7 +14,7 @@ namespace OOP_Assignment_G10.Repositories
 {
     partial class Repository
     {
-        public List<Job> GetJobs()
+        public List<Job> GetJobs() //get all jobs
         {
             var jobs = new List<Job>();
 
@@ -49,7 +49,7 @@ namespace OOP_Assignment_G10.Repositories
         }
 
         
-        public List<Job> GetJobsWithStatus(bool open = true)
+        public List<Job> GetJobsWithStatus(bool open = true) //get jobs with status
         {
             var jobs = new List<Job>();
 
@@ -87,7 +87,7 @@ namespace OOP_Assignment_G10.Repositories
             return jobs;
         }
 
-        public List<Job> GetJobsWithCompany(int companyID)
+        public List<Job> GetJobsWithCompany(int companyID) //get jobs with company id
         {
             var jobs = new List<Job>();
 
@@ -122,7 +122,7 @@ namespace OOP_Assignment_G10.Repositories
             return jobs;
         }
 
-        public List<Job> GetJobs(string nameFilter, int companyID = 0)
+        public List<Job> GetJobs(string nameFilter, int companyID = 0) //get job with name filter and company id
         {
             var jobs = new List<Job>();
 
@@ -159,7 +159,7 @@ namespace OOP_Assignment_G10.Repositories
             return jobs;
         }
 
-        public List<Job> GetAllAppliedJobByStudentID(int studentID)
+        public List<Job> GetAllAppliedJobByStudentID(int studentID) //get all applied job by student id
         {
             var jobs = new List<Job>();
 
@@ -192,7 +192,7 @@ namespace OOP_Assignment_G10.Repositories
             }
             return jobs;
         }
-        public Job GetJobWithApplication(int applicationID)
+        public Job GetJobWithApplication(int applicationID) //get job with application id
         {
             try
             {
@@ -222,7 +222,7 @@ namespace OOP_Assignment_G10.Repositories
 
             return null;
         }
-        public Job GetJob(int jobID)
+        public Job GetJob(int jobID) //get job by id
         {
             try
             {
@@ -253,7 +253,7 @@ namespace OOP_Assignment_G10.Repositories
             return null;
         }
 
-        public void CreateJob(Job job)
+        public void CreateJob(Job job) //create a new job
         {
             try
             {
@@ -285,7 +285,7 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
-        public void UpdateJob(Job job)
+        public void UpdateJob(Job job) //update job
         {
             try
             {
@@ -316,7 +316,7 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
-        public List<string> GetJobRolesForCombo(int companyID)
+        public List<string> GetJobRolesForCombo(int companyID) //get job roles for combo box
         {
             List<string> roles = new List<string>();
 
@@ -345,7 +345,7 @@ namespace OOP_Assignment_G10.Repositories
             return roles;
         }
 
-        public DataTable GetApplicationsWithJobRole(int companyID)
+        public DataTable GetApplicationsWithJobRole(int companyID) //get applications with job role for a specific company
         {
             DataTable dt = new DataTable();
 
@@ -370,7 +370,7 @@ namespace OOP_Assignment_G10.Repositories
             return dt;
         }
 
-        private Job getJobFromReader(SqlDataReader reader)
+        private Job getJobFromReader(SqlDataReader reader) //map data from reader to Job object
         {
             Job job = new Job();
             job.jobID = reader.GetInt32(0);
