@@ -11,7 +11,7 @@ namespace OOP_Assignment_G10.Repositories
 {
     partial class Repository
     {
-        public List<Supervisor> GetSupervisors()
+        public List<Supervisor> GetSupervisors() //Get all supervisors
         {
             List<Supervisor> supervisors = new List<Supervisor>();
 
@@ -44,7 +44,7 @@ namespace OOP_Assignment_G10.Repositories
             return supervisors;
         }
 
-        public List<Supervisor> GetSupervisors(string nameFilter)
+        public List<Supervisor> GetSupervisors(string nameFilter) //Get supervisors with name filter
         {
             List<Supervisor> supervisors = new List<Supervisor>();
 
@@ -78,7 +78,7 @@ namespace OOP_Assignment_G10.Repositories
             return supervisors;
         }
 
-        public Supervisor GetSupervisor(int supervisorID)
+        public Supervisor GetSupervisor(int supervisorID) //Get supervisor by supervisorID
         {
             try
             {
@@ -108,7 +108,7 @@ namespace OOP_Assignment_G10.Repositories
             return null;
         }
 
-        public Supervisor GetSupervisorWithUserID(int userID)
+        public Supervisor GetSupervisorWithUserID(int userID) //Get supervisor by userID
         {
             try
             {
@@ -138,7 +138,7 @@ namespace OOP_Assignment_G10.Repositories
             return null;
         }
 
-        public List<Supervisor> GetStudentSupervisor(int studentID)
+        public List<Supervisor> GetStudentSupervisor(int studentID) //Get supervisors for a specific student
         {
             List<Supervisor> supervisors = new List<Supervisor>();
 
@@ -173,7 +173,7 @@ namespace OOP_Assignment_G10.Repositories
             return supervisors;
         }
 
-        public void CreateSupervisor(Supervisor supervisor)
+        public void CreateSupervisor(Supervisor supervisor) //Create a new supervisor
         {
             try
             {
@@ -200,7 +200,7 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
-        private Supervisor getSupervisorFromReader(SqlDataReader reader)
+        private Supervisor getSupervisorFromReader(SqlDataReader reader) //Map data from SqlDataReader to Supervisor object
         {
             Supervisor supervisor = new Supervisor();
             supervisor.supervisorID = reader.GetInt32(0);
