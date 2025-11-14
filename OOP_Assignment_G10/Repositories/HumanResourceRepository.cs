@@ -1,4 +1,5 @@
-﻿using OOP_Assignment_G10.Models;
+﻿using Microsoft.VisualBasic.ApplicationServices;
+using OOP_Assignment_G10.Models;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -11,7 +12,7 @@ namespace OOP_Assignment_G10.Repositories
 {
     partial class Repository
     {
-        public List<HumanResource> GetHumanResources()
+        public List<HumanResource> GetHumanResources() //Get all Human Resources
         {
             List<HumanResource> humanResources = new List<HumanResource>();
 
@@ -45,7 +46,7 @@ namespace OOP_Assignment_G10.Repositories
             return humanResources;
         }
 
-        public HumanResource GetHumanResource(int userID)
+        public HumanResource GetHumanResource(int userID) //Get Human Resource by UserID
         {
             try
             {
@@ -76,7 +77,7 @@ namespace OOP_Assignment_G10.Repositories
             return null;
         }
 
-        public void CreateHumanResource(HumanResource humanResource)
+        public void CreateHumanResource(HumanResource humanResource) //Create a new Human Resource
         {
             try
             {
@@ -160,7 +161,7 @@ namespace OOP_Assignment_G10.Repositories
             return false;
         }
 
-        public DataTable GetHiredStudentsByCompany(int companyID)
+        public DataTable GetHiredStudentsByCompany(int companyID) //Get all hired students for a specific company
         {
             DataTable dt = new DataTable();
             try
@@ -193,6 +194,33 @@ namespace OOP_Assignment_G10.Repositories
             }
 
             return dt;
+        }
+
+        public bool UpdateHumanResource(HumanResource humanResource)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+                    string sql = "Update HumanResources Set CompanyID = @companyID Where HRID = @HRID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@HRID", humanResource.HRID);
+                        command.Parameters.AddWithValue("@companyID", humanResource.companyID);
+
+                        command.ExecuteNonQuery();
+                    }
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+            return false;
         }
 
         private HumanResource getHumanResourceFromReader(SqlDataReader reader)

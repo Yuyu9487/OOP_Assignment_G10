@@ -11,7 +11,7 @@ namespace OOP_Assignment_G10.Repositories
 {
     partial class Repository
     {
-        public List<Logbook> GetLogs()
+        public List<Logbook> GetLogs() //Get all logbooks
         {
             List<Logbook> logbooks = new List<Logbook>();
 
@@ -45,7 +45,7 @@ namespace OOP_Assignment_G10.Repositories
             return logbooks;
         }
 
-        public List<Logbook> GetLogsWithStudentID(int studentID)
+        public List<Logbook> GetLogsWithStudentID(int studentID) //Get logbooks by student ID
         {
             List<Logbook> logbooks = new List<Logbook>();
 
@@ -80,7 +80,7 @@ namespace OOP_Assignment_G10.Repositories
             return logbooks;
         }
 
-        public void CreateLogbook(Logbook logbook)
+        public void CreateLogbook(Logbook logbook) //Create a new logbook entry
         {
             try
             {
@@ -109,7 +109,7 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
-        public void DeleteLogbook(int logID)
+        public void DeleteLogbook(int logID) //Delete a logbook entry by LogID
         {
             try
             {
@@ -138,7 +138,7 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
-        public void UpdateLogbook(int logID, string activity)
+        public void UpdateLogbook(int logID, string activity) //Update the activity of a logbook entry by LogID
         {
             try
             {
@@ -171,7 +171,7 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
-        private Logbook GetLogFromReader(SqlDataReader reader)
+        private Logbook GetLogFromReader(SqlDataReader reader) //Helper method to map data from SqlDataReader to Logbook object
         {
             Logbook logbook = new Logbook();
                 logbook.logID = reader.GetInt32(0);

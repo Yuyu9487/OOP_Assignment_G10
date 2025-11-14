@@ -12,9 +12,9 @@ namespace OOP_Assignment_G10.Repositories
 {
     partial class Repository
     {
-        public List<User> GetUsers()
+        public List<User> GetUsers() //Get all users
         {
-            var users = new List<User>();
+            List<User> users = new List<User>();
 
             try
             {
@@ -46,9 +46,9 @@ namespace OOP_Assignment_G10.Repositories
             return users;
         }
 
-        public List<User> GetUsers(string nameFilter, string role = null)
+        public List<User> GetUsers(string nameFilter, string role = null) //Get users with name filter and optional role filter
         {
-            var users = new List<User>();
+            List<User> users = new List<User>();
 
             try
             {
@@ -63,6 +63,43 @@ namespace OOP_Assignment_G10.Repositories
                     {
                         command.Parameters.AddWithValue("@name", "%" + nameFilter + "%");
                         if (role != null) command.Parameters.AddWithValue("@role", role);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                User user = getUserFromReader(reader);
+                                users.Add(user);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+
+            return users;
+        }
+
+        public List<User> GetUsersFormStudentsWithHasSupervisor(bool hasSupervisor, string nameFilter = null)
+        {
+            List<User> users = new List<User>();
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+
+                    string sql = "SELECT u.UserID, u.Name, u.Email, u.Password, u.Contact, u.Role FROM Users u Left Join Students s On u.UserID = s.UserID Where u.Role = 'Student' AND";
+                    if (hasSupervisor) sql += " s.SupervisorID is not null";
+                    else sql += " s.SupervisorID is null";
+                    if (nameFilter != null) sql += " AND u.Name like @nameFilter";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        if (nameFilter != null) command.Parameters.AddWithValue("@nameFilter", $"%{nameFilter}%");
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
                             while (reader.Read())
@@ -111,7 +148,7 @@ namespace OOP_Assignment_G10.Repositories
 
             return null;
         }
-        public User GetUser(int id)
+        public User GetUser(int id)//Get user by ID
         {
             try
             {
@@ -142,7 +179,7 @@ namespace OOP_Assignment_G10.Repositories
             return null;
         }
 
-        public User GetUser(string email, string password)
+        public User GetUser(string email, string password) //Get user by email and password (for login)
         {
             try
             {
@@ -174,7 +211,7 @@ namespace OOP_Assignment_G10.Repositories
             return null;
         }
 
-        public void CreateUser(User user)
+        public void CreateUser(User user)//Create a new user
         {
             try
             {
@@ -205,7 +242,7 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
-        public void UpdateUser(User user)
+        public bool UpdateUser(User user)//Update user details without changing password
         {
             try
             {
@@ -225,14 +262,16 @@ namespace OOP_Assignment_G10.Repositories
                         command.ExecuteNonQuery();
                     }
                 }
+                return true;
             }
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
             }
+            return false;
         }
 
-        public void UpdateUserWithPassword(User user)
+        public void UpdateUserWithPassword(User user) //Update user details including password
         {
             try
             {
@@ -259,7 +298,7 @@ namespace OOP_Assignment_G10.Repositories
                 Console.WriteLine("Exception: " + ex.ToString());
             }
         }
-        public void UpdateUserPassword(int userID, string password)
+        public void UpdateUserPassword(int userID, string password) //Update only user password
         {
             try
             {
@@ -284,7 +323,7 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
-        public void DeleteUser(int userID)
+        public void DeleteUser(int userID) //Delete user by ID
         {
             try
             {
@@ -307,7 +346,7 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
-        private User getUserFromReader(SqlDataReader reader)
+        private User getUserFromReader(SqlDataReader reader) //Map data from SqlDataReader to User object
         {
             User user = new User();
             user.userID = reader.GetInt32(0);
