@@ -2201,10 +2201,10 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ControlLight;
             this.ClientSize = new System.Drawing.Size(1203, 723);
-            this.Controls.Add(this.stu_panel_evaluation);
             this.Controls.Add(this.stu_panel_internSub);
             this.Controls.Add(this.stu_panel_menu);
             this.Controls.Add(this.stu_panel_internDetail);
+            this.Controls.Add(this.stu_panel_evaluation);
             this.Controls.Add(this.stu_btn_showMenu);
             this.Controls.Add(this.stu_panel_logMain);
             this.Controls.Add(this.stu_panel_jobList);

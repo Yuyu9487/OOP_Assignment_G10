@@ -35,6 +35,9 @@
             this.home_txtEmail_l = new System.Windows.Forms.TextBox();
             this.home_btnLogin = new System.Windows.Forms.Button();
             this.home_panelLogin = new System.Windows.Forms.Panel();
+            this.home_txtPassword_Forget = new System.Windows.Forms.Label();
+            this.home_txtPassword_Hide = new System.Windows.Forms.PictureBox();
+            this.home_txtPassword_Show = new System.Windows.Forms.PictureBox();
             this.home_btnToRegister = new System.Windows.Forms.Button();
             this.home_panelRegister = new System.Windows.Forms.Panel();
             this.label2 = new System.Windows.Forms.Label();
@@ -49,13 +52,10 @@
             this.home_txtPassword_r = new System.Windows.Forms.TextBox();
             this.home_lblName_r = new System.Windows.Forms.Label();
             this.home_txtName_r = new System.Windows.Forms.TextBox();
-            this.home_txtPassword_Show = new System.Windows.Forms.PictureBox();
-            this.home_txtPassword_Hide = new System.Windows.Forms.PictureBox();
-            this.home_txtPassword_Forget = new System.Windows.Forms.Label();
             this.home_panelLogin.SuspendLayout();
-            this.home_panelRegister.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.home_txtPassword_Show)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.home_txtPassword_Hide)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.home_txtPassword_Show)).BeginInit();
+            this.home_panelRegister.SuspendLayout();
             this.SuspendLayout();
             // 
             // home_txtPassword_l
@@ -123,6 +123,45 @@
             this.home_panelLogin.Name = "home_panelLogin";
             this.home_panelLogin.Size = new System.Drawing.Size(371, 420);
             this.home_panelLogin.TabIndex = 5;
+            // 
+            // home_txtPassword_Forget
+            // 
+            this.home_txtPassword_Forget.AutoSize = true;
+            this.home_txtPassword_Forget.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.home_txtPassword_Forget.ForeColor = System.Drawing.Color.DodgerBlue;
+            this.home_txtPassword_Forget.Location = new System.Drawing.Point(48, 123);
+            this.home_txtPassword_Forget.Name = "home_txtPassword_Forget";
+            this.home_txtPassword_Forget.Size = new System.Drawing.Size(174, 25);
+            this.home_txtPassword_Forget.TabIndex = 8;
+            this.home_txtPassword_Forget.Text = "Forget Password";
+            this.home_txtPassword_Forget.Click += new System.EventHandler(this.home_txtPassword_Forget_Click);
+            // 
+            // home_txtPassword_Hide
+            // 
+            this.home_txtPassword_Hide.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.home_txtPassword_Hide.Image = ((System.Drawing.Image)(resources.GetObject("home_txtPassword_Hide.Image")));
+            this.home_txtPassword_Hide.InitialImage = ((System.Drawing.Image)(resources.GetObject("home_txtPassword_Hide.InitialImage")));
+            this.home_txtPassword_Hide.Location = new System.Drawing.Point(228, 110);
+            this.home_txtPassword_Hide.Name = "home_txtPassword_Hide";
+            this.home_txtPassword_Hide.Size = new System.Drawing.Size(50, 50);
+            this.home_txtPassword_Hide.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.home_txtPassword_Hide.TabIndex = 7;
+            this.home_txtPassword_Hide.TabStop = false;
+            this.home_txtPassword_Hide.Visible = false;
+            this.home_txtPassword_Hide.Click += new System.EventHandler(this.home_txtPassword_Hide_Click);
+            // 
+            // home_txtPassword_Show
+            // 
+            this.home_txtPassword_Show.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.home_txtPassword_Show.Image = ((System.Drawing.Image)(resources.GetObject("home_txtPassword_Show.Image")));
+            this.home_txtPassword_Show.InitialImage = ((System.Drawing.Image)(resources.GetObject("home_txtPassword_Show.InitialImage")));
+            this.home_txtPassword_Show.Location = new System.Drawing.Point(298, 110);
+            this.home_txtPassword_Show.Name = "home_txtPassword_Show";
+            this.home_txtPassword_Show.Size = new System.Drawing.Size(50, 50);
+            this.home_txtPassword_Show.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.home_txtPassword_Show.TabIndex = 6;
+            this.home_txtPassword_Show.TabStop = false;
+            this.home_txtPassword_Show.Click += new System.EventHandler(this.home_txtPassword_Show_Click);
             // 
             // home_btnToRegister
             // 
@@ -265,42 +304,6 @@
             this.home_txtName_r.Size = new System.Drawing.Size(217, 31);
             this.home_txtName_r.TabIndex = 2;
             // 
-            // home_txtPassword_Show
-            // 
-            this.home_txtPassword_Show.Image = ((System.Drawing.Image)(resources.GetObject("home_txtPassword_Show.Image")));
-            this.home_txtPassword_Show.InitialImage = ((System.Drawing.Image)(resources.GetObject("home_txtPassword_Show.InitialImage")));
-            this.home_txtPassword_Show.Location = new System.Drawing.Point(298, 110);
-            this.home_txtPassword_Show.Name = "home_txtPassword_Show";
-            this.home_txtPassword_Show.Size = new System.Drawing.Size(50, 50);
-            this.home_txtPassword_Show.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.home_txtPassword_Show.TabIndex = 6;
-            this.home_txtPassword_Show.TabStop = false;
-            this.home_txtPassword_Show.Click += new System.EventHandler(this.home_txtPassword_Show_Click);
-            // 
-            // home_txtPassword_Hide
-            // 
-            this.home_txtPassword_Hide.Image = ((System.Drawing.Image)(resources.GetObject("home_txtPassword_Hide.Image")));
-            this.home_txtPassword_Hide.InitialImage = ((System.Drawing.Image)(resources.GetObject("home_txtPassword_Hide.InitialImage")));
-            this.home_txtPassword_Hide.Location = new System.Drawing.Point(228, 110);
-            this.home_txtPassword_Hide.Name = "home_txtPassword_Hide";
-            this.home_txtPassword_Hide.Size = new System.Drawing.Size(50, 50);
-            this.home_txtPassword_Hide.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.home_txtPassword_Hide.TabIndex = 7;
-            this.home_txtPassword_Hide.TabStop = false;
-            this.home_txtPassword_Hide.Visible = false;
-            this.home_txtPassword_Hide.Click += new System.EventHandler(this.home_txtPassword_Hide_Click);
-            // 
-            // home_txtPassword_Forget
-            // 
-            this.home_txtPassword_Forget.AutoSize = true;
-            this.home_txtPassword_Forget.ForeColor = System.Drawing.Color.DodgerBlue;
-            this.home_txtPassword_Forget.Location = new System.Drawing.Point(48, 123);
-            this.home_txtPassword_Forget.Name = "home_txtPassword_Forget";
-            this.home_txtPassword_Forget.Size = new System.Drawing.Size(174, 25);
-            this.home_txtPassword_Forget.TabIndex = 8;
-            this.home_txtPassword_Forget.Text = "Forget Password";
-            this.home_txtPassword_Forget.Click += new System.EventHandler(this.home_txtPassword_Forget_Click);
-            // 
             // HomeForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
@@ -314,10 +317,10 @@
             this.Text = " Login Form";
             this.home_panelLogin.ResumeLayout(false);
             this.home_panelLogin.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.home_txtPassword_Hide)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.home_txtPassword_Show)).EndInit();
             this.home_panelRegister.ResumeLayout(false);
             this.home_panelRegister.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.home_txtPassword_Show)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.home_txtPassword_Hide)).EndInit();
             this.ResumeLayout(false);
 
         }
