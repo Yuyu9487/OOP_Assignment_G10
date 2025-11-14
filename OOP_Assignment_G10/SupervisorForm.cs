@@ -21,17 +21,20 @@ namespace OOP_Assignment_G10
 
     {
         
-        public int JobID { get; set;}
+        
         public readonly string connectionString = "Data Source=DESKTOP-UJ4UFMF\\MSSQLSERVER03;Initial Catalog=OOPGroup10;Integrated Security=True;";
         private readonly string application;
-        
-        
+        private User currentuser;
+        private Supervisor currentsupervisor;
 
-        public SupervisorForm()
+
+        public SupervisorForm(User user)
         {
            
             InitializeComponent();
-            List<Student> students = repo.GetStudents();
+            currentuser = user;
+            supervisorID = repo.GetSupervisor(currentuser.userID);
+            List<Student> students = repo.GetStudentsWithSupervisorID(currentuser);
             foreach (Student stu in students)
             {
                 SPV_studentID.Items.Add(stu.studentID);
@@ -40,11 +43,6 @@ namespace OOP_Assignment_G10
 
 
 
-            List<Job> jobs = repo.GetJobs();
-            foreach (Job job in jobs)
-            {
-                SPV_jobID.Items.Add(job.jobID);
-            }
 
         }
 
@@ -110,38 +108,14 @@ namespace OOP_Assignment_G10
 
         private void circularBtn1_Click(object sender, EventArgs e)
         {
-            for (int i = 1; i <= 100; i++)
-            {
-                SPV_rtb2.Text = "Marks" + repo.GetEvaluations()[0].marks;
-            }
+            
 
         }
 
 
         private void circularBtn2_Click(object sender, EventArgs e)
         {
-            SPV_cpb1.Visible = true;   //make the 'Progress Bar' visible
-           for (int i=0; i<=100; i++)
-           {
-
-              Thread.Sleep(1);
-              SPV_cpb1.Value = i;
-              SPV_cpb1.Update();                        
-           }
-           MessageBox.Show("Load Complete!");
-           
-           SPV_cpb1.Visible = false;
-          
-
-
-            List<ApplicationForm> applicationForms = repo.GetApplications();
-            foreach(ApplicationForm af in applicationForms)
-            {
-                SPV_rtb1.Text += "Application Status: " + af.status + "\n" +
-                        "Student ID: " + af.studentID + "\n" +
-                        "User Response: " + af.userResponse;
-            }
-            // rtb1.Text = repo.GetApplications()[0].status;
+         
         }
 
         private void circularProgressBar1_Click(object sender, EventArgs e)
@@ -169,22 +143,28 @@ namespace OOP_Assignment_G10
             
             List<ApplicationForm> applicationForms = repo.GetApplications();  //<ApplicationForm> is an object that we casted our-selves 
 
-            if (SPV_studentID.Text == "" && SPV_jobID.Text == "")
+            if (string.IsNullOrWhiteSpace(SPV_studentID.Text) || string.IsNullOrWhiteSpace(SPV_jobID.Text))
             {
                 MessageBox.Show("Please select StudentI and JobID");
                 return;   //stop here.Do not continue running lines below!!
             }
-            int jobID = int.Parse(SPV_jobID.Text);    //to obtain JobID from the comboBox NUMBER and 'int.parse' it to int
+            int JobID = int.Parse(SPV_jobID.Text);    //to obtain JobID from the comboBox NUMBER and 'int.parse' it to int
             int stuID = int.Parse(SPV_studentID.Text); 
             bool found = false;                         //bool = type, found = false
             
             
             foreach (ApplicationForm af in applicationForms)
             {
-                if (af.jobID == JobID && af.studentID == stuID)
+                if (af.jobID == JobID && af.studentID == stuID)    //if both matches = found  -> true 
                 {
                     SPV_duration.Text = af.duration.ToString();
-                    found = true;
+                    SPV_Salary.Text = af.salary.ToString();
+                    SPV_startDate.Text = af.startDate.ToString("dd/MM/yyyy");
+                    SPV_status.Text = af.status;
+                    
+                    found = true;     //
+
+                    SPV_endDate.Text = SPV_startDate.Text + SPV_duration.Text;
                     break;     //stop searching once found
                 }
                 else
@@ -251,7 +231,9 @@ namespace OOP_Assignment_G10
                                                    // finally ex: datatable.Rows[0]
 
                 SPV_dgv.DataSource = datatable;
+                //SPV_panel.Visible = false;
                 SPV_panel1.Visible = true;
+                
             }
         }
 
@@ -265,6 +247,57 @@ namespace OOP_Assignment_G10
 
 
 
+
+        }
+
+        private void SPV_Close_Click(object sender, EventArgs e)
+        {
+            this.Close();
+            SPV_panel.Show();
+        }
+
+        private void SPV_Edit_Click(object sender, EventArgs e)
+        {
+            
+        }
+
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+            SPV_panel.Visible = true;
+            SPV_panel1.Visible = true;
+        }
+
+        private void label9_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void linkButton3_Click(object sender, EventArgs e)
+        {
+            SPV_cpb1.Visible = true;   //make the 'Progress Bar' visible
+            for (int i = 0; i <= 100; i++)
+            {
+
+                Thread.Sleep(1);
+                SPV_cpb1.Value = i;
+                SPV_cpb1.Update();
+            }
+            MessageBox.Show("Load Complete!");
+
+            SPV_cpb1.Visible = false;
+
+
+
+            List<ApplicationForm> applicationForms = repo.GetApplications();
+            foreach (ApplicationForm af in applicationForms)
+            {
+                SPV_rtb1.Text = af.userResponse;
+            }
+            // rtb1.Text = repo.GetApplications()[0].status;
+        }
+
+        private void SPV_cpb1_Click(object sender, EventArgs e)
+        {
 
         }
     }
