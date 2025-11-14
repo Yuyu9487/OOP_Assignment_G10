@@ -84,7 +84,7 @@ namespace OOP_Assignment_G10.AdminInputForm
                 datatable.Columns.Add("Student ID");
                 foreach (Evaluation evaluation in evaluations)
                 {
-                    Student student = repo.GetStudent(evaluation.studentID);
+                    Student student = repo.GetStudentWithStudentID(evaluation.studentID);
                     User user = repo.GetUser(student.userID);
 
                     DataRow row = datatable.NewRow();
@@ -123,8 +123,16 @@ namespace OOP_Assignment_G10.AdminInputForm
 
         private void cmbStuOrEva_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (cmbStuOrEva.SelectedIndex == 0) btnAddStudent.Show();
-            else if (cmbStuOrEva.SelectedIndex == 1) btnAddStudent.Hide();
+            if (cmbStuOrEva.SelectedIndex == 0)
+            {
+                btnAddStudent.Show();
+                btnRemove.Text = "Remove Student";
+            }
+            else if (cmbStuOrEva.SelectedIndex == 1)
+            {
+                btnAddStudent.Hide();
+                btnRemove.Text = "Remove Evaluation";
+            }
             load_dgvStuOrEva();
         }
 

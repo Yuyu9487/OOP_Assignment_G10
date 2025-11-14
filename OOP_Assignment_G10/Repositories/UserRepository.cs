@@ -14,7 +14,7 @@ namespace OOP_Assignment_G10.Repositories
     {
         public List<User> GetUsers()
         {
-            var users = new List<User>();
+            List<User> users = new List<User>();
 
             try
             {
@@ -48,7 +48,7 @@ namespace OOP_Assignment_G10.Repositories
 
         public List<User> GetUsers(string nameFilter, string role = null)
         {
-            var users = new List<User>();
+            List<User> users = new List<User>();
 
             try
             {
@@ -63,6 +63,43 @@ namespace OOP_Assignment_G10.Repositories
                     {
                         command.Parameters.AddWithValue("@name", "%" + nameFilter + "%");
                         if (role != null) command.Parameters.AddWithValue("@role", role);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                User user = getUserFromReader(reader);
+                                users.Add(user);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+
+            return users;
+        }
+
+        public List<User> GetUsersFormStudentsWithHasSupervisor(bool hasSupervisor, string nameFilter = null)
+        {
+            List<User> users = new List<User>();
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+
+                    string sql = "SELECT u.UserID, u.Name, u.Email, u.Password, u.Contact, u.Role FROM Users u Left Join Students s On u.UserID = s.UserID Where u.Role = 'Student' AND";
+                    if (hasSupervisor) sql += " s.SupervisorID is not null";
+                    else sql += " s.SupervisorID is null";
+                    if (nameFilter != null) sql += " AND u.Name like @nameFilter";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        if (nameFilter != null) command.Parameters.AddWithValue("@nameFilter", $"%{nameFilter}%");
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
                             while (reader.Read())
@@ -205,7 +242,7 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
-        public void UpdateUser(User user)
+        public bool UpdateUser(User user)
         {
             try
             {
@@ -225,11 +262,13 @@ namespace OOP_Assignment_G10.Repositories
                         command.ExecuteNonQuery();
                     }
                 }
+                return true;
             }
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
             }
+            return false;
         }
 
         public void UpdateUserWithPassword(User user)

@@ -1,4 +1,5 @@
-﻿using OOP_Assignment_G10.Models;
+﻿using Microsoft.VisualBasic.ApplicationServices;
+using OOP_Assignment_G10.Models;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -193,6 +194,33 @@ namespace OOP_Assignment_G10.Repositories
             }
 
             return dt;
+        }
+
+        public bool UpdateHumanResource(HumanResource humanResource)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+                    string sql = "Update HumanResources Set CompanyID = @companyID Where HRID = @HRID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@HRID", humanResource.HRID);
+                        command.Parameters.AddWithValue("@companyID", humanResource.companyID);
+
+                        command.ExecuteNonQuery();
+                    }
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+            return false;
         }
 
         private HumanResource getHumanResourceFromReader(SqlDataReader reader)

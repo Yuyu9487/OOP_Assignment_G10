@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.VisualBasic;
+using OOP_Assignment_G10.AdminAdditionForm;
 using OOP_Assignment_G10.AdminInputForm;
 using OOP_Assignment_G10.Models;
 using OOP_Assignment_G10.Repositories;
@@ -95,7 +96,8 @@ namespace OOP_Assignment_G10
                 string name = txtProfileName.Text.Trim();
                 string email = txtProfileEmail.Text.Trim();
                 string contact = txtProfileContact.Text.Trim();
-                if(string.IsNullOrEmpty(name) || string.IsNullOrEmpty(email) || string.IsNullOrEmpty(contact))
+                btnProfileEdit.Text = "Edit";
+                if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(email) || string.IsNullOrEmpty(contact))
                 {
                     MessageBox.Show("Please Enter your profile detail.");
                     return;
@@ -196,6 +198,22 @@ namespace OOP_Assignment_G10
                         supervisorProfileForm.Show();
                     }
                     break;
+                case "HR":
+                    HumanResource humanResource = repo.GetHumanResource(userID);
+                    if(humanResource != null)
+                    {
+                        HRProfileForm hRProfileForm = new HRProfileForm(humanResource);
+                        hRProfileForm.Show();
+                    }
+                    break;
+                case "Admin":
+                    User admin = repo.GetUser(userID);
+                    if (admin != null)
+                    {
+                        AdminProfileForm adminProfileForm = new AdminProfileForm(admin);
+                        adminProfileForm.Show();
+                    }
+                    break;
                 default:
                     break;
             }
@@ -214,7 +232,7 @@ namespace OOP_Assignment_G10
             datatable.Columns.Add("Name");
             datatable.Columns.Add("Location");
 
-            List<Company> companies = repo.GetCompanies();
+            List<Company> companies = repo.GetCompanies(companyNameFilter);
 
             foreach (Company company in companies)
             {
