@@ -242,7 +242,7 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
-        public void UpdateUser(User user)//Update user details without changing password
+        public bool UpdateUser(User user)//Update user details without changing password
         {
             try
             {
