@@ -212,6 +212,9 @@
             this.stu_lbl_applications2 = new System.Windows.Forms.Label();
             this.stu_lbl_applications1 = new System.Windows.Forms.Label();
             this.stu_btn_applicationsInfo = new System.Windows.Forms.Button();
+            this.stu_lbl_internDetail11 = new System.Windows.Forms.Label();
+            this.stu_rtb_internDetailStatus = new System.Windows.Forms.RichTextBox();
+            this.stu_pb_internDetail = new CircularProgressBar();
             this.stu_panel_menu.SuspendLayout();
             this.stu_panel_buttons.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.stu_pb_menu)).BeginInit();
@@ -240,7 +243,7 @@
             this.stu_panel_menu.Location = new System.Drawing.Point(0, -4);
             this.stu_panel_menu.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.stu_panel_menu.Name = "stu_panel_menu";
-            this.stu_panel_menu.Size = new System.Drawing.Size(250, 728);
+            this.stu_panel_menu.Size = new System.Drawing.Size(251, 728);
             this.stu_panel_menu.TabIndex = 0;
             // 
             // stu_panel_buttons
@@ -251,6 +254,7 @@
             this.stu_panel_buttons.Controls.Add(this.stu_btn_internMain);
             this.stu_panel_buttons.Controls.Add(this.stu_btn_profile);
             this.stu_panel_buttons.Location = new System.Drawing.Point(25, 242);
+            this.stu_panel_buttons.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_panel_buttons.Name = "stu_panel_buttons";
             this.stu_panel_buttons.Size = new System.Drawing.Size(200, 440);
             this.stu_panel_buttons.TabIndex = 3;
@@ -258,8 +262,9 @@
             // stu_btn_exit
             // 
             this.stu_btn_exit.Location = new System.Drawing.Point(25, 374);
+            this.stu_btn_exit.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_exit.Name = "stu_btn_exit";
-            this.stu_btn_exit.Size = new System.Drawing.Size(150, 50);
+            this.stu_btn_exit.Size = new System.Drawing.Size(149, 50);
             this.stu_btn_exit.TabIndex = 3;
             this.stu_btn_exit.Text = "Log Out";
             this.stu_btn_exit.UseVisualStyleBackColor = true;
@@ -267,9 +272,10 @@
             // 
             // stu_btn_log
             // 
-            this.stu_btn_log.Location = new System.Drawing.Point(25, 127);
+            this.stu_btn_log.Location = new System.Drawing.Point(25, 128);
+            this.stu_btn_log.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_log.Name = "stu_btn_log";
-            this.stu_btn_log.Size = new System.Drawing.Size(150, 50);
+            this.stu_btn_log.Size = new System.Drawing.Size(149, 50);
             this.stu_btn_log.TabIndex = 2;
             this.stu_btn_log.Text = "Logbook";
             this.stu_btn_log.UseVisualStyleBackColor = true;
@@ -278,8 +284,9 @@
             // stu_btn_internMain
             // 
             this.stu_btn_internMain.Location = new System.Drawing.Point(25, 71);
+            this.stu_btn_internMain.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_internMain.Name = "stu_btn_internMain";
-            this.stu_btn_internMain.Size = new System.Drawing.Size(150, 50);
+            this.stu_btn_internMain.Size = new System.Drawing.Size(149, 50);
             this.stu_btn_internMain.TabIndex = 1;
             this.stu_btn_internMain.Text = "Internship";
             this.stu_btn_internMain.UseVisualStyleBackColor = true;
@@ -288,8 +295,9 @@
             // stu_btn_profile
             // 
             this.stu_btn_profile.Location = new System.Drawing.Point(25, 15);
+            this.stu_btn_profile.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_profile.Name = "stu_btn_profile";
-            this.stu_btn_profile.Size = new System.Drawing.Size(150, 50);
+            this.stu_btn_profile.Size = new System.Drawing.Size(149, 50);
             this.stu_btn_profile.TabIndex = 0;
             this.stu_btn_profile.Text = "Profile";
             this.stu_btn_profile.UseVisualStyleBackColor = true;
@@ -298,9 +306,10 @@
             // stu_pb_menu
             // 
             this.stu_pb_menu.Image = global::OOP_Assignment_G10.Properties.Resources.logo;
-            this.stu_pb_menu.Location = new System.Drawing.Point(50, 50);
+            this.stu_pb_menu.Location = new System.Drawing.Point(51, 50);
+            this.stu_pb_menu.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_pb_menu.Name = "stu_pb_menu";
-            this.stu_pb_menu.Size = new System.Drawing.Size(150, 150);
+            this.stu_pb_menu.Size = new System.Drawing.Size(149, 150);
             this.stu_pb_menu.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.stu_pb_menu.TabIndex = 0;
             this.stu_pb_menu.TabStop = false;
@@ -308,8 +317,9 @@
             // stu_btn_hideMenu
             // 
             this.stu_btn_hideMenu.Location = new System.Drawing.Point(196, 6);
+            this.stu_btn_hideMenu.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_hideMenu.Name = "stu_btn_hideMenu";
-            this.stu_btn_hideMenu.Size = new System.Drawing.Size(50, 50);
+            this.stu_btn_hideMenu.Size = new System.Drawing.Size(51, 50);
             this.stu_btn_hideMenu.TabIndex = 2;
             this.stu_btn_hideMenu.Text = "X";
             this.stu_btn_hideMenu.UseVisualStyleBackColor = true;
@@ -325,6 +335,7 @@
             this.stu_panel_evaluation.Controls.Add(this.stu_lbl_evaluation2);
             this.stu_panel_evaluation.Controls.Add(this.stu_lbl_evaluation1);
             this.stu_panel_evaluation.Location = new System.Drawing.Point(260, 0);
+            this.stu_panel_evaluation.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_panel_evaluation.Name = "stu_panel_evaluation";
             this.stu_panel_evaluation.Size = new System.Drawing.Size(936, 658);
             this.stu_panel_evaluation.TabIndex = 25;
@@ -333,7 +344,8 @@
             // stu_rtb_evaluation
             // 
             this.stu_rtb_evaluation.Enabled = false;
-            this.stu_rtb_evaluation.Location = new System.Drawing.Point(162, 203);
+            this.stu_rtb_evaluation.Location = new System.Drawing.Point(163, 202);
+            this.stu_rtb_evaluation.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_rtb_evaluation.Name = "stu_rtb_evaluation";
             this.stu_rtb_evaluation.Size = new System.Drawing.Size(725, 366);
             this.stu_rtb_evaluation.TabIndex = 27;
@@ -352,7 +364,8 @@
             // 
             this.stu_cb_evaluationSV.Enabled = false;
             this.stu_cb_evaluationSV.FormattingEnabled = true;
-            this.stu_cb_evaluationSV.Location = new System.Drawing.Point(200, 77);
+            this.stu_cb_evaluationSV.Location = new System.Drawing.Point(200, 78);
+            this.stu_cb_evaluationSV.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_cb_evaluationSV.Name = "stu_cb_evaluationSV";
             this.stu_cb_evaluationSV.Size = new System.Drawing.Size(237, 33);
             this.stu_cb_evaluationSV.TabIndex = 25;
@@ -361,7 +374,7 @@
             // stu_lbl_evaluation4
             // 
             this.stu_lbl_evaluation4.AutoSize = true;
-            this.stu_lbl_evaluation4.Location = new System.Drawing.Point(43, 203);
+            this.stu_lbl_evaluation4.Location = new System.Drawing.Point(43, 202);
             this.stu_lbl_evaluation4.Name = "stu_lbl_evaluation4";
             this.stu_lbl_evaluation4.Size = new System.Drawing.Size(113, 25);
             this.stu_lbl_evaluation4.TabIndex = 11;
@@ -380,7 +393,7 @@
             // 
             this.stu_lbl_evaluation2.AutoSize = true;
             this.stu_lbl_evaluation2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.stu_lbl_evaluation2.Location = new System.Drawing.Point(42, 74);
+            this.stu_lbl_evaluation2.Location = new System.Drawing.Point(43, 74);
             this.stu_lbl_evaluation2.Name = "stu_lbl_evaluation2";
             this.stu_lbl_evaluation2.Size = new System.Drawing.Size(152, 31);
             this.stu_lbl_evaluation2.TabIndex = 9;
@@ -407,7 +420,8 @@
             // 
             // stu_btn_showMenu
             // 
-            this.stu_btn_showMenu.Location = new System.Drawing.Point(0, 3);
+            this.stu_btn_showMenu.Location = new System.Drawing.Point(0, 2);
+            this.stu_btn_showMenu.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_showMenu.Name = "stu_btn_showMenu";
             this.stu_btn_showMenu.Size = new System.Drawing.Size(100, 50);
             this.stu_btn_showMenu.TabIndex = 3;
@@ -423,6 +437,7 @@
             this.stu_panel_internSub.Controls.Add(this.stu_btn_internStatus);
             this.stu_panel_internSub.Controls.Add(this.stu_btn_internJobList);
             this.stu_panel_internSub.Location = new System.Drawing.Point(200, 309);
+            this.stu_panel_internSub.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_panel_internSub.Name = "stu_panel_internSub";
             this.stu_panel_internSub.Size = new System.Drawing.Size(200, 250);
             this.stu_panel_internSub.TabIndex = 4;
@@ -430,9 +445,10 @@
             // 
             // stu_btn_internDetail
             // 
-            this.stu_btn_internDetail.Location = new System.Drawing.Point(25, 127);
+            this.stu_btn_internDetail.Location = new System.Drawing.Point(25, 128);
+            this.stu_btn_internDetail.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_internDetail.Name = "stu_btn_internDetail";
-            this.stu_btn_internDetail.Size = new System.Drawing.Size(150, 50);
+            this.stu_btn_internDetail.Size = new System.Drawing.Size(149, 50);
             this.stu_btn_internDetail.TabIndex = 7;
             this.stu_btn_internDetail.Text = "Details";
             this.stu_btn_internDetail.UseVisualStyleBackColor = true;
@@ -440,9 +456,10 @@
             // 
             // stu_btn_internEvaluation
             // 
-            this.stu_btn_internEvaluation.Location = new System.Drawing.Point(25, 183);
+            this.stu_btn_internEvaluation.Location = new System.Drawing.Point(25, 182);
+            this.stu_btn_internEvaluation.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_internEvaluation.Name = "stu_btn_internEvaluation";
-            this.stu_btn_internEvaluation.Size = new System.Drawing.Size(150, 50);
+            this.stu_btn_internEvaluation.Size = new System.Drawing.Size(149, 50);
             this.stu_btn_internEvaluation.TabIndex = 6;
             this.stu_btn_internEvaluation.Text = "Evaluation";
             this.stu_btn_internEvaluation.UseVisualStyleBackColor = true;
@@ -451,8 +468,9 @@
             // stu_btn_internStatus
             // 
             this.stu_btn_internStatus.Location = new System.Drawing.Point(25, 71);
+            this.stu_btn_internStatus.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_internStatus.Name = "stu_btn_internStatus";
-            this.stu_btn_internStatus.Size = new System.Drawing.Size(150, 50);
+            this.stu_btn_internStatus.Size = new System.Drawing.Size(149, 50);
             this.stu_btn_internStatus.TabIndex = 5;
             this.stu_btn_internStatus.Text = "Application";
             this.stu_btn_internStatus.UseVisualStyleBackColor = true;
@@ -461,8 +479,9 @@
             // stu_btn_internJobList
             // 
             this.stu_btn_internJobList.Location = new System.Drawing.Point(25, 15);
+            this.stu_btn_internJobList.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_internJobList.Name = "stu_btn_internJobList";
-            this.stu_btn_internJobList.Size = new System.Drawing.Size(150, 50);
+            this.stu_btn_internJobList.Size = new System.Drawing.Size(149, 50);
             this.stu_btn_internJobList.TabIndex = 4;
             this.stu_btn_internJobList.Text = "Job List";
             this.stu_btn_internJobList.UseVisualStyleBackColor = true;
@@ -479,6 +498,7 @@
             this.stu_panel_logMain.Controls.Add(this.stu_lv_logView);
             this.stu_panel_logMain.Controls.Add(this.stu_lbl_log1);
             this.stu_panel_logMain.Location = new System.Drawing.Point(260, 0);
+            this.stu_panel_logMain.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_panel_logMain.Name = "stu_panel_logMain";
             this.stu_panel_logMain.Size = new System.Drawing.Size(936, 658);
             this.stu_panel_logMain.TabIndex = 5;
@@ -497,7 +517,8 @@
             this.stu_panel_logEdit.Controls.Add(this.stu_lbl_logEdit3);
             this.stu_panel_logEdit.Controls.Add(this.stu_lbl_logEdit2);
             this.stu_panel_logEdit.Controls.Add(this.stu_lbl_logEdit1);
-            this.stu_panel_logEdit.Location = new System.Drawing.Point(30, 60);
+            this.stu_panel_logEdit.Location = new System.Drawing.Point(29, 60);
+            this.stu_panel_logEdit.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_panel_logEdit.Name = "stu_panel_logEdit";
             this.stu_panel_logEdit.Size = new System.Drawing.Size(900, 550);
             this.stu_panel_logEdit.TabIndex = 7;
@@ -506,8 +527,9 @@
             // stu_btn_logEditCancel
             // 
             this.stu_btn_logEditCancel.Location = new System.Drawing.Point(448, 131);
+            this.stu_btn_logEditCancel.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_logEditCancel.Name = "stu_btn_logEditCancel";
-            this.stu_btn_logEditCancel.Size = new System.Drawing.Size(142, 37);
+            this.stu_btn_logEditCancel.Size = new System.Drawing.Size(141, 38);
             this.stu_btn_logEditCancel.TabIndex = 10;
             this.stu_btn_logEditCancel.Text = "Cancel";
             this.stu_btn_logEditCancel.UseVisualStyleBackColor = true;
@@ -517,8 +539,9 @@
             // stu_btn_logEditSearch
             // 
             this.stu_btn_logEditSearch.Location = new System.Drawing.Point(448, 132);
+            this.stu_btn_logEditSearch.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_logEditSearch.Name = "stu_btn_logEditSearch";
-            this.stu_btn_logEditSearch.Size = new System.Drawing.Size(142, 37);
+            this.stu_btn_logEditSearch.Size = new System.Drawing.Size(141, 38);
             this.stu_btn_logEditSearch.TabIndex = 9;
             this.stu_btn_logEditSearch.Text = "Search";
             this.stu_btn_logEditSearch.UseVisualStyleBackColor = true;
@@ -528,6 +551,7 @@
             // 
             this.stu_btn_logEditSave.Enabled = false;
             this.stu_btn_logEditSave.Location = new System.Drawing.Point(728, 436);
+            this.stu_btn_logEditSave.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_logEditSave.Name = "stu_btn_logEditSave";
             this.stu_btn_logEditSave.Size = new System.Drawing.Size(116, 54);
             this.stu_btn_logEditSave.TabIndex = 8;
@@ -537,7 +561,8 @@
             // 
             // stu_tb_logEditWeek
             // 
-            this.stu_tb_logEditWeek.Location = new System.Drawing.Point(149, 77);
+            this.stu_tb_logEditWeek.Location = new System.Drawing.Point(149, 78);
+            this.stu_tb_logEditWeek.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_tb_logEditWeek.Name = "stu_tb_logEditWeek";
             this.stu_tb_logEditWeek.Size = new System.Drawing.Size(121, 31);
             this.stu_tb_logEditWeek.TabIndex = 7;
@@ -555,6 +580,7 @@
             "Saturday",
             "Sunday"});
             this.stu_cb_logEditDay.Location = new System.Drawing.Point(220, 135);
+            this.stu_cb_logEditDay.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_cb_logEditDay.Name = "stu_cb_logEditDay";
             this.stu_cb_logEditDay.Size = new System.Drawing.Size(199, 33);
             this.stu_cb_logEditDay.TabIndex = 6;
@@ -562,8 +588,9 @@
             // stu_btn_logEditExit
             // 
             this.stu_btn_logEditExit.Location = new System.Drawing.Point(807, 14);
+            this.stu_btn_logEditExit.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_logEditExit.Name = "stu_btn_logEditExit";
-            this.stu_btn_logEditExit.Size = new System.Drawing.Size(50, 50);
+            this.stu_btn_logEditExit.Size = new System.Drawing.Size(51, 50);
             this.stu_btn_logEditExit.TabIndex = 5;
             this.stu_btn_logEditExit.Text = "X";
             this.stu_btn_logEditExit.UseVisualStyleBackColor = true;
@@ -572,9 +599,10 @@
             // stu_rtb_logEdit
             // 
             this.stu_rtb_logEdit.Enabled = false;
-            this.stu_rtb_logEdit.Location = new System.Drawing.Point(18, 228);
+            this.stu_rtb_logEdit.Location = new System.Drawing.Point(19, 228);
+            this.stu_rtb_logEdit.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_rtb_logEdit.Name = "stu_rtb_logEdit";
-            this.stu_rtb_logEdit.Size = new System.Drawing.Size(826, 202);
+            this.stu_rtb_logEdit.Size = new System.Drawing.Size(825, 202);
             this.stu_rtb_logEdit.TabIndex = 4;
             this.stu_rtb_logEdit.Text = "";
             // 
@@ -599,7 +627,7 @@
             // stu_lbl_logEdit2
             // 
             this.stu_lbl_logEdit2.AutoSize = true;
-            this.stu_lbl_logEdit2.Location = new System.Drawing.Point(13, 77);
+            this.stu_lbl_logEdit2.Location = new System.Drawing.Point(13, 78);
             this.stu_lbl_logEdit2.Name = "stu_lbl_logEdit2";
             this.stu_lbl_logEdit2.Size = new System.Drawing.Size(130, 25);
             this.stu_lbl_logEdit2.TabIndex = 1;
@@ -624,7 +652,8 @@
             this.stu_panel_logDlt.Controls.Add(this.stu_lbl_logDlt2);
             this.stu_panel_logDlt.Controls.Add(this.stu_btn_logDltExit);
             this.stu_panel_logDlt.Controls.Add(this.stu_lbl_logDlt1);
-            this.stu_panel_logDlt.Location = new System.Drawing.Point(30, 60);
+            this.stu_panel_logDlt.Location = new System.Drawing.Point(29, 60);
+            this.stu_panel_logDlt.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_panel_logDlt.Name = "stu_panel_logDlt";
             this.stu_panel_logDlt.Size = new System.Drawing.Size(900, 550);
             this.stu_panel_logDlt.TabIndex = 5;
@@ -633,6 +662,7 @@
             // stu_btn_logDlt
             // 
             this.stu_btn_logDlt.Location = new System.Drawing.Point(741, 436);
+            this.stu_btn_logDlt.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_logDlt.Name = "stu_btn_logDlt";
             this.stu_btn_logDlt.Size = new System.Drawing.Size(116, 54);
             this.stu_btn_logDlt.TabIndex = 12;
@@ -642,7 +672,8 @@
             // 
             // stu_tb_logDltWeek
             // 
-            this.stu_tb_logDltWeek.Location = new System.Drawing.Point(149, 77);
+            this.stu_tb_logDltWeek.Location = new System.Drawing.Point(149, 78);
+            this.stu_tb_logDltWeek.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_tb_logDltWeek.Name = "stu_tb_logDltWeek";
             this.stu_tb_logDltWeek.Size = new System.Drawing.Size(121, 31);
             this.stu_tb_logDltWeek.TabIndex = 11;
@@ -660,6 +691,7 @@
             "Saturday",
             "Sunday"});
             this.stu_cb_logDltDay.Location = new System.Drawing.Point(220, 135);
+            this.stu_cb_logDltDay.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_cb_logDltDay.Name = "stu_cb_logDltDay";
             this.stu_cb_logDltDay.Size = new System.Drawing.Size(199, 33);
             this.stu_cb_logDltDay.TabIndex = 10;
@@ -676,7 +708,7 @@
             // stu_lbl_logDlt2
             // 
             this.stu_lbl_logDlt2.AutoSize = true;
-            this.stu_lbl_logDlt2.Location = new System.Drawing.Point(13, 77);
+            this.stu_lbl_logDlt2.Location = new System.Drawing.Point(13, 78);
             this.stu_lbl_logDlt2.Name = "stu_lbl_logDlt2";
             this.stu_lbl_logDlt2.Size = new System.Drawing.Size(130, 25);
             this.stu_lbl_logDlt2.TabIndex = 8;
@@ -684,9 +716,10 @@
             // 
             // stu_btn_logDltExit
             // 
-            this.stu_btn_logDltExit.Location = new System.Drawing.Point(807, 13);
+            this.stu_btn_logDltExit.Location = new System.Drawing.Point(807, 12);
+            this.stu_btn_logDltExit.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_logDltExit.Name = "stu_btn_logDltExit";
-            this.stu_btn_logDltExit.Size = new System.Drawing.Size(50, 50);
+            this.stu_btn_logDltExit.Size = new System.Drawing.Size(51, 50);
             this.stu_btn_logDltExit.TabIndex = 6;
             this.stu_btn_logDltExit.Text = "X";
             this.stu_btn_logDltExit.UseVisualStyleBackColor = true;
@@ -696,7 +729,7 @@
             // 
             this.stu_lbl_logDlt1.AutoSize = true;
             this.stu_lbl_logDlt1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.stu_lbl_logDlt1.Location = new System.Drawing.Point(12, 13);
+            this.stu_lbl_logDlt1.Location = new System.Drawing.Point(12, 12);
             this.stu_lbl_logDlt1.Name = "stu_lbl_logDlt1";
             this.stu_lbl_logDlt1.Size = new System.Drawing.Size(332, 31);
             this.stu_lbl_logDlt1.TabIndex = 1;
@@ -713,7 +746,8 @@
             this.stu_panel_logAdd.Controls.Add(this.stu_lbl_logAdd3);
             this.stu_panel_logAdd.Controls.Add(this.stu_lbl_logAdd2);
             this.stu_panel_logAdd.Controls.Add(this.stu_lbl_logAdd1);
-            this.stu_panel_logAdd.Location = new System.Drawing.Point(30, 60);
+            this.stu_panel_logAdd.Location = new System.Drawing.Point(29, 60);
+            this.stu_panel_logAdd.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_panel_logAdd.Name = "stu_panel_logAdd";
             this.stu_panel_logAdd.Size = new System.Drawing.Size(900, 550);
             this.stu_panel_logAdd.TabIndex = 4;
@@ -722,6 +756,7 @@
             // stu_btn_logAddSave
             // 
             this.stu_btn_logAddSave.Location = new System.Drawing.Point(728, 436);
+            this.stu_btn_logAddSave.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_logAddSave.Name = "stu_btn_logAddSave";
             this.stu_btn_logAddSave.Size = new System.Drawing.Size(116, 54);
             this.stu_btn_logAddSave.TabIndex = 8;
@@ -731,7 +766,8 @@
             // 
             // stu_tb_logAddWeek
             // 
-            this.stu_tb_logAddWeek.Location = new System.Drawing.Point(149, 77);
+            this.stu_tb_logAddWeek.Location = new System.Drawing.Point(149, 78);
+            this.stu_tb_logAddWeek.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_tb_logAddWeek.Name = "stu_tb_logAddWeek";
             this.stu_tb_logAddWeek.Size = new System.Drawing.Size(121, 31);
             this.stu_tb_logAddWeek.TabIndex = 7;
@@ -749,6 +785,7 @@
             "Saturday",
             "Sunday"});
             this.stu_cb_logAddDay.Location = new System.Drawing.Point(220, 135);
+            this.stu_cb_logAddDay.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_cb_logAddDay.Name = "stu_cb_logAddDay";
             this.stu_cb_logAddDay.Size = new System.Drawing.Size(199, 33);
             this.stu_cb_logAddDay.TabIndex = 6;
@@ -756,8 +793,9 @@
             // stu_btn_logAddExit
             // 
             this.stu_btn_logAddExit.Location = new System.Drawing.Point(807, 14);
+            this.stu_btn_logAddExit.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_logAddExit.Name = "stu_btn_logAddExit";
-            this.stu_btn_logAddExit.Size = new System.Drawing.Size(50, 50);
+            this.stu_btn_logAddExit.Size = new System.Drawing.Size(51, 50);
             this.stu_btn_logAddExit.TabIndex = 5;
             this.stu_btn_logAddExit.Text = "X";
             this.stu_btn_logAddExit.UseVisualStyleBackColor = true;
@@ -765,9 +803,10 @@
             // 
             // stu_rtb_logAdd
             // 
-            this.stu_rtb_logAdd.Location = new System.Drawing.Point(18, 228);
+            this.stu_rtb_logAdd.Location = new System.Drawing.Point(19, 228);
+            this.stu_rtb_logAdd.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_rtb_logAdd.Name = "stu_rtb_logAdd";
-            this.stu_rtb_logAdd.Size = new System.Drawing.Size(826, 202);
+            this.stu_rtb_logAdd.Size = new System.Drawing.Size(825, 202);
             this.stu_rtb_logAdd.TabIndex = 4;
             this.stu_rtb_logAdd.Text = "";
             // 
@@ -792,7 +831,7 @@
             // stu_lbl_logAdd2
             // 
             this.stu_lbl_logAdd2.AutoSize = true;
-            this.stu_lbl_logAdd2.Location = new System.Drawing.Point(13, 77);
+            this.stu_lbl_logAdd2.Location = new System.Drawing.Point(13, 78);
             this.stu_lbl_logAdd2.Name = "stu_lbl_logAdd2";
             this.stu_lbl_logAdd2.Size = new System.Drawing.Size(130, 25);
             this.stu_lbl_logAdd2.TabIndex = 1;
@@ -811,8 +850,9 @@
             // stu_btn_logEdit
             // 
             this.stu_btn_logEdit.Location = new System.Drawing.Point(564, 499);
+            this.stu_btn_logEdit.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_logEdit.Name = "stu_btn_logEdit";
-            this.stu_btn_logEdit.Size = new System.Drawing.Size(165, 73);
+            this.stu_btn_logEdit.Size = new System.Drawing.Size(165, 72);
             this.stu_btn_logEdit.TabIndex = 6;
             this.stu_btn_logEdit.Text = "Edit";
             this.stu_btn_logEdit.UseVisualStyleBackColor = true;
@@ -821,8 +861,9 @@
             // stu_btn_logRemove
             // 
             this.stu_btn_logRemove.Location = new System.Drawing.Point(735, 499);
+            this.stu_btn_logRemove.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_logRemove.Name = "stu_btn_logRemove";
-            this.stu_btn_logRemove.Size = new System.Drawing.Size(165, 73);
+            this.stu_btn_logRemove.Size = new System.Drawing.Size(165, 72);
             this.stu_btn_logRemove.TabIndex = 3;
             this.stu_btn_logRemove.Text = "Remove";
             this.stu_btn_logRemove.UseVisualStyleBackColor = true;
@@ -831,8 +872,9 @@
             // stu_btn_logAdd
             // 
             this.stu_btn_logAdd.Location = new System.Drawing.Point(393, 499);
+            this.stu_btn_logAdd.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_logAdd.Name = "stu_btn_logAdd";
-            this.stu_btn_logAdd.Size = new System.Drawing.Size(165, 73);
+            this.stu_btn_logAdd.Size = new System.Drawing.Size(165, 72);
             this.stu_btn_logAdd.TabIndex = 2;
             this.stu_btn_logAdd.Text = "Add";
             this.stu_btn_logAdd.UseVisualStyleBackColor = true;
@@ -846,10 +888,11 @@
             this.Activity});
             this.stu_lv_logView.FullRowSelect = true;
             this.stu_lv_logView.HideSelection = false;
-            this.stu_lv_logView.Location = new System.Drawing.Point(34, 63);
+            this.stu_lv_logView.Location = new System.Drawing.Point(35, 62);
+            this.stu_lv_logView.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_lv_logView.MultiSelect = false;
             this.stu_lv_logView.Name = "stu_lv_logView";
-            this.stu_lv_logView.Size = new System.Drawing.Size(866, 430);
+            this.stu_lv_logView.Size = new System.Drawing.Size(865, 430);
             this.stu_lv_logView.TabIndex = 1;
             this.stu_lv_logView.UseCompatibleStateImageBehavior = false;
             this.stu_lv_logView.View = System.Windows.Forms.View.Details;
@@ -897,6 +940,7 @@
             this.stu_panel_profile.Controls.Add(this.stu_lbl_profile2);
             this.stu_panel_profile.Controls.Add(this.stu_lbl_profile1);
             this.stu_panel_profile.Location = new System.Drawing.Point(260, 0);
+            this.stu_panel_profile.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_panel_profile.Name = "stu_panel_profile";
             this.stu_panel_profile.Size = new System.Drawing.Size(936, 658);
             this.stu_panel_profile.TabIndex = 6;
@@ -904,7 +948,8 @@
             // 
             // stu_btn_profileEditCancel
             // 
-            this.stu_btn_profileEditCancel.Location = new System.Drawing.Point(758, 499);
+            this.stu_btn_profileEditCancel.Location = new System.Drawing.Point(757, 499);
+            this.stu_btn_profileEditCancel.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_profileEditCancel.Name = "stu_btn_profileEditCancel";
             this.stu_btn_profileEditCancel.Size = new System.Drawing.Size(116, 54);
             this.stu_btn_profileEditCancel.TabIndex = 24;
@@ -915,7 +960,8 @@
             // 
             // stu_btn_profileEditSave
             // 
-            this.stu_btn_profileEditSave.Location = new System.Drawing.Point(630, 499);
+            this.stu_btn_profileEditSave.Location = new System.Drawing.Point(629, 499);
+            this.stu_btn_profileEditSave.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_profileEditSave.Name = "stu_btn_profileEditSave";
             this.stu_btn_profileEditSave.Size = new System.Drawing.Size(116, 54);
             this.stu_btn_profileEditSave.TabIndex = 23;
@@ -927,8 +973,9 @@
             // stu_btn_profileHidePass
             // 
             this.stu_btn_profileHidePass.Location = new System.Drawing.Point(771, 260);
+            this.stu_btn_profileHidePass.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_profileHidePass.Name = "stu_btn_profileHidePass";
-            this.stu_btn_profileHidePass.Size = new System.Drawing.Size(103, 37);
+            this.stu_btn_profileHidePass.Size = new System.Drawing.Size(103, 38);
             this.stu_btn_profileHidePass.TabIndex = 22;
             this.stu_btn_profileHidePass.Text = "Hide";
             this.stu_btn_profileHidePass.UseVisualStyleBackColor = true;
@@ -939,6 +986,7 @@
             // 
             this.stu_tb_profileContact.Enabled = false;
             this.stu_tb_profileContact.Location = new System.Drawing.Point(241, 324);
+            this.stu_tb_profileContact.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_tb_profileContact.Name = "stu_tb_profileContact";
             this.stu_tb_profileContact.Size = new System.Drawing.Size(633, 31);
             this.stu_tb_profileContact.TabIndex = 21;
@@ -955,8 +1003,9 @@
             // stu_btn_profileShowPass
             // 
             this.stu_btn_profileShowPass.Location = new System.Drawing.Point(771, 260);
+            this.stu_btn_profileShowPass.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_profileShowPass.Name = "stu_btn_profileShowPass";
-            this.stu_btn_profileShowPass.Size = new System.Drawing.Size(103, 37);
+            this.stu_btn_profileShowPass.Size = new System.Drawing.Size(103, 38);
             this.stu_btn_profileShowPass.TabIndex = 19;
             this.stu_btn_profileShowPass.Text = "Show";
             this.stu_btn_profileShowPass.UseVisualStyleBackColor = true;
@@ -965,7 +1014,8 @@
             // stu_tb_profilePass
             // 
             this.stu_tb_profilePass.Enabled = false;
-            this.stu_tb_profilePass.Location = new System.Drawing.Point(169, 263);
+            this.stu_tb_profilePass.Location = new System.Drawing.Point(169, 262);
+            this.stu_tb_profilePass.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_tb_profilePass.Name = "stu_tb_profilePass";
             this.stu_tb_profilePass.Size = new System.Drawing.Size(577, 31);
             this.stu_tb_profilePass.TabIndex = 18;
@@ -974,7 +1024,7 @@
             // stu_lbl_profile5
             // 
             this.stu_lbl_profile5.AutoSize = true;
-            this.stu_lbl_profile5.Location = new System.Drawing.Point(43, 263);
+            this.stu_lbl_profile5.Location = new System.Drawing.Point(43, 262);
             this.stu_lbl_profile5.Name = "stu_lbl_profile5";
             this.stu_lbl_profile5.Size = new System.Drawing.Size(120, 25);
             this.stu_lbl_profile5.TabIndex = 17;
@@ -983,14 +1033,16 @@
             // stu_tb_profileEmail
             // 
             this.stu_tb_profileEmail.Enabled = false;
-            this.stu_tb_profileEmail.Location = new System.Drawing.Point(128, 203);
+            this.stu_tb_profileEmail.Location = new System.Drawing.Point(128, 202);
+            this.stu_tb_profileEmail.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_tb_profileEmail.Name = "stu_tb_profileEmail";
-            this.stu_tb_profileEmail.Size = new System.Drawing.Size(746, 31);
+            this.stu_tb_profileEmail.Size = new System.Drawing.Size(745, 31);
             this.stu_tb_profileEmail.TabIndex = 15;
             // 
             // stu_btn_profileEdit
             // 
-            this.stu_btn_profileEdit.Location = new System.Drawing.Point(758, 499);
+            this.stu_btn_profileEdit.Location = new System.Drawing.Point(757, 499);
+            this.stu_btn_profileEdit.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_profileEdit.Name = "stu_btn_profileEdit";
             this.stu_btn_profileEdit.Size = new System.Drawing.Size(116, 54);
             this.stu_btn_profileEdit.TabIndex = 14;
@@ -1002,6 +1054,7 @@
             // 
             this.stu_tb_profileName.Enabled = false;
             this.stu_tb_profileName.Location = new System.Drawing.Point(131, 140);
+            this.stu_tb_profileName.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_tb_profileName.Name = "stu_tb_profileName";
             this.stu_tb_profileName.Size = new System.Drawing.Size(743, 31);
             this.stu_tb_profileName.TabIndex = 13;
@@ -1009,7 +1062,7 @@
             // stu_lbl_profile4
             // 
             this.stu_lbl_profile4.AutoSize = true;
-            this.stu_lbl_profile4.Location = new System.Drawing.Point(43, 203);
+            this.stu_lbl_profile4.Location = new System.Drawing.Point(43, 202);
             this.stu_lbl_profile4.Name = "stu_lbl_profile4";
             this.stu_lbl_profile4.Size = new System.Drawing.Size(79, 25);
             this.stu_lbl_profile4.TabIndex = 11;
@@ -1028,7 +1081,7 @@
             // 
             this.stu_lbl_profile2.AutoSize = true;
             this.stu_lbl_profile2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.stu_lbl_profile2.Location = new System.Drawing.Point(42, 74);
+            this.stu_lbl_profile2.Location = new System.Drawing.Point(43, 74);
             this.stu_lbl_profile2.Name = "stu_lbl_profile2";
             this.stu_lbl_profile2.Size = new System.Drawing.Size(368, 31);
             this.stu_lbl_profile2.TabIndex = 9;
@@ -1046,6 +1099,9 @@
             // 
             // stu_panel_internDetail
             // 
+            this.stu_panel_internDetail.Controls.Add(this.stu_rtb_internDetailStatus);
+            this.stu_panel_internDetail.Controls.Add(this.stu_pb_internDetail);
+            this.stu_panel_internDetail.Controls.Add(this.stu_lbl_internDetail11);
             this.stu_panel_internDetail.Controls.Add(this.stu_lbl_internDetailLocation);
             this.stu_panel_internDetail.Controls.Add(this.stu_lbl_internDetail10);
             this.stu_panel_internDetail.Controls.Add(this.stu_lbl_internDetailSalary);
@@ -1066,6 +1122,7 @@
             this.stu_panel_internDetail.Controls.Add(this.stu_lbl_internDetail2);
             this.stu_panel_internDetail.Controls.Add(this.stu_lbl_internDetail1);
             this.stu_panel_internDetail.Location = new System.Drawing.Point(260, 0);
+            this.stu_panel_internDetail.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_panel_internDetail.Name = "stu_panel_internDetail";
             this.stu_panel_internDetail.Size = new System.Drawing.Size(936, 658);
             this.stu_panel_internDetail.TabIndex = 26;
@@ -1074,7 +1131,7 @@
             // stu_lbl_internDetailLocation
             // 
             this.stu_lbl_internDetailLocation.AutoSize = true;
-            this.stu_lbl_internDetailLocation.Location = new System.Drawing.Point(631, 73);
+            this.stu_lbl_internDetailLocation.Location = new System.Drawing.Point(631, 72);
             this.stu_lbl_internDetailLocation.Name = "stu_lbl_internDetailLocation";
             this.stu_lbl_internDetailLocation.Size = new System.Drawing.Size(47, 25);
             this.stu_lbl_internDetailLocation.TabIndex = 46;
@@ -1083,7 +1140,7 @@
             // stu_lbl_internDetail10
             // 
             this.stu_lbl_internDetail10.AutoSize = true;
-            this.stu_lbl_internDetail10.Location = new System.Drawing.Point(525, 73);
+            this.stu_lbl_internDetail10.Location = new System.Drawing.Point(525, 72);
             this.stu_lbl_internDetail10.Name = "stu_lbl_internDetail10";
             this.stu_lbl_internDetail10.Size = new System.Drawing.Size(100, 25);
             this.stu_lbl_internDetail10.TabIndex = 45;
@@ -1110,7 +1167,7 @@
             // stu_lbl_internDetailDuration
             // 
             this.stu_lbl_internDetailDuration.AutoSize = true;
-            this.stu_lbl_internDetailDuration.Location = new System.Drawing.Point(630, 262);
+            this.stu_lbl_internDetailDuration.Location = new System.Drawing.Point(629, 262);
             this.stu_lbl_internDetailDuration.Name = "stu_lbl_internDetailDuration";
             this.stu_lbl_internDetailDuration.Size = new System.Drawing.Size(47, 25);
             this.stu_lbl_internDetailDuration.TabIndex = 36;
@@ -1147,7 +1204,7 @@
             // stu_lbl_internDetailEnd
             // 
             this.stu_lbl_internDetailEnd.AutoSize = true;
-            this.stu_lbl_internDetailEnd.Location = new System.Drawing.Point(630, 199);
+            this.stu_lbl_internDetailEnd.Location = new System.Drawing.Point(629, 199);
             this.stu_lbl_internDetailEnd.Name = "stu_lbl_internDetailEnd";
             this.stu_lbl_internDetailEnd.Size = new System.Drawing.Size(47, 25);
             this.stu_lbl_internDetailEnd.TabIndex = 32;
@@ -1165,7 +1222,7 @@
             // stu_lbl_internDetailStart
             // 
             this.stu_lbl_internDetailStart.AutoSize = true;
-            this.stu_lbl_internDetailStart.Location = new System.Drawing.Point(630, 135);
+            this.stu_lbl_internDetailStart.Location = new System.Drawing.Point(629, 135);
             this.stu_lbl_internDetailStart.Name = "stu_lbl_internDetailStart";
             this.stu_lbl_internDetailStart.Size = new System.Drawing.Size(47, 25);
             this.stu_lbl_internDetailStart.TabIndex = 30;
@@ -1192,16 +1249,17 @@
             // stu_rtb_internDetail
             // 
             this.stu_rtb_internDetail.Enabled = false;
-            this.stu_rtb_internDetail.Location = new System.Drawing.Point(158, 324);
+            this.stu_rtb_internDetail.Location = new System.Drawing.Point(157, 324);
+            this.stu_rtb_internDetail.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_rtb_internDetail.Name = "stu_rtb_internDetail";
-            this.stu_rtb_internDetail.Size = new System.Drawing.Size(725, 286);
+            this.stu_rtb_internDetail.Size = new System.Drawing.Size(341, 316);
             this.stu_rtb_internDetail.TabIndex = 27;
             this.stu_rtb_internDetail.Text = "";
             // 
             // stu_lbl_internDetailQualification
             // 
             this.stu_lbl_internDetailQualification.AutoSize = true;
-            this.stu_lbl_internDetailQualification.Location = new System.Drawing.Point(186, 198);
+            this.stu_lbl_internDetailQualification.Location = new System.Drawing.Point(187, 198);
             this.stu_lbl_internDetailQualification.Name = "stu_lbl_internDetailQualification";
             this.stu_lbl_internDetailQualification.Size = new System.Drawing.Size(47, 25);
             this.stu_lbl_internDetailQualification.TabIndex = 26;
@@ -1258,6 +1316,7 @@
             this.stu_panel_jobList.Controls.Add(this.stu_lbl_jobList1);
             this.stu_panel_jobList.Controls.Add(this.stu_btn_jobListInfo);
             this.stu_panel_jobList.Location = new System.Drawing.Point(260, 0);
+            this.stu_panel_jobList.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_panel_jobList.Name = "stu_panel_jobList";
             this.stu_panel_jobList.Size = new System.Drawing.Size(936, 658);
             this.stu_panel_jobList.TabIndex = 27;
@@ -1284,6 +1343,7 @@
             this.stu_panel_jobListInfo.Controls.Add(this.stu_lbl_jobListInfo3);
             this.stu_panel_jobListInfo.Controls.Add(this.stu_lbl_jobListInfo1);
             this.stu_panel_jobListInfo.Location = new System.Drawing.Point(0, 0);
+            this.stu_panel_jobListInfo.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_panel_jobListInfo.Name = "stu_panel_jobListInfo";
             this.stu_panel_jobListInfo.Size = new System.Drawing.Size(936, 658);
             this.stu_panel_jobListInfo.TabIndex = 41;
@@ -1307,6 +1367,7 @@
             this.stu_panel_jobListApplyDetail.Controls.Add(this.stu_lbl_jobListApplyDetail2);
             this.stu_panel_jobListApplyDetail.Controls.Add(this.stu_lbl_jobListApplyDetail1);
             this.stu_panel_jobListApplyDetail.Location = new System.Drawing.Point(0, 0);
+            this.stu_panel_jobListApplyDetail.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_panel_jobListApplyDetail.Name = "stu_panel_jobListApplyDetail";
             this.stu_panel_jobListApplyDetail.Size = new System.Drawing.Size(936, 658);
             this.stu_panel_jobListApplyDetail.TabIndex = 38;
@@ -1315,6 +1376,7 @@
             // stu_btn_jobListApplyDetailApply
             // 
             this.stu_btn_jobListApplyDetailApply.Location = new System.Drawing.Point(599, 578);
+            this.stu_btn_jobListApplyDetailApply.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_jobListApplyDetailApply.Name = "stu_btn_jobListApplyDetailApply";
             this.stu_btn_jobListApplyDetailApply.Size = new System.Drawing.Size(147, 62);
             this.stu_btn_jobListApplyDetailApply.TabIndex = 40;
@@ -1325,6 +1387,7 @@
             // stu_btn_jobListApplyDetailCancel
             // 
             this.stu_btn_jobListApplyDetailCancel.Location = new System.Drawing.Point(753, 578);
+            this.stu_btn_jobListApplyDetailCancel.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_jobListApplyDetailCancel.Name = "stu_btn_jobListApplyDetailCancel";
             this.stu_btn_jobListApplyDetailCancel.Size = new System.Drawing.Size(147, 62);
             this.stu_btn_jobListApplyDetailCancel.TabIndex = 39;
@@ -1334,7 +1397,8 @@
             // 
             // stu_dtp_jobListApplyDetailEnd
             // 
-            this.stu_dtp_jobListApplyDetailEnd.Location = new System.Drawing.Point(542, 251);
+            this.stu_dtp_jobListApplyDetailEnd.Location = new System.Drawing.Point(541, 251);
+            this.stu_dtp_jobListApplyDetailEnd.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_dtp_jobListApplyDetailEnd.Name = "stu_dtp_jobListApplyDetailEnd";
             this.stu_dtp_jobListApplyDetailEnd.Size = new System.Drawing.Size(361, 31);
             this.stu_dtp_jobListApplyDetailEnd.TabIndex = 38;
@@ -1343,8 +1407,9 @@
             // stu_tb_jobListApplyDetail
             // 
             this.stu_tb_jobListApplyDetail.Location = new System.Drawing.Point(151, 186);
+            this.stu_tb_jobListApplyDetail.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_tb_jobListApplyDetail.Name = "stu_tb_jobListApplyDetail";
-            this.stu_tb_jobListApplyDetail.Size = new System.Drawing.Size(110, 31);
+            this.stu_tb_jobListApplyDetail.Size = new System.Drawing.Size(111, 31);
             this.stu_tb_jobListApplyDetail.TabIndex = 37;
             this.stu_tb_jobListApplyDetail.TextChanged += new System.EventHandler(this.stu_tb_jobListApplyDetail_TextChanged);
             // 
@@ -1371,7 +1436,7 @@
             // 
             this.stu_lbl_jobListApplyDetail3.AutoSize = true;
             this.stu_lbl_jobListApplyDetail3.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.stu_lbl_jobListApplyDetail3.Location = new System.Drawing.Point(42, 131);
+            this.stu_lbl_jobListApplyDetail3.Location = new System.Drawing.Point(43, 131);
             this.stu_lbl_jobListApplyDetail3.Name = "stu_lbl_jobListApplyDetail3";
             this.stu_lbl_jobListApplyDetail3.Size = new System.Drawing.Size(103, 25);
             this.stu_lbl_jobListApplyDetail3.TabIndex = 34;
@@ -1380,6 +1445,7 @@
             // stu_dtp_jobListApplyDetailStart
             // 
             this.stu_dtp_jobListApplyDetailStart.Location = new System.Drawing.Point(111, 251);
+            this.stu_dtp_jobListApplyDetailStart.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_dtp_jobListApplyDetailStart.Name = "stu_dtp_jobListApplyDetailStart";
             this.stu_dtp_jobListApplyDetailStart.Size = new System.Drawing.Size(361, 31);
             this.stu_dtp_jobListApplyDetailStart.TabIndex = 33;
@@ -1397,7 +1463,7 @@
             // stu_lbl_jobListApplyDetail5
             // 
             this.stu_lbl_jobListApplyDetail5.AutoSize = true;
-            this.stu_lbl_jobListApplyDetail5.Location = new System.Drawing.Point(42, 251);
+            this.stu_lbl_jobListApplyDetail5.Location = new System.Drawing.Point(43, 251);
             this.stu_lbl_jobListApplyDetail5.Name = "stu_lbl_jobListApplyDetail5";
             this.stu_lbl_jobListApplyDetail5.Size = new System.Drawing.Size(63, 25);
             this.stu_lbl_jobListApplyDetail5.TabIndex = 29;
@@ -1415,6 +1481,7 @@
             // stu_rtb_jobListApplyDetail
             // 
             this.stu_rtb_jobListApplyDetail.Location = new System.Drawing.Point(47, 335);
+            this.stu_rtb_jobListApplyDetail.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_rtb_jobListApplyDetail.Name = "stu_rtb_jobListApplyDetail";
             this.stu_rtb_jobListApplyDetail.Size = new System.Drawing.Size(856, 234);
             this.stu_rtb_jobListApplyDetail.TabIndex = 27;
@@ -1423,7 +1490,7 @@
             // stu_lbl_jobListApplyDetail7
             // 
             this.stu_lbl_jobListApplyDetail7.AutoSize = true;
-            this.stu_lbl_jobListApplyDetail7.Location = new System.Drawing.Point(42, 307);
+            this.stu_lbl_jobListApplyDetail7.Location = new System.Drawing.Point(43, 308);
             this.stu_lbl_jobListApplyDetail7.Name = "stu_lbl_jobListApplyDetail7";
             this.stu_lbl_jobListApplyDetail7.Size = new System.Drawing.Size(235, 25);
             this.stu_lbl_jobListApplyDetail7.TabIndex = 11;
@@ -1433,7 +1500,7 @@
             // 
             this.stu_lbl_jobListApplyDetail2.AutoSize = true;
             this.stu_lbl_jobListApplyDetail2.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.stu_lbl_jobListApplyDetail2.Location = new System.Drawing.Point(42, 74);
+            this.stu_lbl_jobListApplyDetail2.Location = new System.Drawing.Point(43, 74);
             this.stu_lbl_jobListApplyDetail2.Name = "stu_lbl_jobListApplyDetail2";
             this.stu_lbl_jobListApplyDetail2.Size = new System.Drawing.Size(109, 25);
             this.stu_lbl_jobListApplyDetail2.TabIndex = 9;
@@ -1452,7 +1519,7 @@
             // stu_lbl_jobListInfoLocation
             // 
             this.stu_lbl_jobListInfoLocation.AutoSize = true;
-            this.stu_lbl_jobListInfoLocation.Location = new System.Drawing.Point(606, 197);
+            this.stu_lbl_jobListInfoLocation.Location = new System.Drawing.Point(605, 198);
             this.stu_lbl_jobListInfoLocation.Name = "stu_lbl_jobListInfoLocation";
             this.stu_lbl_jobListInfoLocation.Size = new System.Drawing.Size(47, 25);
             this.stu_lbl_jobListInfoLocation.TabIndex = 46;
@@ -1470,6 +1537,7 @@
             // stu_btn_jobListInfoApply
             // 
             this.stu_btn_jobListInfoApply.Location = new System.Drawing.Point(599, 578);
+            this.stu_btn_jobListInfoApply.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_jobListInfoApply.Name = "stu_btn_jobListInfoApply";
             this.stu_btn_jobListInfoApply.Size = new System.Drawing.Size(147, 62);
             this.stu_btn_jobListInfoApply.TabIndex = 42;
@@ -1480,6 +1548,7 @@
             // stu_btn_jobListInfoCancel
             // 
             this.stu_btn_jobListInfoCancel.Location = new System.Drawing.Point(753, 578);
+            this.stu_btn_jobListInfoCancel.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_jobListInfoCancel.Name = "stu_btn_jobListInfoCancel";
             this.stu_btn_jobListInfoCancel.Size = new System.Drawing.Size(147, 62);
             this.stu_btn_jobListInfoCancel.TabIndex = 41;
@@ -1554,16 +1623,17 @@
             // stu_rtb_jobListInfo
             // 
             this.stu_rtb_jobListInfo.Enabled = false;
-            this.stu_rtb_jobListInfo.Location = new System.Drawing.Point(158, 324);
+            this.stu_rtb_jobListInfo.Location = new System.Drawing.Point(157, 324);
+            this.stu_rtb_jobListInfo.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_rtb_jobListInfo.Name = "stu_rtb_jobListInfo";
-            this.stu_rtb_jobListInfo.Size = new System.Drawing.Size(745, 241);
+            this.stu_rtb_jobListInfo.Size = new System.Drawing.Size(745, 242);
             this.stu_rtb_jobListInfo.TabIndex = 27;
             this.stu_rtb_jobListInfo.Text = "";
             // 
             // stu_lbl_jobListInfoQualification
             // 
             this.stu_lbl_jobListInfoQualification.AutoSize = true;
-            this.stu_lbl_jobListInfoQualification.Location = new System.Drawing.Point(186, 198);
+            this.stu_lbl_jobListInfoQualification.Location = new System.Drawing.Point(187, 198);
             this.stu_lbl_jobListInfoQualification.Name = "stu_lbl_jobListInfoQualification";
             this.stu_lbl_jobListInfoQualification.Size = new System.Drawing.Size(47, 25);
             this.stu_lbl_jobListInfoQualification.TabIndex = 26;
@@ -1617,10 +1687,11 @@
             this.columnHeader4});
             this.stu_lv_jobList.FullRowSelect = true;
             this.stu_lv_jobList.HideSelection = false;
-            this.stu_lv_jobList.Location = new System.Drawing.Point(47, 253);
+            this.stu_lv_jobList.Location = new System.Drawing.Point(47, 252);
+            this.stu_lv_jobList.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_lv_jobList.MultiSelect = false;
             this.stu_lv_jobList.Name = "stu_lv_jobList";
-            this.stu_lv_jobList.Size = new System.Drawing.Size(853, 317);
+            this.stu_lv_jobList.Size = new System.Drawing.Size(853, 316);
             this.stu_lv_jobList.TabIndex = 36;
             this.stu_lv_jobList.UseCompatibleStateImageBehavior = false;
             this.stu_lv_jobList.View = System.Windows.Forms.View.Details;
@@ -1652,7 +1723,8 @@
             // 
             // stu_tb_jobListSalary
             // 
-            this.stu_tb_jobListSalary.Location = new System.Drawing.Point(210, 194);
+            this.stu_tb_jobListSalary.Location = new System.Drawing.Point(211, 194);
+            this.stu_tb_jobListSalary.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_tb_jobListSalary.Name = "stu_tb_jobListSalary";
             this.stu_tb_jobListSalary.Size = new System.Drawing.Size(164, 31);
             this.stu_tb_jobListSalary.TabIndex = 35;
@@ -1665,6 +1737,7 @@
             this.stu_cb_jobListQualification.Items.AddRange(new object[] {
             "Any"});
             this.stu_cb_jobListQualification.Location = new System.Drawing.Point(185, 134);
+            this.stu_cb_jobListQualification.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_cb_jobListQualification.Name = "stu_cb_jobListQualification";
             this.stu_cb_jobListQualification.Size = new System.Drawing.Size(435, 33);
             this.stu_cb_jobListQualification.TabIndex = 34;
@@ -1677,6 +1750,7 @@
             this.stu_cb_jobListRole.Items.AddRange(new object[] {
             "Any"});
             this.stu_cb_jobListRole.Location = new System.Drawing.Point(151, 72);
+            this.stu_cb_jobListRole.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_cb_jobListRole.Name = "stu_cb_jobListRole";
             this.stu_cb_jobListRole.Size = new System.Drawing.Size(469, 33);
             this.stu_cb_jobListRole.TabIndex = 33;
@@ -1694,7 +1768,7 @@
             // stu_lbl_jobList3
             // 
             this.stu_lbl_jobList3.AutoSize = true;
-            this.stu_lbl_jobList3.Location = new System.Drawing.Point(42, 137);
+            this.stu_lbl_jobList3.Location = new System.Drawing.Point(43, 138);
             this.stu_lbl_jobList3.Name = "stu_lbl_jobList3";
             this.stu_lbl_jobList3.Size = new System.Drawing.Size(137, 25);
             this.stu_lbl_jobList3.TabIndex = 10;
@@ -1704,7 +1778,7 @@
             // 
             this.stu_lbl_jobList2.AutoSize = true;
             this.stu_lbl_jobList2.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.stu_lbl_jobList2.Location = new System.Drawing.Point(42, 74);
+            this.stu_lbl_jobList2.Location = new System.Drawing.Point(43, 74);
             this.stu_lbl_jobList2.Name = "stu_lbl_jobList2";
             this.stu_lbl_jobList2.Size = new System.Drawing.Size(103, 25);
             this.stu_lbl_jobList2.TabIndex = 9;
@@ -1723,6 +1797,7 @@
             // stu_btn_jobListInfo
             // 
             this.stu_btn_jobListInfo.Location = new System.Drawing.Point(753, 578);
+            this.stu_btn_jobListInfo.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_jobListInfo.Name = "stu_btn_jobListInfo";
             this.stu_btn_jobListInfo.Size = new System.Drawing.Size(147, 62);
             this.stu_btn_jobListInfo.TabIndex = 39;
@@ -1738,6 +1813,7 @@
             this.stu_panel_applications.Controls.Add(this.stu_lbl_applications1);
             this.stu_panel_applications.Controls.Add(this.stu_btn_applicationsInfo);
             this.stu_panel_applications.Location = new System.Drawing.Point(260, 0);
+            this.stu_panel_applications.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_panel_applications.Name = "stu_panel_applications";
             this.stu_panel_applications.Size = new System.Drawing.Size(936, 658);
             this.stu_panel_applications.TabIndex = 28;
@@ -1768,6 +1844,7 @@
             this.stu_panel_applicationsInfo.Controls.Add(this.stu_lbl_applicationsInfo3);
             this.stu_panel_applicationsInfo.Controls.Add(this.stu_lbl_applicationsInfo1);
             this.stu_panel_applicationsInfo.Location = new System.Drawing.Point(0, 0);
+            this.stu_panel_applicationsInfo.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_panel_applicationsInfo.Name = "stu_panel_applicationsInfo";
             this.stu_panel_applicationsInfo.Size = new System.Drawing.Size(936, 658);
             this.stu_panel_applicationsInfo.TabIndex = 40;
@@ -1776,6 +1853,7 @@
             // stu_btn_applicationsInfoDelete
             // 
             this.stu_btn_applicationsInfoDelete.Location = new System.Drawing.Point(583, 578);
+            this.stu_btn_applicationsInfoDelete.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_applicationsInfoDelete.Name = "stu_btn_applicationsInfoDelete";
             this.stu_btn_applicationsInfoDelete.Size = new System.Drawing.Size(147, 62);
             this.stu_btn_applicationsInfoDelete.TabIndex = 43;
@@ -1786,7 +1864,8 @@
             // stu_btn_applicationsInfoAccept
             // 
             this.stu_btn_applicationsInfoAccept.Enabled = false;
-            this.stu_btn_applicationsInfoAccept.Location = new System.Drawing.Point(430, 578);
+            this.stu_btn_applicationsInfoAccept.Location = new System.Drawing.Point(429, 578);
+            this.stu_btn_applicationsInfoAccept.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_applicationsInfoAccept.Name = "stu_btn_applicationsInfoAccept";
             this.stu_btn_applicationsInfoAccept.Size = new System.Drawing.Size(147, 62);
             this.stu_btn_applicationsInfoAccept.TabIndex = 42;
@@ -1797,6 +1876,7 @@
             // stu_btn_applicationsInfoCancel
             // 
             this.stu_btn_applicationsInfoCancel.Location = new System.Drawing.Point(736, 578);
+            this.stu_btn_applicationsInfoCancel.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_applicationsInfoCancel.Name = "stu_btn_applicationsInfoCancel";
             this.stu_btn_applicationsInfoCancel.Size = new System.Drawing.Size(147, 62);
             this.stu_btn_applicationsInfoCancel.TabIndex = 41;
@@ -1816,7 +1896,7 @@
             // stu_lbl_applicationsInfo10
             // 
             this.stu_lbl_applicationsInfo10.AutoSize = true;
-            this.stu_lbl_applicationsInfo10.Location = new System.Drawing.Point(466, 260);
+            this.stu_lbl_applicationsInfo10.Location = new System.Drawing.Point(467, 260);
             this.stu_lbl_applicationsInfo10.Name = "stu_lbl_applicationsInfo10";
             this.stu_lbl_applicationsInfo10.Size = new System.Drawing.Size(167, 25);
             this.stu_lbl_applicationsInfo10.TabIndex = 39;
@@ -1852,7 +1932,7 @@
             // stu_lbl_applicationsInfo9
             // 
             this.stu_lbl_applicationsInfo9.AutoSize = true;
-            this.stu_lbl_applicationsInfo9.Location = new System.Drawing.Point(466, 195);
+            this.stu_lbl_applicationsInfo9.Location = new System.Drawing.Point(467, 195);
             this.stu_lbl_applicationsInfo9.Name = "stu_lbl_applicationsInfo9";
             this.stu_lbl_applicationsInfo9.Size = new System.Drawing.Size(99, 25);
             this.stu_lbl_applicationsInfo9.TabIndex = 35;
@@ -1889,7 +1969,7 @@
             // stu_lbl_applicationsInfo8
             // 
             this.stu_lbl_applicationsInfo8.AutoSize = true;
-            this.stu_lbl_applicationsInfo8.Location = new System.Drawing.Point(466, 132);
+            this.stu_lbl_applicationsInfo8.Location = new System.Drawing.Point(467, 132);
             this.stu_lbl_applicationsInfo8.Name = "stu_lbl_applicationsInfo8";
             this.stu_lbl_applicationsInfo8.Size = new System.Drawing.Size(56, 25);
             this.stu_lbl_applicationsInfo8.TabIndex = 31;
@@ -1907,7 +1987,7 @@
             // stu_lbl_applicationsInfo7
             // 
             this.stu_lbl_applicationsInfo7.AutoSize = true;
-            this.stu_lbl_applicationsInfo7.Location = new System.Drawing.Point(466, 71);
+            this.stu_lbl_applicationsInfo7.Location = new System.Drawing.Point(467, 71);
             this.stu_lbl_applicationsInfo7.Name = "stu_lbl_applicationsInfo7";
             this.stu_lbl_applicationsInfo7.Size = new System.Drawing.Size(63, 25);
             this.stu_lbl_applicationsInfo7.TabIndex = 29;
@@ -1925,7 +2005,8 @@
             // stu_rtb_applicationsInfo
             // 
             this.stu_rtb_applicationsInfo.Enabled = false;
-            this.stu_rtb_applicationsInfo.Location = new System.Drawing.Point(158, 324);
+            this.stu_rtb_applicationsInfo.Location = new System.Drawing.Point(157, 324);
+            this.stu_rtb_applicationsInfo.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_rtb_applicationsInfo.Name = "stu_rtb_applicationsInfo";
             this.stu_rtb_applicationsInfo.Size = new System.Drawing.Size(725, 248);
             this.stu_rtb_applicationsInfo.TabIndex = 27;
@@ -1990,6 +2071,7 @@
             this.stu_lv_applications.FullRowSelect = true;
             this.stu_lv_applications.HideSelection = false;
             this.stu_lv_applications.Location = new System.Drawing.Point(47, 116);
+            this.stu_lv_applications.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_lv_applications.MultiSelect = false;
             this.stu_lv_applications.Name = "stu_lv_applications";
             this.stu_lv_applications.Size = new System.Drawing.Size(853, 456);
@@ -2037,6 +2119,7 @@
             "Pending",
             "Rejected"});
             this.stu_cb_applicationsStatus.Location = new System.Drawing.Point(131, 74);
+            this.stu_cb_applicationsStatus.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_cb_applicationsStatus.Name = "stu_cb_applicationsStatus";
             this.stu_cb_applicationsStatus.Size = new System.Drawing.Size(469, 33);
             this.stu_cb_applicationsStatus.TabIndex = 33;
@@ -2046,7 +2129,7 @@
             // 
             this.stu_lbl_applications2.AutoSize = true;
             this.stu_lbl_applications2.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.stu_lbl_applications2.Location = new System.Drawing.Point(42, 74);
+            this.stu_lbl_applications2.Location = new System.Drawing.Point(43, 74);
             this.stu_lbl_applications2.Name = "stu_lbl_applications2";
             this.stu_lbl_applications2.Size = new System.Drawing.Size(79, 25);
             this.stu_lbl_applications2.TabIndex = 9;
@@ -2065,6 +2148,7 @@
             // stu_btn_applicationsInfo
             // 
             this.stu_btn_applicationsInfo.Location = new System.Drawing.Point(753, 578);
+            this.stu_btn_applicationsInfo.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_applicationsInfo.Name = "stu_btn_applicationsInfo";
             this.stu_btn_applicationsInfo.Size = new System.Drawing.Size(147, 62);
             this.stu_btn_applicationsInfo.TabIndex = 39;
@@ -2072,22 +2156,61 @@
             this.stu_btn_applicationsInfo.UseVisualStyleBackColor = true;
             this.stu_btn_applicationsInfo.Click += new System.EventHandler(this.stu_btn_applicationsInfo_Click);
             // 
+            // stu_lbl_internDetail11
+            // 
+            this.stu_lbl_internDetail11.AutoSize = true;
+            this.stu_lbl_internDetail11.Location = new System.Drawing.Point(525, 322);
+            this.stu_lbl_internDetail11.Name = "stu_lbl_internDetail11";
+            this.stu_lbl_internDetail11.Size = new System.Drawing.Size(104, 25);
+            this.stu_lbl_internDetail11.TabIndex = 47;
+            this.stu_lbl_internDetail11.Text = "Progress:";
+            // 
+            // stu_rtb_internDetailStatus
+            // 
+            this.stu_rtb_internDetailStatus.Enabled = false;
+            this.stu_rtb_internDetailStatus.Location = new System.Drawing.Point(576, 586);
+            this.stu_rtb_internDetailStatus.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.stu_rtb_internDetailStatus.Name = "stu_rtb_internDetailStatus";
+            this.stu_rtb_internDetailStatus.Size = new System.Drawing.Size(341, 55);
+            this.stu_rtb_internDetailStatus.TabIndex = 49;
+            this.stu_rtb_internDetailStatus.Text = "";
+            // 
+            // stu_pb_internDetail
+            // 
+            this.stu_pb_internDetail.AmberThreshold = 60;
+            this.stu_pb_internDetail.AnimationInterval = 15;
+            this.stu_pb_internDetail.AnimationStep = 1;
+            this.stu_pb_internDetail.AutoColor = true;
+            this.stu_pb_internDetail.Location = new System.Drawing.Point(624, 360);
+            this.stu_pb_internDetail.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.stu_pb_internDetail.Name = "stu_pb_internDetail";
+            this.stu_pb_internDetail.ProgressColor = System.Drawing.Color.MediumSeaGreen;
+            this.stu_pb_internDetail.RedThreshold = 85;
+            this.stu_pb_internDetail.Size = new System.Drawing.Size(249, 219);
+            this.stu_pb_internDetail.StartAngle = -90;
+            this.stu_pb_internDetail.TabIndex = 48;
+            this.stu_pb_internDetail.Text = "circularProgressBar1";
+            this.stu_pb_internDetail.TextColor = System.Drawing.Color.Black;
+            this.stu_pb_internDetail.Thickness = 10;
+            this.stu_pb_internDetail.TrackColor = System.Drawing.Color.Gainsboro;
+            this.stu_pb_internDetail.Value = 0;
+            // 
             // StudentForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ControlLight;
-            this.ClientSize = new System.Drawing.Size(1200, 703);
+            this.ClientSize = new System.Drawing.Size(1203, 723);
             this.Controls.Add(this.stu_panel_internSub);
             this.Controls.Add(this.stu_panel_menu);
-            this.Controls.Add(this.stu_btn_showMenu);
+            this.Controls.Add(this.stu_panel_internDetail);
             this.Controls.Add(this.stu_panel_evaluation);
+            this.Controls.Add(this.stu_btn_showMenu);
             this.Controls.Add(this.stu_panel_logMain);
             this.Controls.Add(this.stu_panel_jobList);
             this.Controls.Add(this.stu_panel_applications);
             this.Controls.Add(this.stu_panel_profile);
-            this.Controls.Add(this.stu_panel_internDetail);
-            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
             this.Name = "StudentForm";
             this.Text = "StudentForm";
             this.Load += new System.EventHandler(this.StudentForm_Load);
@@ -2309,5 +2432,8 @@
         private System.Windows.Forms.ColumnHeader columnHeader11;
         private System.Windows.Forms.ColumnHeader columnHeader2;
         private System.Windows.Forms.ColumnHeader columnHeader3;
+        private System.Windows.Forms.Label stu_lbl_internDetail11;
+        private CircularProgressBar stu_pb_internDetail;
+        private System.Windows.Forms.RichTextBox stu_rtb_internDetailStatus;
     }
 }

@@ -12,7 +12,7 @@ namespace OOP_Assignment_G10.Repositories
 {
     partial class Repository
     {
-        public List<Student> GetStudents()
+        public List<Student> GetStudents() //Get all students
         {
             List<Student> students = new List<Student>();
 
@@ -46,7 +46,7 @@ namespace OOP_Assignment_G10.Repositories
             return students;
         }
 
-        public List<Student> GetStudentsWithSupervisorID(int supervisorID)
+        public List<Student> GetStudentsWithSupervisorID(int supervisorID) //Get students by supervisor ID
         {
             List<Student> students = new List<Student>();
 
@@ -81,7 +81,7 @@ namespace OOP_Assignment_G10.Repositories
             return students;
         }
 
-        public Student GetStudent(int userID)
+        public Student GetStudent(int userID) //Get student by user ID
         {
             try
             {
@@ -112,7 +112,7 @@ namespace OOP_Assignment_G10.Repositories
             return null;
         }
 
-        public Student GetStudentWithStudentID(int studentID)
+        public Student GetStudentWithStudentID(int studentID) //Get student by student ID
         {
             try
             {
@@ -143,7 +143,7 @@ namespace OOP_Assignment_G10.Repositories
             return null;
         }
 
-        public void CreateStudent(Student student)
+        public void CreateStudent(Student student) //Create a new student
         {
             try
             {
@@ -172,7 +172,7 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
-        public void UpdateStudent(Student student)
+        public void UpdateStudent(Student student) //Update an existing student
         {
             try
             {
@@ -204,7 +204,7 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
-        private Student getStudentFromReader(SqlDataReader reader)
+        private Student getStudentFromReader(SqlDataReader reader) //Map data from database to Student object
         {
             Student student = new Student();
             student.studentID = reader.GetInt32(0);

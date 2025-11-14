@@ -68,6 +68,24 @@
     <Compile Include="AdminAdditionForm\AddStudentForm.Designer.cs">
       <DependentUpon>AddStudentForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="AdminAdditionForm\AdminProfileForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AdminAdditionForm\AdminProfileForm.Designer.cs">
+      <DependentUpon>AdminProfileForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AdminAdditionForm\ChangeCompanyForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AdminAdditionForm\ChangeCompanyForm.Designer.cs">
+      <DependentUpon>ChangeCompanyForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AdminAdditionForm\HRProfileForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AdminAdditionForm\HRProfileForm.Designer.cs">
+      <DependentUpon>HRProfileForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="AdminForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -168,6 +186,15 @@
     </Compile>
     <EmbeddedResource Include="AdminAdditionForm\AddStudentForm.resx">
       <DependentUpon>AddStudentForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AdminAdditionForm\AdminProfileForm.resx">
+      <DependentUpon>AdminProfileForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AdminAdditionForm\ChangeCompanyForm.resx">
+      <DependentUpon>ChangeCompanyForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AdminAdditionForm\HRProfileForm.resx">
+      <DependentUpon>HRProfileForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="AdminForm.resx">
       <DependentUpon>AdminForm.cs</DependentUpon>
