@@ -56,9 +56,20 @@
             this.HR_OfferInt_JobRoleBox = new System.Windows.Forms.ComboBox();
             this.HR_OfferInt_lblJobRole = new System.Windows.Forms.Label();
             this.HR_Panel_UpdOffer = new System.Windows.Forms.Panel();
+            this.HR_UpdOff_cbStatus = new System.Windows.Forms.ComboBox();
+            this.HR_UpdOff_txtQualification = new System.Windows.Forms.TextBox();
+            this.HR_UpdOff_txtMaxSalary = new System.Windows.Forms.TextBox();
+            this.HR_UpdOff_txtStartSalary = new System.Windows.Forms.TextBox();
+            this.HR_UpdOff_txtJobRole = new System.Windows.Forms.TextBox();
+            this.HR_UpdOff_rtbJobTask = new System.Windows.Forms.RichTextBox();
+            this.HR_UpdOff_lblJobTask = new System.Windows.Forms.Label();
+            this.HR_UpdOff_lblQualification = new System.Windows.Forms.Label();
+            this.HR_UpdOff_lblStatus = new System.Windows.Forms.Label();
+            this.HR_UpdOff_lblMaxSalary = new System.Windows.Forms.Label();
+            this.HR_UpdOff_lblStartSalary = new System.Windows.Forms.Label();
+            this.HR_UpdOff_lblJobRole = new System.Windows.Forms.Label();
             this.HR_UpdOff_DGVJobOffers = new System.Windows.Forms.DataGridView();
             this.HR_UpdOffer_UpdateChanges = new System.Windows.Forms.Button();
-            this.HR_UpdOffer_rtbConfirmUpdate = new System.Windows.Forms.RichTextBox();
             this.HR_UpdOffer_lblTest = new System.Windows.Forms.Label();
             this.HR_UpdOffer_lblJobOffers = new System.Windows.Forms.Label();
             this.HR_UpdOffer_lblMain = new System.Windows.Forms.Label();
@@ -382,17 +393,129 @@
             // 
             // HR_Panel_UpdOffer
             // 
+            this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOff_cbStatus);
+            this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOff_txtQualification);
+            this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOff_txtMaxSalary);
+            this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOff_txtStartSalary);
+            this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOff_txtJobRole);
+            this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOff_rtbJobTask);
+            this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOff_lblJobTask);
+            this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOff_lblQualification);
+            this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOff_lblStatus);
+            this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOff_lblMaxSalary);
+            this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOff_lblStartSalary);
+            this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOff_lblJobRole);
             this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOff_DGVJobOffers);
             this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_UpdateChanges);
-            this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_rtbConfirmUpdate);
             this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_lblTest);
             this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_lblJobOffers);
             this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOffer_lblMain);
-            this.HR_Panel_UpdOffer.Location = new System.Drawing.Point(201, 0);
+            this.HR_Panel_UpdOffer.Location = new System.Drawing.Point(202, 0);
             this.HR_Panel_UpdOffer.Name = "HR_Panel_UpdOffer";
             this.HR_Panel_UpdOffer.Size = new System.Drawing.Size(781, 640);
             this.HR_Panel_UpdOffer.TabIndex = 38;
             this.HR_Panel_UpdOffer.Visible = false;
+            // 
+            // HR_UpdOff_cbStatus
+            // 
+            this.HR_UpdOff_cbStatus.FormattingEnabled = true;
+            this.HR_UpdOff_cbStatus.Items.AddRange(new object[] {
+            "Open",
+            "Close"});
+            this.HR_UpdOff_cbStatus.Location = new System.Drawing.Point(87, 441);
+            this.HR_UpdOff_cbStatus.Name = "HR_UpdOff_cbStatus";
+            this.HR_UpdOff_cbStatus.Size = new System.Drawing.Size(243, 28);
+            this.HR_UpdOff_cbStatus.TabIndex = 21;
+            // 
+            // HR_UpdOff_txtQualification
+            // 
+            this.HR_UpdOff_txtQualification.Location = new System.Drawing.Point(484, 393);
+            this.HR_UpdOff_txtQualification.Name = "HR_UpdOff_txtQualification";
+            this.HR_UpdOff_txtQualification.Size = new System.Drawing.Size(262, 26);
+            this.HR_UpdOff_txtQualification.TabIndex = 20;
+            // 
+            // HR_UpdOff_txtMaxSalary
+            // 
+            this.HR_UpdOff_txtMaxSalary.Location = new System.Drawing.Point(117, 549);
+            this.HR_UpdOff_txtMaxSalary.Name = "HR_UpdOff_txtMaxSalary";
+            this.HR_UpdOff_txtMaxSalary.Size = new System.Drawing.Size(213, 26);
+            this.HR_UpdOff_txtMaxSalary.TabIndex = 18;
+            // 
+            // HR_UpdOff_txtStartSalary
+            // 
+            this.HR_UpdOff_txtStartSalary.Location = new System.Drawing.Point(124, 494);
+            this.HR_UpdOff_txtStartSalary.Name = "HR_UpdOff_txtStartSalary";
+            this.HR_UpdOff_txtStartSalary.Size = new System.Drawing.Size(206, 26);
+            this.HR_UpdOff_txtStartSalary.TabIndex = 17;
+            // 
+            // HR_UpdOff_txtJobRole
+            // 
+            this.HR_UpdOff_txtJobRole.Location = new System.Drawing.Point(102, 393);
+            this.HR_UpdOff_txtJobRole.Name = "HR_UpdOff_txtJobRole";
+            this.HR_UpdOff_txtJobRole.Size = new System.Drawing.Size(228, 26);
+            this.HR_UpdOff_txtJobRole.TabIndex = 16;
+            // 
+            // HR_UpdOff_rtbJobTask
+            // 
+            this.HR_UpdOff_rtbJobTask.Location = new System.Drawing.Point(382, 476);
+            this.HR_UpdOff_rtbJobTask.Name = "HR_UpdOff_rtbJobTask";
+            this.HR_UpdOff_rtbJobTask.Size = new System.Drawing.Size(365, 96);
+            this.HR_UpdOff_rtbJobTask.TabIndex = 15;
+            this.HR_UpdOff_rtbJobTask.Text = "";
+            // 
+            // HR_UpdOff_lblJobTask
+            // 
+            this.HR_UpdOff_lblJobTask.AutoSize = true;
+            this.HR_UpdOff_lblJobTask.Location = new System.Drawing.Point(378, 452);
+            this.HR_UpdOff_lblJobTask.Name = "HR_UpdOff_lblJobTask";
+            this.HR_UpdOff_lblJobTask.Size = new System.Drawing.Size(77, 20);
+            this.HR_UpdOff_lblJobTask.TabIndex = 14;
+            this.HR_UpdOff_lblJobTask.Text = "Job Task:";
+            // 
+            // HR_UpdOff_lblQualification
+            // 
+            this.HR_UpdOff_lblQualification.AutoSize = true;
+            this.HR_UpdOff_lblQualification.Location = new System.Drawing.Point(378, 396);
+            this.HR_UpdOff_lblQualification.Name = "HR_UpdOff_lblQualification";
+            this.HR_UpdOff_lblQualification.Size = new System.Drawing.Size(100, 20);
+            this.HR_UpdOff_lblQualification.TabIndex = 13;
+            this.HR_UpdOff_lblQualification.Text = "Qualification:";
+            // 
+            // HR_UpdOff_lblStatus
+            // 
+            this.HR_UpdOff_lblStatus.AutoSize = true;
+            this.HR_UpdOff_lblStatus.Location = new System.Drawing.Point(21, 444);
+            this.HR_UpdOff_lblStatus.Name = "HR_UpdOff_lblStatus";
+            this.HR_UpdOff_lblStatus.Size = new System.Drawing.Size(60, 20);
+            this.HR_UpdOff_lblStatus.TabIndex = 12;
+            this.HR_UpdOff_lblStatus.Text = "Status:";
+            // 
+            // HR_UpdOff_lblMaxSalary
+            // 
+            this.HR_UpdOff_lblMaxSalary.AutoSize = true;
+            this.HR_UpdOff_lblMaxSalary.Location = new System.Drawing.Point(21, 552);
+            this.HR_UpdOff_lblMaxSalary.Name = "HR_UpdOff_lblMaxSalary";
+            this.HR_UpdOff_lblMaxSalary.Size = new System.Drawing.Size(90, 20);
+            this.HR_UpdOff_lblMaxSalary.TabIndex = 11;
+            this.HR_UpdOff_lblMaxSalary.Text = "Max Salary:";
+            // 
+            // HR_UpdOff_lblStartSalary
+            // 
+            this.HR_UpdOff_lblStartSalary.AutoSize = true;
+            this.HR_UpdOff_lblStartSalary.Location = new System.Drawing.Point(22, 497);
+            this.HR_UpdOff_lblStartSalary.Name = "HR_UpdOff_lblStartSalary";
+            this.HR_UpdOff_lblStartSalary.Size = new System.Drawing.Size(96, 20);
+            this.HR_UpdOff_lblStartSalary.TabIndex = 10;
+            this.HR_UpdOff_lblStartSalary.Text = "Start Salary:";
+            // 
+            // HR_UpdOff_lblJobRole
+            // 
+            this.HR_UpdOff_lblJobRole.AutoSize = true;
+            this.HR_UpdOff_lblJobRole.Location = new System.Drawing.Point(21, 396);
+            this.HR_UpdOff_lblJobRole.Name = "HR_UpdOff_lblJobRole";
+            this.HR_UpdOff_lblJobRole.Size = new System.Drawing.Size(76, 20);
+            this.HR_UpdOff_lblJobRole.TabIndex = 9;
+            this.HR_UpdOff_lblJobRole.Text = "Job Role:";
             // 
             // HR_UpdOff_DGVJobOffers
             // 
@@ -403,7 +526,7 @@
             this.HR_UpdOff_DGVJobOffers.RowHeadersWidth = 62;
             this.HR_UpdOff_DGVJobOffers.RowTemplate.Height = 28;
             this.HR_UpdOff_DGVJobOffers.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.HR_UpdOff_DGVJobOffers.Size = new System.Drawing.Size(728, 265);
+            this.HR_UpdOff_DGVJobOffers.Size = new System.Drawing.Size(728, 249);
             this.HR_UpdOff_DGVJobOffers.TabIndex = 8;
             this.HR_UpdOff_DGVJobOffers.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.HR_UpdOff_DGVJobOffers_CellClick);
             // 
@@ -411,27 +534,19 @@
             // 
             this.HR_UpdOffer_UpdateChanges.AutoSize = true;
             this.HR_UpdOffer_UpdateChanges.BackColor = System.Drawing.SystemColors.Control;
-            this.HR_UpdOffer_UpdateChanges.Location = new System.Drawing.Point(308, 564);
+            this.HR_UpdOffer_UpdateChanges.Location = new System.Drawing.Point(308, 595);
             this.HR_UpdOffer_UpdateChanges.Name = "HR_UpdOffer_UpdateChanges";
-            this.HR_UpdOffer_UpdateChanges.Size = new System.Drawing.Size(140, 30);
+            this.HR_UpdOffer_UpdateChanges.Size = new System.Drawing.Size(170, 35);
             this.HR_UpdOffer_UpdateChanges.TabIndex = 7;
             this.HR_UpdOffer_UpdateChanges.Text = "Update Changes";
             this.HR_UpdOffer_UpdateChanges.UseVisualStyleBackColor = false;
             this.HR_UpdOffer_UpdateChanges.Click += new System.EventHandler(this.HR_UpdOffer_UpdateChanges_Click);
             // 
-            // HR_UpdOffer_rtbConfirmUpdate
-            // 
-            this.HR_UpdOffer_rtbConfirmUpdate.Location = new System.Drawing.Point(18, 402);
-            this.HR_UpdOffer_rtbConfirmUpdate.Name = "HR_UpdOffer_rtbConfirmUpdate";
-            this.HR_UpdOffer_rtbConfirmUpdate.Size = new System.Drawing.Size(729, 156);
-            this.HR_UpdOffer_rtbConfirmUpdate.TabIndex = 5;
-            this.HR_UpdOffer_rtbConfirmUpdate.Text = "";
-            // 
             // HR_UpdOffer_lblTest
             // 
             this.HR_UpdOffer_lblTest.AutoSize = true;
             this.HR_UpdOffer_lblTest.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.HR_UpdOffer_lblTest.Location = new System.Drawing.Point(13, 372);
+            this.HR_UpdOffer_lblTest.Location = new System.Drawing.Point(17, 356);
             this.HR_UpdOffer_lblTest.Name = "HR_UpdOffer_lblTest";
             this.HR_UpdOffer_lblTest.Size = new System.Drawing.Size(158, 25);
             this.HR_UpdOffer_lblTest.TabIndex = 4;
@@ -441,7 +556,7 @@
             // 
             this.HR_UpdOffer_lblJobOffers.AutoSize = true;
             this.HR_UpdOffer_lblJobOffers.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.HR_UpdOffer_lblJobOffers.Location = new System.Drawing.Point(8, 51);
+            this.HR_UpdOffer_lblJobOffers.Location = new System.Drawing.Point(20, 51);
             this.HR_UpdOffer_lblJobOffers.Name = "HR_UpdOffer_lblJobOffers";
             this.HR_UpdOffer_lblJobOffers.Size = new System.Drawing.Size(109, 25);
             this.HR_UpdOffer_lblJobOffers.TabIndex = 2;
@@ -696,10 +811,10 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.Gainsboro;
             this.ClientSize = new System.Drawing.Size(982, 644);
-            this.Controls.Add(this.HR_CheckHired_panel);
             this.Controls.Add(this.HR_RevApp_panel);
-            this.Controls.Add(this.HR_OfferInt_PanelMain);
             this.Controls.Add(this.HR_Panel_UpdOffer);
+            this.Controls.Add(this.HR_OfferInt_PanelMain);
+            this.Controls.Add(this.HR_CheckHired_panel);
             this.Controls.Add(this.HR_OfferInt_ScrollPanel);
             this.Controls.Add(this.HR_openMenu);
             this.Controls.Add(this.HR_mainMenu);
@@ -754,7 +869,6 @@
         private System.Windows.Forms.Panel HR_Panel_UpdOffer;
         private System.Windows.Forms.Label HR_UpdOffer_lblMain;
         private System.Windows.Forms.Label HR_UpdOffer_lblJobOffers;
-        private System.Windows.Forms.RichTextBox HR_UpdOffer_rtbConfirmUpdate;
         private System.Windows.Forms.Label HR_UpdOffer_lblTest;
         private System.Windows.Forms.Label HR_OfferInt_lblMain;
         private System.Windows.Forms.Button HR_UpdOffer_UpdateChanges;
@@ -782,5 +896,17 @@
         private System.Windows.Forms.Button HR_CheckHired_btnViewAllDetails;
         private System.Windows.Forms.Button HR_btnLogout;
         private System.Windows.Forms.PictureBox HR_Group10_LogoPicture;
+        private System.Windows.Forms.Label HR_UpdOff_lblStatus;
+        private System.Windows.Forms.Label HR_UpdOff_lblMaxSalary;
+        private System.Windows.Forms.Label HR_UpdOff_lblStartSalary;
+        private System.Windows.Forms.Label HR_UpdOff_lblJobRole;
+        private System.Windows.Forms.Label HR_UpdOff_lblQualification;
+        private System.Windows.Forms.TextBox HR_UpdOff_txtQualification;
+        private System.Windows.Forms.TextBox HR_UpdOff_txtMaxSalary;
+        private System.Windows.Forms.TextBox HR_UpdOff_txtStartSalary;
+        private System.Windows.Forms.TextBox HR_UpdOff_txtJobRole;
+        private System.Windows.Forms.RichTextBox HR_UpdOff_rtbJobTask;
+        private System.Windows.Forms.Label HR_UpdOff_lblJobTask;
+        private System.Windows.Forms.ComboBox HR_UpdOff_cbStatus;
     }
 }

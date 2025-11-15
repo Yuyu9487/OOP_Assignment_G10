@@ -96,9 +96,5 @@ namespace OOP_Assignment_G10
         {
             MessageBox.Show("Please contact admin to reset your password.");
         }
-        // Add this method to your HomeForm class to fix CS1061
-        private void HomeForm_Load(object sender, EventArgs e)
-        {
-        }
     }
 }
