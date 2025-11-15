@@ -11,8 +11,11 @@ using System.Windows.Forms;
 namespace OOP_Assignment_G10.Repositories
 {
     public partial class Repository 
+
     {
-        private readonly string connectionString = "Data Source=LAPTOP-CMMI8H6F\\MSSQLSERVER01;Initial Catalog = OOPGroup10; Integrated Security = True";
+        
+
+        private readonly string connectionString = "Data Source=AYATSUKI\\MSSQLSERVER01;Initial Catalog=OOPGroup10;Integrated Security=True;";
 
         private void connectionFail()
         {
