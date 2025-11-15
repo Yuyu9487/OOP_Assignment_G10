@@ -147,6 +147,53 @@ namespace OOP_Assignment_G10
             }
         }
 
+        private void HR_OfferInt_AddRoleTextBox_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                HR_OfferInt_txtStartSalary.Focus();
+                e.SuppressKeyPress = true;
+            }
+        }
+
+        private void HR_OfferInt_txtStartSalary_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                HR_OfferInt_txtMaxSalary.Focus();
+                e.SuppressKeyPress = true;
+            }
+        }
+
+        private void HR_OfferInt_JobRoleBox_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                HR_OfferInt_txtStartSalary.Focus();
+                e.SuppressKeyPress = true;
+            }
+        }
+
+        private void HR_OfferInt_txtMaxSalary_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                HR_OfferInt_Qualification.Focus();
+                e.SuppressKeyPress = true;
+            }
+        }
+
+        private void HR_OfferInt_Qualification_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                HR_OfferInt_rtbJobTask.Focus();
+                e.SuppressKeyPress = true;
+            }
+        }
+
+
+
         //validation function for Offer Intern inputs
         private bool Validate_Inputs(string startSalaryText, string maxSalaryText, string qualificationText, string jobTaskText)
         { 
@@ -206,7 +253,7 @@ namespace OOP_Assignment_G10
             else if (!string.IsNullOrWhiteSpace(HR_OfferInt_AddRoleTextBox.Text))
             {
 
-                if (!!Validate_Inputs(startSalaryText, maxSalaryText, qualificationText, jobTaskText))
+                if (!Validate_Inputs(startSalaryText, maxSalaryText, qualificationText, jobTaskText))
                 {
                     return;
                 }
@@ -249,6 +296,7 @@ namespace OOP_Assignment_G10
 
 
                 MessageBox.Show("All inputs are valid! Proceeding to save..." + "\nJob created successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
             }
             catch (Exception ex)
             {
@@ -624,7 +672,7 @@ namespace OOP_Assignment_G10
 
         private void HR_btnLogout_Click(object sender, EventArgs e)
         {
-            var result = MessageBox.Show("Are you sure you want to logout?","Logout Confirmation",MessageBoxButtons.YesNo,MessageBoxIcon.Question);
+            var result = MessageBox.Show("Are you sure you want to logout?", "Logout Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
             if (result == DialogResult.Yes)
             {
@@ -634,7 +682,7 @@ namespace OOP_Assignment_G10
 
                 // close the current form
                 this.Close();
-                
+
             }
 
         }
