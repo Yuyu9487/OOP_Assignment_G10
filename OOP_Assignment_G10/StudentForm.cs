@@ -474,6 +474,7 @@ namespace OOP_Assignment_G10
             stu_lbl_internDetailDuration.Text = "N/A";
             stu_lbl_internDetailEnd.Text = "N/A";
             stu_rtb_internDetail.Text = "N/A";
+            stu_rtb_internDetailStatus.Text = "Internship has not started yet.";
             TogglePanel(stu_panel_internDetail);
             if (repo.GetAcceptedApplicationWithStudentID(studentInfo.studentID) != null) //has an internship
             {
@@ -489,10 +490,38 @@ namespace OOP_Assignment_G10
                 stu_lbl_internDetailDuration.Text = selectedApplication.duration.ToString();
                 stu_lbl_internDetailEnd.Text = selectedApplication.startDate.AddDays(selectedApplication.duration).ToString("yyyy-MM-dd");
                 stu_rtb_internDetail.Text = selectedJob.jobTask;
+                //calculate progress bar
+                DateTime today = DateTime.Today;
+                DateTime start = selectedApplication.startDate;
+                int duration = selectedApplication.duration;
+                //Prevent negative progress before internship starts
+                if (today < start) //havent start
+                {
+                    stu_pb_internDetail.Value = 0;
+                }
+                else //started
+                {
+                    int daysPassed = (today - start).Days;
+
+                    //never exceeds 100%
+                    if (daysPassed > duration)
+                        daysPassed = duration;
+                    //(double) is to treat the formula like a double, then convert back to int
+                    int progress = (int)((double)daysPassed / duration * 100);
+
+                    //max is 100
+                    stu_pb_internDetail.Maximum = 100;
+                    stu_pb_internDetail.Value = progress;
+                    if (progress == 100)
+                        stu_rtb_internDetailStatus.Text = "You completed your internship!";
+                    else
+                        stu_rtb_internDetailStatus.Text = $"Internship in progress: {progress}% completed.";
+                }
             }
             else //no internship
                 MessageBox.Show("You do not have an active internship yet.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
+
 
         //Intern Job List
         private void stu_btn_internJobList_Click(object sender, EventArgs e) //job list
@@ -833,30 +862,34 @@ namespace OOP_Assignment_G10
             stu_lbl_evaluationMarks.Text = "N/A";
             if (studentInfo.supervisorID == 0) //no sv
                 stu_rtb_evaluation.Text = "You don't have an assigned supervisor yet. Please wait or contact your supervisor/lecturer.";
-            else //has sv but no evaluation
+            else //has sv 
+            { 
                 stu_rtb_evaluation.Text = "Your supervisor has not evaluated you yet.";
-            if (repo.GetStudentSupervisor(studentInfo.studentID).Count != 0) //user have sv
-            {
-                foreach (Supervisor sv in repo.GetSupervisors()) //get all sv
+                if (repo.GetStudentSupervisor(studentInfo.studentID).Count != 0) //user have sv
                 {
-
-                    if (sv.supervisorID == studentInfo.supervisorID) //match sv
+                    foreach (Supervisor sv in repo.GetSupervisors()) //get all sv
                     {
-                        foreach (User u in repo.GetUsers()) //get all users
+
+                        if (sv.supervisorID == studentInfo.supervisorID) //match sv
                         {
-                            if (sv.userID == u.userID) //match user
+                            foreach (User u in repo.GetUsers()) //get all users
                             {
-                                stu_cb_evaluationSV.Items.Add(u.name); //add to dropdown
-                                stu_cb_evaluationSV.SelectedItem = u.name; //select the assigned sv by default
-                                Evaluation selectedEvaluation = repo.GetEvaluationWithStudentIDAndSVID(studentInfo.studentID, repo.GetSupervisorWithUserID(repo.GetUserWithName(u.name).userID).supervisorID); //get evaluation
-                                stu_lbl_evaluationMarks.Text = selectedEvaluation.marks.ToString();
-                                stu_rtb_evaluation.Text = selectedEvaluation.feedback;
-                                break;
+                                if (sv.userID == u.userID) //match user
+                                {
+                                    stu_cb_evaluationSV.Text = u.name; //if got supervisor
+                                    if (repo.GetEvaluationWithStudentIDAndSVID(studentInfo.studentID, repo.GetSupervisorWithUserID(repo.GetUserWithName(u.name).userID).supervisorID) != null) //get evaluation
+                                    {
+                                        Evaluation selectedEvaluation = repo.GetEvaluationWithStudentIDAndSVID(studentInfo.studentID, repo.GetSupervisorWithUserID(repo.GetUserWithName(u.name).userID).supervisorID);
+                                        stu_lbl_evaluationMarks.Text = selectedEvaluation.marks.ToString();
+                                        stu_rtb_evaluation.Text = selectedEvaluation.feedback;
+                                        break;
+                                    }
+                                }
                             }
                         }
                     }
+                    importEvaluationSupervisor(); //check for multiple evaluations
                 }
-                importEvaluationSupervisor(); //check for multiple evaluations
             }
         }
 
@@ -889,6 +922,7 @@ namespace OOP_Assignment_G10
         {
             if (studentInfo.supervisorID != 0) //the user have multiple evaluations due to admin manually changing it (like sv retiring or different)
             {
+
                 Evaluation selectedEvaluation = repo.GetEvaluationWithStudentIDAndSVID(studentInfo.studentID, repo.GetSupervisorWithUserID(repo.GetUserWithName(stu_cb_evaluationSV.Text).userID).supervisorID);
                 stu_lbl_evaluationMarks.Text = selectedEvaluation.marks.ToString();
                 stu_rtb_evaluation.Text = selectedEvaluation.feedback;
@@ -911,12 +945,12 @@ namespace OOP_Assignment_G10
                 ToggleVisibility(stu_panel_jobListInfo);
                 if (repo.GetAcceptedApplicationWithStudentID(studentInfo.studentID) != null) //check if already have internship
                 {
-                    stu_btn_jobListInfoApply.Enabled = false; //only one job
+                    stu_btn_jobListInfoApply.Enabled = false; //already have a job
                     MessageBox.Show("You have an internship!", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
                 else
                 {
-                    foreach (var app in repo.GetApplicationsWithStudentID(studentInfo.studentID))
+                    foreach (var app in repo.GetApplicationsWithStudentID(studentInfo.studentID)) //no job yet, check if applied or not
                     {
                         if (app.jobID == selectedJobForJobList.jobID) //already applied
                         {

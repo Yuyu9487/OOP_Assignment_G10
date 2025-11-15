@@ -125,23 +125,23 @@
             // home_txtPassword_Forget
             // 
             this.home_txtPassword_Forget.AutoSize = true;
+            this.home_txtPassword_Forget.Cursor = System.Windows.Forms.Cursors.Hand;
             this.home_txtPassword_Forget.ForeColor = System.Drawing.Color.DodgerBlue;
-            this.home_txtPassword_Forget.Location = new System.Drawing.Point(36, 98);
-            this.home_txtPassword_Forget.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.home_txtPassword_Forget.Location = new System.Drawing.Point(48, 123);
             this.home_txtPassword_Forget.Name = "home_txtPassword_Forget";
-            this.home_txtPassword_Forget.Size = new System.Drawing.Size(129, 20);
+            this.home_txtPassword_Forget.Size = new System.Drawing.Size(174, 25);
             this.home_txtPassword_Forget.TabIndex = 8;
             this.home_txtPassword_Forget.Text = "Forget Password";
             this.home_txtPassword_Forget.Click += new System.EventHandler(this.home_txtPassword_Forget_Click);
             // 
             // home_txtPassword_Hide
             // 
+            this.home_txtPassword_Hide.Cursor = System.Windows.Forms.Cursors.Hand;
             this.home_txtPassword_Hide.Image = ((System.Drawing.Image)(resources.GetObject("home_txtPassword_Hide.Image")));
             this.home_txtPassword_Hide.InitialImage = ((System.Drawing.Image)(resources.GetObject("home_txtPassword_Hide.InitialImage")));
-            this.home_txtPassword_Hide.Location = new System.Drawing.Point(171, 88);
-            this.home_txtPassword_Hide.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.home_txtPassword_Hide.Location = new System.Drawing.Point(228, 110);
             this.home_txtPassword_Hide.Name = "home_txtPassword_Hide";
-            this.home_txtPassword_Hide.Size = new System.Drawing.Size(38, 40);
+            this.home_txtPassword_Hide.Size = new System.Drawing.Size(50, 50);
             this.home_txtPassword_Hide.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.home_txtPassword_Hide.TabIndex = 7;
             this.home_txtPassword_Hide.TabStop = false;
@@ -150,12 +150,12 @@
             // 
             // home_txtPassword_Show
             // 
+            this.home_txtPassword_Show.Cursor = System.Windows.Forms.Cursors.Hand;
             this.home_txtPassword_Show.Image = ((System.Drawing.Image)(resources.GetObject("home_txtPassword_Show.Image")));
             this.home_txtPassword_Show.InitialImage = ((System.Drawing.Image)(resources.GetObject("home_txtPassword_Show.InitialImage")));
-            this.home_txtPassword_Show.Location = new System.Drawing.Point(171, 88);
-            this.home_txtPassword_Show.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.home_txtPassword_Show.Location = new System.Drawing.Point(298, 110);
             this.home_txtPassword_Show.Name = "home_txtPassword_Show";
-            this.home_txtPassword_Show.Size = new System.Drawing.Size(38, 40);
+            this.home_txtPassword_Show.Size = new System.Drawing.Size(50, 50);
             this.home_txtPassword_Show.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.home_txtPassword_Show.TabIndex = 6;
             this.home_txtPassword_Show.TabStop = false;
@@ -318,6 +318,7 @@
             this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.Name = "HomeForm";
             this.Text = " Login Form";
+            this.Load += new System.EventHandler(this.HomeForm_Load);
             this.home_panelLogin.ResumeLayout(false);
             this.home_panelLogin.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.home_txtPassword_Hide)).EndInit();
