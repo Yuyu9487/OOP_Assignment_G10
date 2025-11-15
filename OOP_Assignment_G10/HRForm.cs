@@ -151,14 +151,14 @@ namespace OOP_Assignment_G10
         private bool Validate_Inputs(string startSalaryText, string maxSalaryText, string qualificationText, string jobTaskText)
         { 
             // start salary validation
-            if (!decimal.TryParse(startSalaryText, out decimal startSalary) || startSalary <= 0)
+            if (!int.TryParse(startSalaryText, out int startSalary) || startSalary <= 0)
             {
                 MessageBox.Show("Please enter a valid positive number for Starting Salary.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
 
             // Max Salary validation
-            if (!decimal.TryParse(maxSalaryText, out decimal maxSalary) || maxSalary <= 0)
+            if (!int.TryParse(maxSalaryText, out int maxSalary) || maxSalary <= 0)
             {
                 MessageBox.Show("Please enter a valid positive number for Max Salary.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
@@ -314,17 +314,20 @@ namespace OOP_Assignment_G10
         // will be display in the Richtextbox for edit purpose
         private void HR_UpdOff_DGVJobOffers_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (HR_UpdOff_DGVJobOffers.SelectedRows.Count > 0)
-            {
-                DataGridViewRow row = HR_UpdOff_DGVJobOffers.SelectedRows[0];
+            // Ignore header clicks or empty row
+            if (e.RowIndex < 0) return;
 
-                HR_UpdOff_txtJobRole.Text = row.Cells["Name"].Value.ToString();
-                HR_UpdOff_cbStatus.Text = row.Cells["Status"].Value.ToString();
-                HR_UpdOff_txtStartSalary.Text = row.Cells["StartSalary"].Value.ToString();
-                HR_UpdOff_txtMaxSalary.Text = row.Cells["EndSalary"].Value.ToString();
-                HR_UpdOff_txtQualification.Text = row.Cells["Qualification"].Value.ToString();
-                HR_UpdOff_rtbJobTask.Text = row.Cells["JobTask"].Value.ToString();
-            }
+            DataGridViewRow row = HR_UpdOff_DGVJobOffers.Rows[e.RowIndex];
+
+            if (row.IsNewRow) return;
+
+            HR_UpdOff_txtJobRole.Text = row.Cells["Name"].Value.ToString();
+            HR_UpdOff_cbStatus.Text = row.Cells["Status"].Value.ToString();
+            HR_UpdOff_txtStartSalary.Text = row.Cells["StartSalary"].Value.ToString();
+            HR_UpdOff_txtMaxSalary.Text = row.Cells["EndSalary"].Value.ToString();
+            HR_UpdOff_txtQualification.Text = row.Cells["Qualification"].Value.ToString();
+            HR_UpdOff_rtbJobTask.Text = row.Cells["JobTask"].Value.ToString();
+
         }
 
         // Save the updated Job into the Microsoft SQL via UpdateJob() and reloads the new SQL table into the DataGridView
@@ -341,7 +344,7 @@ namespace OOP_Assignment_G10
             if (!Validate_Inputs(startSalary, maxSalary, qualificationText, jobTaskText))
                 return;
 
-            // EXTRA VALIDATIONS SPECIFIC TO UPDATE PANEL
+            // extra validation out of Validation_Inputs() function
             if (string.IsNullOrWhiteSpace(role))
             {
                 MessageBox.Show("Job Role cannot be empty.", "Validation Error");
@@ -366,13 +369,25 @@ namespace OOP_Assignment_G10
             DataGridViewRow row = HR_UpdOff_DGVJobOffers.SelectedRows[0];
             int jobID = Convert.ToInt32(row.Cells["JobID"].Value);
 
-            Job updatedJob = new Job();
+            Job updatedJob = new Job
+            {
+                jobID = jobID,
+                companyID = humanResource.companyID,
+                name = role,
+                qualification = qualificationText,
+                startSalary = Convert.ToInt32(startSalary),
+                endSalary = Convert.ToInt32(maxSalary),
+                jobTask = jobTaskText,
+                status = status
+            };
+
+            // Call the repository to update into database
             repo.UpdateJob(updatedJob);
 
-            MessageBox.Show("Job Updated Successfully!");
+            MessageBox.Show("Job successfully updated!", "Success");
+
+            // reload updated table
             LoadJobsIntoDataGridView();
-
-
 
         }
 
@@ -433,6 +448,7 @@ namespace OOP_Assignment_G10
             HR_RevApp_cbJobRole.SelectedIndex = -1;
             // Reload all applications (no filter)
             LoadApplicationsIntoDGV(null);
+            HR_RevApp_cbJobRole.Text = "Select A Job";
         }
 
         private void HR_RevApp_btnViewDeets_Click(object sender, EventArgs e)

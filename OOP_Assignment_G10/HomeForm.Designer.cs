@@ -318,7 +318,6 @@
             this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.Name = "HomeForm";
             this.Text = " Login Form";
-            this.Load += new System.EventHandler(this.HomeForm_Load);
             this.home_panelLogin.ResumeLayout(false);
             this.home_panelLogin.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.home_txtPassword_Hide)).EndInit();
