@@ -315,7 +315,8 @@
             this.cmbCompanyLocation.Name = "cmbCompanyLocation";
             this.cmbCompanyLocation.Size = new System.Drawing.Size(157, 24);
             this.cmbCompanyLocation.TabIndex = 9;
-            this.cmbCompanyLocation.Text = "Chose Role";
+            this.cmbCompanyLocation.Text = "Chose Location";
+            this.cmbCompanyLocation.SelectedIndexChanged += new System.EventHandler(this.cmbCompanyLocation_SelectedIndexChanged);
             // 
             // btnDeleteCompany
             // 
