@@ -63,6 +63,7 @@ namespace OOP_Assignment_G10
         private void admin_btnOpenCompanyPanel_Click(object sender, EventArgs e)
         {
             switchPanel(2);
+            load_cmbCompanyLocation();
             displayCompany_dgvCompanies();
         }
 
@@ -221,8 +222,20 @@ namespace OOP_Assignment_G10
 
         // company management
 
+        private void load_cmbCompanyLocation()
+        {
+            cmbCompanyLocation.Items.Add("All");
+            List<Company> companies = repo.GetCompanies();
+            foreach (Company company in companies)
+            {
+                if (!cmbCompanyLocation.Items.Contains(company.location))
+                    cmbCompanyLocation.Items.Add(company.location);
+            }
+        }
+
         private void displayCompany_dgvCompanies()
         {
+            List<Company> companies;
             string companyNameFilter = txtCompanyNameFilter.Text.Trim();
             if (string.IsNullOrEmpty(companyNameFilter)) companyNameFilter = "";
 
@@ -232,28 +245,34 @@ namespace OOP_Assignment_G10
             datatable.Columns.Add("Name");
             datatable.Columns.Add("Location");
 
-            List<Company> companies = repo.GetCompanies(companyNameFilter);
+            if(cmbCompanyLocation.SelectedIndex < 1) companies = repo.GetCompanies(companyNameFilter);
+            else companies = repo.GetCompanies(companyNameFilter, cmbCompanyLocation.SelectedItem.ToString());
 
             foreach (Company company in companies)
-            {
-                var row = datatable.NewRow();
-                row["ID"] = company.companyID;
-                row["Name"] = company.name;
-                row["Location"] = company.location;
+                {
+                    var row = datatable.NewRow();
+                    row["ID"] = company.companyID;
+                    row["Name"] = company.name;
+                    row["Location"] = company.location;
 
-                datatable.Rows.Add(row);
-            }
+                    datatable.Rows.Add(row);
+                }
             dgvCompanies.DataSource = datatable;
         }
 
         private void btnCompanySearch_Click(object sender, EventArgs e)
         {
-
+            displayCompany_dgvCompanies();
         }
 
         private void btnEditCompany_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void cmbCompanyLocation_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            displayCompany_dgvCompanies();
         }
     }
 }
