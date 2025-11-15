@@ -22,20 +22,33 @@ namespace OOP_Assignment_G10
 
     public partial class HRForm : Form
     {
+        // Repository instance that handles all database communication
         public Repository repo = new Repository();
+
+        // Logged-in user information passed from Login Form
         private User user;
+
+        // HR-specific information (companyID, etc.)
         private HumanResource humanResource;
 
         public HRForm(User user)
         {
             InitializeComponent();
+
+            // Store the user object passed from LoginForm
             this.user = user;
+
+            // Retrieve HR data associated with this user's ID (e.g. companyID)
             humanResource = repo.GetHumanResource(this.user.userID);
+
+            // Apply UI hover effects to all suitable buttons
             HoverEffect.Apply(this);
+
+            // Friendly welcome message
             MessageBox.Show($"Welcome, {user.name}!");
-            HR_closeMenu.PerformClick();
         }
 
+        // Centralized session data storage (optional usage)
         public static class SessionData
         {
             public static int UserID { get; set; }
@@ -43,25 +56,15 @@ namespace OOP_Assignment_G10
             public static int CompanyID { get; set; }
         }
 
-        private void Button_MouseEnter(object sender, EventArgs e)
-        {
-            Button btn = sender as Button;
-            btn.BackColor = Color.Gainsboro;
-        }
 
-        private void Button_MouseLeave(object sender, EventArgs e)
-        {
-            Button btn = sender as Button;
-            btn.BackColor = Color.White; // your normal color
-        }
-
-        // button to open/close side panel
+        // button to open side panel
         private void HR_openMenu_Click_1(object sender, EventArgs e)
         {
             HR_closeMenu.Show();
             HR_mainMenu.Show();
             HR_openMenu.Hide();
 
+            // Adjust panel positions when menu is expanded
             if (!HR_openMenu.Visible)
             {
                 HR_OfferInt_PanelMain.Location = new Point(140, 0);
@@ -78,6 +81,7 @@ namespace OOP_Assignment_G10
             HR_mainMenu.Hide();
             HR_openMenu.Show();
 
+            // Reset panel positions when menu collapses
             if (!HR_closeMenu.Visible)
             {
                 HR_OfferInt_PanelMain.Location = new Point(80, 0);
@@ -99,17 +103,13 @@ namespace OOP_Assignment_G10
                 HR_OfferInt_PanelMain.Show();
             }
 
+            // Hide other panels when this one is selected
             HR_RevApp_panel.Hide();
             HR_Panel_UpdOffer.Hide();
             HR_CheckHired_panel.Hide();
         }
 
-        private void HRForm_MouseEnter(object sender, EventArgs e)
-        {
-            throw new NotImplementedException();
-        }
-
-        // A "+" button located beside The combobox that functions to display a textbox if the desired job isn't included in combobox
+        // "+" button: allows HR to manually type a job title not in the ComboBox
         private void HR_btnAddJob_Click_1(object sender, EventArgs e)
         {
             //UI button functions/behavior
@@ -120,8 +120,7 @@ namespace OOP_Assignment_G10
             HR_OfferInt_btnAddJob.Hide();
         }
 
-        // A"-" button stacked on top of the "+" button that is initially hidden and is displayed when the "+" button is pressed to Add job,
-        // while "-" button functions to cancel the "Add role" textbox incase users dont want to manually add job titles anymore.
+        // "-" button: cancels manual job-role input
         private void HR_btnCancelAddJob_Click_1(object sender, EventArgs e)
         {
             HR_OfferInt_AddRoleTextBox.Hide();
@@ -131,8 +130,7 @@ namespace OOP_Assignment_G10
             HR_OfferInt_btnAddJob.Show();
         }
 
-        // automatically clears the content in AddRoleTextBox if JobRole(combobox) index doesnt equal to -1 (nothing)
-        //else, the AddRoleTextBox will be enabled.
+        // If ComboBox has a selected role, disable manual-typing textbox
         private void HR_JobRoleBox_SelectedIndexChanged_1(object sender, EventArgs e)
         {
             if (HR_OfferInt_JobRoleBox.SelectedIndex != -1)
@@ -147,6 +145,7 @@ namespace OOP_Assignment_G10
             }
         }
 
+        // Enter key = Jump to next field (all inputs same)
         private void HR_OfferInt_AddRoleTextBox_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter)
@@ -194,10 +193,10 @@ namespace OOP_Assignment_G10
 
 
 
-        //validation function for Offer Intern inputs
+        // Validation function used for both Create & Update job panels
         private bool Validate_Inputs(string startSalaryText, string maxSalaryText, string qualificationText, string jobTaskText)
-        { 
-            // start salary validation
+        {
+            // Validate numeric salary values
             if (!int.TryParse(startSalaryText, out int startSalary) || startSalary <= 0)
             {
                 MessageBox.Show("Please enter a valid positive number for Starting Salary.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -210,21 +209,21 @@ namespace OOP_Assignment_G10
                 MessageBox.Show("Please enter a valid positive number for Max Salary.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
-            // making sure the max salary is always greater or equals to the start salary
+            // Max salary must be ≥ starting salary
             if (maxSalary < startSalary)
             {
                 MessageBox.Show("Max Salary must be greater than or equal to Starting Salary.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
 
-            // Qualification validation
+            // Qualification must be a string, not a number
             if (string.IsNullOrWhiteSpace(qualificationText) || double.TryParse(qualificationText, out double x))
             {
                 MessageBox.Show("Please enter the required qualification.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
 
-            //Job Task Validation
+            // Job task cannot be empty or numeric
             if (string.IsNullOrWhiteSpace(jobTaskText) || double.TryParse(jobTaskText, out double a))
             {
                 MessageBox.Show("Job task cannot be an integer or blank!");
@@ -232,6 +231,8 @@ namespace OOP_Assignment_G10
             }
             return true;
         }
+
+
         // Button to Create and Save the validated inputs in Offer Internship panel
         private void HR_btnSaveInt_Click(object sender, EventArgs e)
         {
@@ -240,7 +241,7 @@ namespace OOP_Assignment_G10
             string qualificationText = HR_OfferInt_Qualification.Text;
             string jobTaskText = HR_OfferInt_rtbJobTask.Text;
 
-
+            // Run validation only when either combobox OR textbox has job role input
             if (!string.IsNullOrWhiteSpace(HR_OfferInt_JobRoleBox.Text))
             {
 
@@ -261,7 +262,7 @@ namespace OOP_Assignment_G10
 
             try
             {
-                // decide which input to use for the job name
+                // Determine final job role source (manual textbox or combobox)
                 string jobName = "";
 
                 // If the textbox is visible and not empty, prioritize it
@@ -281,6 +282,8 @@ namespace OOP_Assignment_G10
                 }
 
                 Repository repo = new Repository();
+
+                // Create a new Job object to insert into the database
                 Job job = new Job
                 {
                     name = jobName,
@@ -326,6 +329,7 @@ namespace OOP_Assignment_G10
         {
             try
             {
+                // Define the table structure
                 HR_UpdOff_DGVJobOffers.Rows.Clear();
                 HR_UpdOff_DGVJobOffers.Columns.Clear();
                 HR_UpdOff_DGVJobOffers.Columns.Add("JobID", "JobID");
@@ -336,8 +340,10 @@ namespace OOP_Assignment_G10
                 HR_UpdOff_DGVJobOffers.Columns.Add("JobTask", "Job Task");
                 HR_UpdOff_DGVJobOffers.Columns.Add("Status", "Status");
 
+                // Retrieve jobs from DB filtered by companyID
                 var jobs = repo.GetJobsWithCompany(humanResource.companyID);
 
+                // Insert database rows into DGV
                 foreach (var job in jobs)
                 {
                     HR_UpdOff_DGVJobOffers.Rows.Add(
@@ -358,8 +364,7 @@ namespace OOP_Assignment_G10
             }
         }
 
-        // when a row is selected in the DataGridView table, the data within the selected row
-        // will be display in the Richtextbox for edit purpose
+        // When HR selects a job in DGV, load the row data into editing textboxes
         private void HR_UpdOff_DGVJobOffers_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             // Ignore header clicks or empty row
@@ -367,8 +372,10 @@ namespace OOP_Assignment_G10
 
             DataGridViewRow row = HR_UpdOff_DGVJobOffers.Rows[e.RowIndex];
 
+            // ignore blank new-row
             if (row.IsNewRow) return;
 
+            // Populate textboxes for editing
             HR_UpdOff_txtJobRole.Text = row.Cells["Name"].Value.ToString();
             HR_UpdOff_cbStatus.Text = row.Cells["Status"].Value.ToString();
             HR_UpdOff_txtStartSalary.Text = row.Cells["StartSalary"].Value.ToString();
@@ -388,7 +395,7 @@ namespace OOP_Assignment_G10
             string maxSalary = HR_UpdOff_txtMaxSalary.Text;
             string jobTaskText = HR_UpdOff_rtbJobTask.Text;
 
-            // Use your existing function without modifications
+            // Run shared validation (Validation_Inputs())
             if (!Validate_Inputs(startSalary, maxSalary, qualificationText, jobTaskText))
                 return;
 
@@ -406,17 +413,18 @@ namespace OOP_Assignment_G10
             }
 
 
-
+            // Ensure a job is selected
             if (HR_UpdOff_DGVJobOffers.SelectedRows.Count == 0)
             {
                 MessageBox.Show("Please select a job from the list first.");
                 return;
             }
 
-            // Get the selected job ID from the DGV
+            // Get the selected job ID from the DGV selected row
             DataGridViewRow row = HR_UpdOff_DGVJobOffers.SelectedRows[0];
             int jobID = Convert.ToInt32(row.Cells["JobID"].Value);
 
+            // Construct updated job object
             Job updatedJob = new Job
             {
                 jobID = jobID,
@@ -429,7 +437,7 @@ namespace OOP_Assignment_G10
                 status = status
             };
 
-            // Call the repository to update into database
+            // Send update to database
             repo.UpdateJob(updatedJob);
 
             MessageBox.Show("Job successfully updated!", "Success");
@@ -439,6 +447,7 @@ namespace OOP_Assignment_G10
 
         }
 
+        // Show Review Applications panel(with job role filter)
         private void HR_btnReview_Click(object sender, EventArgs e)
         {
             if (HR_RevApp_panel.Visible)
@@ -447,17 +456,21 @@ namespace OOP_Assignment_G10
             }
             else
             {
+                // Reload job roles into combobox
                 HR_RevApp_cbJobRole.Items.Clear();
                 var roles = repo.GetJobRolesForCombo(humanResource.companyID);
                 HR_RevApp_cbJobRole.Items.AddRange(roles.ToArray());
+
                 HR_RevApp_panel.Show();
-                LoadApplicationsIntoDGV(null);
+                LoadApplicationsIntoDGV(null);  // Load all applications into DGV table
             }
+
             HR_OfferInt_PanelMain.Hide();
             HR_Panel_UpdOffer.Hide();
             HR_CheckHired_panel.Hide();
         }
 
+        // Load applications into DGV (optional filter)
         private void LoadApplicationsIntoDGV(string roleFilter)
         {
             var dt = repo.GetApplicationsWithJobRole(humanResource.companyID);
@@ -479,26 +492,26 @@ namespace OOP_Assignment_G10
 
         }
 
+        // Filter applications by selected job role
         private void HR_RevApp_btnFilter_Click(object sender, EventArgs e)
         {
             string selectedRole = HR_RevApp_cbJobRole.SelectedItem?.ToString();
             LoadApplicationsIntoDGV(selectedRole);
         }
 
-        private void HR_RevApp_cbJobRole_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
+        // Clear application filters
         private void HR_RevApp_btnClearFilter_Click(object sender, EventArgs e)
         {
             // Clear combo selection
             HR_RevApp_cbJobRole.SelectedIndex = -1;
+
             // Reload all applications (no filter)
             LoadApplicationsIntoDGV(null);
+
             HR_RevApp_cbJobRole.Text = "Select A Job";
         }
 
+        // Display full details of selected application
         private void HR_RevApp_btnViewDeets_Click(object sender, EventArgs e)
         {
             if (HR_RevApp_DGVApplication.SelectedRows.Count > 0)
@@ -516,6 +529,7 @@ namespace OOP_Assignment_G10
             }
         }
 
+        // Accept a selected applicant
         private void HR_RevApp_btnAccept_Click(object sender, EventArgs e)
         {
             // Make sure a row is selected
@@ -540,7 +554,7 @@ namespace OOP_Assignment_G10
                 return;
             }
 
-            // validates if input equals to a Digit
+            // validates if HR input equals to a Digit
             if (!int.TryParse(input, out int salary) || salary <= 0)
             {
                 MessageBox.Show("Please enter a valid numeric salary greater than 0.","Invalid Salary", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -574,6 +588,7 @@ namespace OOP_Assignment_G10
             }
         }
 
+        // Reject a selected applicant
         private void HR_RevApp_btnReject_Click(object sender, EventArgs e)
         {
             // make sure a row is selected
@@ -616,11 +631,7 @@ namespace OOP_Assignment_G10
             }
         }
 
-        private void HR_panel_buttons_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
+        // Show hired students panel
         private void HR_CheckHired_btnHired_Click(object sender, EventArgs e)
         {
             if (HR_CheckHired_panel.Visible)
@@ -635,7 +646,7 @@ namespace OOP_Assignment_G10
             HR_Panel_UpdOffer.Hide();
             HR_RevApp_panel.Hide();
 
-
+            // Retrieve company name and display it to HR
             Company company = repo.GetCompany(humanResource.companyID);
             if (company != null)
             {
@@ -646,11 +657,12 @@ namespace OOP_Assignment_G10
                 HR_CheckHired_lblCompanyName.Text = "Unable to retrieve company information.";
             }
 
-
+            // Load hired student list
             DataTable dt = repo.GetHiredStudentsByCompany(humanResource.companyID);
             HR_CheckHired_DGVHiredStudents.DataSource = dt;
         }
 
+        // Show full info for selected hired student
         private void HR_CheckHired_btnViewAllDetails_Click(object sender, EventArgs e)
         {
             if (HR_CheckHired_DGVHiredStudents.SelectedRows.Count > 0)
@@ -670,6 +682,7 @@ namespace OOP_Assignment_G10
             }
         }
 
+        // Logout button
         private void HR_btnLogout_Click(object sender, EventArgs e)
         {
             var result = MessageBox.Show("Are you sure you want to logout?", "Logout Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);

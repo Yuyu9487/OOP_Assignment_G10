@@ -141,7 +141,6 @@
             this.HR_panel_buttons.Name = "HR_panel_buttons";
             this.HR_panel_buttons.Size = new System.Drawing.Size(178, 409);
             this.HR_panel_buttons.TabIndex = 5;
-            this.HR_panel_buttons.Paint += new System.Windows.Forms.PaintEventHandler(this.HR_panel_buttons_Paint);
             // 
             // HR_btnLogout
             // 
@@ -197,7 +196,7 @@
             // 
             this.HR_closeMenu.BackColor = System.Drawing.SystemColors.ButtonShadow;
             this.HR_closeMenu.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.HR_closeMenu.Location = new System.Drawing.Point(158, -2);
+            this.HR_closeMenu.Location = new System.Drawing.Point(167, -2);
             this.HR_closeMenu.Name = "HR_closeMenu";
             this.HR_closeMenu.Size = new System.Drawing.Size(40, 35);
             this.HR_closeMenu.TabIndex = 0;
@@ -214,6 +213,7 @@
             this.HR_openMenu.TabIndex = 1;
             this.HR_openMenu.Text = "Show";
             this.HR_openMenu.UseVisualStyleBackColor = true;
+            this.HR_openMenu.Visible = false;
             this.HR_openMenu.Click += new System.EventHandler(this.HR_openMenu_Click_1);
             // 
             // HR_OfferInt_PanelMain
@@ -726,7 +726,6 @@
             this.HR_RevApp_cbJobRole.Size = new System.Drawing.Size(128, 28);
             this.HR_RevApp_cbJobRole.TabIndex = 3;
             this.HR_RevApp_cbJobRole.Text = "Select A Job";
-            this.HR_RevApp_cbJobRole.SelectedIndexChanged += new System.EventHandler(this.HR_RevApp_cbJobRole_SelectedIndexChanged);
             // 
             // HR_RevApp_lblFilter
             // 

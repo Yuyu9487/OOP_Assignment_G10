@@ -105,8 +105,8 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
-        // HR accept and assign salary function
-        public bool HRAcceptApplication(int salary, int applicationID)
+        
+        public bool HRAcceptApplication(int salary, int applicationID) // HR accept and assign salary function
         {
             try
             {
@@ -134,8 +134,8 @@ namespace OOP_Assignment_G10.Repositories
             return false;
         }
 
-        //HR rejects an applicant
-        public bool HRRejectApplication(int applicationID)
+  
+        public bool HRRejectApplication(int applicationID) //HR rejects an applicant
         {
             try
             {
