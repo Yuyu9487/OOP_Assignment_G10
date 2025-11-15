@@ -148,44 +148,39 @@ namespace OOP_Assignment_G10
         }
 
         //validation function for Offer Intern inputs
-        private bool HR_OfferInt_Validation()
-        {
+        private bool Validate_Inputs(string startSalaryText, string maxSalaryText, string qualificationText, string jobTaskText)
+        { 
             // start salary validation
-            if (!decimal.TryParse(HR_OfferInt_txtStartSalary.Text, out decimal startSalary) || startSalary <= 0)
+            if (!decimal.TryParse(startSalaryText, out decimal startSalary) || startSalary <= 0)
             {
                 MessageBox.Show("Please enter a valid positive number for Starting Salary.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                HR_OfferInt_txtStartSalary.Focus();
                 return false;
             }
 
             // Max Salary validation
-            if (!decimal.TryParse(HR_OfferInt_txtMaxSalary.Text, out decimal maxSalary) || maxSalary <= 0)
+            if (!decimal.TryParse(maxSalaryText, out decimal maxSalary) || maxSalary <= 0)
             {
                 MessageBox.Show("Please enter a valid positive number for Max Salary.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                HR_OfferInt_txtMaxSalary.Focus();
                 return false;
             }
             // making sure the max salary is always greater or equals to the start salary
             if (maxSalary < startSalary)
             {
                 MessageBox.Show("Max Salary must be greater than or equal to Starting Salary.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                HR_OfferInt_txtMaxSalary.Focus();
                 return false;
             }
 
             // Qualification validation
-            if (string.IsNullOrWhiteSpace(HR_OfferInt_Qualification.Text) || double.TryParse(HR_OfferInt_Qualification.Text, out double x))
+            if (string.IsNullOrWhiteSpace(qualificationText) || double.TryParse(qualificationText, out double x))
             {
                 MessageBox.Show("Please enter the required qualification.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                HR_OfferInt_Qualification.Focus();
                 return false;
             }
 
             //Job Task Validation
-            if (string.IsNullOrWhiteSpace(HR_OfferInt_rtbJobTask.Text) || double.TryParse(HR_OfferInt_Qualification.Text, out double a))
+            if (string.IsNullOrWhiteSpace(jobTaskText) || double.TryParse(jobTaskText, out double a))
             {
                 MessageBox.Show("Job task cannot be an integer or blank!");
-                HR_OfferInt_rtbJobTask.Focus();
                 return false;
             }
             return true;
@@ -193,12 +188,16 @@ namespace OOP_Assignment_G10
         // Button to Create and Save the validated inputs in Offer Internship panel
         private void HR_btnSaveInt_Click(object sender, EventArgs e)
         {
+            string startSalaryText = HR_OfferInt_txtStartSalary.Text;
+            string maxSalaryText = HR_OfferInt_txtMaxSalary.Text;
+            string qualificationText = HR_OfferInt_Qualification.Text;
+            string jobTaskText = HR_OfferInt_rtbJobTask.Text;
 
 
             if (!string.IsNullOrWhiteSpace(HR_OfferInt_JobRoleBox.Text))
             {
 
-                if (!HR_OfferInt_Validation())
+                if (!Validate_Inputs(startSalaryText, maxSalaryText, qualificationText, jobTaskText))
                 {
                     return;
                 }
@@ -207,12 +206,10 @@ namespace OOP_Assignment_G10
             else if (!string.IsNullOrWhiteSpace(HR_OfferInt_AddRoleTextBox.Text))
             {
 
-                if (!HR_OfferInt_Validation())
+                if (!!Validate_Inputs(startSalaryText, maxSalaryText, qualificationText, jobTaskText))
                 {
                     return;
                 }
-
-
             }
 
             try
@@ -321,19 +318,44 @@ namespace OOP_Assignment_G10
             {
                 DataGridViewRow row = HR_UpdOff_DGVJobOffers.SelectedRows[0];
 
-                HR_UpdOffer_rtbConfirmUpdate.Text =
-                    "Job Role: " + row.Cells["Name"].Value.ToString() + "\n" +
-                    "Qualification: " + row.Cells["Qualification"].Value.ToString() + "\n" +
-                    "Starting Salary: " + row.Cells["StartSalary"].Value.ToString() + "\n" +
-                    "Max Salary: " + row.Cells["EndSalary"].Value.ToString() + "\n" +
-                    "Job Task: " + row.Cells["JobTask"].Value.ToString() + "\n" +
-                    "Status: " + row.Cells["Status"].Value.ToString();
+                HR_UpdOff_txtJobRole.Text = row.Cells["Name"].Value.ToString();
+                HR_UpdOff_cbStatus.Text = row.Cells["Status"].Value.ToString();
+                HR_UpdOff_txtStartSalary.Text = row.Cells["StartSalary"].Value.ToString();
+                HR_UpdOff_txtMaxSalary.Text = row.Cells["EndSalary"].Value.ToString();
+                HR_UpdOff_txtQualification.Text = row.Cells["Qualification"].Value.ToString();
+                HR_UpdOff_rtbJobTask.Text = row.Cells["JobTask"].Value.ToString();
             }
         }
 
         // Save the updated Job into the Microsoft SQL via UpdateJob() and reloads the new SQL table into the DataGridView
         private void HR_UpdOffer_UpdateChanges_Click(object sender, EventArgs e)
         {
+            string role = HR_UpdOff_txtJobRole.Text;
+            string qualificationText = HR_UpdOff_txtQualification.Text;
+            string status = HR_UpdOff_cbStatus.Text;
+            string startSalary = HR_UpdOff_txtStartSalary.Text;
+            string maxSalary = HR_UpdOff_txtMaxSalary.Text;
+            string jobTaskText = HR_UpdOff_rtbJobTask.Text;
+
+            // Use your existing function without modifications
+            if (!Validate_Inputs(startSalary, maxSalary, qualificationText, jobTaskText))
+                return;
+
+            // EXTRA VALIDATIONS SPECIFIC TO UPDATE PANEL
+            if (string.IsNullOrWhiteSpace(role))
+            {
+                MessageBox.Show("Job Role cannot be empty.", "Validation Error");
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(status))
+            {
+                MessageBox.Show("Status cannot be empty.", "Validation Error");
+                return;
+            }
+
+
+
             if (HR_UpdOff_DGVJobOffers.SelectedRows.Count == 0)
             {
                 MessageBox.Show("Please select a job from the list first.");
@@ -344,83 +366,14 @@ namespace OOP_Assignment_G10
             DataGridViewRow row = HR_UpdOff_DGVJobOffers.SelectedRows[0];
             int jobID = Convert.ToInt32(row.Cells["JobID"].Value);
 
-            // Read edited text from RichTextBox
-            string[] lines = HR_UpdOffer_rtbConfirmUpdate.Text.Split('\n');
+            Job updatedJob = new Job();
+            repo.UpdateJob(updatedJob);
 
-            // Prepare a new Job object
-            Job job = new Job();
-            job.jobID = jobID;  // forms a connection to GetUpdate() and inserts the validated data after the below functions
-
-            try
-            {
-                foreach (string line in lines)
-                {
-                    if (line.StartsWith("Job Role:"))
-                        job.name = line.Replace("Job Role:", "").Trim();
-
-                    else if (line.StartsWith("Qualification:"))
-                        job.qualification = line.Replace("Qualification:", "").Trim();
-
-                    else if (line.StartsWith("Starting Salary:"))
-                        job.startSalary = int.Parse(line.Replace("Starting Salary:", "").Trim());
-
-                    else if (line.StartsWith("Max Salary:"))
-                        job.endSalary = int.Parse(line.Replace("Max Salary:", "").Trim());
-
-                    else if (line.StartsWith("Job Task:"))
-                        job.jobTask = line.Replace("Job Task:", "").Trim();
-
-                    else if (line.StartsWith("Status:"))
-                        job.status = line.Replace("Status:", "").Trim();
-                }
-
-                // --- VALIDATION SECTION ---
-                // validate Job Role
-                if (string.IsNullOrWhiteSpace(job.name) || job.name.Length < 2)
-                    throw new Exception("Job Role cannot be empty or too short.");
-
-                if (!Regex.IsMatch(job.name, @"^[a-zA-Z\s]+$"))
-                    throw new Exception("Job Role must contain only letters and spaces.");
-
-                // validate Qualification
-                if (string.IsNullOrWhiteSpace(job.qualification))
-                    throw new Exception("Qualification cannot be empty.");
-
-                if (job.qualification.Length < 2 || job.qualification.Length > 100)
-                    throw new Exception("Qualification must be between 2–100 characters.");
-
-                // start and end salary validation
-                if (!decimal.TryParse(job.startSalary.ToString(), out _))
-                    throw new Exception("Starting Salary must be a numeric value.");
+            MessageBox.Show("Job Updated Successfully!");
+            LoadJobsIntoDataGridView();
 
 
-                if (!decimal.TryParse(job.endSalary.ToString(), out _))
-                    throw new Exception("Maximum Salary must be a numeric value.");
 
-                if (job.endSalary < job.startSalary)
-                    throw new Exception("Maximum salary cannot be lower than starting salary.");
-
-                // validate Job Task
-                if (string.IsNullOrWhiteSpace(job.jobTask))
-                    throw new Exception("Job Task cannot be empty.");
-
-                if (job.jobTask.Length < 5)
-                    throw new Exception("Job Task must be at least 5 characters long.");
-
-                // validate Status
-                string[] allowedStatus = { "Open", "Close" };
-                if (!allowedStatus.Contains(job.status, StringComparer.OrdinalIgnoreCase))
-                    throw new Exception("Status must be one of: Open or Closed only.");
-
-                // if all the inputs have been validated and passed
-                repo.UpdateJob(job);
-                MessageBox.Show("Job updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                LoadJobsIntoDataGridView();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error updating job: " + ex.Message, "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
         }
 
         private void HR_btnReview_Click(object sender, EventArgs e)
@@ -669,5 +622,6 @@ namespace OOP_Assignment_G10
             }
 
         }
+
     }
 }

@@ -24,6 +24,7 @@ namespace OOP_Assignment_G10.Repositories
                     btn.MouseEnter += (s, e) =>
                     {
                         btn.BackColor = HoverColor;
+                        btn.Cursor = Cursors.Hand;
                     };
 
                     btn.MouseLeave += (s, e) =>
