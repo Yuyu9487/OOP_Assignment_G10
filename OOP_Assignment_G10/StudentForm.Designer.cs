@@ -110,6 +110,7 @@
             this.stu_lbl_profile1 = new System.Windows.Forms.Label();
             this.stu_panel_internDetail = new System.Windows.Forms.Panel();
             this.stu_rtb_internDetailStatus = new System.Windows.Forms.RichTextBox();
+            this.stu_pb_internDetail = new CircularProgressBar();
             this.stu_lbl_internDetail11 = new System.Windows.Forms.Label();
             this.stu_lbl_internDetailLocation = new System.Windows.Forms.Label();
             this.stu_lbl_internDetail10 = new System.Windows.Forms.Label();
@@ -216,7 +217,6 @@
             this.stu_lbl_applications1 = new System.Windows.Forms.Label();
             this.stu_btn_applicationsInfo = new System.Windows.Forms.Button();
             this.stu_ib_background = new System.Windows.Forms.PictureBox();
-            this.stu_pb_internDetail = new CircularProgressBar();
             this.stu_panel_menu.SuspendLayout();
             this.stu_panel_buttons.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.stu_pb_menu)).BeginInit();
@@ -1171,6 +1171,26 @@
             this.stu_rtb_internDetailStatus.Size = new System.Drawing.Size(341, 55);
             this.stu_rtb_internDetailStatus.TabIndex = 49;
             this.stu_rtb_internDetailStatus.Text = "";
+            // 
+            // stu_pb_internDetail
+            // 
+            this.stu_pb_internDetail.AmberThreshold = 60;
+            this.stu_pb_internDetail.AnimationInterval = 15;
+            this.stu_pb_internDetail.AnimationStep = 1;
+            this.stu_pb_internDetail.AutoColor = true;
+            this.stu_pb_internDetail.Location = new System.Drawing.Point(624, 360);
+            this.stu_pb_internDetail.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.stu_pb_internDetail.Name = "stu_pb_internDetail";
+            this.stu_pb_internDetail.ProgressColor = System.Drawing.Color.MediumSeaGreen;
+            this.stu_pb_internDetail.RedThreshold = 85;
+            this.stu_pb_internDetail.Size = new System.Drawing.Size(249, 219);
+            this.stu_pb_internDetail.StartAngle = -90;
+            this.stu_pb_internDetail.TabIndex = 48;
+            this.stu_pb_internDetail.Text = "circularProgressBar1";
+            this.stu_pb_internDetail.TextColor = System.Drawing.Color.Black;
+            this.stu_pb_internDetail.Thickness = 10;
+            this.stu_pb_internDetail.TrackColor = System.Drawing.Color.Gainsboro;
+            this.stu_pb_internDetail.Value = 0;
             // 
             // stu_lbl_internDetail11
             // 
@@ -2229,26 +2249,6 @@
             this.stu_ib_background.TabIndex = 29;
             this.stu_ib_background.TabStop = false;
             // 
-            // stu_pb_internDetail
-            // 
-            this.stu_pb_internDetail.AmberThreshold = 60;
-            this.stu_pb_internDetail.AnimationInterval = 15;
-            this.stu_pb_internDetail.AnimationStep = 1;
-            this.stu_pb_internDetail.AutoColor = true;
-            this.stu_pb_internDetail.Location = new System.Drawing.Point(624, 360);
-            this.stu_pb_internDetail.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.stu_pb_internDetail.Name = "stu_pb_internDetail";
-            this.stu_pb_internDetail.ProgressColor = System.Drawing.Color.MediumSeaGreen;
-            this.stu_pb_internDetail.RedThreshold = 85;
-            this.stu_pb_internDetail.Size = new System.Drawing.Size(249, 219);
-            this.stu_pb_internDetail.StartAngle = -90;
-            this.stu_pb_internDetail.TabIndex = 48;
-            this.stu_pb_internDetail.Text = "circularProgressBar1";
-            this.stu_pb_internDetail.TextColor = System.Drawing.Color.Black;
-            this.stu_pb_internDetail.Thickness = 10;
-            this.stu_pb_internDetail.TrackColor = System.Drawing.Color.Gainsboro;
-            this.stu_pb_internDetail.Value = 0;
-            // 
             // StudentForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
@@ -2258,12 +2258,12 @@
             this.Controls.Add(this.stu_panel_internSub);
             this.Controls.Add(this.stu_panel_menu);
             this.Controls.Add(this.stu_btn_showMenu);
+            this.Controls.Add(this.stu_panel_logMain);
+            this.Controls.Add(this.stu_panel_evaluation);
             this.Controls.Add(this.stu_panel_profile);
             this.Controls.Add(this.stu_panel_applications);
             this.Controls.Add(this.stu_panel_jobList);
-            this.Controls.Add(this.stu_panel_logMain);
             this.Controls.Add(this.stu_panel_internDetail);
-            this.Controls.Add(this.stu_panel_evaluation);
             this.Controls.Add(this.stu_ib_background);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
