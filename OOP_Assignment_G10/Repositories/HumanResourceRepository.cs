@@ -86,12 +86,11 @@ namespace OOP_Assignment_G10.Repositories
                     if (connection == null) connectionFail();
                     connection.Open();
                     string sql = "INSERT INTO HumanResources " +
-                                 "(HRID, UserID, CompanyID) " +
-                                 "VALUES (@HRID, @userID, @companyID)";
+                                 "(UserID, CompanyID) " +
+                                 "VALUES (@userID, @companyID)";
 
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
-                        command.Parameters.AddWithValue("@HRID", humanResource.HRID);
                         command.Parameters.AddWithValue("@userID", humanResource.userID);
                         command.Parameters.AddWithValue("@companyID", humanResource.companyID);
 

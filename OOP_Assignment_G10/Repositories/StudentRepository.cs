@@ -201,10 +201,63 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
+        public void ClearStudentJob(int jobID) //clear a student job by job ID
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+                    string sql = "Update Students Set JobID = null Where JobID = @jobID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@jobID", jobID);
+
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+        }
+
+        public void ClearStudentSupervisor(int supervisorID) //clear a student supervisor by supervisor ID
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+                    string sql = "Update Students Set SupervisorID = null Where SupervisorID = @supervisorID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@supervisorID", supervisorID);
+
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+        }
+
         public bool DeleteStudent(int userID) //Delete a student by user ID
         {
             try
             {
+                Student student = GetStudent(userID);
+                if (student == null) return false;
+                DeleteLogbookWithStudentID(student.studentID);
+                DeleteApplicationWithStudentID(student.studentID);
+                DeleteEvaluationWithStudentID(student.studentID);
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
                     if (connection == null) connectionFail();
