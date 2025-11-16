@@ -171,6 +171,60 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
+        public bool UpdateCompany(Company company) //update company
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+                    string sql = "Update Companies Set [Name] = @name, Location = @location Where CompanyID = @companyID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@companyID", company.companyID);
+                        command.Parameters.AddWithValue("@name", company.name);
+                        command.Parameters.AddWithValue("@location", company.location);
+
+                        command.ExecuteNonQuery();
+                    }
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+            return false;
+        }
+
+        public bool DeleteCompany(int companyID) //Delete a company by company ID
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+                    string sql = "DELETE FROM Companies WHERE CompanyID = @companyID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@companyID", companyID);
+
+                        int rowsAffected = command.ExecuteNonQuery();
+                    }
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+            return false;
+        }
+
         private Company getCompanyFromReader(SqlDataReader reader) //map data from reader to Company object
         {
             Company job = new Company();

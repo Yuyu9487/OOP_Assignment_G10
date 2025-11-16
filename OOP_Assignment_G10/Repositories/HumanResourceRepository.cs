@@ -86,12 +86,11 @@ namespace OOP_Assignment_G10.Repositories
                     if (connection == null) connectionFail();
                     connection.Open();
                     string sql = "INSERT INTO HumanResources " +
-                                 "(HRID, UserID, CompanyID) " +
-                                 "VALUES (@HRID, @userID, @companyID)";
+                                 "(UserID, CompanyID) " +
+                                 "VALUES (@userID, @companyID)";
 
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
-                        command.Parameters.AddWithValue("@HRID", humanResource.HRID);
                         command.Parameters.AddWithValue("@userID", humanResource.userID);
                         command.Parameters.AddWithValue("@companyID", humanResource.companyID);
 
@@ -105,8 +104,8 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
-        // HR accept and assign salary function
-        public bool HRAcceptApplication(int salary, int applicationID)
+        
+        public bool HRAcceptApplication(int salary, int applicationID) // HR accept and assign salary function
         {
             try
             {
@@ -134,8 +133,8 @@ namespace OOP_Assignment_G10.Repositories
             return false;
         }
 
-        //HR rejects an applicant
-        public bool HRRejectApplication(int applicationID)
+  
+        public bool HRRejectApplication(int applicationID) //HR rejects an applicant
         {
             try
             {
@@ -212,6 +211,32 @@ namespace OOP_Assignment_G10.Repositories
                         command.Parameters.AddWithValue("@companyID", humanResource.companyID);
 
                         command.ExecuteNonQuery();
+                    }
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+            return false;
+        }
+
+        public bool DeleteHumanResource(int userID) //Delete a HR by user ID
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+                    string sql = "DELETE FROM Humanresources WHERE UserID = @userID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@userID", userID);
+
+                        int rowsAffected = command.ExecuteNonQuery();
                     }
                 }
                 return true;

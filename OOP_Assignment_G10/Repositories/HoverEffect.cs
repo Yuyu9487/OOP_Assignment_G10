@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Drawing;
 using System.Windows.Forms;
+using System.Runtime.CompilerServices;
 
 namespace OOP_Assignment_G10.Repositories
 {
@@ -15,6 +16,7 @@ namespace OOP_Assignment_G10.Repositories
 
         public static void Apply(Control parent) //applies hover effect
         {
+            
             foreach (Control ctrl in parent.Controls) //iterates through all controls in the parent control
             {
                 if (ctrl is Button btn) //checks if control is a button
@@ -24,11 +26,17 @@ namespace OOP_Assignment_G10.Repositories
                     btn.MouseEnter += (s, e) =>
                     {
                         btn.BackColor = HoverColor;
+                        btn.Cursor = Cursors.Hand;
+                        btn.Font = new Font(btn.Font, FontStyle.Underline);
                     };
 
                     btn.MouseLeave += (s, e) =>
                     {
                         btn.BackColor = NormalColor;
+                        //if it is bolded, remain bolded but remove underline
+                        btn.Font = btn.Font.Style.HasFlag(FontStyle.Bold) ? new Font(btn.Font, FontStyle.Bold) : new Font(btn.Font, FontStyle.Regular);
+
+
                     };
                 }
 

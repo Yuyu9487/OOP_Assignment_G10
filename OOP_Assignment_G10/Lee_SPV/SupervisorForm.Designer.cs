@@ -45,6 +45,7 @@
             this.SPV_edit = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.SPV_Name = new System.Windows.Forms.TextBox();
+            this.linkButton3 = new LinkButton();
             this.label10 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
             this.SPV_Salary = new System.Windows.Forms.RichTextBox();
@@ -56,6 +57,7 @@
             this.SPV_btn_Select = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
             this.SPV_Delete = new System.Windows.Forms.Button();
+            this.linkButton2 = new LinkButton();
             this.SPV_panel_side = new System.Windows.Forms.Panel();
             this.button3 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
@@ -100,86 +102,96 @@
             // 
             // SPV_status
             // 
-            this.SPV_status.Location = new System.Drawing.Point(13, 96);
+            this.SPV_status.Location = new System.Drawing.Point(20, 150);
+            this.SPV_status.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.SPV_status.Name = "SPV_status";
-            this.SPV_status.Size = new System.Drawing.Size(359, 60);
+            this.SPV_status.Size = new System.Drawing.Size(536, 92);
             this.SPV_status.TabIndex = 27;
             this.SPV_status.Text = "";
             // 
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(104, 80);
+            this.label3.Location = new System.Drawing.Point(156, 125);
+            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(47, 16);
+            this.label3.Size = new System.Drawing.Size(79, 25);
             this.label3.TabIndex = 28;
             this.label3.Text = "Status:";
             // 
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(23, 31);
+            this.label4.Location = new System.Drawing.Point(34, 48);
+            this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(71, 16);
+            this.label4.Size = new System.Drawing.Size(118, 25);
             this.label4.TabIndex = 29;
             this.label4.Text = "Student ID ";
             // 
             // SPV_studentID
             // 
             this.SPV_studentID.FormattingEnabled = true;
-            this.SPV_studentID.Location = new System.Drawing.Point(22, 50);
+            this.SPV_studentID.Location = new System.Drawing.Point(33, 78);
+            this.SPV_studentID.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.SPV_studentID.Name = "SPV_studentID";
-            this.SPV_studentID.Size = new System.Drawing.Size(81, 24);
+            this.SPV_studentID.Size = new System.Drawing.Size(120, 33);
             this.SPV_studentID.TabIndex = 33;
             // 
             // SPV_startDate
             // 
-            this.SPV_startDate.Location = new System.Drawing.Point(16, 188);
+            this.SPV_startDate.Location = new System.Drawing.Point(24, 294);
+            this.SPV_startDate.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.SPV_startDate.Name = "SPV_startDate";
-            this.SPV_startDate.Size = new System.Drawing.Size(81, 27);
+            this.SPV_startDate.Size = new System.Drawing.Size(120, 40);
             this.SPV_startDate.TabIndex = 36;
             this.SPV_startDate.Text = "";
             // 
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(13, 169);
+            this.label6.Location = new System.Drawing.Point(20, 264);
+            this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(69, 16);
+            this.label6.Size = new System.Drawing.Size(114, 25);
             this.label6.TabIndex = 35;
             this.label6.Text = "Satrt Date:";
             // 
             // SPV_endDate
             // 
-            this.SPV_endDate.Location = new System.Drawing.Point(206, 188);
+            this.SPV_endDate.Location = new System.Drawing.Point(309, 294);
+            this.SPV_endDate.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.SPV_endDate.Name = "SPV_endDate";
-            this.SPV_endDate.Size = new System.Drawing.Size(81, 27);
+            this.SPV_endDate.Size = new System.Drawing.Size(120, 40);
             this.SPV_endDate.TabIndex = 38;
             this.SPV_endDate.Text = "";
             // 
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(219, 169);
+            this.label7.Location = new System.Drawing.Point(328, 264);
+            this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(66, 16);
+            this.label7.Size = new System.Drawing.Size(107, 25);
             this.label7.TabIndex = 37;
             this.label7.Text = "End Date:";
             // 
             // SPV_duration
             // 
-            this.SPV_duration.Location = new System.Drawing.Point(103, 188);
+            this.SPV_duration.Location = new System.Drawing.Point(154, 294);
+            this.SPV_duration.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.SPV_duration.Name = "SPV_duration";
-            this.SPV_duration.Size = new System.Drawing.Size(97, 27);
+            this.SPV_duration.Size = new System.Drawing.Size(144, 40);
             this.SPV_duration.TabIndex = 39;
             this.SPV_duration.Text = "";
             // 
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(103, 169);
+            this.label8.Location = new System.Drawing.Point(154, 264);
+            this.label8.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(106, 16);
+            this.label8.Size = new System.Drawing.Size(173, 25);
             this.label8.TabIndex = 40;
             this.label8.Text = "Duraition(Days): ";
             // 
@@ -236,43 +248,66 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(117, 33);
+            this.label1.Location = new System.Drawing.Point(176, 52);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(101, 16);
+            this.label1.Size = new System.Drawing.Size(166, 25);
             this.label1.TabIndex = 56;
             this.label1.Text = "Student Name : ";
             // 
             // SPV_Name
             // 
-            this.SPV_Name.Location = new System.Drawing.Point(109, 52);
+            this.SPV_Name.Location = new System.Drawing.Point(164, 81);
+            this.SPV_Name.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.SPV_Name.Name = "SPV_Name";
-            this.SPV_Name.Size = new System.Drawing.Size(112, 22);
+            this.SPV_Name.Size = new System.Drawing.Size(166, 31);
             this.SPV_Name.TabIndex = 48;
+            // 
+            // linkButton3
+            // 
+            this.linkButton3.BackColor = System.Drawing.Color.Transparent;
+            this.linkButton3.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.linkButton3.FlatAppearance.BorderSize = 0;
+            this.linkButton3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.linkButton3.ForeColor = System.Drawing.Color.DodgerBlue;
+            this.linkButton3.HoverColor = System.Drawing.Color.RoyalBlue;
+            this.linkButton3.Location = new System.Drawing.Point(591, 225);
+            this.linkButton3.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.linkButton3.Name = "linkButton3";
+            this.linkButton3.Size = new System.Drawing.Size(183, 105);
+            this.linkButton3.TabIndex = 55;
+            this.linkButton3.Text = "Click Me to see User Response ?";
+            this.linkButton3.UnderlineOnHover = true;
+            this.linkButton3.UseVisualStyleBackColor = false;
+            this.linkButton3.Click += new System.EventHandler(this.linkButton3_Click);
             // 
             // label10
             // 
             this.label10.AutoSize = true;
-            this.label10.Location = new System.Drawing.Point(23, 221);
+            this.label10.Location = new System.Drawing.Point(34, 345);
+            this.label10.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(49, 16);
+            this.label10.Size = new System.Drawing.Size(78, 25);
             this.label10.TabIndex = 54;
             this.label10.Text = "Details";
             // 
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(307, 169);
+            this.label9.Location = new System.Drawing.Point(460, 264);
+            this.label9.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(49, 16);
+            this.label9.Size = new System.Drawing.Size(79, 25);
             this.label9.TabIndex = 53;
             this.label9.Text = "Salary:";
             this.label9.Click += new System.EventHandler(this.label9_Click);
             // 
             // SPV_Salary
             // 
-            this.SPV_Salary.Location = new System.Drawing.Point(291, 188);
+            this.SPV_Salary.Location = new System.Drawing.Point(436, 294);
+            this.SPV_Salary.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.SPV_Salary.Name = "SPV_Salary";
-            this.SPV_Salary.Size = new System.Drawing.Size(81, 27);
+            this.SPV_Salary.Size = new System.Drawing.Size(120, 40);
             this.SPV_Salary.TabIndex = 52;
             this.SPV_Salary.Text = "";
             // 
@@ -304,6 +339,46 @@
             this.SPV_cpb1.Thickness = 10;
             this.SPV_cpb1.TrackColor = System.Drawing.Color.Gainsboro;
             this.SPV_cpb1.Value = 0;
+            this.SPV_cpb1.Click += new System.EventHandler(this.SPV_cpb1_Click);
+            // 
+            // linkButton1
+            // 
+            this.linkButton1.BackColor = System.Drawing.Color.Transparent;
+            this.linkButton1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.linkButton1.FlatAppearance.BorderSize = 0;
+            this.linkButton1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.linkButton1.ForeColor = System.Drawing.Color.DodgerBlue;
+            this.linkButton1.HoverColor = System.Drawing.Color.RoyalBlue;
+            this.linkButton1.Location = new System.Drawing.Point(340, 81);
+            this.linkButton1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.linkButton1.Name = "linkButton1";
+            this.linkButton1.Size = new System.Drawing.Size(278, 36);
+            this.linkButton1.TabIndex = 43;
+            this.linkButton1.Text = "Press Me for Internship Info";
+            this.linkButton1.UnderlineOnHover = true;
+            this.linkButton1.UseVisualStyleBackColor = false;
+            this.linkButton1.Click += new System.EventHandler(this.linkButton1_Click);
+            // 
+            // SPV_cpb1
+            // 
+            this.SPV_cpb1.AmberThreshold = 60;
+            this.SPV_cpb1.AnimationInterval = 15;
+            this.SPV_cpb1.AnimationStep = 1;
+            this.SPV_cpb1.AutoColor = true;
+            this.SPV_cpb1.Location = new System.Drawing.Point(567, 328);
+            this.SPV_cpb1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.SPV_cpb1.Name = "SPV_cpb1";
+            this.SPV_cpb1.ProgressColor = System.Drawing.Color.MediumSeaGreen;
+            this.SPV_cpb1.RedThreshold = 85;
+            this.SPV_cpb1.Size = new System.Drawing.Size(250, 197);
+            this.SPV_cpb1.StartAngle = -90;
+            this.SPV_cpb1.TabIndex = 41;
+            this.SPV_cpb1.Text = "circularProgressBar1";
+            this.SPV_cpb1.TextColor = System.Drawing.Color.Black;
+            this.SPV_cpb1.Thickness = 10;
+            this.SPV_cpb1.TrackColor = System.Drawing.Color.Gainsboro;
+            this.SPV_cpb1.Value = 0;
+            this.SPV_cpb1.Visible = false;
             this.SPV_cpb1.Click += new System.EventHandler(this.SPV_cpb1_Click);
             // 
             // SPV_dgv
@@ -370,11 +445,29 @@
             // 
             this.SPV_Delete.Location = new System.Drawing.Point(10, 498);
             this.SPV_Delete.Name = "SPV_Delete";
-            this.SPV_Delete.Size = new System.Drawing.Size(100, 30);
+            this.SPV_Delete.Size = new System.Drawing.Size(150, 47);
             this.SPV_Delete.TabIndex = 47;
             this.SPV_Delete.Text = "Delete";
             this.SPV_Delete.UseVisualStyleBackColor = true;
             this.SPV_Delete.Click += new System.EventHandler(this.button1_Click);
+            // 
+            // linkButton2
+            // 
+            this.linkButton2.BackColor = System.Drawing.Color.Transparent;
+            this.linkButton2.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.linkButton2.FlatAppearance.BorderSize = 0;
+            this.linkButton2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.linkButton2.ForeColor = System.Drawing.Color.DodgerBlue;
+            this.linkButton2.HoverColor = System.Drawing.Color.RoyalBlue;
+            this.linkButton2.Location = new System.Drawing.Point(10, 16);
+            this.linkButton2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.linkButton2.Name = "linkButton2";
+            this.linkButton2.Size = new System.Drawing.Size(375, 36);
+            this.linkButton2.TabIndex = 44;
+            this.linkButton2.Text = "Press me to see Applications Info";
+            this.linkButton2.UnderlineOnHover = true;
+            this.linkButton2.UseVisualStyleBackColor = false;
+            this.linkButton2.Click += new System.EventHandler(this.linkButton2_Click);
             // 
             // SPV_panel_side
             // 
@@ -386,7 +479,7 @@
             this.SPV_panel_side.ForeColor = System.Drawing.SystemColors.ActiveBorder;
             this.SPV_panel_side.Location = new System.Drawing.Point(68, 24);
             this.SPV_panel_side.Name = "SPV_panel_side";
-            this.SPV_panel_side.Size = new System.Drawing.Size(208, 602);
+            this.SPV_panel_side.Size = new System.Drawing.Size(312, 941);
             this.SPV_panel_side.TabIndex = 47;
             // 
             // button3
@@ -407,9 +500,10 @@
             this.button2.Cursor = System.Windows.Forms.Cursors.Hand;
             this.button2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button2.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.button2.Location = new System.Drawing.Point(22, 490);
+            this.button2.Location = new System.Drawing.Point(33, 766);
+            this.button2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(183, 40);
+            this.button2.Size = new System.Drawing.Size(274, 62);
             this.button2.TabIndex = 56;
             this.button2.Text = "Feedback";
             this.button2.UseVisualStyleBackColor = false;
@@ -420,9 +514,10 @@
             this.Applications.Cursor = System.Windows.Forms.Cursors.Hand;
             this.Applications.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Applications.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.Applications.Location = new System.Drawing.Point(13, 84);
+            this.Applications.Location = new System.Drawing.Point(20, 131);
+            this.Applications.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Applications.Name = "Applications";
-            this.Applications.Size = new System.Drawing.Size(183, 52);
+            this.Applications.Size = new System.Drawing.Size(274, 81);
             this.Applications.TabIndex = 54;
             this.Applications.Text = "Student Info";
             this.Applications.UseVisualStyleBackColor = false;
@@ -434,7 +529,7 @@
             this.SPV_btn_show.Location = new System.Drawing.Point(196, 3);
             this.SPV_btn_show.Name = "SPV_btn_show";
             this.SPV_btn_show.RightToLeft = System.Windows.Forms.RightToLeft.No;
-            this.SPV_btn_show.Size = new System.Drawing.Size(36, 24);
+            this.SPV_btn_show.Size = new System.Drawing.Size(54, 38);
             this.SPV_btn_show.TabIndex = 58;
             this.SPV_btn_show.Text = ">>";
             this.SPV_btn_show.UseVisualStyleBackColor = true;
@@ -586,9 +681,9 @@
             // 
             // SupervisorForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1548, 647);
+            this.ClientSize = new System.Drawing.Size(2322, 1011);
             this.Controls.Add(this.SPV_panel_side);
             this.Controls.Add(this.SPV_panel_evaluation);
             this.Controls.Add(this.SPV_cpb2);
@@ -596,6 +691,8 @@
             this.Controls.Add(this.SPV_btn_show);
             this.Controls.Add(this.SPV_panel1);
             this.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "SupervisorForm";
             this.Text = "Supervisor";
             this.Load += new System.EventHandler(this.SupervisorForm_Load);

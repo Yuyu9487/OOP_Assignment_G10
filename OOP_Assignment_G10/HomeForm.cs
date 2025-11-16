@@ -16,14 +16,14 @@ namespace OOP_Assignment_G10
     public partial class HomeForm : Form
     {
         Repository repo = new Repository();
-
         public HomeForm()
         {
             InitializeComponent();
+            HoverEffect.Apply(this);
             home_txtEmail_l.Focus();
         }
 
-        // open rigister panel
+        // open register panel
         private void btnToRegister_Click(object sender, EventArgs e)
         {
             home_panelRegister.Visible = true;
@@ -41,7 +41,7 @@ namespace OOP_Assignment_G10
         {
         }
 
-        private void home_btnLogin_Click(object sender, EventArgs e)
+        private void home_btnLogin_Click(object sender, EventArgs e) // login button
         {
             string email = home_txtEmail_l.Text;
             string password = home_txtPassword_l.Text;
@@ -100,6 +100,24 @@ namespace OOP_Assignment_G10
         private void home_txtPassword_Forget_Click(object sender, EventArgs e)
         {
             MessageBox.Show("Please contact admin to reset your password.");
+        }
+
+        private void home_txtEmail_l_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                home_txtPassword_l.Focus();
+                e.SuppressKeyPress = true;
+            }
+        }
+
+        private void home_txtPassword_l_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                home_btnLogin.PerformClick();
+                e.SuppressKeyPress = true;
+            }
         }
     }
 }

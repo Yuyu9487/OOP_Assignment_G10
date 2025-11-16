@@ -232,6 +232,52 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
+        public void DeleteEvaluationWithStudentID(int studentID) //Delete an evaluation by student ID
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+                    string sql = "Delete From Evaluations Where StudentID = @studentID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@studentID", studentID);
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+        }
+
+        public void DeleteEvaluationWithSupervisorID(int supervisorID) //Delete an evaluation by supervisor ID
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+                    string sql = "Delete From Evaluations Where SupervisorID = @supervisorID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@supervisorID", supervisorID);
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+        }
+
         private Evaluation getEvaluationFromReader(SqlDataReader reader) //Map data from reader to Evaluation object
         {
             Evaluation evaluation = new Evaluation();

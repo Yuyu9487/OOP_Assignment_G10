@@ -47,6 +47,9 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>Resources\logo.ico</ApplicationIcon>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="Microsoft.VisualBasic" />
     <Reference Include="System" />
@@ -68,6 +71,12 @@
     <Compile Include="AdminAdditionForm\AddStudentForm.Designer.cs">
       <DependentUpon>AddStudentForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="AdminAdditionForm\AddUserForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AdminAdditionForm\AddUserForm.Designer.cs">
+      <DependentUpon>AddUserForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="AdminAdditionForm\AdminProfileForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -79,6 +88,12 @@
     </Compile>
     <Compile Include="AdminAdditionForm\ChangeCompanyForm.Designer.cs">
       <DependentUpon>ChangeCompanyForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AdminAdditionForm\CompanyProfileForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AdminAdditionForm\CompanyProfileForm.Designer.cs">
+      <DependentUpon>CompanyProfileForm.cs</DependentUpon>
     </Compile>
     <Compile Include="AdminAdditionForm\HRProfileForm.cs">
       <SubType>Form</SubType>
@@ -187,11 +202,17 @@
     <EmbeddedResource Include="AdminAdditionForm\AddStudentForm.resx">
       <DependentUpon>AddStudentForm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="AdminAdditionForm\AddUserForm.resx">
+      <DependentUpon>AddUserForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="AdminAdditionForm\AdminProfileForm.resx">
       <DependentUpon>AdminProfileForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="AdminAdditionForm\ChangeCompanyForm.resx">
       <DependentUpon>ChangeCompanyForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AdminAdditionForm\CompanyProfileForm.resx">
+      <DependentUpon>CompanyProfileForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="AdminAdditionForm\HRProfileForm.resx">
       <DependentUpon>HRProfileForm.cs</DependentUpon>
@@ -270,6 +291,13 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\Screenshot 2025-11-13 221542.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="logo.ico" />
+    <Content Include="Resources\logo %28half transparent%29.png" />
+    <Content Include="Resources\logo %28transparent%29.png" />
+    <Content Include="Resources\logo.ico" />
+    <Content Include="Resources\vertical.jpg" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
