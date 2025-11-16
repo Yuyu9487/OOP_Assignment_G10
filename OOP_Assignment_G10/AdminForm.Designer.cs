@@ -30,15 +30,16 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AdminForm));
             this.dgvUsers = new System.Windows.Forms.DataGridView();
-            this.admin_panel_menu = new System.Windows.Forms.Panel();
-            this.admin_panel_buttons = new System.Windows.Forms.Panel();
-            this.admin_btnExit = new System.Windows.Forms.Button();
-            this.admin_btnOpenCompanyPanel = new System.Windows.Forms.Button();
-            this.admin_btnOpenUserPanel = new System.Windows.Forms.Button();
-            this.admin_btnOpenProfile = new System.Windows.Forms.Button();
+            this.panelMenu = new System.Windows.Forms.Panel();
+            this.panelMenuButtons = new System.Windows.Forms.Panel();
+            this.btnOpenJobPanel = new System.Windows.Forms.Button();
+            this.btnLogout = new System.Windows.Forms.Button();
+            this.btnOpenCompanyPanel = new System.Windows.Forms.Button();
+            this.btnOpenUserPanel = new System.Windows.Forms.Button();
+            this.btnOpenProfile = new System.Windows.Forms.Button();
             this.admin_pb_menu = new System.Windows.Forms.PictureBox();
-            this.admin_btnHideMenu = new System.Windows.Forms.Button();
-            this.admin_panel_User = new System.Windows.Forms.Panel();
+            this.btnHideMenu = new System.Windows.Forms.Button();
+            this.panelUser = new System.Windows.Forms.Panel();
             this.btnAddUser = new System.Windows.Forms.Button();
             this.btnEditUser = new System.Windows.Forms.Button();
             this.btnUserSearch = new System.Windows.Forms.Button();
@@ -46,7 +47,7 @@
             this.txtUserNameFilter = new System.Windows.Forms.TextBox();
             this.cmbUserRole = new System.Windows.Forms.ComboBox();
             this.btnDeleteUser = new System.Windows.Forms.Button();
-            this.admin_panel_Company = new System.Windows.Forms.Panel();
+            this.panelCompany = new System.Windows.Forms.Panel();
             this.btnEditCompany = new System.Windows.Forms.Button();
             this.btnCompanySearch = new System.Windows.Forms.Button();
             this.lblCompanyNameFilter = new System.Windows.Forms.Label();
@@ -54,7 +55,7 @@
             this.cmbCompanyLocation = new System.Windows.Forms.ComboBox();
             this.btnDeleteCompany = new System.Windows.Forms.Button();
             this.dgvCompanies = new System.Windows.Forms.DataGridView();
-            this.admin_panelProfile = new System.Windows.Forms.Panel();
+            this.panelProfile = new System.Windows.Forms.Panel();
             this.btnProfileChangePassword = new System.Windows.Forms.Button();
             this.btnProfileEdit = new System.Windows.Forms.Button();
             this.lblProfileContact = new System.Windows.Forms.Label();
@@ -65,13 +66,13 @@
             this.txtProfileName = new System.Windows.Forms.TextBox();
             this.lblAdminProfile = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUsers)).BeginInit();
-            this.admin_panel_menu.SuspendLayout();
-            this.admin_panel_buttons.SuspendLayout();
+            this.panelMenu.SuspendLayout();
+            this.panelMenuButtons.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.admin_pb_menu)).BeginInit();
-            this.admin_panel_User.SuspendLayout();
-            this.admin_panel_Company.SuspendLayout();
+            this.panelUser.SuspendLayout();
+            this.panelCompany.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCompanies)).BeginInit();
-            this.admin_panelProfile.SuspendLayout();
+            this.panelProfile.SuspendLayout();
             this.SuspendLayout();
             // 
             // dgvUsers
@@ -87,115 +88,126 @@
             this.dgvUsers.Size = new System.Drawing.Size(615, 361);
             this.dgvUsers.TabIndex = 4;
             // 
-            // admin_panel_menu
+            // panelMenu
             // 
-            this.admin_panel_menu.BackColor = System.Drawing.Color.DarkGray;
-            this.admin_panel_menu.Controls.Add(this.admin_panel_buttons);
-            this.admin_panel_menu.Controls.Add(this.admin_pb_menu);
-            this.admin_panel_menu.Controls.Add(this.admin_btnHideMenu);
-            this.admin_panel_menu.Location = new System.Drawing.Point(0, 0);
-            this.admin_panel_menu.Name = "admin_panel_menu";
-            this.admin_panel_menu.Size = new System.Drawing.Size(167, 466);
-            this.admin_panel_menu.TabIndex = 5;
+            this.panelMenu.BackColor = System.Drawing.Color.DarkGray;
+            this.panelMenu.Controls.Add(this.panelMenuButtons);
+            this.panelMenu.Controls.Add(this.admin_pb_menu);
+            this.panelMenu.Controls.Add(this.btnHideMenu);
+            this.panelMenu.Location = new System.Drawing.Point(0, 0);
+            this.panelMenu.Name = "panelMenu";
+            this.panelMenu.Size = new System.Drawing.Size(167, 466);
+            this.panelMenu.TabIndex = 5;
             // 
-            // admin_panel_buttons
+            // panelMenuButtons
             // 
-            this.admin_panel_buttons.BackColor = System.Drawing.Color.White;
-            this.admin_panel_buttons.Controls.Add(this.admin_btnExit);
-            this.admin_panel_buttons.Controls.Add(this.admin_btnOpenCompanyPanel);
-            this.admin_panel_buttons.Controls.Add(this.admin_btnOpenUserPanel);
-            this.admin_panel_buttons.Controls.Add(this.admin_btnOpenProfile);
-            this.admin_panel_buttons.Location = new System.Drawing.Point(17, 155);
-            this.admin_panel_buttons.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.admin_panel_buttons.Name = "admin_panel_buttons";
-            this.admin_panel_buttons.Size = new System.Drawing.Size(133, 282);
-            this.admin_panel_buttons.TabIndex = 3;
+            this.panelMenuButtons.BackColor = System.Drawing.Color.White;
+            this.panelMenuButtons.Controls.Add(this.btnOpenJobPanel);
+            this.panelMenuButtons.Controls.Add(this.btnLogout);
+            this.panelMenuButtons.Controls.Add(this.btnOpenCompanyPanel);
+            this.panelMenuButtons.Controls.Add(this.btnOpenUserPanel);
+            this.panelMenuButtons.Controls.Add(this.btnOpenProfile);
+            this.panelMenuButtons.Location = new System.Drawing.Point(17, 155);
+            this.panelMenuButtons.Margin = new System.Windows.Forms.Padding(2);
+            this.panelMenuButtons.Name = "panelMenuButtons";
+            this.panelMenuButtons.Size = new System.Drawing.Size(133, 282);
+            this.panelMenuButtons.TabIndex = 3;
             // 
-            // admin_btnExit
+            // btnOpenJobPanel
             // 
-            this.admin_btnExit.Location = new System.Drawing.Point(17, 239);
-            this.admin_btnExit.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.admin_btnExit.Name = "admin_btnExit";
-            this.admin_btnExit.Size = new System.Drawing.Size(100, 32);
-            this.admin_btnExit.TabIndex = 3;
-            this.admin_btnExit.Text = "Log Out";
-            this.admin_btnExit.UseVisualStyleBackColor = true;
-            this.admin_btnExit.Click += new System.EventHandler(this.admin_btnExit_Click);
+            this.btnOpenJobPanel.Location = new System.Drawing.Point(16, 117);
+            this.btnOpenJobPanel.Margin = new System.Windows.Forms.Padding(2);
+            this.btnOpenJobPanel.Name = "btnOpenJobPanel";
+            this.btnOpenJobPanel.Size = new System.Drawing.Size(100, 32);
+            this.btnOpenJobPanel.TabIndex = 4;
+            this.btnOpenJobPanel.Text = "Job";
+            this.btnOpenJobPanel.UseVisualStyleBackColor = true;
             // 
-            // admin_btnOpenCompanyPanel
+            // btnLogout
             // 
-            this.admin_btnOpenCompanyPanel.Location = new System.Drawing.Point(17, 81);
-            this.admin_btnOpenCompanyPanel.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.admin_btnOpenCompanyPanel.Name = "admin_btnOpenCompanyPanel";
-            this.admin_btnOpenCompanyPanel.Size = new System.Drawing.Size(100, 32);
-            this.admin_btnOpenCompanyPanel.TabIndex = 2;
-            this.admin_btnOpenCompanyPanel.Text = "Company";
-            this.admin_btnOpenCompanyPanel.UseVisualStyleBackColor = true;
-            this.admin_btnOpenCompanyPanel.Click += new System.EventHandler(this.admin_btnOpenCompanyPanel_Click);
+            this.btnLogout.Location = new System.Drawing.Point(17, 239);
+            this.btnLogout.Margin = new System.Windows.Forms.Padding(2);
+            this.btnLogout.Name = "btnLogout";
+            this.btnLogout.Size = new System.Drawing.Size(100, 32);
+            this.btnLogout.TabIndex = 3;
+            this.btnLogout.Text = "Log Out";
+            this.btnLogout.UseVisualStyleBackColor = true;
+            this.btnLogout.Click += new System.EventHandler(this.btnExit_Click);
             // 
-            // admin_btnOpenUserPanel
+            // btnOpenCompanyPanel
             // 
-            this.admin_btnOpenUserPanel.Location = new System.Drawing.Point(17, 45);
-            this.admin_btnOpenUserPanel.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.admin_btnOpenUserPanel.Name = "admin_btnOpenUserPanel";
-            this.admin_btnOpenUserPanel.Size = new System.Drawing.Size(100, 32);
-            this.admin_btnOpenUserPanel.TabIndex = 1;
-            this.admin_btnOpenUserPanel.Text = "User";
-            this.admin_btnOpenUserPanel.UseVisualStyleBackColor = true;
-            this.admin_btnOpenUserPanel.Click += new System.EventHandler(this.admin_btnOpenUserPanel_Click);
+            this.btnOpenCompanyPanel.Location = new System.Drawing.Point(17, 81);
+            this.btnOpenCompanyPanel.Margin = new System.Windows.Forms.Padding(2);
+            this.btnOpenCompanyPanel.Name = "btnOpenCompanyPanel";
+            this.btnOpenCompanyPanel.Size = new System.Drawing.Size(100, 32);
+            this.btnOpenCompanyPanel.TabIndex = 2;
+            this.btnOpenCompanyPanel.Text = "Company";
+            this.btnOpenCompanyPanel.UseVisualStyleBackColor = true;
+            this.btnOpenCompanyPanel.Click += new System.EventHandler(this.btnOpenCompanyPanel_Click);
             // 
-            // admin_btnOpenProfile
+            // btnOpenUserPanel
             // 
-            this.admin_btnOpenProfile.Location = new System.Drawing.Point(17, 10);
-            this.admin_btnOpenProfile.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.admin_btnOpenProfile.Name = "admin_btnOpenProfile";
-            this.admin_btnOpenProfile.Size = new System.Drawing.Size(100, 32);
-            this.admin_btnOpenProfile.TabIndex = 0;
-            this.admin_btnOpenProfile.Text = "Profile";
-            this.admin_btnOpenProfile.UseVisualStyleBackColor = true;
-            this.admin_btnOpenProfile.Click += new System.EventHandler(this.admin_btnOpenProfile_Click);
+            this.btnOpenUserPanel.Location = new System.Drawing.Point(17, 45);
+            this.btnOpenUserPanel.Margin = new System.Windows.Forms.Padding(2);
+            this.btnOpenUserPanel.Name = "btnOpenUserPanel";
+            this.btnOpenUserPanel.Size = new System.Drawing.Size(100, 32);
+            this.btnOpenUserPanel.TabIndex = 1;
+            this.btnOpenUserPanel.Text = "User";
+            this.btnOpenUserPanel.UseVisualStyleBackColor = true;
+            this.btnOpenUserPanel.Click += new System.EventHandler(this.btnOpenUserPanel_Click);
+            // 
+            // btnOpenProfile
+            // 
+            this.btnOpenProfile.Location = new System.Drawing.Point(17, 10);
+            this.btnOpenProfile.Margin = new System.Windows.Forms.Padding(2);
+            this.btnOpenProfile.Name = "btnOpenProfile";
+            this.btnOpenProfile.Size = new System.Drawing.Size(100, 32);
+            this.btnOpenProfile.TabIndex = 0;
+            this.btnOpenProfile.Text = "Profile";
+            this.btnOpenProfile.UseVisualStyleBackColor = true;
+            this.btnOpenProfile.Click += new System.EventHandler(this.btnOpenProfile_Click);
             // 
             // admin_pb_menu
             // 
             this.admin_pb_menu.Image = global::OOP_Assignment_G10.Properties.Resources.logo;
             this.admin_pb_menu.Location = new System.Drawing.Point(33, 32);
-            this.admin_pb_menu.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.admin_pb_menu.Margin = new System.Windows.Forms.Padding(2);
             this.admin_pb_menu.Name = "admin_pb_menu";
             this.admin_pb_menu.Size = new System.Drawing.Size(100, 96);
             this.admin_pb_menu.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.admin_pb_menu.TabIndex = 0;
             this.admin_pb_menu.TabStop = false;
             // 
-            // admin_btnHideMenu
+            // btnHideMenu
             // 
-            this.admin_btnHideMenu.Location = new System.Drawing.Point(131, 4);
-            this.admin_btnHideMenu.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.admin_btnHideMenu.Name = "admin_btnHideMenu";
-            this.admin_btnHideMenu.Size = new System.Drawing.Size(33, 32);
-            this.admin_btnHideMenu.TabIndex = 2;
-            this.admin_btnHideMenu.Text = "X";
-            this.admin_btnHideMenu.UseVisualStyleBackColor = true;
+            this.btnHideMenu.Location = new System.Drawing.Point(131, 4);
+            this.btnHideMenu.Margin = new System.Windows.Forms.Padding(2);
+            this.btnHideMenu.Name = "btnHideMenu";
+            this.btnHideMenu.Size = new System.Drawing.Size(33, 32);
+            this.btnHideMenu.TabIndex = 2;
+            this.btnHideMenu.Text = "X";
+            this.btnHideMenu.UseVisualStyleBackColor = true;
             // 
-            // admin_panel_User
+            // panelUser
             // 
-            this.admin_panel_User.Controls.Add(this.btnAddUser);
-            this.admin_panel_User.Controls.Add(this.btnEditUser);
-            this.admin_panel_User.Controls.Add(this.btnUserSearch);
-            this.admin_panel_User.Controls.Add(this.lblUserNameFilter);
-            this.admin_panel_User.Controls.Add(this.txtUserNameFilter);
-            this.admin_panel_User.Controls.Add(this.cmbUserRole);
-            this.admin_panel_User.Controls.Add(this.btnDeleteUser);
-            this.admin_panel_User.Controls.Add(this.dgvUsers);
-            this.admin_panel_User.Location = new System.Drawing.Point(173, 4);
-            this.admin_panel_User.Name = "admin_panel_User";
-            this.admin_panel_User.Size = new System.Drawing.Size(624, 443);
-            this.admin_panel_User.TabIndex = 6;
-            this.admin_panel_User.Visible = false;
+            this.panelUser.Controls.Add(this.btnAddUser);
+            this.panelUser.Controls.Add(this.btnEditUser);
+            this.panelUser.Controls.Add(this.btnUserSearch);
+            this.panelUser.Controls.Add(this.lblUserNameFilter);
+            this.panelUser.Controls.Add(this.txtUserNameFilter);
+            this.panelUser.Controls.Add(this.cmbUserRole);
+            this.panelUser.Controls.Add(this.btnDeleteUser);
+            this.panelUser.Controls.Add(this.dgvUsers);
+            this.panelUser.Location = new System.Drawing.Point(173, 4);
+            this.panelUser.Name = "panelUser";
+            this.panelUser.Size = new System.Drawing.Size(624, 443);
+            this.panelUser.TabIndex = 6;
+            this.panelUser.Visible = false;
             // 
             // btnAddUser
             // 
             this.btnAddUser.Location = new System.Drawing.Point(6, 406);
-            this.btnAddUser.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnAddUser.Margin = new System.Windows.Forms.Padding(2);
             this.btnAddUser.Name = "btnAddUser";
             this.btnAddUser.Size = new System.Drawing.Size(78, 27);
             this.btnAddUser.TabIndex = 15;
@@ -206,7 +218,7 @@
             // btnEditUser
             // 
             this.btnEditUser.Location = new System.Drawing.Point(100, 406);
-            this.btnEditUser.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnEditUser.Margin = new System.Windows.Forms.Padding(2);
             this.btnEditUser.Name = "btnEditUser";
             this.btnEditUser.Size = new System.Drawing.Size(84, 27);
             this.btnEditUser.TabIndex = 13;
@@ -268,20 +280,20 @@
             this.btnDeleteUser.UseVisualStyleBackColor = true;
             this.btnDeleteUser.Click += new System.EventHandler(this.btn_DeleteUser_Click);
             // 
-            // admin_panel_Company
+            // panelCompany
             // 
-            this.admin_panel_Company.Controls.Add(this.btnEditCompany);
-            this.admin_panel_Company.Controls.Add(this.btnCompanySearch);
-            this.admin_panel_Company.Controls.Add(this.lblCompanyNameFilter);
-            this.admin_panel_Company.Controls.Add(this.txtCompanyNameFilter);
-            this.admin_panel_Company.Controls.Add(this.cmbCompanyLocation);
-            this.admin_panel_Company.Controls.Add(this.btnDeleteCompany);
-            this.admin_panel_Company.Controls.Add(this.dgvCompanies);
-            this.admin_panel_Company.Location = new System.Drawing.Point(173, 4);
-            this.admin_panel_Company.Name = "admin_panel_Company";
-            this.admin_panel_Company.Size = new System.Drawing.Size(624, 443);
-            this.admin_panel_Company.TabIndex = 14;
-            this.admin_panel_Company.Visible = false;
+            this.panelCompany.Controls.Add(this.btnEditCompany);
+            this.panelCompany.Controls.Add(this.btnCompanySearch);
+            this.panelCompany.Controls.Add(this.lblCompanyNameFilter);
+            this.panelCompany.Controls.Add(this.txtCompanyNameFilter);
+            this.panelCompany.Controls.Add(this.cmbCompanyLocation);
+            this.panelCompany.Controls.Add(this.btnDeleteCompany);
+            this.panelCompany.Controls.Add(this.dgvCompanies);
+            this.panelCompany.Location = new System.Drawing.Point(173, 4);
+            this.panelCompany.Name = "panelCompany";
+            this.panelCompany.Size = new System.Drawing.Size(624, 443);
+            this.panelCompany.TabIndex = 14;
+            this.panelCompany.Visible = false;
             // 
             // btnEditCompany
             // 
@@ -323,7 +335,7 @@
             // 
             this.cmbCompanyLocation.FormattingEnabled = true;
             this.cmbCompanyLocation.Location = new System.Drawing.Point(4, 6);
-            this.cmbCompanyLocation.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cmbCompanyLocation.Margin = new System.Windows.Forms.Padding(2);
             this.cmbCompanyLocation.Name = "cmbCompanyLocation";
             this.cmbCompanyLocation.Size = new System.Drawing.Size(157, 24);
             this.cmbCompanyLocation.TabIndex = 9;
@@ -332,12 +344,15 @@
             // 
             // btnDeleteCompany
             // 
+            this.btnDeleteCompany.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnDeleteCompany.ForeColor = System.Drawing.Color.Red;
             this.btnDeleteCompany.Location = new System.Drawing.Point(528, 406);
             this.btnDeleteCompany.Name = "btnDeleteCompany";
             this.btnDeleteCompany.Size = new System.Drawing.Size(84, 27);
             this.btnDeleteCompany.TabIndex = 8;
             this.btnDeleteCompany.Text = "Delete";
             this.btnDeleteCompany.UseVisualStyleBackColor = true;
+            this.btnDeleteCompany.Click += new System.EventHandler(this.btnDeleteCompany_Click);
             // 
             // dgvCompanies
             // 
@@ -352,22 +367,22 @@
             this.dgvCompanies.Size = new System.Drawing.Size(615, 361);
             this.dgvCompanies.TabIndex = 4;
             // 
-            // admin_panelProfile
+            // panelProfile
             // 
-            this.admin_panelProfile.Controls.Add(this.btnProfileChangePassword);
-            this.admin_panelProfile.Controls.Add(this.btnProfileEdit);
-            this.admin_panelProfile.Controls.Add(this.lblProfileContact);
-            this.admin_panelProfile.Controls.Add(this.txtProfileContact);
-            this.admin_panelProfile.Controls.Add(this.lblProfileEmail);
-            this.admin_panelProfile.Controls.Add(this.txtProfileEmail);
-            this.admin_panelProfile.Controls.Add(this.lblProfileName);
-            this.admin_panelProfile.Controls.Add(this.txtProfileName);
-            this.admin_panelProfile.Controls.Add(this.lblAdminProfile);
-            this.admin_panelProfile.Location = new System.Drawing.Point(173, 4);
-            this.admin_panelProfile.Name = "admin_panelProfile";
-            this.admin_panelProfile.Size = new System.Drawing.Size(624, 443);
-            this.admin_panelProfile.TabIndex = 15;
-            this.admin_panelProfile.Visible = false;
+            this.panelProfile.Controls.Add(this.btnProfileChangePassword);
+            this.panelProfile.Controls.Add(this.btnProfileEdit);
+            this.panelProfile.Controls.Add(this.lblProfileContact);
+            this.panelProfile.Controls.Add(this.txtProfileContact);
+            this.panelProfile.Controls.Add(this.lblProfileEmail);
+            this.panelProfile.Controls.Add(this.txtProfileEmail);
+            this.panelProfile.Controls.Add(this.lblProfileName);
+            this.panelProfile.Controls.Add(this.txtProfileName);
+            this.panelProfile.Controls.Add(this.lblAdminProfile);
+            this.panelProfile.Location = new System.Drawing.Point(173, 4);
+            this.panelProfile.Name = "panelProfile";
+            this.panelProfile.Size = new System.Drawing.Size(624, 443);
+            this.panelProfile.TabIndex = 15;
+            this.panelProfile.Visible = false;
             // 
             // btnProfileChangePassword
             // 
@@ -465,46 +480,46 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(801, 466);
-            this.Controls.Add(this.admin_panel_menu);
-            this.Controls.Add(this.admin_panel_Company);
-            this.Controls.Add(this.admin_panel_User);
-            this.Controls.Add(this.admin_panelProfile);
+            this.Controls.Add(this.panelMenu);
+            this.Controls.Add(this.panelCompany);
+            this.Controls.Add(this.panelUser);
+            this.Controls.Add(this.panelProfile);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "AdminForm";
             this.Text = "AdminForm";
             ((System.ComponentModel.ISupportInitialize)(this.dgvUsers)).EndInit();
-            this.admin_panel_menu.ResumeLayout(false);
-            this.admin_panel_buttons.ResumeLayout(false);
+            this.panelMenu.ResumeLayout(false);
+            this.panelMenuButtons.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.admin_pb_menu)).EndInit();
-            this.admin_panel_User.ResumeLayout(false);
-            this.admin_panel_User.PerformLayout();
-            this.admin_panel_Company.ResumeLayout(false);
-            this.admin_panel_Company.PerformLayout();
+            this.panelUser.ResumeLayout(false);
+            this.panelUser.PerformLayout();
+            this.panelCompany.ResumeLayout(false);
+            this.panelCompany.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCompanies)).EndInit();
-            this.admin_panelProfile.ResumeLayout(false);
-            this.admin_panelProfile.PerformLayout();
+            this.panelProfile.ResumeLayout(false);
+            this.panelProfile.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
         private System.Windows.Forms.DataGridView dgvUsers;
-        private System.Windows.Forms.Panel admin_panel_menu;
-        private System.Windows.Forms.Panel admin_panel_buttons;
-        private System.Windows.Forms.Button admin_btnExit;
-        private System.Windows.Forms.Button admin_btnOpenCompanyPanel;
-        private System.Windows.Forms.Button admin_btnOpenUserPanel;
-        private System.Windows.Forms.Button admin_btnOpenProfile;
+        private System.Windows.Forms.Panel panelMenu;
+        private System.Windows.Forms.Panel panelMenuButtons;
+        private System.Windows.Forms.Button btnLogout;
+        private System.Windows.Forms.Button btnOpenCompanyPanel;
+        private System.Windows.Forms.Button btnOpenUserPanel;
+        private System.Windows.Forms.Button btnOpenProfile;
         private System.Windows.Forms.PictureBox admin_pb_menu;
-        private System.Windows.Forms.Button admin_btnHideMenu;
-        private System.Windows.Forms.Panel admin_panel_User;
+        private System.Windows.Forms.Button btnHideMenu;
+        private System.Windows.Forms.Panel panelUser;
         private System.Windows.Forms.Button btnDeleteUser;
         private System.Windows.Forms.ComboBox cmbUserRole;
         private System.Windows.Forms.Button btnUserSearch;
         private System.Windows.Forms.Label lblUserNameFilter;
         private System.Windows.Forms.TextBox txtUserNameFilter;
         private System.Windows.Forms.Button btnEditUser;
-        private System.Windows.Forms.Panel admin_panel_Company;
+        private System.Windows.Forms.Panel panelCompany;
         private System.Windows.Forms.Button btnEditCompany;
         private System.Windows.Forms.Button btnCompanySearch;
         private System.Windows.Forms.Label lblCompanyNameFilter;
@@ -512,7 +527,7 @@
         private System.Windows.Forms.ComboBox cmbCompanyLocation;
         private System.Windows.Forms.Button btnDeleteCompany;
         private System.Windows.Forms.DataGridView dgvCompanies;
-        private System.Windows.Forms.Panel admin_panelProfile;
+        private System.Windows.Forms.Panel panelProfile;
         private System.Windows.Forms.Label lblProfileContact;
         private System.Windows.Forms.TextBox txtProfileContact;
         private System.Windows.Forms.Label lblProfileEmail;
@@ -523,5 +538,6 @@
         private System.Windows.Forms.Button btnProfileChangePassword;
         private System.Windows.Forms.Button btnProfileEdit;
         private System.Windows.Forms.Button btnAddUser;
+        private System.Windows.Forms.Button btnOpenJobPanel;
     }
 }

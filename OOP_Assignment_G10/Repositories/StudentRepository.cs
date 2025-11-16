@@ -253,6 +253,11 @@ namespace OOP_Assignment_G10.Repositories
         {
             try
             {
+                Student student = GetStudent(userID);
+                if (student == null) return false;
+                DeleteLogbookWithStudentID(student.studentID);
+                DeleteApplicationWithStudentID(student.studentID);
+                DeleteEvaluationWithStudentID(student.studentID);
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
                     if (connection == null) connectionFail();

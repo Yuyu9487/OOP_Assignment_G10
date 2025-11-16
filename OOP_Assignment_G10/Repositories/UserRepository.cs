@@ -373,15 +373,9 @@ namespace OOP_Assignment_G10.Repositories
                 // Delete all data that reference the user
                 switch (user.role) {
                     case "Student":
-                        Student student = GetStudent(userID);
-                        DeleteLogbookWithStudentID(student.studentID);
-                        DeleteApplicationWithStudentID(student.studentID);
-                        DeleteEvaluationWithStudentID(student.studentID);
                         DeleteStudent(userID);
                         break;
                     case "Supervisor":
-                        Supervisor supervisor = GetSupervisorWithUserID(userID);
-                        DeleteEvaluationWithSupervisorID(supervisor.supervisorID);
                         DeleteSupervisor(userID);
                         break;
                     case "HR":

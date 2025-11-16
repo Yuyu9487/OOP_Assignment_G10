@@ -202,6 +202,7 @@ namespace OOP_Assignment_G10.Repositories
             {
                 Supervisor supervisor = GetSupervisorWithUserID(userID);
                 if (supervisor == null) return false;
+                DeleteEvaluationWithSupervisorID(supervisor.supervisorID);
                 ClearStudentSupervisor(supervisor.supervisorID);
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
