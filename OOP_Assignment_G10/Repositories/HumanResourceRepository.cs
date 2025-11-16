@@ -223,6 +223,32 @@ namespace OOP_Assignment_G10.Repositories
             return false;
         }
 
+        public bool DeleteHumanResource(int userID) //Delete a HR by user ID
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+                    string sql = "DELETE FROM Humanresources WHERE UserID = @userID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@userID", userID);
+
+                        int rowsAffected = command.ExecuteNonQuery();
+                    }
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+            return false;
+        }
+
         private HumanResource getHumanResourceFromReader(SqlDataReader reader)
         {
             HumanResource HR = new HumanResource();

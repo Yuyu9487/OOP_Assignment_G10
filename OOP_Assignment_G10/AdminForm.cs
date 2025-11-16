@@ -177,6 +177,12 @@ namespace OOP_Assignment_G10
             displayUser_dgvUsers();
         }
 
+        private void btnAddUser_Click(object sender, EventArgs e)
+        {
+            AddUserForm addUserForm = new AddUserForm();
+            addUserForm.Show();
+        }
+
         private void btnUserList_EditUser_Click(object sender, EventArgs e)
         {
             if (dgvUsers.SelectedRows == null || dgvUsers.SelectedRows.Count < 1) return;
@@ -267,7 +273,16 @@ namespace OOP_Assignment_G10
 
         private void btnEditCompany_Click(object sender, EventArgs e)
         {
-
+            if (dgvCompanies.SelectedRows == null || dgvCompanies.SelectedRows.Count < 1)
+            {
+                MessageBox.Show("Please select a company.");
+                return;
+            }
+            int companyID = Convert.ToInt32(dgvCompanies.SelectedRows[0].Cells[0].Value);
+            Company company = repo.GetCompany(companyID);
+            if (company == null) return;
+            CompanyProfileForm companyProfileForm = new CompanyProfileForm(company);
+            companyProfileForm.Show();
         }
 
         private void cmbCompanyLocation_SelectedIndexChanged(object sender, EventArgs e)

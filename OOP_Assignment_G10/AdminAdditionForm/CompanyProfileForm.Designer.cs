@@ -28,82 +28,70 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.txtStudentUserID = new System.Windows.Forms.TextBox();
-            this.lblSupervisorID = new System.Windows.Forms.Label();
-            this.txtSupervisorContact = new System.Windows.Forms.TextBox();
-            this.lblSupervisorContact = new System.Windows.Forms.Label();
-            this.txtSupervisorEmail = new System.Windows.Forms.TextBox();
-            this.lblSupervisorEmail = new System.Windows.Forms.Label();
-            this.txtSupervisorName = new System.Windows.Forms.TextBox();
-            this.lblSupervisorName = new System.Windows.Forms.Label();
+            this.txtCompanyID = new System.Windows.Forms.TextBox();
+            this.lblCompanyID = new System.Windows.Forms.Label();
+            this.txtCompanyLocation = new System.Windows.Forms.TextBox();
+            this.lblCompanyLocation = new System.Windows.Forms.Label();
+            this.txtCompanyName = new System.Windows.Forms.TextBox();
+            this.lblCompanyName = new System.Windows.Forms.Label();
             this.btnClose = new System.Windows.Forms.Button();
             this.lblCompanyProfile = new System.Windows.Forms.Label();
+            this.dgvHROrJobs = new System.Windows.Forms.DataGridView();
+            this.cmbHROrJobs = new System.Windows.Forms.ComboBox();
+            this.btnCompanyProfileReset = new System.Windows.Forms.Button();
+            this.btnCompanyProfileSave = new System.Windows.Forms.Button();
+            this.btnEdit = new System.Windows.Forms.Button();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvHROrJobs)).BeginInit();
             this.SuspendLayout();
             // 
-            // txtStudentUserID
+            // txtCompanyID
             // 
-            this.txtStudentUserID.Location = new System.Drawing.Point(90, 47);
-            this.txtStudentUserID.Name = "txtStudentUserID";
-            this.txtStudentUserID.ReadOnly = true;
-            this.txtStudentUserID.Size = new System.Drawing.Size(172, 22);
-            this.txtStudentUserID.TabIndex = 73;
+            this.txtCompanyID.Location = new System.Drawing.Point(90, 47);
+            this.txtCompanyID.Name = "txtCompanyID";
+            this.txtCompanyID.ReadOnly = true;
+            this.txtCompanyID.Size = new System.Drawing.Size(172, 22);
+            this.txtCompanyID.TabIndex = 73;
             // 
-            // lblSupervisorID
+            // lblCompanyID
             // 
-            this.lblSupervisorID.AutoSize = true;
-            this.lblSupervisorID.Location = new System.Drawing.Point(14, 50);
-            this.lblSupervisorID.Name = "lblSupervisorID";
-            this.lblSupervisorID.Size = new System.Drawing.Size(23, 16);
-            this.lblSupervisorID.TabIndex = 72;
-            this.lblSupervisorID.Text = "ID:";
+            this.lblCompanyID.AutoSize = true;
+            this.lblCompanyID.Location = new System.Drawing.Point(14, 50);
+            this.lblCompanyID.Name = "lblCompanyID";
+            this.lblCompanyID.Size = new System.Drawing.Size(23, 16);
+            this.lblCompanyID.TabIndex = 72;
+            this.lblCompanyID.Text = "ID:";
             // 
-            // txtSupervisorContact
+            // txtCompanyLocation
             // 
-            this.txtSupervisorContact.Location = new System.Drawing.Point(90, 108);
-            this.txtSupervisorContact.Name = "txtSupervisorContact";
-            this.txtSupervisorContact.Size = new System.Drawing.Size(477, 22);
-            this.txtSupervisorContact.TabIndex = 71;
+            this.txtCompanyLocation.Location = new System.Drawing.Point(90, 77);
+            this.txtCompanyLocation.Name = "txtCompanyLocation";
+            this.txtCompanyLocation.Size = new System.Drawing.Size(477, 22);
+            this.txtCompanyLocation.TabIndex = 69;
             // 
-            // lblSupervisorContact
+            // lblCompanyLocation
             // 
-            this.lblSupervisorContact.AutoSize = true;
-            this.lblSupervisorContact.Location = new System.Drawing.Point(13, 111);
-            this.lblSupervisorContact.Name = "lblSupervisorContact";
-            this.lblSupervisorContact.Size = new System.Drawing.Size(55, 16);
-            this.lblSupervisorContact.TabIndex = 70;
-            this.lblSupervisorContact.Text = "Contact:";
+            this.lblCompanyLocation.AutoSize = true;
+            this.lblCompanyLocation.Location = new System.Drawing.Point(14, 80);
+            this.lblCompanyLocation.Name = "lblCompanyLocation";
+            this.lblCompanyLocation.Size = new System.Drawing.Size(61, 16);
+            this.lblCompanyLocation.TabIndex = 68;
+            this.lblCompanyLocation.Text = "Location:";
             // 
-            // txtSupervisorEmail
+            // txtCompanyName
             // 
-            this.txtSupervisorEmail.Location = new System.Drawing.Point(90, 77);
-            this.txtSupervisorEmail.Name = "txtSupervisorEmail";
-            this.txtSupervisorEmail.Size = new System.Drawing.Size(477, 22);
-            this.txtSupervisorEmail.TabIndex = 69;
+            this.txtCompanyName.Location = new System.Drawing.Point(339, 47);
+            this.txtCompanyName.Name = "txtCompanyName";
+            this.txtCompanyName.Size = new System.Drawing.Size(228, 22);
+            this.txtCompanyName.TabIndex = 67;
             // 
-            // lblSupervisorEmail
+            // lblCompanyName
             // 
-            this.lblSupervisorEmail.AutoSize = true;
-            this.lblSupervisorEmail.Location = new System.Drawing.Point(14, 80);
-            this.lblSupervisorEmail.Name = "lblSupervisorEmail";
-            this.lblSupervisorEmail.Size = new System.Drawing.Size(44, 16);
-            this.lblSupervisorEmail.TabIndex = 68;
-            this.lblSupervisorEmail.Text = "Email:";
-            // 
-            // txtSupervisorName
-            // 
-            this.txtSupervisorName.Location = new System.Drawing.Point(339, 47);
-            this.txtSupervisorName.Name = "txtSupervisorName";
-            this.txtSupervisorName.Size = new System.Drawing.Size(228, 22);
-            this.txtSupervisorName.TabIndex = 67;
-            // 
-            // lblSupervisorName
-            // 
-            this.lblSupervisorName.AutoSize = true;
-            this.lblSupervisorName.Location = new System.Drawing.Point(277, 50);
-            this.lblSupervisorName.Name = "lblSupervisorName";
-            this.lblSupervisorName.Size = new System.Drawing.Size(47, 16);
-            this.lblSupervisorName.TabIndex = 66;
-            this.lblSupervisorName.Text = "Name:";
+            this.lblCompanyName.AutoSize = true;
+            this.lblCompanyName.Location = new System.Drawing.Point(277, 50);
+            this.lblCompanyName.Name = "lblCompanyName";
+            this.lblCompanyName.Size = new System.Drawing.Size(47, 16);
+            this.lblCompanyName.TabIndex = 66;
+            this.lblCompanyName.Text = "Name:";
             // 
             // btnClose
             // 
@@ -115,6 +103,7 @@
             this.btnClose.TabIndex = 65;
             this.btnClose.Text = "Close";
             this.btnClose.UseVisualStyleBackColor = true;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // lblCompanyProfile
             // 
@@ -126,23 +115,82 @@
             this.lblCompanyProfile.TabIndex = 64;
             this.lblCompanyProfile.Text = "Company Profile";
             // 
+            // dgvHROrJobs
+            // 
+            this.dgvHROrJobs.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvHROrJobs.Location = new System.Drawing.Point(13, 141);
+            this.dgvHROrJobs.MultiSelect = false;
+            this.dgvHROrJobs.Name = "dgvHROrJobs";
+            this.dgvHROrJobs.ReadOnly = true;
+            this.dgvHROrJobs.RowHeadersWidth = 51;
+            this.dgvHROrJobs.RowTemplate.Height = 24;
+            this.dgvHROrJobs.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvHROrJobs.Size = new System.Drawing.Size(584, 272);
+            this.dgvHROrJobs.TabIndex = 74;
+            // 
+            // cmbHROrJobs
+            // 
+            this.cmbHROrJobs.FormattingEnabled = true;
+            this.cmbHROrJobs.Items.AddRange(new object[] {
+            "HR",
+            "Jobs"});
+            this.cmbHROrJobs.Location = new System.Drawing.Point(476, 111);
+            this.cmbHROrJobs.Name = "cmbHROrJobs";
+            this.cmbHROrJobs.Size = new System.Drawing.Size(121, 24);
+            this.cmbHROrJobs.TabIndex = 75;
+            this.cmbHROrJobs.SelectedIndexChanged += new System.EventHandler(this.cmbHROrJobs_SelectedIndexChanged);
+            // 
+            // btnCompanyProfileReset
+            // 
+            this.btnCompanyProfileReset.Location = new System.Drawing.Point(107, 108);
+            this.btnCompanyProfileReset.Name = "btnCompanyProfileReset";
+            this.btnCompanyProfileReset.Size = new System.Drawing.Size(84, 27);
+            this.btnCompanyProfileReset.TabIndex = 77;
+            this.btnCompanyProfileReset.Text = "Reset";
+            this.btnCompanyProfileReset.UseVisualStyleBackColor = true;
+            this.btnCompanyProfileReset.Click += new System.EventHandler(this.btnCompanyProfileReset_Click);
+            // 
+            // btnCompanyProfileSave
+            // 
+            this.btnCompanyProfileSave.Location = new System.Drawing.Point(14, 108);
+            this.btnCompanyProfileSave.Name = "btnCompanyProfileSave";
+            this.btnCompanyProfileSave.Size = new System.Drawing.Size(84, 27);
+            this.btnCompanyProfileSave.TabIndex = 76;
+            this.btnCompanyProfileSave.Text = "Save";
+            this.btnCompanyProfileSave.UseVisualStyleBackColor = true;
+            this.btnCompanyProfileSave.Click += new System.EventHandler(this.btnCompanyProfileSave_Click);
+            // 
+            // btnEdit
+            // 
+            this.btnEdit.Location = new System.Drawing.Point(12, 419);
+            this.btnEdit.Name = "btnEdit";
+            this.btnEdit.Size = new System.Drawing.Size(84, 27);
+            this.btnEdit.TabIndex = 78;
+            this.btnEdit.Text = "Edit";
+            this.btnEdit.UseVisualStyleBackColor = true;
+            this.btnEdit.Click += new System.EventHandler(this.btnEdit_Click);
+            // 
             // CompanyProfileForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Controls.Add(this.txtStudentUserID);
-            this.Controls.Add(this.lblSupervisorID);
-            this.Controls.Add(this.txtSupervisorContact);
-            this.Controls.Add(this.lblSupervisorContact);
-            this.Controls.Add(this.txtSupervisorEmail);
-            this.Controls.Add(this.lblSupervisorEmail);
-            this.Controls.Add(this.txtSupervisorName);
-            this.Controls.Add(this.lblSupervisorName);
+            this.ClientSize = new System.Drawing.Size(610, 450);
+            this.Controls.Add(this.btnEdit);
+            this.Controls.Add(this.btnCompanyProfileReset);
+            this.Controls.Add(this.btnCompanyProfileSave);
+            this.Controls.Add(this.cmbHROrJobs);
+            this.Controls.Add(this.dgvHROrJobs);
+            this.Controls.Add(this.txtCompanyID);
+            this.Controls.Add(this.lblCompanyID);
+            this.Controls.Add(this.txtCompanyLocation);
+            this.Controls.Add(this.lblCompanyLocation);
+            this.Controls.Add(this.txtCompanyName);
+            this.Controls.Add(this.lblCompanyName);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.lblCompanyProfile);
             this.Name = "CompanyProfileForm";
             this.Text = "CompanyProfileForm";
+            ((System.ComponentModel.ISupportInitialize)(this.dgvHROrJobs)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -150,15 +198,18 @@
 
         #endregion
 
-        private System.Windows.Forms.TextBox txtStudentUserID;
-        private System.Windows.Forms.Label lblSupervisorID;
-        private System.Windows.Forms.TextBox txtSupervisorContact;
-        private System.Windows.Forms.Label lblSupervisorContact;
-        private System.Windows.Forms.TextBox txtSupervisorEmail;
-        private System.Windows.Forms.Label lblSupervisorEmail;
-        private System.Windows.Forms.TextBox txtSupervisorName;
-        private System.Windows.Forms.Label lblSupervisorName;
+        private System.Windows.Forms.TextBox txtCompanyID;
+        private System.Windows.Forms.Label lblCompanyID;
+        private System.Windows.Forms.TextBox txtCompanyLocation;
+        private System.Windows.Forms.Label lblCompanyLocation;
+        private System.Windows.Forms.TextBox txtCompanyName;
+        private System.Windows.Forms.Label lblCompanyName;
         private System.Windows.Forms.Button btnClose;
         private System.Windows.Forms.Label lblCompanyProfile;
+        private System.Windows.Forms.DataGridView dgvHROrJobs;
+        private System.Windows.Forms.ComboBox cmbHROrJobs;
+        private System.Windows.Forms.Button btnCompanyProfileReset;
+        private System.Windows.Forms.Button btnCompanyProfileSave;
+        private System.Windows.Forms.Button btnEdit;
     }
 }
