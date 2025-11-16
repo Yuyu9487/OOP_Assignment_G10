@@ -191,6 +191,14 @@ namespace OOP_Assignment_G10
             }
         }
 
+        private void HR_OfferInt_rtbJobTask_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                HR_OfferInt_btnSaveInt.PerformClick();
+                e.SuppressKeyPress = true;
+            }
+        }
 
 
         // Validation function used for both Create & Update job panels
@@ -300,6 +308,12 @@ namespace OOP_Assignment_G10
 
                 MessageBox.Show("All inputs are valid! Proceeding to save..." + "\nJob created successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
+                HR_OfferInt_AddRoleTextBox.Clear();
+                HR_OfferInt_JobRoleBox.SelectedIndex = -1;
+                HR_OfferInt_txtStartSalary.Clear();
+                HR_OfferInt_txtMaxSalary.Clear();
+                HR_OfferInt_rtbJobTask.Clear();
+                HR_OfferInt_Qualification.Clear();
             }
             catch (Exception ex)
             {
@@ -487,9 +501,14 @@ namespace OOP_Assignment_G10
             }
         }
 
+        private void HR_OfferInt_JobRoleBox_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            e.Handled = true; // Block all key input because using dropdown list will return error
+        }
+
         private void HRForm_Load(object sender, EventArgs e)
         {
-
+            HR_OfferInt_JobRoleBox.KeyPress += HR_OfferInt_JobRoleBox_KeyPress; //attach event handler
         }
 
         // Filter applications by selected job role

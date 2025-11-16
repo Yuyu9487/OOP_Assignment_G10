@@ -259,6 +259,7 @@
             this.HR_OfferInt_rtbJobTask.Size = new System.Drawing.Size(359, 96);
             this.HR_OfferInt_rtbJobTask.TabIndex = 37;
             this.HR_OfferInt_rtbJobTask.Text = "";
+            this.HR_OfferInt_rtbJobTask.KeyDown += new System.Windows.Forms.KeyEventHandler(this.HR_OfferInt_rtbJobTask_KeyDown);
             // 
             // HR_OfferInt_lblTask
             // 
@@ -386,6 +387,7 @@
             this.HR_OfferInt_JobRoleBox.TabIndex = 17;
             this.HR_OfferInt_JobRoleBox.SelectedIndexChanged += new System.EventHandler(this.HR_JobRoleBox_SelectedIndexChanged_1);
             this.HR_OfferInt_JobRoleBox.KeyDown += new System.Windows.Forms.KeyEventHandler(this.HR_OfferInt_JobRoleBox_KeyDown);
+            this.HR_OfferInt_JobRoleBox.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.HR_OfferInt_JobRoleBox_KeyPress);
             // 
             // HR_OfferInt_lblJobRole
             // 
@@ -817,8 +819,8 @@
             this.BackColor = System.Drawing.Color.Gainsboro;
             this.ClientSize = new System.Drawing.Size(982, 644);
             this.Controls.Add(this.HR_OfferInt_PanelMain);
-            this.Controls.Add(this.HR_Panel_UpdOffer);
             this.Controls.Add(this.HR_RevApp_panel);
+            this.Controls.Add(this.HR_Panel_UpdOffer);
             this.Controls.Add(this.HR_CheckHired_panel);
             this.Controls.Add(this.HR_OfferInt_ScrollPanel);
             this.Controls.Add(this.HR_openMenu);
