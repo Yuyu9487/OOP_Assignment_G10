@@ -41,6 +41,7 @@ namespace OOP_Assignment_G10
             stu_panel_internDetail.Location = new Point(120, 0);
             stu_panel_jobList.Location = new Point(120, 0);
             stu_panel_applications.Location = new Point(120, 0);
+            stu_ib_background.Location = new Point(170, 0);
             studentInfo = repo.GetStudent(currentUser.userID);
             MessageBox.Show($"Welcome, {currentUser.name}!");
         }
@@ -83,12 +84,17 @@ namespace OOP_Assignment_G10
             {
                 stu_activePanel.Parent = this;
                 stu_activePanel.Location = new Point(40,0);
+
             }
             else
             {
                 if (stu_activePanel != null)
                 stu_activePanel.Location = new Point(120, 0);
             }
+            if (stu_panel_menu.Visible) //for background
+                stu_ib_background.Location = new Point(120, 0);
+            else
+                stu_ib_background.Location = new Point(170, 0);
         }
         private void stu_btn_hideMenu_Click(object sender, EventArgs e)
         {
@@ -980,5 +986,59 @@ namespace OOP_Assignment_G10
             }
         }
 
+        private void stu_tb_logAddWeek_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                stu_cb_logAddDay.Focus();
+                e.SuppressKeyPress = true;
+            }
+        }
+
+        private void stu_cb_logAddDay_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                stu_rtb_logAdd.Focus();
+                e.SuppressKeyPress = true;
+            }
+        }
+
+        private void stu_tb_logDltWeek_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                stu_cb_logDltDay.Focus();
+                e.SuppressKeyPress = true;
+            }
+        }
+
+        private void stu_cb_logDltDay_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                stu_btn_logDlt.PerformClick();
+                e.SuppressKeyPress = true;
+            }
+        }
+
+        private void stu_tb_logEditWeek_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                stu_cb_logEditDay.Focus();
+                e.SuppressKeyPress = true;
+            }
+        }
+
+        private void stu_cb_logEditDay_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                stu_btn_logEditSearch.PerformClick();
+                stu_rtb_logEdit.Focus();
+                e.SuppressKeyPress = true;
+            }
+        }
     }
 }

@@ -109,7 +109,7 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
-        public void DeleteLogbook(int logID) //Delete a logbook entry by LogID
+        public bool DeleteLogbook(int logID) //Delete a logbook entry by LogID
         {
             try
             {
@@ -117,7 +117,7 @@ namespace OOP_Assignment_G10.Repositories
                 {
                     if (connection == null) connectionFail();
                     connection.Open();
-                    string sql = "DELETE FROM Logbooks WHERE LogID =@logID";
+                    string sql = "DELETE FROM Logbooks WHERE LogID = @logID";
 
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
@@ -131,14 +131,40 @@ namespace OOP_Assignment_G10.Repositories
                             Console.WriteLine("No logbook found with that LogID.");
                     }
                 }
+                return true;
             }
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
             }
+            return false;
         }
 
-        public void UpdateLogbook(int logID, string activity) //Update the activity of a logbook entry by LogID
+        public bool DeleteLogbookWithStudentID(int studentID) //Delete a logbook entry by StudentID
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+                    string sql = "DELETE FROM Logbooks WHERE StudentID = @studentID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@studentID", studentID);
+                    }
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+            return false;
+        }
+
+        public bool UpdateLogbook(int logID, string activity) //Update the activity of a logbook entry by LogID
         {
             try
             {
@@ -164,11 +190,13 @@ namespace OOP_Assignment_G10.Repositories
                             Console.WriteLine("No logbook found with that LogID.");
                     }
                 }
+                return true;
             }
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
             }
+            return false;
         }
 
         private Logbook GetLogFromReader(SqlDataReader reader) //Helper method to map data from SqlDataReader to Logbook object

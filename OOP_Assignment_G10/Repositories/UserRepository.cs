@@ -119,6 +119,42 @@ namespace OOP_Assignment_G10.Repositories
             return users;
         }
 
+        public List<User> GetUsersFormHRWithCompanyID(int companyID ,string nameFilter = null)
+        {
+            List<User> users = new List<User>();
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+
+                    string sql = "SELECT u.UserID, u.Name, u.Email, u.Password, u.Contact, u.Role FROM HumanResources h Left Join Companies c On h.CompanyID = c.CompanyID Left Join Users u On u.UserID = h.UserID WHERE c.CompanyID = @companyID";
+                    if (nameFilter != null) sql += " AND u.Name like @nameFilter";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@companyID", companyID);
+                        if (nameFilter != null) command.Parameters.AddWithValue("@nameFilter", $"%{nameFilter}%");
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                User user = getUserFromReader(reader);
+                                users.Add(user);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+
+            return users;
+        }
+
         public User GetUserWithName(string name)
         {
             try
@@ -220,12 +256,11 @@ namespace OOP_Assignment_G10.Repositories
                     if (connection == null) connectionFail();
                     connection.Open();
                     string sql = "INSERT INTO Users " +
-                                 "(UserID, Name, Email, Password, Contact, Role) " +
-                                 "VALUES (@userID, @name, @email, @password, @contact, @role)";
+                                 "(Name, Email, Password, Contact, Role) " +
+                                 "VALUES (@name, @email, @password, @contact, @role)";
 
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
-                        command.Parameters.AddWithValue("@userID", user.userID);
                         command.Parameters.AddWithValue("@name", user.name);
                         command.Parameters.AddWithValue("@email", user.email);
                         command.Parameters.AddWithValue("@password", user.password);
@@ -271,7 +306,7 @@ namespace OOP_Assignment_G10.Repositories
             return false;
         }
 
-        public void UpdateUserWithPassword(User user) //Update user details including password
+        public bool UpdateUserWithPassword(User user) //Update user details including password
         {
             try
             {
@@ -292,13 +327,16 @@ namespace OOP_Assignment_G10.Repositories
                         command.ExecuteNonQuery();
                     }
                 }
+                return true;
             }
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
             }
+            return false;
         }
-        public void UpdateUserPassword(int userID, string password) //Update only user password
+
+        public bool UpdateUserPassword(int userID, string password) //Update only user password
         {
             try
             {
@@ -316,17 +354,43 @@ namespace OOP_Assignment_G10.Repositories
                         command.ExecuteNonQuery();
                     }
                 }
+                return true;
             }
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
             }
+            return false;
         }
 
-        public void DeleteUser(int userID) //Delete user by ID
+        public bool DeleteUser(int userID) //Delete user by ID
         {
             try
             {
+                User user = GetUser(userID);
+                if (user == null) return false;
+
+                // Delete all data that reference the user
+                switch (user.role) {
+                    case "Student":
+                        Student student = GetStudent(userID);
+                        DeleteLogbookWithStudentID(student.studentID);
+                        DeleteApplicationWithStudentID(student.studentID);
+                        DeleteEvaluationWithStudentID(student.studentID);
+                        DeleteStudent(userID);
+                        break;
+                    case "Supervisor":
+                        Supervisor supervisor = GetSupervisor(userID);
+                        DeleteEvaluationWithSupervisorID(supervisor.supervisorID);
+                        DeleteSupervisor(userID);
+                        break;
+                    case "HR":
+                        DeleteHumanResource(userID);
+                        break;
+                    default:
+                        break;
+                }
+
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
                     if (connection == null) connectionFail();
@@ -339,11 +403,13 @@ namespace OOP_Assignment_G10.Repositories
                         command.ExecuteNonQuery();
                     }
                 }
+                return true;
             }
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
             }
+            return false;
         }
 
         private User getUserFromReader(SqlDataReader reader) //Map data from SqlDataReader to User object
