@@ -428,7 +428,7 @@ namespace OOP_Assignment_G10
             // 
             // stu_btn_showMenu
             // 
-            this.stu_btn_showMenu.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
+            this.stu_btn_showMenu.ForeColor = System.Drawing.SystemColors.ControlText;
             this.stu_btn_showMenu.Location = new System.Drawing.Point(0, 2);
             this.stu_btn_showMenu.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_showMenu.Name = "stu_btn_showMenu";
@@ -1003,7 +1003,7 @@ namespace OOP_Assignment_G10
             // 
             // stu_btn_profileHidePass
             // 
-            this.stu_btn_profileHidePass.ForeColor = System.Drawing.Color.Red;
+            this.stu_btn_profileHidePass.ForeColor = System.Drawing.SystemColors.ControlText;
             this.stu_btn_profileHidePass.Location = new System.Drawing.Point(771, 260);
             this.stu_btn_profileHidePass.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_profileHidePass.Name = "stu_btn_profileHidePass";
@@ -1034,7 +1034,7 @@ namespace OOP_Assignment_G10
             // 
             // stu_btn_profileShowPass
             // 
-            this.stu_btn_profileShowPass.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
+            this.stu_btn_profileShowPass.ForeColor = System.Drawing.SystemColors.ControlText;
             this.stu_btn_profileShowPass.Location = new System.Drawing.Point(771, 260);
             this.stu_btn_profileShowPass.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_profileShowPass.Name = "stu_btn_profileShowPass";
@@ -1117,9 +1117,9 @@ namespace OOP_Assignment_G10
             this.stu_lbl_profile2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.stu_lbl_profile2.Location = new System.Drawing.Point(43, 74);
             this.stu_lbl_profile2.Name = "stu_lbl_profile2";
-            this.stu_lbl_profile2.Size = new System.Drawing.Size(368, 31);
+            this.stu_lbl_profile2.Size = new System.Drawing.Size(150, 31);
             this.stu_lbl_profile2.TabIndex = 9;
-            this.stu_lbl_profile2.Text = "Edit existing entry to logbook:";
+            this.stu_lbl_profile2.Text = "Edit profile:";
             // 
             // stu_lbl_profile1
             // 
@@ -2257,13 +2257,13 @@ namespace OOP_Assignment_G10
             this.ClientSize = new System.Drawing.Size(1203, 723);
             this.Controls.Add(this.stu_panel_internSub);
             this.Controls.Add(this.stu_panel_menu);
+            this.Controls.Add(this.stu_btn_showMenu);
             this.Controls.Add(this.stu_panel_profile);
             this.Controls.Add(this.stu_panel_applications);
             this.Controls.Add(this.stu_panel_jobList);
             this.Controls.Add(this.stu_panel_logMain);
             this.Controls.Add(this.stu_panel_internDetail);
             this.Controls.Add(this.stu_panel_evaluation);
-            this.Controls.Add(this.stu_btn_showMenu);
             this.Controls.Add(this.stu_ib_background);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
