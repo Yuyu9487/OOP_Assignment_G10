@@ -137,14 +137,14 @@
     <Compile Include="Lee Creative\GhostButton.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Lee Creative\Link Button.cs">
+    <Compile Include="Lee Creative\link_btn.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Lee_SPV\SPV2.cs">
+    <Compile Include="Lee_SPV\Evaluaiton.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Lee_SPV\SPV2.Designer.cs">
-      <DependentUpon>SPV2.cs</DependentUpon>
+    <Compile Include="Lee_SPV\Evaluaiton.Designer.cs">
+      <DependentUpon>Evaluaiton.cs</DependentUpon>
     </Compile>
     <Compile Include="Models\ApplicationForm.cs" />
     <Compile Include="Models\Company.cs" />
@@ -217,8 +217,8 @@
     <EmbeddedResource Include="HRForm.resx">
       <DependentUpon>HRForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Lee_SPV\SPV2.resx">
-      <DependentUpon>SPV2.cs</DependentUpon>
+    <EmbeddedResource Include="Lee_SPV\Evaluaiton.resx">
+      <DependentUpon>Evaluaiton.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

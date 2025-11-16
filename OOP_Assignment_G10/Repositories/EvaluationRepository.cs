@@ -40,7 +40,8 @@ namespace OOP_Assignment_G10.Repositories
             }
             catch (Exception ex)
             {
-                Console.WriteLine("Exception: " + ex.ToString());
+                MessageBox.Show("GetEvaluations ERROR:\n" + ex.Message);
+                //Console.WriteLine("Exception: " + ex.ToString());
             }
 
             return evaluations;

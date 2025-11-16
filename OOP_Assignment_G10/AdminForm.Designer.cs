@@ -316,6 +316,7 @@
             this.cmbCompanyLocation.Size = new System.Drawing.Size(157, 24);
             this.cmbCompanyLocation.TabIndex = 9;
             this.cmbCompanyLocation.Text = "Chose Role";
+            this.cmbCompanyLocation.SelectedIndexChanged += new System.EventHandler(this.cmbCompanyLocation_SelectedIndexChanged);
             // 
             // btnDeleteCompany
             // 
@@ -325,6 +326,7 @@
             this.btnDeleteCompany.TabIndex = 8;
             this.btnDeleteCompany.Text = "Delete";
             this.btnDeleteCompany.UseVisualStyleBackColor = true;
+            this.btnDeleteCompany.Click += new System.EventHandler(this.btnDeleteCompany_Click);
             // 
             // dgvCompanies
             // 
@@ -338,6 +340,7 @@
             this.dgvCompanies.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvCompanies.Size = new System.Drawing.Size(615, 361);
             this.dgvCompanies.TabIndex = 4;
+            this.dgvCompanies.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvCompanies_CellContentClick);
             // 
             // admin_panelProfile
             // 

@@ -108,6 +108,39 @@ namespace OOP_Assignment_G10.Repositories
             return applications;
         }
 
+        public List<ApplicationForm> GetStudentAcceptedJobList() //Get applications by student ID
+        {
+            List<ApplicationForm> applications = new List<ApplicationForm>();
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Applications WHERE UserResponse = @UserResponse";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@UserResponse", "Accepted");
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                applications.Add(getApplicationFromReader(reader));
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+
+            return applications;
+        }
+
         public List<ApplicationForm> GetApplicationsWithJobID(int jobID) //Get applications by job ID
         {
             List<ApplicationForm> applications = new List<ApplicationForm>();
