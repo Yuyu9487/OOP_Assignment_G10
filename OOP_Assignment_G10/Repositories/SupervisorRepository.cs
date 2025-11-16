@@ -181,15 +181,11 @@ namespace OOP_Assignment_G10.Repositories
                 {
                     if (connection == null) connectionFail();
                     connection.Open();
-                    string sql = "INSERT INTO Companies " +
-                                 "(SupervisorID, UserID) " +
-                                 "VALUES (@supervisorID, @userID)";
+                    string sql = "INSERT INTO Companies (UserID) VALUES (@userID)";
 
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
-                        command.Parameters.AddWithValue("@supervisorID", supervisor.supervisorID);
                         command.Parameters.AddWithValue("@userID", supervisor.userID);
-
                         command.ExecuteNonQuery();
                     }
                 }
@@ -198,6 +194,32 @@ namespace OOP_Assignment_G10.Repositories
             {
                 Console.WriteLine("Exception: " + ex.ToString());
             }
+        }
+
+        public bool DeleteSupervisor(int userID) //Delete a supervisor by user ID
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+                    string sql = "DELETE FROM Students WHERE UserID = @userID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@userID", userID);
+
+                        int rowsAffected = command.ExecuteNonQuery();
+                    }
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+            return false;
         }
 
         private Supervisor getSupervisorFromReader(SqlDataReader reader) //Map data from SqlDataReader to Supervisor object

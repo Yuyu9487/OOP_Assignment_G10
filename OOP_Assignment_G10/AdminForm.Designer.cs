@@ -39,6 +39,7 @@
             this.admin_pb_menu = new System.Windows.Forms.PictureBox();
             this.admin_btnHideMenu = new System.Windows.Forms.Button();
             this.admin_panel_User = new System.Windows.Forms.Panel();
+            this.btnAddUser = new System.Windows.Forms.Button();
             this.btnEditUser = new System.Windows.Forms.Button();
             this.btnUserSearch = new System.Windows.Forms.Button();
             this.lblUserNameFilter = new System.Windows.Forms.Label();
@@ -172,6 +173,7 @@
             // 
             // admin_panel_User
             // 
+            this.admin_panel_User.Controls.Add(this.btnAddUser);
             this.admin_panel_User.Controls.Add(this.btnEditUser);
             this.admin_panel_User.Controls.Add(this.btnUserSearch);
             this.admin_panel_User.Controls.Add(this.lblUserNameFilter);
@@ -186,10 +188,19 @@
             this.admin_panel_User.TabIndex = 6;
             this.admin_panel_User.Visible = false;
             // 
+            // btnAddUser
+            // 
+            this.btnAddUser.Location = new System.Drawing.Point(6, 406);
+            this.btnAddUser.Name = "btnAddUser";
+            this.btnAddUser.Size = new System.Drawing.Size(84, 27);
+            this.btnAddUser.TabIndex = 15;
+            this.btnAddUser.Text = "Add";
+            this.btnAddUser.UseVisualStyleBackColor = true;
+            this.btnAddUser.Click += new System.EventHandler(this.btnAddUser_Click);
+            // 
             // btnEditUser
             // 
-            this.btnEditUser.Location = new System.Drawing.Point(9, 636);
-            this.btnEditUser.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.btnEditUser.Location = new System.Drawing.Point(96, 406);
             this.btnEditUser.Name = "btnEditUser";
             this.btnEditUser.Size = new System.Drawing.Size(126, 42);
             this.btnEditUser.TabIndex = 13;
@@ -313,14 +324,7 @@
             // cmbCompanyLocation
             // 
             this.cmbCompanyLocation.FormattingEnabled = true;
-            this.cmbCompanyLocation.Items.AddRange(new object[] {
-            "All",
-            "Student",
-            "Supervisor",
-            "Human Resource",
-            "Admin"});
-            this.cmbCompanyLocation.Location = new System.Drawing.Point(9, 14);
-            this.cmbCompanyLocation.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.cmbCompanyLocation.Location = new System.Drawing.Point(6, 9);
             this.cmbCompanyLocation.Name = "cmbCompanyLocation";
             this.cmbCompanyLocation.Size = new System.Drawing.Size(234, 33);
             this.cmbCompanyLocation.TabIndex = 9;
@@ -473,9 +477,9 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1206, 703);
-            this.Controls.Add(this.admin_panel_Company);
+            this.ClientSize = new System.Drawing.Size(804, 450);
             this.Controls.Add(this.admin_panel_menu);
+            this.Controls.Add(this.admin_panel_Company);
             this.Controls.Add(this.admin_panel_User);
             this.Controls.Add(this.admin_panelProfile);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
@@ -532,5 +536,6 @@
         private System.Windows.Forms.Label lblAdminProfile;
         private System.Windows.Forms.Button btnProfileChangePassword;
         private System.Windows.Forms.Button btnProfileEdit;
+        private System.Windows.Forms.Button btnAddUser;
     }
 }

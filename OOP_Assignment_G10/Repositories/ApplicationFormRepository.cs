@@ -205,34 +205,6 @@ namespace OOP_Assignment_G10.Repositories
 
             return null;
         }
-        public void DeleteApplication(int ApplicationID) //Delete application by application ID
-        {
-            try
-            {
-                using (SqlConnection connection = new SqlConnection(connectionString))
-                {
-                    if (connection == null) connectionFail();
-                    connection.Open();
-                    string sql = "DELETE FROM Applications WHERE ApplicationID = @ApplicationID";
-
-                    using (SqlCommand command = new SqlCommand(sql, connection))
-                    {
-                        command.Parameters.AddWithValue("@ApplicationID", ApplicationID);
-
-                        int rowsAffected = command.ExecuteNonQuery();
-
-                        if (rowsAffected > 0)
-                            Console.WriteLine("Application deleted successfully.");
-                        else
-                            Console.WriteLine("No Application    found with that LogID.");
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Exception: " + ex.ToString());
-            }
-        }
 
         public void StudentAcceptApplication(int ApplicationID) //Student accept an application, updating UserResponse to "Accepted"
         {
@@ -298,7 +270,82 @@ namespace OOP_Assignment_G10.Repositories
                 Console.WriteLine("Exception: " + ex.ToString());
             }
         }
+        public void DeleteApplication(int ApplicationID) //Delete application by application ID
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+                    string sql = "DELETE FROM Applications WHERE ApplicationID = @ApplicationID";
 
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@ApplicationID", ApplicationID);
+
+                        int rowsAffected = command.ExecuteNonQuery();
+
+                        if (rowsAffected > 0)
+                            Console.WriteLine("Application deleted successfully.");
+                        else
+                            Console.WriteLine("No Application found with that LogID.");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+        }
+
+        public bool DeleteApplicationWithStudentID(int studentID) //Delete application by student ID
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+                    string sql = "DELETE FROM Applications WHERE StudentID = @studentID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@studentID", studentID);
+                    }
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+            return false;
+        }
+
+        public bool DeleteApplicationWithJobID(int jobID) //Delete application by job ID
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+                    string sql = "DELETE FROM Applications WHERE JobID = @jobID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@jobID", jobID);
+                    }
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+            return false;
+        }
 
         public ApplicationForm getApplicationFromReader(SqlDataReader reader) //Map data from SqlDataReader to ApplicationForm object
         {

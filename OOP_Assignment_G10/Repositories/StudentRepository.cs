@@ -152,15 +152,12 @@ namespace OOP_Assignment_G10.Repositories
                     if (connection == null) connectionFail();
                     connection.Open();
                     string sql = "INSERT INTO Students " +
-                                 "(StudentID, UserID, JobID, SupervisorID) " +
-                                 "VALUES (@studentID, @userID, @jobID, @supervisorID)";
+                                 "(UserID, JobID, SupervisorID) " +
+                                 "VALUES (@userID, null, null)";
 
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
-                        command.Parameters.AddWithValue("@studentID", student.studentID);
                         command.Parameters.AddWithValue("@userID", student.userID);
-                        command.Parameters.AddWithValue("@jobID", student.jobID);
-                        command.Parameters.AddWithValue("@supervisorID", student.supervisorID);
 
                         command.ExecuteNonQuery();
                     }
@@ -202,6 +199,32 @@ namespace OOP_Assignment_G10.Repositories
             {
                 Console.WriteLine("Exception: " + ex.ToString());
             }
+        }
+
+        public bool DeleteStudent(int userID) //Delete a student by user ID
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+                    string sql = "DELETE FROM Students WHERE UserID = @userID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@userID", userID);
+
+                        int rowsAffected = command.ExecuteNonQuery();
+                    }
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+            return false;
         }
 
         private Student getStudentFromReader(SqlDataReader reader) //Map data from database to Student object

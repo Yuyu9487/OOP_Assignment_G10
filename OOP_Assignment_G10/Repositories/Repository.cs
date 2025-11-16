@@ -13,32 +13,11 @@ namespace OOP_Assignment_G10.Repositories
     public partial class Repository 
 
     {
-        
-
-        private readonly string connectionString = "Data Source=AYATSUKI\\MSSQLSERVER01;Initial Catalog=OOPGroup10;Integrated Security=True;";
+        private readonly string connectionString = "Data Source=LAPTOP-HLN1BGG5\\MSSQL2022;Initial Catalog=OOPGroup10;Integrated Security=True;";
 
         private void connectionFail()
         {
             MessageBox.Show("Connection Fail, please check your 'connectionString' varial Ok or not (its in Repositories folder, Repository.cs)");
         }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-       
-        
-
     }
 }
