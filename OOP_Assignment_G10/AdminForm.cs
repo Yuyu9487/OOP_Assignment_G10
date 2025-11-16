@@ -1,4 +1,9 @@
-﻿using System;
+﻿using Microsoft.VisualBasic;
+using OOP_Assignment_G10.AdminAdditionForm;
+using OOP_Assignment_G10.AdminInputForm;
+using OOP_Assignment_G10.Models;
+using OOP_Assignment_G10.Repositories;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -7,11 +12,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Microsoft.VisualBasic;
-using OOP_Assignment_G10.AdminAdditionForm;
-using OOP_Assignment_G10.AdminInputForm;
-using OOP_Assignment_G10.Models;
-using OOP_Assignment_G10.Repositories;
 
 namespace OOP_Assignment_G10
 {
@@ -32,7 +32,7 @@ namespace OOP_Assignment_G10
         public AdminForm(User user)
         {
             InitializeComponent();
-            panels = new Panel[]{ admin_panelProfile, admin_panel_User, admin_panel_Company };
+            panels = new Panel[]{ panelProfile, panelUser, panelCompany };
             this._user = user;
             cmbUserRole.SelectedIndex = 0;
         }
@@ -48,26 +48,26 @@ namespace OOP_Assignment_G10
             }
         }
 
-        private void admin_btnOpenProfile_Click(object sender, EventArgs e)
+        private void btnOpenProfile_Click(object sender, EventArgs e)
         {
             switchPanel(0);
             setUp_profile();
         }
 
-        private void admin_btnOpenUserPanel_Click(object sender, EventArgs e)
+        private void btnOpenUserPanel_Click(object sender, EventArgs e)
         {
             switchPanel(1);
             displayUser_dgvUsers();
         }
 
-        private void admin_btnOpenCompanyPanel_Click(object sender, EventArgs e)
+        private void btnOpenCompanyPanel_Click(object sender, EventArgs e)
         {
             switchPanel(2);
             load_cmbCompanyLocation();
             displayCompany_dgvCompanies();
         }
 
-        private void admin_btnExit_Click(object sender, EventArgs e)
+        private void btnExit_Click(object sender, EventArgs e)
         {
             this.Close();
             HomeForm homeForm = new HomeForm();
@@ -160,10 +160,16 @@ namespace OOP_Assignment_G10
         private void btn_DeleteUser_Click(object sender, EventArgs e)
         {
             //find the selected user ID from the datagridview
-            if(dgvUsers.SelectedRows != null && dgvUsers.SelectedRows.Count > 0)
+            if (dgvUsers.SelectedRows != null && dgvUsers.SelectedRows.Count > 0)
             {
                 int userID = Convert.ToInt32(dgvUsers.SelectedRows[0].Cells[0].Value);
-                repo.DeleteUser(userID);
+                string name = dgvUsers.SelectedRows[0].Cells[1].Value.ToString();
+                DialogResult comfirmDelete = MessageBox.Show($"Do you want to delete user '{name}'?", "Comfirm Delete User", MessageBoxButtons.OKCancel);
+                if (comfirmDelete == DialogResult.OK)
+                {
+                    repo.DeleteUser(userID);
+                    displayUser_dgvUsers();
+                }
             }
         }
 
@@ -181,6 +187,7 @@ namespace OOP_Assignment_G10
         {
             AddUserForm addUserForm = new AddUserForm();
             addUserForm.Show();
+            displayUser_dgvUsers();
         }
 
         private void btnUserList_EditUser_Click(object sender, EventArgs e)
@@ -288,6 +295,21 @@ namespace OOP_Assignment_G10
         private void cmbCompanyLocation_SelectedIndexChanged(object sender, EventArgs e)
         {
             displayCompany_dgvCompanies();
+        }
+
+        private void btnDeleteCompany_Click(object sender, EventArgs e)
+        {
+            if (dgvCompanies.SelectedRows != null && dgvCompanies.SelectedRows.Count > 0)
+            {
+                int companyID = Convert.ToInt32(dgvCompanies.SelectedRows[0].Cells[0].Value);
+                string name = dgvCompanies.SelectedRows[0].Cells[1].Value.ToString();
+                DialogResult comfirmDelete = MessageBox.Show($"Do you want to delete company '{name}'?", "Comfirm Delete Company", MessageBoxButtons.OKCancel);
+                if (comfirmDelete == DialogResult.OK)
+                {
+                    repo.DeleteCompany(companyID);
+                    displayUser_dgvUsers();
+                }
+            }
         }
     }
 }

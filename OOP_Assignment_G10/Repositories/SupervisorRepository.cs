@@ -200,11 +200,15 @@ namespace OOP_Assignment_G10.Repositories
         {
             try
             {
+                Supervisor supervisor = GetSupervisorWithUserID(userID);
+                if (supervisor == null) return false;
+                DeleteEvaluationWithSupervisorID(supervisor.supervisorID);
+                ClearStudentSupervisor(supervisor.supervisorID);
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
                     if (connection == null) connectionFail();
                     connection.Open();
-                    string sql = "DELETE FROM Students WHERE UserID = @userID";
+                    string sql = "DELETE FROM Supervisors WHERE UserID = @userID";
 
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
