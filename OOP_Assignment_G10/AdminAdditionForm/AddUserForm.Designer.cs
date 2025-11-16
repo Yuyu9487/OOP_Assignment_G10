@@ -141,9 +141,9 @@
             // 
             // txtPassword2
             // 
-            this.txtPassword2.Location = new System.Drawing.Point(102, 165);
+            this.txtPassword2.Location = new System.Drawing.Point(139, 165);
             this.txtPassword2.Name = "txtPassword2";
-            this.txtPassword2.Size = new System.Drawing.Size(484, 22);
+            this.txtPassword2.Size = new System.Drawing.Size(447, 22);
             this.txtPassword2.TabIndex = 91;
             this.txtPassword2.UseSystemPasswordChar = true;
             // 
@@ -152,15 +152,15 @@
             this.lblPassword2.AutoSize = true;
             this.lblPassword2.Location = new System.Drawing.Point(11, 168);
             this.lblPassword2.Name = "lblPassword2";
-            this.lblPassword2.Size = new System.Drawing.Size(70, 16);
+            this.lblPassword2.Size = new System.Drawing.Size(122, 16);
             this.lblPassword2.TabIndex = 90;
-            this.lblPassword2.Text = "Password:";
+            this.lblPassword2.Text = "Comfirm Password:";
             // 
             // txtPassword1
             // 
-            this.txtPassword1.Location = new System.Drawing.Point(102, 137);
+            this.txtPassword1.Location = new System.Drawing.Point(139, 137);
             this.txtPassword1.Name = "txtPassword1";
-            this.txtPassword1.Size = new System.Drawing.Size(484, 22);
+            this.txtPassword1.Size = new System.Drawing.Size(447, 22);
             this.txtPassword1.TabIndex = 89;
             this.txtPassword1.UseSystemPasswordChar = true;
             // 
@@ -221,6 +221,7 @@
             this.btnChoiceCompany.TabIndex = 96;
             this.btnChoiceCompany.Text = "Choice Company";
             this.btnChoiceCompany.UseVisualStyleBackColor = true;
+            this.btnChoiceCompany.Click += new System.EventHandler(this.btnChoiceCompany_Click);
             // 
             // AddUserForm
             // 

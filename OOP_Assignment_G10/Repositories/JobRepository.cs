@@ -370,6 +370,33 @@ namespace OOP_Assignment_G10.Repositories
             return dt;
         }
 
+        public bool DeleteJob(int jobID) //Delete a job by job ID
+        {
+            try
+            {
+                ClearStudentJob(jobID);
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+                    string sql = "DELETE FROM Jobs WHERE JobID = @jobID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@jobID", jobID);
+
+                        int rowsAffected = command.ExecuteNonQuery();
+                    }
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+            return false;
+        }
+
         private Job getJobFromReader(SqlDataReader reader) //map data from reader to Job object
         {
             Job job = new Job();

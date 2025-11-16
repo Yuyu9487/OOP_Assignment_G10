@@ -380,7 +380,7 @@ namespace OOP_Assignment_G10.Repositories
                         DeleteStudent(userID);
                         break;
                     case "Supervisor":
-                        Supervisor supervisor = GetSupervisor(userID);
+                        Supervisor supervisor = GetSupervisorWithUserID(userID);
                         DeleteEvaluationWithSupervisorID(supervisor.supervisorID);
                         DeleteSupervisor(userID);
                         break;

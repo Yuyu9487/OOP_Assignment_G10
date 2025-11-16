@@ -164,6 +164,7 @@ namespace OOP_Assignment_G10
             {
                 int userID = Convert.ToInt32(dgvUsers.SelectedRows[0].Cells[0].Value);
                 repo.DeleteUser(userID);
+                displayUser_dgvUsers();
             }
         }
 
@@ -181,6 +182,7 @@ namespace OOP_Assignment_G10
         {
             AddUserForm addUserForm = new AddUserForm();
             addUserForm.Show();
+            displayUser_dgvUsers();
         }
 
         private void btnUserList_EditUser_Click(object sender, EventArgs e)
