@@ -264,7 +264,10 @@ namespace OOP_Assignment_G10.Repositories
                         command.Parameters.AddWithValue("@name", user.name);
                         command.Parameters.AddWithValue("@email", user.email);
                         command.Parameters.AddWithValue("@password", user.password);
-                        command.Parameters.AddWithValue("@contact", user.contact);
+                        if (user.contact == null)
+                            command.Parameters.AddWithValue("@contact", DBNull.Value);
+                        else
+                            command.Parameters.AddWithValue("@contact", user.contact);
                         command.Parameters.AddWithValue("@role", user.role);
 
                         command.ExecuteNonQuery();

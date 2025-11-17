@@ -34,9 +34,10 @@ namespace OOP_Assignment_G10
         public HRForm(User user)
         {
             InitializeComponent();
-
-            // Store the user object passed from LoginForm
-            this.user = user;
+			this.FormBorderStyle = FormBorderStyle.FixedSingle;
+			this.MaximizeBox = false;
+			// Store the user object passed from LoginForm
+			this.user = user;
 
             // Retrieve HR data associated with this user's ID (e.g. companyID)
             humanResource = repo.GetHumanResource(this.user.userID);
