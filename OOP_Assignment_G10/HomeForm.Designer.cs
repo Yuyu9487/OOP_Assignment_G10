@@ -37,18 +37,12 @@
             this.home_panelLogin = new System.Windows.Forms.Panel();
             this.home_lbl_register = new System.Windows.Forms.Label();
             this.home_lbl_login5 = new System.Windows.Forms.Label();
-            this.home_pb_info = new System.Windows.Forms.PictureBox();
             this.home_lbl_loginDesciption = new System.Windows.Forms.Label();
             this.home_lbl_login2 = new System.Windows.Forms.Label();
             this.home_lbl_login1 = new System.Windows.Forms.Label();
             this.home_lbl_login_Forget = new System.Windows.Forms.Label();
-            this.home_txtPassword_Hide = new System.Windows.Forms.PictureBox();
-            this.home_txtPassword_Show = new System.Windows.Forms.PictureBox();
             this.home_panelRegister = new System.Windows.Forms.Panel();
-            this.home_pb_hide2 = new System.Windows.Forms.PictureBox();
-            this.home_pb_show2 = new System.Windows.Forms.PictureBox();
-            this.home_pb_hide1 = new System.Windows.Forms.PictureBox();
-            this.home_pb_show1 = new System.Windows.Forms.PictureBox();
+            this.home_lbl_registerExit = new System.Windows.Forms.Label();
             this.home_lbl_login = new System.Windows.Forms.Label();
             this.home_btnRegister = new System.Windows.Forms.Button();
             this.home_lbl_register8 = new System.Windows.Forms.Label();
@@ -65,18 +59,25 @@
             this.home_txt_registerPassword1 = new System.Windows.Forms.TextBox();
             this.home_lbl_register3 = new System.Windows.Forms.Label();
             this.home_txt_registerName = new System.Windows.Forms.TextBox();
+            this.home_pb_hide2 = new System.Windows.Forms.PictureBox();
+            this.home_pb_show2 = new System.Windows.Forms.PictureBox();
+            this.home_pb_hide1 = new System.Windows.Forms.PictureBox();
+            this.home_pb_show1 = new System.Windows.Forms.PictureBox();
             this.home_pb_logo = new System.Windows.Forms.PictureBox();
-            this.label1 = new System.Windows.Forms.Label();
+            this.home_pb_info = new System.Windows.Forms.PictureBox();
+            this.home_txtPassword_Hide = new System.Windows.Forms.PictureBox();
+            this.home_txtPassword_Show = new System.Windows.Forms.PictureBox();
+            this.home_lbl_loginExit = new System.Windows.Forms.Label();
             this.home_panelLogin.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.home_pb_info)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.home_txtPassword_Hide)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.home_txtPassword_Show)).BeginInit();
             this.home_panelRegister.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.home_pb_hide2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.home_pb_show2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.home_pb_hide1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.home_pb_show1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.home_pb_logo)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.home_pb_info)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.home_txtPassword_Hide)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.home_txtPassword_Show)).BeginInit();
             this.SuspendLayout();
             // 
             // home_txt_loginPassword
@@ -137,6 +138,7 @@
             // home_panelLogin
             // 
             this.home_panelLogin.BackColor = System.Drawing.Color.AliceBlue;
+            this.home_panelLogin.Controls.Add(this.home_lbl_loginExit);
             this.home_panelLogin.Controls.Add(this.home_lbl_register);
             this.home_panelLogin.Controls.Add(this.home_lbl_login5);
             this.home_panelLogin.Controls.Add(this.home_pb_info);
@@ -182,17 +184,6 @@
             this.home_lbl_login5.Size = new System.Drawing.Size(252, 25);
             this.home_lbl_login5.TabIndex = 13;
             this.home_lbl_login5.Text = "Need a student account?";
-            // 
-            // home_pb_info
-            // 
-            this.home_pb_info.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.home_pb_info.Location = new System.Drawing.Point(30, 323);
-            this.home_pb_info.Margin = new System.Windows.Forms.Padding(4);
-            this.home_pb_info.Name = "home_pb_info";
-            this.home_pb_info.Size = new System.Drawing.Size(25, 25);
-            this.home_pb_info.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.home_pb_info.TabIndex = 12;
-            this.home_pb_info.TabStop = false;
             // 
             // home_lbl_loginDesciption
             // 
@@ -245,39 +236,10 @@
             this.home_lbl_login_Forget.Text = "Forgot Password?";
             this.home_lbl_login_Forget.Click += new System.EventHandler(this.home_lbl_login_Forget_Click);
             // 
-            // home_txtPassword_Hide
-            // 
-            this.home_txtPassword_Hide.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.home_txtPassword_Hide.Image = ((System.Drawing.Image)(resources.GetObject("home_txtPassword_Hide.Image")));
-            this.home_txtPassword_Hide.InitialImage = ((System.Drawing.Image)(resources.GetObject("home_txtPassword_Hide.InitialImage")));
-            this.home_txtPassword_Hide.Location = new System.Drawing.Point(409, 251);
-            this.home_txtPassword_Hide.Margin = new System.Windows.Forms.Padding(4);
-            this.home_txtPassword_Hide.Name = "home_txtPassword_Hide";
-            this.home_txtPassword_Hide.Size = new System.Drawing.Size(67, 62);
-            this.home_txtPassword_Hide.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.home_txtPassword_Hide.TabIndex = 7;
-            this.home_txtPassword_Hide.TabStop = false;
-            this.home_txtPassword_Hide.Visible = false;
-            this.home_txtPassword_Hide.Click += new System.EventHandler(this.home_txtPassword_Hide_Click);
-            // 
-            // home_txtPassword_Show
-            // 
-            this.home_txtPassword_Show.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.home_txtPassword_Show.Image = ((System.Drawing.Image)(resources.GetObject("home_txtPassword_Show.Image")));
-            this.home_txtPassword_Show.InitialImage = ((System.Drawing.Image)(resources.GetObject("home_txtPassword_Show.InitialImage")));
-            this.home_txtPassword_Show.Location = new System.Drawing.Point(408, 252);
-            this.home_txtPassword_Show.Margin = new System.Windows.Forms.Padding(4);
-            this.home_txtPassword_Show.Name = "home_txtPassword_Show";
-            this.home_txtPassword_Show.Size = new System.Drawing.Size(68, 61);
-            this.home_txtPassword_Show.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.home_txtPassword_Show.TabIndex = 6;
-            this.home_txtPassword_Show.TabStop = false;
-            this.home_txtPassword_Show.Click += new System.EventHandler(this.home_txtPassword_Show_Click);
-            // 
             // home_panelRegister
             // 
             this.home_panelRegister.BackColor = System.Drawing.Color.AliceBlue;
-            this.home_panelRegister.Controls.Add(this.label1);
+            this.home_panelRegister.Controls.Add(this.home_lbl_registerExit);
             this.home_panelRegister.Controls.Add(this.home_pb_hide2);
             this.home_panelRegister.Controls.Add(this.home_pb_show2);
             this.home_panelRegister.Controls.Add(this.home_pb_hide1);
@@ -305,63 +267,20 @@
             this.home_panelRegister.TabIndex = 6;
             this.home_panelRegister.Visible = false;
             // 
-            // home_pb_hide2
+            // home_lbl_registerExit
             // 
-            this.home_pb_hide2.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.home_pb_hide2.Image = ((System.Drawing.Image)(resources.GetObject("home_pb_hide2.Image")));
-            this.home_pb_hide2.InitialImage = ((System.Drawing.Image)(resources.GetObject("home_pb_hide2.InitialImage")));
-            this.home_pb_hide2.Location = new System.Drawing.Point(420, 401);
-            this.home_pb_hide2.Margin = new System.Windows.Forms.Padding(4);
-            this.home_pb_hide2.Name = "home_pb_hide2";
-            this.home_pb_hide2.Size = new System.Drawing.Size(67, 62);
-            this.home_pb_hide2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.home_pb_hide2.TabIndex = 18;
-            this.home_pb_hide2.TabStop = false;
-            this.home_pb_hide2.Visible = false;
-            this.home_pb_hide2.Click += new System.EventHandler(this.home_pb_hide2_Click);
-            // 
-            // home_pb_show2
-            // 
-            this.home_pb_show2.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.home_pb_show2.Image = ((System.Drawing.Image)(resources.GetObject("home_pb_show2.Image")));
-            this.home_pb_show2.InitialImage = ((System.Drawing.Image)(resources.GetObject("home_pb_show2.InitialImage")));
-            this.home_pb_show2.Location = new System.Drawing.Point(419, 403);
-            this.home_pb_show2.Margin = new System.Windows.Forms.Padding(4);
-            this.home_pb_show2.Name = "home_pb_show2";
-            this.home_pb_show2.Size = new System.Drawing.Size(68, 61);
-            this.home_pb_show2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.home_pb_show2.TabIndex = 17;
-            this.home_pb_show2.TabStop = false;
-            this.home_pb_show2.Click += new System.EventHandler(this.home_pb_show2_Click);
-            // 
-            // home_pb_hide1
-            // 
-            this.home_pb_hide1.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.home_pb_hide1.Image = ((System.Drawing.Image)(resources.GetObject("home_pb_hide1.Image")));
-            this.home_pb_hide1.InitialImage = ((System.Drawing.Image)(resources.GetObject("home_pb_hide1.InitialImage")));
-            this.home_pb_hide1.Location = new System.Drawing.Point(421, 322);
-            this.home_pb_hide1.Margin = new System.Windows.Forms.Padding(4);
-            this.home_pb_hide1.Name = "home_pb_hide1";
-            this.home_pb_hide1.Size = new System.Drawing.Size(67, 62);
-            this.home_pb_hide1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.home_pb_hide1.TabIndex = 16;
-            this.home_pb_hide1.TabStop = false;
-            this.home_pb_hide1.Visible = false;
-            this.home_pb_hide1.Click += new System.EventHandler(this.home_pb_hide1_Click);
-            // 
-            // home_pb_show1
-            // 
-            this.home_pb_show1.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.home_pb_show1.Image = ((System.Drawing.Image)(resources.GetObject("home_pb_show1.Image")));
-            this.home_pb_show1.InitialImage = ((System.Drawing.Image)(resources.GetObject("home_pb_show1.InitialImage")));
-            this.home_pb_show1.Location = new System.Drawing.Point(420, 324);
-            this.home_pb_show1.Margin = new System.Windows.Forms.Padding(4);
-            this.home_pb_show1.Name = "home_pb_show1";
-            this.home_pb_show1.Size = new System.Drawing.Size(68, 61);
-            this.home_pb_show1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.home_pb_show1.TabIndex = 15;
-            this.home_pb_show1.TabStop = false;
-            this.home_pb_show1.Click += new System.EventHandler(this.home_pb_show1_Click);
+            this.home_lbl_registerExit.AutoSize = true;
+            this.home_lbl_registerExit.BackColor = System.Drawing.Color.Transparent;
+            this.home_lbl_registerExit.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.home_lbl_registerExit.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Underline))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.home_lbl_registerExit.ForeColor = System.Drawing.Color.Red;
+            this.home_lbl_registerExit.Location = new System.Drawing.Point(428, 31);
+            this.home_lbl_registerExit.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.home_lbl_registerExit.Name = "home_lbl_registerExit";
+            this.home_lbl_registerExit.Size = new System.Drawing.Size(52, 25);
+            this.home_lbl_registerExit.TabIndex = 19;
+            this.home_lbl_registerExit.Text = "Exit";
+            this.home_lbl_registerExit.Click += new System.EventHandler(this.home_lbl_registerExit_Click);
             // 
             // home_lbl_login
             // 
@@ -488,7 +407,7 @@
             this.home_txt_registerEmail.Location = new System.Drawing.Point(30, 264);
             this.home_txt_registerEmail.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.home_txt_registerEmail.Name = "home_txt_registerEmail";
-            this.home_txt_registerEmail.Size = new System.Drawing.Size(425, 31);
+            this.home_txt_registerEmail.Size = new System.Drawing.Size(445, 31);
             this.home_txt_registerEmail.TabIndex = 7;
             // 
             // home_lbl_register5
@@ -526,8 +445,67 @@
             this.home_txt_registerName.Size = new System.Drawing.Size(445, 31);
             this.home_txt_registerName.TabIndex = 2;
             // 
+            // home_pb_hide2
+            // 
+            this.home_pb_hide2.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.home_pb_hide2.Image = ((System.Drawing.Image)(resources.GetObject("home_pb_hide2.Image")));
+            this.home_pb_hide2.InitialImage = ((System.Drawing.Image)(resources.GetObject("home_pb_hide2.InitialImage")));
+            this.home_pb_hide2.Location = new System.Drawing.Point(420, 401);
+            this.home_pb_hide2.Margin = new System.Windows.Forms.Padding(4);
+            this.home_pb_hide2.Name = "home_pb_hide2";
+            this.home_pb_hide2.Size = new System.Drawing.Size(67, 62);
+            this.home_pb_hide2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.home_pb_hide2.TabIndex = 18;
+            this.home_pb_hide2.TabStop = false;
+            this.home_pb_hide2.Visible = false;
+            this.home_pb_hide2.Click += new System.EventHandler(this.home_pb_hide2_Click);
+            // 
+            // home_pb_show2
+            // 
+            this.home_pb_show2.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.home_pb_show2.Image = ((System.Drawing.Image)(resources.GetObject("home_pb_show2.Image")));
+            this.home_pb_show2.InitialImage = ((System.Drawing.Image)(resources.GetObject("home_pb_show2.InitialImage")));
+            this.home_pb_show2.Location = new System.Drawing.Point(419, 403);
+            this.home_pb_show2.Margin = new System.Windows.Forms.Padding(4);
+            this.home_pb_show2.Name = "home_pb_show2";
+            this.home_pb_show2.Size = new System.Drawing.Size(68, 61);
+            this.home_pb_show2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.home_pb_show2.TabIndex = 17;
+            this.home_pb_show2.TabStop = false;
+            this.home_pb_show2.Click += new System.EventHandler(this.home_pb_show2_Click);
+            // 
+            // home_pb_hide1
+            // 
+            this.home_pb_hide1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.home_pb_hide1.Image = ((System.Drawing.Image)(resources.GetObject("home_pb_hide1.Image")));
+            this.home_pb_hide1.InitialImage = ((System.Drawing.Image)(resources.GetObject("home_pb_hide1.InitialImage")));
+            this.home_pb_hide1.Location = new System.Drawing.Point(421, 322);
+            this.home_pb_hide1.Margin = new System.Windows.Forms.Padding(4);
+            this.home_pb_hide1.Name = "home_pb_hide1";
+            this.home_pb_hide1.Size = new System.Drawing.Size(67, 62);
+            this.home_pb_hide1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.home_pb_hide1.TabIndex = 16;
+            this.home_pb_hide1.TabStop = false;
+            this.home_pb_hide1.Visible = false;
+            this.home_pb_hide1.Click += new System.EventHandler(this.home_pb_hide1_Click);
+            // 
+            // home_pb_show1
+            // 
+            this.home_pb_show1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.home_pb_show1.Image = ((System.Drawing.Image)(resources.GetObject("home_pb_show1.Image")));
+            this.home_pb_show1.InitialImage = ((System.Drawing.Image)(resources.GetObject("home_pb_show1.InitialImage")));
+            this.home_pb_show1.Location = new System.Drawing.Point(420, 324);
+            this.home_pb_show1.Margin = new System.Windows.Forms.Padding(4);
+            this.home_pb_show1.Name = "home_pb_show1";
+            this.home_pb_show1.Size = new System.Drawing.Size(68, 61);
+            this.home_pb_show1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.home_pb_show1.TabIndex = 15;
+            this.home_pb_show1.TabStop = false;
+            this.home_pb_show1.Click += new System.EventHandler(this.home_pb_show1_Click);
+            // 
             // home_pb_logo
             // 
+            this.home_pb_logo.Image = global::OOP_Assignment_G10.Properties.Resources.logo__transparent_;
             this.home_pb_logo.Location = new System.Drawing.Point(57, 67);
             this.home_pb_logo.Name = "home_pb_logo";
             this.home_pb_logo.Size = new System.Drawing.Size(600, 600);
@@ -535,19 +513,61 @@
             this.home_pb_logo.TabIndex = 7;
             this.home_pb_logo.TabStop = false;
             // 
-            // label1
+            // home_pb_info
             // 
-            this.label1.AutoSize = true;
-            this.label1.BackColor = System.Drawing.Color.Transparent;
-            this.label1.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.Color.Red;
-            this.label1.Location = new System.Drawing.Point(428, 31);
-            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(48, 25);
-            this.label1.TabIndex = 19;
-            this.label1.Text = "Exit";
+            this.home_pb_info.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.home_pb_info.Image = global::OOP_Assignment_G10.Properties.Resources.Minimalist_info_Icon;
+            this.home_pb_info.Location = new System.Drawing.Point(30, 323);
+            this.home_pb_info.Margin = new System.Windows.Forms.Padding(4);
+            this.home_pb_info.Name = "home_pb_info";
+            this.home_pb_info.Size = new System.Drawing.Size(25, 25);
+            this.home_pb_info.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.home_pb_info.TabIndex = 12;
+            this.home_pb_info.TabStop = false;
+            // 
+            // home_txtPassword_Hide
+            // 
+            this.home_txtPassword_Hide.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.home_txtPassword_Hide.Image = ((System.Drawing.Image)(resources.GetObject("home_txtPassword_Hide.Image")));
+            this.home_txtPassword_Hide.InitialImage = ((System.Drawing.Image)(resources.GetObject("home_txtPassword_Hide.InitialImage")));
+            this.home_txtPassword_Hide.Location = new System.Drawing.Point(409, 251);
+            this.home_txtPassword_Hide.Margin = new System.Windows.Forms.Padding(4);
+            this.home_txtPassword_Hide.Name = "home_txtPassword_Hide";
+            this.home_txtPassword_Hide.Size = new System.Drawing.Size(67, 62);
+            this.home_txtPassword_Hide.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.home_txtPassword_Hide.TabIndex = 7;
+            this.home_txtPassword_Hide.TabStop = false;
+            this.home_txtPassword_Hide.Visible = false;
+            this.home_txtPassword_Hide.Click += new System.EventHandler(this.home_txtPassword_Hide_Click);
+            // 
+            // home_txtPassword_Show
+            // 
+            this.home_txtPassword_Show.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.home_txtPassword_Show.Image = ((System.Drawing.Image)(resources.GetObject("home_txtPassword_Show.Image")));
+            this.home_txtPassword_Show.InitialImage = ((System.Drawing.Image)(resources.GetObject("home_txtPassword_Show.InitialImage")));
+            this.home_txtPassword_Show.Location = new System.Drawing.Point(408, 252);
+            this.home_txtPassword_Show.Margin = new System.Windows.Forms.Padding(4);
+            this.home_txtPassword_Show.Name = "home_txtPassword_Show";
+            this.home_txtPassword_Show.Size = new System.Drawing.Size(68, 61);
+            this.home_txtPassword_Show.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.home_txtPassword_Show.TabIndex = 6;
+            this.home_txtPassword_Show.TabStop = false;
+            this.home_txtPassword_Show.Click += new System.EventHandler(this.home_txtPassword_Show_Click);
+            // 
+            // home_lbl_loginExit
+            // 
+            this.home_lbl_loginExit.AutoSize = true;
+            this.home_lbl_loginExit.BackColor = System.Drawing.Color.Transparent;
+            this.home_lbl_loginExit.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.home_lbl_loginExit.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Underline))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.home_lbl_loginExit.ForeColor = System.Drawing.Color.Red;
+            this.home_lbl_loginExit.Location = new System.Drawing.Point(424, 28);
+            this.home_lbl_loginExit.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.home_lbl_loginExit.Name = "home_lbl_loginExit";
+            this.home_lbl_loginExit.Size = new System.Drawing.Size(52, 25);
+            this.home_lbl_loginExit.TabIndex = 20;
+            this.home_lbl_loginExit.Text = "Exit";
+            this.home_lbl_loginExit.Click += new System.EventHandler(this.home_lbl_loginExit_Click);
             // 
             // HomeForm
             // 
@@ -565,9 +585,6 @@
             this.Text = " Login Form";
             this.home_panelLogin.ResumeLayout(false);
             this.home_panelLogin.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.home_pb_info)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.home_txtPassword_Hide)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.home_txtPassword_Show)).EndInit();
             this.home_panelRegister.ResumeLayout(false);
             this.home_panelRegister.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.home_pb_hide2)).EndInit();
@@ -575,6 +592,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.home_pb_hide1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.home_pb_show1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.home_pb_logo)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.home_pb_info)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.home_txtPassword_Hide)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.home_txtPassword_Show)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -618,7 +638,8 @@
         private System.Windows.Forms.PictureBox home_pb_show1;
         private System.Windows.Forms.PictureBox home_pb_hide2;
         private System.Windows.Forms.PictureBox home_pb_show2;
-        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label home_lbl_registerExit;
+        private System.Windows.Forms.Label home_lbl_loginExit;
     }
 }
 

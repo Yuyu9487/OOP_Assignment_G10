@@ -311,6 +311,7 @@ namespace OOP_Assignment_G10
             // 
             // stu_pb_menu
             // 
+            this.stu_pb_menu.Image = global::OOP_Assignment_G10.Properties.Resources.logo;
             this.stu_pb_menu.Location = new System.Drawing.Point(51, 50);
             this.stu_pb_menu.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_pb_menu.Name = "stu_pb_menu";
@@ -2239,7 +2240,7 @@ namespace OOP_Assignment_G10
             // 
             // stu_ib_background
             // 
-            this.stu_ib_background.Image = ((System.Drawing.Image)(resources.GetObject("stu_ib_background.Image")));
+            this.stu_ib_background.Image = global::OOP_Assignment_G10.Properties.Resources.logo__half_transparent_;
             this.stu_ib_background.InitialImage = ((System.Drawing.Image)(resources.GetObject("stu_ib_background.InitialImage")));
             this.stu_ib_background.Location = new System.Drawing.Point(260, 0);
             this.stu_ib_background.Name = "stu_ib_background";

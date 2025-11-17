@@ -83,6 +83,16 @@ namespace OOP_Assignment_G10.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap logo__half_transparent_ {
+            get {
+                object obj = ResourceManager.GetObject("logo (half transparent)", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap logo__transparent_ {
             get {
                 object obj = ResourceManager.GetObject("logo (transparent)", resourceCulture);
