@@ -298,8 +298,12 @@
     <Content Include="Resources\logo %28transparent%29.png" />
     <None Include="Resources\logo %28transparent%291.png" />
     <Content Include="Resources\logo.ico" />
+<<<<<<< HEAD
     <None Include="Resources\Minimalist_info_Icon.png" />
     <Content Include="Resources\vertical.jpg" />
+=======
+    <None Include="Resources\vertical.jpeg" />
+>>>>>>> 8b7bd764f5f3b94420aa053cad5044d234df72cb
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.8">
