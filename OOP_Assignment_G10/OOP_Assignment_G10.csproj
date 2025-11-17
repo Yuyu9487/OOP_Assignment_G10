@@ -173,6 +173,11 @@
     <Compile Include="Models\User.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
     <Compile Include="Repositories\ApplicationFormRepository.cs" />
     <Compile Include="Repositories\EvaluationRepository.cs" />
     <Compile Include="Repositories\HoverEffect.cs" />
@@ -234,6 +239,7 @@
     </EmbeddedResource>
     <EmbeddedResource Include="HomeForm.resx">
       <DependentUpon>HomeForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="HRForm.resx">
       <DependentUpon>HRForm.cs</DependentUpon>
@@ -243,17 +249,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <Compile Include="Properties\Resources.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Resources.resx</DependentUpon>
-      <DesignTime>True</DesignTime>
-    </Compile>
-    <EmbeddedResource Include="StudentForm.resx">
+    <None Include="StudentForm.resx">
       <DependentUpon>StudentForm.cs</DependentUpon>
-    </EmbeddedResource>
+    </None>
     <EmbeddedResource Include="Lee_SPV\SupervisorForm.resx">
       <DependentUpon>SupervisorForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -293,17 +294,12 @@
     <None Include="Resources\Screenshot 2025-11-13 221542.png" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="logo.ico" />
     <Content Include="Resources\logo %28half transparent%29.png" />
     <Content Include="Resources\logo %28transparent%29.png" />
     <None Include="Resources\logo %28transparent%291.png" />
     <Content Include="Resources\logo.ico" />
-<<<<<<< HEAD
     <None Include="Resources\Minimalist_info_Icon.png" />
     <Content Include="Resources\vertical.jpg" />
-=======
-    <None Include="Resources\vertical.jpeg" />
->>>>>>> 8b7bd764f5f3b94420aa053cad5044d234df72cb
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.8">

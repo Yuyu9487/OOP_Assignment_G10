@@ -311,7 +311,6 @@ namespace OOP_Assignment_G10
             // 
             // stu_pb_menu
             // 
-            this.stu_pb_menu.Image = global::OOP_Assignment_G10.Properties.Resources.logo;
             this.stu_pb_menu.Location = new System.Drawing.Point(51, 50);
             this.stu_pb_menu.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_pb_menu.Name = "stu_pb_menu";

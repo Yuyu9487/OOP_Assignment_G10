@@ -186,9 +186,6 @@
             // home_pb_info
             // 
             this.home_pb_info.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.home_pb_info.ErrorImage = global::OOP_Assignment_G10.Properties.Resources.Minimalist_info_Icon;
-            this.home_pb_info.Image = global::OOP_Assignment_G10.Properties.Resources.Minimalist_info_Icon;
-            this.home_pb_info.InitialImage = global::OOP_Assignment_G10.Properties.Resources.Minimalist_info_Icon;
             this.home_pb_info.Location = new System.Drawing.Point(30, 323);
             this.home_pb_info.Margin = new System.Windows.Forms.Padding(4);
             this.home_pb_info.Name = "home_pb_info";
@@ -531,7 +528,6 @@
             // 
             // home_pb_logo
             // 
-            this.home_pb_logo.Image = global::OOP_Assignment_G10.Properties.Resources.logo__transparent_;
             this.home_pb_logo.Location = new System.Drawing.Point(57, 67);
             this.home_pb_logo.Name = "home_pb_logo";
             this.home_pb_logo.Size = new System.Drawing.Size(600, 600);
