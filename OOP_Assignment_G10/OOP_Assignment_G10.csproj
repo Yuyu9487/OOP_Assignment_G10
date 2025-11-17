@@ -304,6 +304,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Resources\logo %28half transparent%29.png" />
+    <None Include="Resources\logo %28half transparent%291.png" />
     <Content Include="Resources\logo %28transparent%29.png" />
     <None Include="Resources\logo %28transparent%291.png" />
     <Content Include="Resources\logo.ico" />
