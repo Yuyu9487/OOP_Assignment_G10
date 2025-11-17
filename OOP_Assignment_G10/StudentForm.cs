@@ -20,6 +20,7 @@ namespace OOP_Assignment_G10
     public partial class StudentForm : Form
     {
         Control stu_activePanel = null;
+
         private Student studentInfo; //store current student info
         private List<Logbook> logbooks; //stores current user's list
         private List<ApplicationForm> applications; //for lists of applications
@@ -33,6 +34,8 @@ namespace OOP_Assignment_G10
         public StudentForm(User user)
         {
             InitializeComponent();
+            this.FormBorderStyle = FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
             HoverEffect.Apply(this);// use for hover effect
             currentUser = user; //stores data of current user
             stu_panel_logMain.Location = new Point(120, 0); //initialize all panel location

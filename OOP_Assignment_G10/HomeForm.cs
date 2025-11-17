@@ -19,32 +19,16 @@ namespace OOP_Assignment_G10
         public HomeForm()
         {
             InitializeComponent();
-            HoverEffect.Apply(this);
-            home_txtEmail_l.Focus();
-        }
-
-        // open register panel
-        private void btnToRegister_Click(object sender, EventArgs e)
-        {
-            home_panelRegister.Visible = true;
-            home_panelLogin.Visible = false;
-        }
-
-        // open login panel
-        private void btnToLogin_Click(object sender, EventArgs e)
-        {
-            home_panelLogin.Visible = true;
-            home_panelRegister.Visible = false;
-        }
-
-        private void home_btnRegister_Click(object sender, EventArgs e)
-        {
+            this.FormBorderStyle = FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+            home_txt_loginEmail.Focus();
+            HoverEffect.ApplyHome(this);
         }
 
         private void home_btnLogin_Click(object sender, EventArgs e) // login button
         {
-            string email = home_txtEmail_l.Text;
-            string password = home_txtPassword_l.Text;
+            string email = home_txt_loginEmail.Text;
+            string password = home_txt_loginPassword.Text;
             User user = repo.GetUser(email, password);
             if(user == null)
             {
@@ -80,28 +64,23 @@ namespace OOP_Assignment_G10
 
         private void home_txtPassword_Show_Click(object sender, EventArgs e)
         {
-            home_txtPassword_l.UseSystemPasswordChar = false;
+            home_txt_loginPassword.UseSystemPasswordChar = false;
             home_txtPassword_Hide.Visible = true;
             home_txtPassword_Show.Visible = false;
         }
 
         private void home_txtPassword_Hide_Click(object sender, EventArgs e)
         {
-            home_txtPassword_l.UseSystemPasswordChar = true;
+            home_txt_loginPassword.UseSystemPasswordChar = true;
             home_txtPassword_Hide.Visible = false;
             home_txtPassword_Show.Visible = true;
-        }
-
-        private void home_txtPassword_Forget_Click(object sender, EventArgs e)
-        {
-            MessageBox.Show("Please contact admin to reset your password.");
         }
 
         private void home_txtEmail_l_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter)
             {
-                home_txtPassword_l.Focus();
+                home_txt_loginPassword.Focus();
                 e.SuppressKeyPress = true;
             }
         }
@@ -112,6 +91,87 @@ namespace OOP_Assignment_G10
             {
                 home_btnLogin.PerformClick();
                 e.SuppressKeyPress = true;
+            }
+        }
+
+        private void home_lbl_register_Click(object sender, EventArgs e)
+        {
+            home_panelRegister.Visible = true;
+            home_panelLogin.Visible = false;
+        }
+
+        private void home_lbl_login_Click(object sender, EventArgs e)
+        {
+            home_panelLogin.Visible = true;
+            home_panelRegister.Visible = false;
+        }
+
+        private void home_lbl_login_Forget_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Please contact admin to reset your password.");
+        }
+
+        private void home_pb_show1_Click(object sender, EventArgs e)
+        {
+            home_txt_registerPassword1.UseSystemPasswordChar = false;
+            home_pb_show1.Visible = false;
+            home_pb_hide1.Visible = true;
+        }
+
+        private void home_pb_show2_Click(object sender, EventArgs e)
+        {
+            home_txt_registerPassword2.UseSystemPasswordChar = false;
+            home_pb_show2.Visible = false;
+            home_pb_hide2.Visible = true;
+        }
+
+        private void home_pb_hide1_Click(object sender, EventArgs e)
+        {
+            home_txt_registerPassword1.UseSystemPasswordChar = true;
+            home_pb_hide1.Visible = false;
+            home_pb_show1.Visible = true;
+        }
+
+        private void home_pb_hide2_Click(object sender, EventArgs e)
+        {
+            home_txt_registerPassword2.UseSystemPasswordChar = true;
+            home_pb_hide2.Visible = false;
+            home_pb_show2.Visible = true;
+        }
+
+        private void home_btnRegister_Click(object sender, EventArgs e)
+        {
+            if (home_txt_registerName.Text == "")
+                MessageBox.Show("Name cannot be empty.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            else if (home_txt_registerEmail.Text == "")
+                MessageBox.Show("Email cannot be empty.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            else if (!home_txt_registerEmail.Text.Contains("@") || !home_txt_registerEmail.Text.Contains(".")) //basic email validation
+                MessageBox.Show("Please enter a valid email.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            else if (home_txt_registerPassword1.Text == "" || home_txt_registerPassword2.Text == "")
+                MessageBox.Show("Password cannot be empty.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            else if (home_txt_registerPassword1.Text != home_txt_registerPassword2.Text)
+                MessageBox.Show("Passwords do not match.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            else if (home_txt_registerContact.Text != "" && !home_txt_registerContact.Text.All(char.IsDigit)) //contact can be empty but must be number
+                MessageBox.Show("Contact must be numeric.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            else
+            {
+                string contact;
+                if (home_txt_registerContact.Text == "")
+                    contact = "";
+                else
+                    contact = home_txt_registerContact.Text;
+                User newUser = new User
+                {
+                    name = home_txt_registerName.Text,
+                    email = home_txt_registerEmail.Text,
+                    password = home_txt_registerPassword1.Text,
+                    role = "Student",
+                    contact = contact
+                };
+                repo.CreateUser(newUser);
+                MessageBox.Show("Registration successful. You can now log in.");
+                home_panelLogin.Visible = true;
+                home_panelRegister.Visible = false;
             }
         }
     }

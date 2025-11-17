@@ -1,4 +1,4 @@
-﻿namespace OOP_Assignment_G10
+namespace OOP_Assignment_G10
 {
     partial class AdminForm
     {
