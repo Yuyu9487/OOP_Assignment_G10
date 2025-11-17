@@ -383,7 +383,15 @@ namespace OOP_Assignment_G10
 
         private void btnEditJob_Click(object sender, EventArgs e)
         {
-
+            if (dgvJobs.SelectedRows == null || dgvJobs.SelectedRows.Count < 1)
+            {
+                MessageBox.Show("Please select a job.");
+                return;
+            }
+            int jobID = Convert.ToInt32(dgvJobs.SelectedRows[0].Cells[0].Value);
+            Job job = repo.GetJob(jobID);
+            JobProfileForm jobProfileForm = new JobProfileForm(job);
+            jobProfileForm.Show();
         }
 
         private void btnDeleteJob_Click(object sender, EventArgs e)

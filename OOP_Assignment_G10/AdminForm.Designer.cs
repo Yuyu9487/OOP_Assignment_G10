@@ -73,6 +73,8 @@
             this.cmbJobCompany = new System.Windows.Forms.ComboBox();
             this.btnDeleteJob = new System.Windows.Forms.Button();
             this.dgvJobs = new System.Windows.Forms.DataGridView();
+            this.btnOpenReportPanel = new System.Windows.Forms.Button();
+            this.btnOpenApplicationPanel = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUsers)).BeginInit();
             this.panelUser.SuspendLayout();
             this.panelCompany.SuspendLayout();
@@ -400,6 +402,8 @@
             // panelMenuButtons
             // 
             this.panelMenuButtons.BackColor = System.Drawing.Color.White;
+            this.panelMenuButtons.Controls.Add(this.btnOpenApplicationPanel);
+            this.panelMenuButtons.Controls.Add(this.btnOpenReportPanel);
             this.panelMenuButtons.Controls.Add(this.btnOpenJobPanel);
             this.panelMenuButtons.Controls.Add(this.btnLogout);
             this.panelMenuButtons.Controls.Add(this.btnOpenCompanyPanel);
@@ -576,6 +580,26 @@
             this.dgvJobs.Size = new System.Drawing.Size(615, 361);
             this.dgvJobs.TabIndex = 4;
             // 
+            // btnOpenReportPanel
+            // 
+            this.btnOpenReportPanel.Location = new System.Drawing.Point(16, 189);
+            this.btnOpenReportPanel.Margin = new System.Windows.Forms.Padding(2);
+            this.btnOpenReportPanel.Name = "btnOpenReportPanel";
+            this.btnOpenReportPanel.Size = new System.Drawing.Size(100, 32);
+            this.btnOpenReportPanel.TabIndex = 5;
+            this.btnOpenReportPanel.Text = "Report";
+            this.btnOpenReportPanel.UseVisualStyleBackColor = true;
+            // 
+            // btnOpenApplicationPanel
+            // 
+            this.btnOpenApplicationPanel.Location = new System.Drawing.Point(16, 153);
+            this.btnOpenApplicationPanel.Margin = new System.Windows.Forms.Padding(2);
+            this.btnOpenApplicationPanel.Name = "btnOpenApplicationPanel";
+            this.btnOpenApplicationPanel.Size = new System.Drawing.Size(100, 32);
+            this.btnOpenApplicationPanel.TabIndex = 6;
+            this.btnOpenApplicationPanel.Text = "Application";
+            this.btnOpenApplicationPanel.UseVisualStyleBackColor = true;
+            // 
             // AdminForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -654,5 +678,7 @@
         private System.Windows.Forms.ComboBox cmbJobCompany;
         private System.Windows.Forms.Button btnDeleteJob;
         private System.Windows.Forms.DataGridView dgvJobs;
+        private System.Windows.Forms.Button btnOpenApplicationPanel;
+        private System.Windows.Forms.Button btnOpenReportPanel;
     }
 }
