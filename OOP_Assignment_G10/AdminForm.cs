@@ -32,13 +32,12 @@ namespace OOP_Assignment_G10
         public AdminForm(User user)
         {
             InitializeComponent();
-            panels = new Panel[]{ panelProfile, panelUser, panelCompany };
+            panels = new Panel[]{ panelProfile, panelUser, panelCompany, panelJobs };
             this._user = user;
             cmbUserRole.SelectedIndex = 0;
         }
 
         // Main Admin Menu
-
         private void switchPanel(int index)
         {
             for(int i = 0; i < panels.Length; i++)
@@ -67,6 +66,13 @@ namespace OOP_Assignment_G10
             displayCompany_dgvCompanies();
         }
 
+        private void btnOpenJobPanel_Click(object sender, EventArgs e)
+        {
+            switchPanel(3);
+            load_cmbJobCompany();
+            displayJob_dgvJobs();
+        }
+
         private void btnExit_Click(object sender, EventArgs e)
         {
             this.Close();
@@ -75,7 +81,6 @@ namespace OOP_Assignment_G10
         }
 
         // Profile
-
         private void setUp_profile()
         {
             txtProfileName.Text = _user.name;
@@ -127,7 +132,6 @@ namespace OOP_Assignment_G10
         }
 
         // User Management
-
         private void displayUser_dgvUsers()
         {
             string userNameFilter = txtUserNameFilter.Text.Trim();
@@ -234,9 +238,9 @@ namespace OOP_Assignment_G10
         }
 
         // company management
-
         private void load_cmbCompanyLocation()
         {
+            cmbCompanyLocation.Items.Clear();
             cmbCompanyLocation.Items.Add("All");
             List<Company> companies = repo.GetCompanies();
             foreach (Company company in companies)
@@ -262,14 +266,14 @@ namespace OOP_Assignment_G10
             else companies = repo.GetCompanies(companyNameFilter, cmbCompanyLocation.SelectedItem.ToString());
 
             foreach (Company company in companies)
-                {
-                    var row = datatable.NewRow();
-                    row["ID"] = company.companyID;
-                    row["Name"] = company.name;
-                    row["Location"] = company.location;
+            {
+                var row = datatable.NewRow();
+                row["ID"] = company.companyID;
+                row["Name"] = company.name;
+                row["Location"] = company.location;
 
-                    datatable.Rows.Add(row);
-                }
+                datatable.Rows.Add(row);
+            }
             dgvCompanies.DataSource = datatable;
         }
 
@@ -308,6 +312,91 @@ namespace OOP_Assignment_G10
                 {
                     repo.DeleteCompany(companyID);
                     displayUser_dgvUsers();
+                }
+            }
+        }
+
+        // job management
+
+        Dictionary<int, Company> _companies = new Dictionary<int, Company>();
+        private void load_cmbJobCompany()
+        {
+            cmbJobCompany.Items.Clear();
+            cmbJobCompany.Items.Add("All");
+            List<Company> companies = repo.GetCompanies();
+            foreach (Company company in companies)
+            {
+                _companies.Add(company.companyID, company);
+                cmbJobCompany.Items.Add(company.name);
+            }
+        }
+
+        private void displayJob_dgvJobs()
+        {
+            List<Job> jobs;
+            string name = txtJobName.Text;
+            if (string.IsNullOrEmpty(name)) name = "";
+            if (cmbJobCompany.SelectedIndex > 0)
+            {
+                // use FirstOrDefault to compare Pair.Value.name(company name) and Selected company name, find the company id in dictionary
+                jobs = repo.GetJobs(name, _companies.FirstOrDefault(pair => pair.Value.name == cmbJobCompany.SelectedItem.ToString()).Key);
+            }
+            else
+            {
+                jobs = repo.GetJobs(name);
+            }
+
+            DataTable datatable = new DataTable();
+            datatable.Columns.Add("ID");
+            datatable.Columns.Add("Name");
+            datatable.Columns.Add("Company");
+            datatable.Columns.Add("Status");
+            datatable.Columns.Add("Qualification");
+            datatable.Columns.Add("Start Salary");
+            datatable.Columns.Add("End Salary");
+
+            foreach (Job job in jobs)
+            {
+                var row = datatable.NewRow();
+                row["ID"] = job.jobID;
+                row["Name"] = job.name;
+                row["Status"] = job.status;
+                row["Qualification"] = job.qualification;
+                row["Start Salary"] = job.startSalary;
+                row["End Salary"] = job.endSalary;
+                row["Company"] = _companies[job.jobID].name;
+
+                datatable.Rows.Add(row);
+            }
+            dgvJobs.DataSource = datatable;
+        }
+
+        private void cmbJobCompany_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            displayJob_dgvJobs();
+        }
+
+        private void btnSearchJob_Click(object sender, EventArgs e)
+        {
+            displayJob_dgvJobs();
+        }
+
+        private void btnEditJob_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnDeleteJob_Click(object sender, EventArgs e)
+        {
+            if (dgvJobs.SelectedRows != null && dgvJobs.SelectedRows.Count > 0)
+            {
+                int jobID = Convert.ToInt32(dgvJobs.SelectedRows[0].Cells[0].Value);
+                string name = dgvJobs.SelectedRows[0].Cells[1].Value.ToString();
+                DialogResult comfirmDelete = MessageBox.Show($"Do you want to delete job '{name}'?", "Comfirm Delete Job", MessageBoxButtons.OKCancel);
+                if (comfirmDelete == DialogResult.OK)
+                {
+                    repo.DeleteJob(jobID);
+                    displayJob_dgvJobs();
                 }
             }
         }
