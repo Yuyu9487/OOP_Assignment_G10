@@ -397,6 +397,35 @@ namespace OOP_Assignment_G10.Repositories
             return false;
         }
 
+        public bool DeleteJobWithApplication(int jobID)
+        {
+            try
+            {
+                // delete connected applications first
+                DeleteApplicationsByJobID(jobID);
+
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = "DELETE FROM Jobs WHERE JobID = @jobID";
+
+                    using (SqlCommand cmd = new SqlCommand(sql, connection))
+                    {
+                        cmd.Parameters.AddWithValue("@jobID", jobID);
+
+                        int rows = cmd.ExecuteNonQuery();
+                        return rows > 0;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error deleting job: " + ex.Message);
+                return false;
+            }
+        }
+
         public bool DeleteJobWithCompanyID(int companyID) //Delete a job by company ID
         {
             try
@@ -422,6 +451,7 @@ namespace OOP_Assignment_G10.Repositories
             }
             return false;
         }
+
 
         private Job getJobFromReader(SqlDataReader reader) //map data from reader to Job object
         {

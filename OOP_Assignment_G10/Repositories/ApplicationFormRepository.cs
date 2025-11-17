@@ -299,6 +299,29 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
+        public void DeleteApplicationsByJobID(int jobID) // delete Application by JobID
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = "DELETE FROM Applications WHERE JobID = @JobID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@JobID", jobID);
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+        }
+
         public bool DeleteApplicationWithStudentID(int studentID) //Delete application by student ID
         {
             try
