@@ -20,6 +20,7 @@ namespace OOP_Assignment_G10.AdminAdditionForm
         {
             InitializeComponent();
             _job = job;
+            loadJobProfile();
         }
 
         private void loadJobProfile()
@@ -31,10 +32,10 @@ namespace OOP_Assignment_G10.AdminAdditionForm
             txtJobStatus.Text = _job.status;
             rtxJobQuantification.Text = _job.qualification;
             rtxJobTask.Text = _job.jobTask;
-            if(_job.jobTask == "Open")
+            if(_job.status == "Open")
             {
                 btnChangeJobStatus.Text = "Close Job";
-            } else if (_job.jobTask == "Closed")
+            } else if (_job.status == "Closed")
             {
                 btnChangeJobStatus.Text = "Open Job";
             }

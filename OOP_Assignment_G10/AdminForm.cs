@@ -17,22 +17,20 @@ namespace OOP_Assignment_G10
 {
     public partial class AdminForm : Form
     {
-        public static string[] userRoles = new string[] { null, "Student", "Supervisor", "HR", "Admin" };
+        public static string[] userRoles = new string[] { null, "Student", "Supervisor", "HR", "Admin"};
 
         private User _user;
         private int panelIndex = 0;
         private Panel[] panels;
         private Repository repo = new Repository();
 
-        private Student _student;
-        private Supervisor _supervisor;
-        private HumanResource _humanResource;
-
         private int currentRoleIndex = 0;
+
+        Dictionary<int, Company> _companies = new Dictionary<int, Company>();
         public AdminForm(User user)
         {
             InitializeComponent();
-            panels = new Panel[]{ panelProfile, panelUser, panelCompany, panelJobs };
+            panels = new Panel[]{ panelProfile, panelUser, panelCompany, panelJobs, panelApplication };
             this._user = user;
             cmbUserRole.SelectedIndex = 0;
         }
@@ -71,6 +69,10 @@ namespace OOP_Assignment_G10
             switchPanel(3);
             load_cmbJobCompany();
             displayJob_dgvJobs();
+        }
+        private void btnOpenApplicationPanel_Click(object sender, EventArgs e)
+        {
+            switchPanel(4);
         }
 
         private void btnExit_Click(object sender, EventArgs e)
@@ -317,8 +319,6 @@ namespace OOP_Assignment_G10
         }
 
         // job management
-
-        Dictionary<int, Company> _companies = new Dictionary<int, Company>();
         private void load_cmbJobCompany()
         {
             cmbJobCompany.Items.Clear();
@@ -407,6 +407,79 @@ namespace OOP_Assignment_G10
                     displayJob_dgvJobs();
                 }
             }
+        }
+
+        //application
+
+        private void load_cmbApplicationCompany()
+        {
+            cmbApplicationCompany.Items.Clear();
+            cmbApplicationCompany.Items.Add("All");
+            List<Company> companies = repo.GetCompanies();
+            foreach (Company company in companies)
+            {
+                _companies.Add(company.companyID, company);
+                cmbApplicationCompany.Items.Add(company.name);
+            }
+        }
+
+        private void displayApplication_dgvApplication()
+        {
+            List<ApplicationForm> applications;
+            string Jobname = txtApplicationJobName.Text;
+            if (string.IsNullOrEmpty(Jobname)) Jobname = "";
+            if (cmbApplicationCompany.SelectedIndex > 0)
+            {
+                // use FirstOrDefault to compare Pair.Value.name(company name) and Selected company name, find the company id in dictionary
+                applications = repo.GetApplications(Jobname, _companies.FirstOrDefault(pair => pair.Value.name == cmbJobCompany.SelectedItem.ToString()).Key);
+            }
+            else
+            {
+                applications = repo.GetApplications(Jobname);
+            }
+
+            DataTable datatable = new DataTable();
+            datatable.Columns.Add("ID");
+            datatable.Columns.Add("Job ID");
+            datatable.Columns.Add("Job Name");
+            datatable.Columns.Add("Company Name");
+            datatable.Columns.Add("Student ID");
+            datatable.Columns.Add("Student Name");
+            datatable.Columns.Add("Status");
+            datatable.Columns.Add("Response");
+            datatable.Columns.Add("Salary");
+            datatable.Columns.Add("Start Date");
+            datatable.Columns.Add("Duration");
+            datatable.Columns.Add("Details");
+
+            foreach (ApplicationForm application in applications)
+            {
+                var row = datatable.NewRow();
+                row["ID"] = application.applicationID;
+                row["Job ID"] = application.jobID;
+                Job job = repo.GetJob(application.jobID);
+                row["Job Name"] = job.name;
+                row["Company Name"] = _companies[application.jobID].name;
+                row["Student ID"] = application.studentID;
+                Student student = repo.GetStudent(application.studentID);
+                User user = repo.GetUser(student.userID);
+                row["Student Name"] = user.name;
+                row["Status"] = application.status;
+                row["Response"] = application.userResponse;
+                row["Salary"] = "RM " + application.salary;
+                row["Start Date"] = application.startDate;
+                row["Duration"] = application.duration;
+                row["Details"] = application.details;
+
+                datatable.Rows.Add(row);
+            }
+            dgvJobs.DataSource = datatable;
+        }
+
+        // report
+        private void btnOpenReportPanel_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
