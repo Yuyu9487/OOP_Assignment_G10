@@ -40,7 +40,8 @@ namespace OOP_Assignment_G10.Repositories
             }
             catch (Exception ex)
             {
-                Console.WriteLine("Exception: " + ex.ToString());
+                MessageBox.Show("GetEvaluations ERROR:\n" + ex.Message);
+                //Console.WriteLine("Exception: " + ex.ToString());
             }
 
             return evaluations;
@@ -187,12 +188,11 @@ namespace OOP_Assignment_G10.Repositories
                     if (connection == null) connectionFail();
                     connection.Open();
                     string sql = "INSERT INTO Evaluations " +
-                                 "(EvaluationID, Marks, Feedback, SupervisorID, StudentID) " +
-                                 "VALUES (@evaluationID, @marks, @feedback, @supervisorID, @studentID)";
+                                 "(Marks, Feedback, SupervisorID, StudentID) " +
+                                 "VALUES (@marks, @feedback, @supervisorID, @studentID)";
 
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
-                        command.Parameters.AddWithValue("@evaluationID", evaluation.evaluationID);
                         command.Parameters.AddWithValue("@marks", evaluation.marks);
                         command.Parameters.AddWithValue("@feedback", evaluation.feedback);
                         command.Parameters.AddWithValue("@supervisorID", evaluation.supervisorID);

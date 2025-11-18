@@ -82,6 +82,42 @@ namespace OOP_Assignment_G10.Repositories
             return users;
         }
 
+        public List<User> GetUsersforName(string nameFilter, string role = null) //Get users with name filter and optional role filter
+        {
+            List<User> users = new List<User>();
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Users WHERE [Name] like @name";
+                    if (role != null) sql += " AND [Role] = @role";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@name", "%" + nameFilter + "%");
+                        if (role != null) command.Parameters.AddWithValue("@role", role);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                User user = getUserFromReader(reader);
+                                users.Add(user);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+
+            return users;
+        }
+
         public List<User> GetUsersFormStudentsWithHasSupervisor(bool hasSupervisor, string nameFilter = null)
         {
             List<User> users = new List<User>();
@@ -184,7 +220,7 @@ namespace OOP_Assignment_G10.Repositories
 
             return null;
         }
-        public User GetUser(int id)//Get user by ID
+        public User GetUser(int id) //Get user by ID
         {
             try
             {

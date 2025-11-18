@@ -62,6 +62,11 @@ namespace OOP_Assignment_G10
 
         }
 
+        private void HomeForm_Load(object sender, FormClosedEventArgs e)
+        {
+           
+        }
+
         private void home_txtPassword_Show_Click(object sender, EventArgs e)
         {
             home_txt_loginPassword.UseSystemPasswordChar = false;

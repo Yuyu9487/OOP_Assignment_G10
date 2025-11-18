@@ -438,6 +438,7 @@
             this.Controls.Add(this.lblStudentProfile);
             this.Name = "StudentProfileForm";
             this.Text = "StudentProfileForm";
+            this.Load += new System.EventHandler(this.StudentProfileForm_Load);
             this.grpStudent_Supervisor.ResumeLayout(false);
             this.grpStudent_Supervisor.PerformLayout();
             this.grpStudent_Job.ResumeLayout(false);
