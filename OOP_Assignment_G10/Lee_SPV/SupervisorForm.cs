@@ -27,18 +27,26 @@ namespace OOP_Assignment_G10
         public readonly string connectionString = "Data Source=DESKTOP-UJ4UFMF\\MSSQLSERVER03;Initial Catalog=OOPGroup10;Integrated Security=True;";
         private readonly string application;
         private readonly string Evaluation;
-        private User currentuser;         //currentuser = object, User = Class/Blueprint
+        private User currentuser;                                     //currentuser = object, User = Class/Blueprint
         private Supervisor currentsupervisor;
         private Student _student;
         private SPV_form2 _parent2;
-        private string supervisorID;                   // private = only use in this class , 
-        private Repository repo = new Repository();
-        // Create a Repository object, save it into repo,so we can call database functions anywhere in this form.
-
+        private string supervisorID;                               // private = only use in this class , 
+        private Repository repo = new Repository();               // Create a Repository object, save it into repo,so we can call database functions anywhere in this form.
+        DataTable datatable;                                     // real field , must be outside I guess so everyone can use it
         public SupervisorForm(User user)
         {
            
             InitializeComponent();
+            //
+            SPV_cpb1.Value = 0;
+            SPV_cpb1.Minimum = 0;
+            SPV_cpb1.Maximum = 100;
+
+            SPV_add.Enabled = false;
+            SPV_edit.Enabled = false;    //FOR EVALUATION button
+            //
+
             HoverEffect.Apply(this);
             currentuser = user;
             currentsupervisor = repo.GetSupervisorWithUserID(currentuser.userID);
@@ -172,17 +180,19 @@ namespace OOP_Assignment_G10
   
      
 
-        private void button1_Click(object sender, EventArgs e)
+        private void SPV_Delete_Click(object sender, EventArgs e)
         {
             if (SPV_dgv.SelectedRows !=null && SPV_dgv.SelectedRows.Count > 0)
             {
-                int U = Convert.ToInt32(SPV_dgv.SelectedRows[0].Cells[0].Value);
-               //Cells[0] means 1st column of the datagridview so here meaning 
+                int StudentID = Convert.ToInt32(SPV_dgv.SelectedRows[0].Cells[0].Value);
+                Student student = repo.GetStudentWithStudentID(StudentID);
+                student.supervisorID = 0;
+                repo.UpdateStudent(student);
+
+                SPV_panel.Visible = false;
+                MessageBox.Show("Delete SupervisorID successfully");
+
             }
-
-
-
-
         }
 
         private void SPV_Close_Click(object sender, EventArgs e)
@@ -233,12 +243,14 @@ namespace OOP_Assignment_G10
 
         private void Student_Info()
         {
+            
             DataTable datatable = new DataTable();     // to give all columns name 
             datatable.Columns.Add("StudentID");
+            datatable.Columns.Add("Name");
             datatable.Columns.Add("UserID");
             datatable.Columns.Add("JobID");
             datatable.Columns.Add("SupervisorID");
-
+         
 
             //List<ApplicationForm> 
 
@@ -249,6 +261,14 @@ namespace OOP_Assignment_G10
                 DataRow row = datatable.NewRow();   // this is to clarify that we are creating a new row for each iteration
 
                 row["StudentID"] = af.studentID;
+                
+                ApplicationForm application = repo.GetAcceptedApplicationWithStudentID(af.studentID);
+                User us = repo.GetUser(af.userID);
+
+
+
+
+                row["Name"] = us.name.ToString();
                 row["UserID"] = af.userID;
                 row["JobID"] = af.jobID;
                 row["SupervisorID"] = af.supervisorID;
@@ -263,6 +283,8 @@ namespace OOP_Assignment_G10
         private void Student_Info_Click_1 (object sender, EventArgs e)
         {
             SPV_panel.Visible = true;
+            SPV_panel_evaluation.Visible = false;
+            SPV_panel1.Visible = false;
             Student_Info();
         }
 
@@ -392,6 +414,7 @@ namespace OOP_Assignment_G10
                 SPV_duration.Text = "";
                 SPV_Salary.Text = "";
                 SPV_endDate.Text = "";
+                SPV_studentID.Text = "";
                 return;
             }
 
@@ -402,11 +425,16 @@ namespace OOP_Assignment_G10
             SPV_duration.Text = applicationForm.duration.ToString();
             SPV_Salary.Text = applicationForm.salary.ToString();
 
-
-            // Example: calculate EndDate = StartDate + Duration days
             DateTime endDate = applicationForm.startDate.AddDays(applicationForm.duration);
+            // Example: calculate EndDate = StartDate + Duration days
             SPV_endDate.Text = endDate.ToString("dd/MM/yyyy");
+
+            SPV_studentID.Text = applicationForm.studentID.ToString();
         }
+
+      
+
+
         private void Application_Info_Click(object sender, EventArgs e)
         {
             SPV_panel.Visible = false;
@@ -430,7 +458,7 @@ namespace OOP_Assignment_G10
      
         private void ClearStudentFields()
         {
-            SPV_studentID.Text = "";
+            //SPV_studentID.Text = "";
 
         }
 
@@ -460,9 +488,10 @@ namespace OOP_Assignment_G10
         }
         private void Get_Evaluation()
         {
-            //SPV_form2 f2 = new SPV_form2(currentuser);  //(new -> create an object)
+            SPV_panel.Visible = false;                                                            //SPV_form2 f2 = new SPV_form2(currentuser);  //(new -> create an object)
             SPV_panel_evaluation.Visible = true;
-            if (SPV_dgv.SelectedRows == null || SPV_dgv.SelectedRows.Count <= 0)
+
+            if (SPV_dgv.SelectedRows == null || SPV_dgv.SelectedRows.Count <= 0)  //1)Make sure a row is selected
             {
                 MessageBox.Show("Please Select a StudentID, : ) ");
                 return;
@@ -470,58 +499,70 @@ namespace OOP_Assignment_G10
             }
 
 
-            int stu = (Convert.ToInt32(SPV_dgv.SelectedRows[0].Cells[0].Value));
+            int stu = (Convert.ToInt32(SPV_dgv.SelectedRows[0].Cells[0].Value)); //2)Get student from grid
+            // SelectedRows[0] mean can only select one row only, always
             
-            MessageBox.Show(stu.ToString());
+            List<Evaluation> eva_list = repo.GetEvaluationsWithStudentID(stu);  //3)Get evaluations for this student
+            //User user 
 
-            List<Evaluation> eva_list = repo.GetEvaluationsWithStudentID(stu);
 
-            
 
-            foreach (Evaluation eva in eva_list)
+            if (eva_list.Count == 0)  //4)No Evaluation -> Add = true , Edit = false
             {
-                
-                if (eva_list.Count == 0)
-                {
-                    MessageBox.Show("It's empty, I think you might have need to choose another one : )");
-                    SPV2_studentname.Text = "";
-                    SPV2_eva.Text = "";
-                    SPV2_studentname.Text = "";
-                    SPV2_marks.Text = "";
-                    SPV2_feedback.Text = "";
-                
-                    
-                    // MessageBox.Show("Count = " + eva_list.Count); // SHOW 0
+                SPV_add.Enabled = true;
+                SPV2_Save.Enabled = false;
 
-                   
 
-                }
-                else
-                {
-                    
-                    // 6) Fill all left-side textboxes from ApplicationForm
-                    SPV2_studentname.Text = eva.studentID.ToString();
-                    SPV2_eva.Text = eva.evaluationID.ToString();
-                    SPV2_marks.Text = eva.marks.ToString();
-                    SPV2_feedback.Text = eva.feedback.ToString();
-                }
-                   
-
+                Reset();
+                MessageBox.Show("This ID has no evaluation, pls proceed to add a new one or EXIT");
+                return;
 
             }
-            
+            else //Got evaluation -> Add = false, Edit = True 
+            {
+                SPV_add.Enabled = false;
+                SPV2_Save.Enabled = true;
 
-               
 
 
-               
-                 
+                Evaluation eva = eva_list[0]; //cause 1 student oonly have 1 evaluation so always loop the first one '[0]' -> first rowof the 'eva_list'
+
+                int userID = Convert.ToInt32(SPV_dgv.SelectedRows[0].Cells[2].Value);
+                User us = repo.GetUser(userID);
+                MessageBox.Show(us.userID.ToString());
+
+
+
+
+
+                // 6) Fill all left-side textboxes from ApplicationForm
+                SPV2_stu.Text = eva.studentID.ToString();
+                SPV2_eva.Text = eva.evaluationID.ToString();
+                SPV2_marks.Text = eva.marks.ToString();
+                SPV2_feedback.Text = eva.feedback.ToString();
+                SPV_eva_stuname.Text = us.name.ToString();
+
+
+
+            }    
         }
+        private void Reset()
+        {
+           
 
+            SPV2_stu.Text = "";
+            SPV2_eva.Text = "";
+            SPV2_marks.Text = "";
+            SPV2_feedback.Text = "";
+            SPV_eva_stuname.Text = "";
+        }
 
         private void Evaluation_Click_1(object sender, EventArgs e)
         {
+            
+            Reset();
             Get_Evaluation();
+
         }
         private void linkButton1_Click_1(object sender, EventArgs e)
         {
@@ -555,10 +596,164 @@ namespace OOP_Assignment_G10
 
         private void button5_Click(object sender, EventArgs e)
         {
-            SPV_panel.Visible = false;
+            SPV_panel1.Visible = false;
+            SPV_panel.Visible = true;
         }
 
-       
+        private void SPV_details_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void SPV_panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void SPV2_studentname_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void SPV2_marks_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void SPV_eva_btn_Click(object sender, EventArgs e)
+        {
+            SPV_panel_evaluation.Visible = false;
+            SPV_panel.Visible = true;
+
+        }
+
+        private void SPV2_Save_Click(object sender, EventArgs e)
+        {
+            SPV_form2 f_ev = new SPV_form2();
+            f_ev.Show();
+            // ApplicationForm t = new ApplicationForm();
+           
+        }
+
+        private void SPV2_exit_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void SPV_Test_Click(object sender, EventArgs e)
+        {
+            ApplicationFormUI f3 = new ApplicationFormUI(currentuser);
+
+            
+            f3.Show();               // display new form
+            this.Hide();
+        }
+
+        private void button6_Click(object sender, EventArgs e)
+        {
+            Evaluation_Addcs f_add = new Evaluation_Addcs();
+            f_add.Show();
+            this.Hide();
+        }
+
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label5_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void SPV_panel_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void test_search_TextChanged(object sender, EventArgs e)
+        {  
+            var dt = SPV_dgv.DataSource as DataTable;                    //DataSource = rows and columns information
+
+            if (dt == null) return;   // safety
+
+            string text = test_search.Text.Replace("'", "''");           // ' -> is to escape by adding another apostrophe if name = O'kwx
+
+            dt.DefaultView.RowFilter = $"Name LIKE '%{text}%' OR " +
+                $"Convert(StudentID, 'System.String') LIKE '%{text}%'" ;  // Convert -> StudentID by
+            //$"Name LIKE '%{text}%'";
+
+
+
+
+
+        }
+
+        private void Add_student_Click(object sender, EventArgs e)
+        {
+            Add_Student add = new Add_Student(currentsupervisor);
+            add.Show();
+        }
+
+       /*
+          private void test_add_student()
+        {
+            using (var addForm = new Add_Student())
+            {
+                if (addForm.ShowDialog() == DialogResult.OK)
+                {
+                    // reload the grid so the new student appears
+                    LoadStudentsForSupervisor();
+                }
+            }
+        }
+
+        */
+
+
+        private void label17_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void comboBox2_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void comboBox3_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label16_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label18_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+            int newUserID = 0;
+
+            Student s = new Student();
+            s.userID = newUserID;
+            repo.CreateStudent(s);
+        }
+
+        private void label12_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
     

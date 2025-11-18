@@ -317,14 +317,8 @@ namespace OOP_Assignment_G10
 
         }
 
-        private void btnDeleteCompany_Click(object sender, EventArgs e)
-        {
 
-        }
 
-        private void cmbCompanyLocation_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
+      
     }
 }

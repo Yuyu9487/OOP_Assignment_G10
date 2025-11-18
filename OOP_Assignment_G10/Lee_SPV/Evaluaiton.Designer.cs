@@ -34,7 +34,6 @@
             this.SPV2_stuname = new System.Windows.Forms.TextBox();
             this.label11 = new System.Windows.Forms.Label();
             this.SPV2_Save = new System.Windows.Forms.Button();
-            this.SPV2_marks = new System.Windows.Forms.RichTextBox();
             this.SPV2_feedback = new System.Windows.Forms.RichTextBox();
             this.label13 = new System.Windows.Forms.Label();
             this.label14 = new System.Windows.Forms.Label();
@@ -42,6 +41,7 @@
             this.SPV2_reset = new System.Windows.Forms.Button();
             this.SPV2_stu = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
+            this.SPV2_marks = new System.Windows.Forms.TextBox();
             this.SuspendLayout();
             // 
             // label1
@@ -98,14 +98,7 @@
             this.SPV2_Save.TabIndex = 72;
             this.SPV2_Save.Text = "Save";
             this.SPV2_Save.UseVisualStyleBackColor = true;
-            // 
-            // SPV2_marks
-            // 
-            this.SPV2_marks.Location = new System.Drawing.Point(105, 112);
-            this.SPV2_marks.Name = "SPV2_marks";
-            this.SPV2_marks.Size = new System.Drawing.Size(100, 60);
-            this.SPV2_marks.TabIndex = 60;
-            this.SPV2_marks.Text = "";
+            this.SPV2_Save.Click += new System.EventHandler(this.SPV2_Save_Click);
             // 
             // SPV2_feedback
             // 
@@ -167,11 +160,19 @@
             this.label2.Text = "StudentID:";
             this.label2.Click += new System.EventHandler(this.label2_Click);
             // 
+            // SPV2_marks
+            // 
+            this.SPV2_marks.Location = new System.Drawing.Point(105, 115);
+            this.SPV2_marks.Name = "SPV2_marks";
+            this.SPV2_marks.Size = new System.Drawing.Size(199, 22);
+            this.SPV2_marks.TabIndex = 83;
+            // 
             // SPV_form2
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(964, 450);
+            this.Controls.Add(this.SPV2_marks);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.SPV2_stu);
             this.Controls.Add(this.SPV2_reset);
@@ -181,7 +182,6 @@
             this.Controls.Add(this.SPV2_stuname);
             this.Controls.Add(this.label11);
             this.Controls.Add(this.SPV2_Save);
-            this.Controls.Add(this.SPV2_marks);
             this.Controls.Add(this.SPV2_feedback);
             this.Controls.Add(this.label13);
             this.Controls.Add(this.label14);
@@ -202,7 +202,6 @@
         private System.Windows.Forms.TextBox SPV2_stuname;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.Button SPV2_Save;
-        private System.Windows.Forms.RichTextBox SPV2_marks;
         private System.Windows.Forms.RichTextBox SPV2_feedback;
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.Label label14;
@@ -210,5 +209,6 @@
         private System.Windows.Forms.Button SPV2_reset;
         private System.Windows.Forms.TextBox SPV2_stu;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.TextBox SPV2_marks;
     }
 }

@@ -21,10 +21,10 @@ namespace OOP_Assignment_G10.Lee_SPV
 
         private SupervisorForm _parent;  //store reference to the SupervisorForm on line 27 '_parent = parent'
         
-        public SPV_form2(User user)  
+        public SPV_form2()  
         {
             InitializeComponent();
-            _user = user;  //save user for later use 
+            //save user for later use 
 
             
         }
@@ -44,7 +44,7 @@ namespace OOP_Assignment_G10.Lee_SPV
 
         private void SPV2_reset_Click(object sender, EventArgs e)
         {
-            // SPV2_loadform();
+            ClearStudentProfile();
         }
 
         /*
@@ -89,9 +89,13 @@ namespace OOP_Assignment_G10.Lee_SPV
     private void textBox1_TextChanged(object sender, EventArgs e)
     {
 
+
+
+
+
     }
 
-        /*
+        /* 
     private void SPV_Save_Click(object sender, EventArgs e)
     {
         int studentUserID = 0, studentJobID = 0, studentSupervisorID = 0;
@@ -136,6 +140,19 @@ namespace OOP_Assignment_G10.Lee_SPV
         {
 
         }
+
+        private void SPV2_Save_Click(object sender, EventArgs e)
+        {
+            Evaluation save_eva = new Evaluation()
+            {
+                feedback = SPV2_feedback.Text.ToString(),
+                marks = int.Parse(SPV2_marks.Text)
+            };
+        }
+        
+       
+
+       
     }
 }
            
