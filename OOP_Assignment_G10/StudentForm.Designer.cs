@@ -240,7 +240,7 @@ namespace OOP_Assignment_G10
             // stu_panel_menu
             // 
             this.stu_panel_menu.BackColor = System.Drawing.Color.DarkGray;
-            this.stu_panel_menu.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("stu_panel_menu.BackgroundImage")));
+            this.stu_panel_menu.BackgroundImage = global::OOP_Assignment_G10.Properties.Resources.vertical;
             this.stu_panel_menu.Controls.Add(this.stu_panel_buttons);
             this.stu_panel_menu.Controls.Add(this.stu_pb_menu);
             this.stu_panel_menu.Controls.Add(this.stu_btn_hideMenu);
@@ -441,7 +441,7 @@ namespace OOP_Assignment_G10
             // stu_panel_internSub
             // 
             this.stu_panel_internSub.BackColor = System.Drawing.Color.DarkGray;
-            this.stu_panel_internSub.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("stu_panel_internSub.BackgroundImage")));
+            this.stu_panel_internSub.BackgroundImage = global::OOP_Assignment_G10.Properties.Resources.vertical;
             this.stu_panel_internSub.Controls.Add(this.stu_btn_internDetail);
             this.stu_panel_internSub.Controls.Add(this.stu_btn_internEvaluation);
             this.stu_panel_internSub.Controls.Add(this.stu_btn_internStatus);
@@ -2241,7 +2241,6 @@ namespace OOP_Assignment_G10
             // stu_ib_background
             // 
             this.stu_ib_background.Image = global::OOP_Assignment_G10.Properties.Resources.logo__half_transparent_;
-            this.stu_ib_background.InitialImage = ((System.Drawing.Image)(resources.GetObject("stu_ib_background.InitialImage")));
             this.stu_ib_background.Location = new System.Drawing.Point(260, 0);
             this.stu_ib_background.Name = "stu_ib_background";
             this.stu_ib_background.Size = new System.Drawing.Size(731, 724);
@@ -2265,7 +2264,6 @@ namespace OOP_Assignment_G10
             this.Controls.Add(this.stu_panel_jobList);
             this.Controls.Add(this.stu_panel_internDetail);
             this.Controls.Add(this.stu_ib_background);
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
             this.Name = "StudentForm";
             this.Text = "StudentForm";

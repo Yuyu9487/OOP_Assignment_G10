@@ -134,6 +134,9 @@ namespace OOP_Assignment_G10
                 MessageBox.Show("Email cannot be empty.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             else if (!home_txt_registerEmail.Text.Contains("@") || !home_txt_registerEmail.Text.Contains(".")) //basic email validation
                 MessageBox.Show("Please enter a valid email.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            //email already exist in database
+            else if (repo.CheckRepeatingEmail(home_txt_registerEmail.Text) != null)
+                MessageBox.Show("Email already exists. Please use a different email.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             else if (home_txt_registerPassword1.Text == "" || home_txt_registerPassword2.Text == "")
                 MessageBox.Show("Password cannot be empty.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             else if (home_txt_registerPassword1.Text != home_txt_registerPassword2.Text)
@@ -163,7 +166,7 @@ namespace OOP_Assignment_G10
             var result = MessageBox.Show("Are you sure you want to exit?", "Exit Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (result == DialogResult.Yes)
             {
-                this.Close();
+                Application.Exit();
             }
         }
 
@@ -172,7 +175,7 @@ namespace OOP_Assignment_G10
             var result = MessageBox.Show("Are you sure you want to exit?", "Exit Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (result == DialogResult.Yes)
             {
-                this.Close();
+                Application.Exit();
             }
         }
 
