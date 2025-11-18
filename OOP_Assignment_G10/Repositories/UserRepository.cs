@@ -246,7 +246,36 @@ namespace OOP_Assignment_G10.Repositories
 
             return null;
         }
+        public User CheckRepeatingEmail(string email) //Check if email already exists
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
 
+                    string sql = "SELECT * FROM Users WHERE Email = @email";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@email", email);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                return getUserFromReader(reader);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+
+            return null;
+        }
         public void CreateUser(User user)//Create a new user
         {
             try

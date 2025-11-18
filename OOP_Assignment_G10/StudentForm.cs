@@ -456,6 +456,9 @@ namespace OOP_Assignment_G10
                 MessageBox.Show("Email cannot be empty.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             else if (!stu_tb_profileEmail.Text.Contains("@") || !stu_tb_profileEmail.Text.Contains(".")) //basic email validation
                 MessageBox.Show("Please enter a valid email.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            //email already exist in database
+            else if (repo.CheckRepeatingEmail(stu_tb_profileEmail.Text) != null)
+                MessageBox.Show("Email already exists. Please use a different email.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             else if (stu_tb_profilePass.Text == "")
                 MessageBox.Show("Password cannot be empty.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             else if (stu_tb_profileContact.Text != "" && !stu_tb_profileContact.Text.All(char.IsDigit)) //contact can be empty but must be number
