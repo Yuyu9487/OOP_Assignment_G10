@@ -7,6 +7,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace OOP_Assignment_G10.Repositories
 {
@@ -247,6 +248,9 @@ namespace OOP_Assignment_G10.Repositories
             }
             return false;
         }
+
+        
+
 
         private HumanResource getHumanResourceFromReader(SqlDataReader reader)
         {
