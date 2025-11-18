@@ -21,8 +21,8 @@ namespace OOP_Assignment_G10
             InitializeComponent();
             this.FormBorderStyle = FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
-            home_txt_loginEmail.Focus();
             HoverEffect.ApplyHome(this);
+            this.ActiveControl = home_txt_loginEmail; //set initial focus to email textbox
         }
 
         private void home_btnLogin_Click(object sender, EventArgs e) // login button
@@ -32,7 +32,7 @@ namespace OOP_Assignment_G10
             User user = repo.GetUser(email, password);
             if(user == null)
             {
-                MessageBox.Show("can't found user");
+                MessageBox.Show("User doesn't exist");
                 return;
             }
             if (user.role == "Admin")
@@ -74,24 +74,6 @@ namespace OOP_Assignment_G10
             home_txt_loginPassword.UseSystemPasswordChar = true;
             home_txtPassword_Hide.Visible = false;
             home_txtPassword_Show.Visible = true;
-        }
-
-        private void home_txtEmail_l_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.KeyCode == Keys.Enter)
-            {
-                home_txt_loginPassword.Focus();
-                e.SuppressKeyPress = true;
-            }
-        }
-
-        private void home_txtPassword_l_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.KeyCode == Keys.Enter)
-            {
-                home_btnLogin.PerformClick();
-                e.SuppressKeyPress = true;
-            }
         }
 
         private void home_lbl_register_Click(object sender, EventArgs e)
@@ -155,23 +137,19 @@ namespace OOP_Assignment_G10
                 MessageBox.Show("Contact must be numeric.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             else
             {
-                string contact;
-                if (home_txt_registerContact.Text == "")
-                    contact = "";
-                else
-                    contact = home_txt_registerContact.Text;
                 User newUser = new User
                 {
                     name = home_txt_registerName.Text,
                     email = home_txt_registerEmail.Text,
                     password = home_txt_registerPassword1.Text,
                     role = "Student",
-                    contact = contact
+                    contact = home_txt_registerContact.Text
                 };
                 repo.CreateUser(newUser);
                 MessageBox.Show("Registration successful. You can now log in.");
                 home_panelLogin.Visible = true;
                 home_panelRegister.Visible = false;
+                home_txt_loginEmail.Focus();
             }
         }
 
@@ -190,6 +168,69 @@ namespace OOP_Assignment_G10
             if (result == DialogResult.Yes)
             {
                 this.Close();
+            }
+        }
+
+        private void home_txt_registerName_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                home_txt_registerEmail.Focus();
+                e.SuppressKeyPress = true;
+            }
+        }
+
+        private void home_txt_registerEmail_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                home_txt_registerPassword1.Focus();
+                e.SuppressKeyPress = true;
+            }
+        }
+
+        private void home_txt_registerPassword1_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                home_txt_registerPassword2.Focus();
+                e.SuppressKeyPress = true;
+            }
+        }
+
+        private void home_txt_registerPassword2_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                home_txt_registerContact.Focus();
+                e.SuppressKeyPress = true;
+            }
+        }
+
+        private void home_txt_registerContact_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                home_btnRegister.PerformClick();
+                e.SuppressKeyPress = true;
+            }
+        }
+
+        private void home_txt_loginEmail_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                home_txt_loginPassword.Focus();
+                e.SuppressKeyPress = true;
+            }
+        }
+
+        private void home_txt_loginPassword_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                home_btnLogin.PerformClick();
+                e.SuppressKeyPress = true;
             }
         }
     }
