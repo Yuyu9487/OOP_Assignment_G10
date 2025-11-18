@@ -63,7 +63,7 @@ namespace OOP_Assignment_G10.AdminAdditionForm
             int companyID = 0;
             int.TryParse(txtCompanyID.Text, out companyID);
             string name = txtHRName.Text.Trim(), email = txtHREmail.Text.Trim(), contact = txtHRContact.Text.Trim();
-            if(string.IsNullOrEmpty(name) || string.IsNullOrEmpty(email) || string.IsNullOrEmpty(contact))
+            if(string.IsNullOrEmpty(name) || string.IsNullOrEmpty(email))
             {
                 MessageBox.Show("Please enter all profile detail.");
                 return;

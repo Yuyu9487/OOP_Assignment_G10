@@ -152,12 +152,11 @@ namespace OOP_Assignment_G10.Repositories
                     if (connection == null) connectionFail();
                     connection.Open();
                     string sql = "INSERT INTO Companies " +
-                                 "(CompanyID, [Name], [Location]) " +
-                                 "VALUES (@companyID, @name, @location)";
+                                 "([Name], [Location]) " +
+                                 "VALUES (@name, @location)";
 
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
-                        command.Parameters.AddWithValue("@companyID", company.companyID);
                         command.Parameters.AddWithValue("@name", company.name);
                         command.Parameters.AddWithValue("@location", company.location);
 

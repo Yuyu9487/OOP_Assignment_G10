@@ -187,11 +187,11 @@ namespace OOP_Assignment_G10.Repositories
                     connection.Open();
 
                     string sql = "SELECT a.ApplicationID, a.StudentID, a.JobID, a.[Status], a.Details, a.StartDate, a.Duration, a.Salary, a.UserResponse FROM " +
-                        "Applications a Left Join Jobs j On a.JobID = j.JobID Where j.[Name] like @name";
+                        "Applications a Left Join Jobs j On a.JobID = j.JobID Where j.[Name] like @jobNameFilter";
                     if (companyID != 0) sql += " AND j.CompanyID = @companyID";
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
-                        command.Parameters.AddWithValue("@name", $"%{jobNameFilter}%");
+                        command.Parameters.AddWithValue("@jobNameFilter", $"%{jobNameFilter}%");
                         if (companyID != 0) command.Parameters.AddWithValue("@companyID", companyID);
                         using (SqlDataReader reader = command.ExecuteReader())
                         {

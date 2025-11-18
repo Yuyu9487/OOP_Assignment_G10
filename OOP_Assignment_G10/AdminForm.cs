@@ -73,6 +73,8 @@ namespace OOP_Assignment_G10
         private void btnOpenApplicationPanel_Click(object sender, EventArgs e)
         {
             switchPanel(4);
+            load_cmbApplicationCompany();
+            displayApplication_dgvApplication();
         }
 
         private void btnExit_Click(object sender, EventArgs e)
@@ -245,6 +247,7 @@ namespace OOP_Assignment_G10
             cmbCompanyLocation.Items.Clear();
             cmbCompanyLocation.Items.Add("All");
             List<Company> companies = repo.GetCompanies();
+            _companies.Clear();
             foreach (Company company in companies)
             {
                 if (!cmbCompanyLocation.Items.Contains(company.location))
@@ -298,6 +301,13 @@ namespace OOP_Assignment_G10
             companyProfileForm.Show();
         }
 
+        private void btnAddCompany_Click(object sender, EventArgs e)
+        {
+            AddCompanyForm addCompanyForm = new AddCompanyForm();
+            addCompanyForm.Show();
+            displayCompany_dgvCompanies();
+        }
+
         private void cmbCompanyLocation_SelectedIndexChanged(object sender, EventArgs e)
         {
             displayCompany_dgvCompanies();
@@ -324,6 +334,7 @@ namespace OOP_Assignment_G10
             cmbJobCompany.Items.Clear();
             cmbJobCompany.Items.Add("All");
             List<Company> companies = repo.GetCompanies();
+            _companies.Clear();
             foreach (Company company in companies)
             {
                 _companies.Add(company.companyID, company);
@@ -416,6 +427,7 @@ namespace OOP_Assignment_G10
             cmbApplicationCompany.Items.Clear();
             cmbApplicationCompany.Items.Add("All");
             List<Company> companies = repo.GetCompanies();
+            _companies.Clear();
             foreach (Company company in companies)
             {
                 _companies.Add(company.companyID, company);
@@ -431,7 +443,7 @@ namespace OOP_Assignment_G10
             if (cmbApplicationCompany.SelectedIndex > 0)
             {
                 // use FirstOrDefault to compare Pair.Value.name(company name) and Selected company name, find the company id in dictionary
-                applications = repo.GetApplications(Jobname, _companies.FirstOrDefault(pair => pair.Value.name == cmbJobCompany.SelectedItem.ToString()).Key);
+                applications = repo.GetApplications(Jobname, _companies.FirstOrDefault(pair => pair.Value.name == cmbApplicationCompany.SelectedItem.ToString()).Key);
             }
             else
             {
@@ -461,7 +473,7 @@ namespace OOP_Assignment_G10
                 row["Job Name"] = job.name;
                 row["Company Name"] = _companies[application.jobID].name;
                 row["Student ID"] = application.studentID;
-                Student student = repo.GetStudent(application.studentID);
+                Student student = repo.GetStudentWithStudentID(application.studentID);
                 User user = repo.GetUser(student.userID);
                 row["Student Name"] = user.name;
                 row["Status"] = application.status;
@@ -473,10 +485,15 @@ namespace OOP_Assignment_G10
 
                 datatable.Rows.Add(row);
             }
-            dgvJobs.DataSource = datatable;
+            dgvApplications.DataSource = datatable;
         }
 
         private void btnSearchApplication_Click(object sender, EventArgs e)
+        {
+            displayApplication_dgvApplication();
+        }
+
+        private void cmbApplicationCompany_SelectedIndexChanged(object sender, EventArgs e)
         {
             displayApplication_dgvApplication();
         }

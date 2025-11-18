@@ -25,7 +25,7 @@ namespace OOP_Assignment_G10.AdminInputForm
 
         private void setUp_dgvJobs()
         {
-            string name = txtNameFilter.Text;
+            string name = txtNameFilter.Text.Trim();
             if (string.IsNullOrEmpty(name)) name = "";
             List<User> supervisors = repo.GetUsers(name, "Supervisor");
 
