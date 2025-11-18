@@ -491,7 +491,7 @@ namespace OOP_Assignment_G10
 
             if (result == DialogResult.Yes)
             {
-                bool deleted = repo.DeleteJobWithApplication(jobID);
+                bool deleted = repo.DeleteJob(jobID);
 
                 if (deleted)
                 {

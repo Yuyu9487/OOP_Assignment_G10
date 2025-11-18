@@ -244,7 +244,7 @@ namespace OOP_Assignment_G10.Repositories
             return null;
         }
 
-        public void StudentAcceptApplication(int ApplicationID) //Student accept an application, updating UserResponse to "Accepted"
+        public void GetStudentAcceptApplication(int ApplicationID) //Student accept an application, updating UserResponse to "Accepted"
         {
             try
             {

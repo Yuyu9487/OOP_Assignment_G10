@@ -476,6 +476,26 @@ namespace OOP_Assignment_G10
             dgvJobs.DataSource = datatable;
         }
 
+        private void btnSearchApplication_Click(object sender, EventArgs e)
+        {
+            displayApplication_dgvApplication();
+        }
+
+        private void btnDeleteApplication_Click(object sender, EventArgs e)
+        {
+            if (dgvApplications.SelectedRows != null && dgvApplications.SelectedRows.Count > 0)
+            {
+                int applicationID = Convert.ToInt32(dgvApplications.SelectedRows[0].Cells[0].Value);
+                string name = dgvApplications.SelectedRows[0].Cells[2].Value.ToString();
+                DialogResult comfirmDelete = MessageBox.Show($"Do you want to delete application for job '{name}'?", "Comfirm Delete Application", MessageBoxButtons.OKCancel);
+                if (comfirmDelete == DialogResult.OK)
+                {
+                    repo.DeleteApplication(applicationID);
+                    displayApplication_dgvApplication();
+                }
+            }
+        }
+
         // report
         private void btnOpenReportPanel_Click(object sender, EventArgs e)
         {

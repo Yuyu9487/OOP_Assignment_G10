@@ -81,7 +81,7 @@ namespace OOP_Assignment_G10
             this.txtApplicationJobName = new System.Windows.Forms.TextBox();
             this.cmbApplicationCompany = new System.Windows.Forms.ComboBox();
             this.btnDeleteApplication = new System.Windows.Forms.Button();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.dgvApplications = new System.Windows.Forms.DataGridView();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUsers)).BeginInit();
             this.panelUser.SuspendLayout();
             this.panelCompany.SuspendLayout();
@@ -93,7 +93,7 @@ namespace OOP_Assignment_G10
             this.panelJobs.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvJobs)).BeginInit();
             this.panelApplication.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvApplications)).BeginInit();
             this.SuspendLayout();
             // 
             // dgvUsers
@@ -618,7 +618,7 @@ namespace OOP_Assignment_G10
             this.panelApplication.Controls.Add(this.txtApplicationJobName);
             this.panelApplication.Controls.Add(this.cmbApplicationCompany);
             this.panelApplication.Controls.Add(this.btnDeleteApplication);
-            this.panelApplication.Controls.Add(this.dataGridView1);
+            this.panelApplication.Controls.Add(this.dgvApplications);
             this.panelApplication.Location = new System.Drawing.Point(173, 4);
             this.panelApplication.Name = "panelApplication";
             this.panelApplication.Size = new System.Drawing.Size(624, 443);
@@ -633,6 +633,7 @@ namespace OOP_Assignment_G10
             this.btnSearchApplication.TabIndex = 12;
             this.btnSearchApplication.Text = "Search";
             this.btnSearchApplication.UseVisualStyleBackColor = true;
+            this.btnSearchApplication.Click += new System.EventHandler(this.btnSearchApplication_Click);
             // 
             // lblApplicationJobName
             // 
@@ -670,19 +671,20 @@ namespace OOP_Assignment_G10
             this.btnDeleteApplication.TabIndex = 8;
             this.btnDeleteApplication.Text = "Delete";
             this.btnDeleteApplication.UseVisualStyleBackColor = true;
+            this.btnDeleteApplication.Click += new System.EventHandler(this.btnDeleteApplication_Click);
             // 
-            // dataGridView1
+            // dgvApplications
             // 
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(6, 39);
-            this.dataGridView1.MultiSelect = false;
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.ReadOnly = true;
-            this.dataGridView1.RowHeadersWidth = 51;
-            this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dataGridView1.Size = new System.Drawing.Size(615, 361);
-            this.dataGridView1.TabIndex = 4;
+            this.dgvApplications.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvApplications.Location = new System.Drawing.Point(6, 39);
+            this.dgvApplications.MultiSelect = false;
+            this.dgvApplications.Name = "dgvApplications";
+            this.dgvApplications.ReadOnly = true;
+            this.dgvApplications.RowHeadersWidth = 51;
+            this.dgvApplications.RowTemplate.Height = 24;
+            this.dgvApplications.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvApplications.Size = new System.Drawing.Size(615, 361);
+            this.dgvApplications.TabIndex = 4;
             // 
             // AdminForm
             // 
@@ -716,7 +718,7 @@ namespace OOP_Assignment_G10
             ((System.ComponentModel.ISupportInitialize)(this.dgvJobs)).EndInit();
             this.panelApplication.ResumeLayout(false);
             this.panelApplication.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvApplications)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -774,6 +776,6 @@ namespace OOP_Assignment_G10
         private System.Windows.Forms.TextBox txtApplicationJobName;
         private System.Windows.Forms.ComboBox cmbApplicationCompany;
         private System.Windows.Forms.Button btnDeleteApplication;
-        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridView dgvApplications;
     }
 }
