@@ -153,10 +153,5 @@ namespace OOP_Assignment_G10.AdminInputForm
             if (string.IsNullOrEmpty(password)) return;
             repo.UpdateUserPassword(_student.userID, password);
         }
-
-        private void StudentProfileForm_Load(object sender, EventArgs e)
-        {
-
-        }
     }
 }
