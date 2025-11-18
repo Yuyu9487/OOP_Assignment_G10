@@ -1,4 +1,4 @@
-﻿using Microsoft.VisualBasic;
+using Microsoft.VisualBasic;
 using OOP_Assignment_G10.AdminAdditionForm;
 using OOP_Assignment_G10.AdminInputForm;
 using OOP_Assignment_G10.Models;
@@ -12,33 +12,31 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Windows.Forms.DataVisualization.Charting;
 
 namespace OOP_Assignment_G10
 {
     public partial class AdminForm : Form
     {
-        public static string[] userRoles = new string[] { null, "Student", "Supervisor", "HR", "Admin" };
+        public static string[] userRoles = new string[] { null, "Student", "Supervisor", "HR", "Admin"};
 
         private User _user;
         private int panelIndex = 0;
         private Panel[] panels;
         private Repository repo = new Repository();
 
-        private Student _student;
-        private Supervisor _supervisor;
-        private HumanResource _humanResource;
-
         private int currentRoleIndex = 0;
+
+        Dictionary<int, Company> _companies = new Dictionary<int, Company>();
         public AdminForm(User user)
         {
             InitializeComponent();
-            panels = new Panel[]{ panelProfile, panelUser, panelCompany };
+            panels = new Panel[]{ panelProfile, panelUser, panelCompany, panelJobs, panelApplication, panelReport };
             this._user = user;
             cmbUserRole.SelectedIndex = 0;
         }
 
         // Main Admin Menu
-
         private void switchPanel(int index)
         {
             for(int i = 0; i < panels.Length; i++)
@@ -67,6 +65,26 @@ namespace OOP_Assignment_G10
             displayCompany_dgvCompanies();
         }
 
+        private void btnOpenJobPanel_Click(object sender, EventArgs e)
+        {
+            switchPanel(3);
+            load_cmbJobCompany();
+            displayJob_dgvJobs();
+        }
+        private void btnOpenApplicationPanel_Click(object sender, EventArgs e)
+        {
+            switchPanel(4);
+            load_cmbApplicationCompany();
+            displayApplication_dgvApplication();
+        }
+
+
+        private void btnOpenReportPanel_Click(object sender, EventArgs e)
+        {
+            switchPanel(5);
+            loadChart();
+        }
+
         private void btnExit_Click(object sender, EventArgs e)
         {
             this.Close();
@@ -75,7 +93,6 @@ namespace OOP_Assignment_G10
         }
 
         // Profile
-
         private void setUp_profile()
         {
             txtProfileName.Text = _user.name;
@@ -127,7 +144,6 @@ namespace OOP_Assignment_G10
         }
 
         // User Management
-
         private void displayUser_dgvUsers()
         {
             string userNameFilter = txtUserNameFilter.Text.Trim();
@@ -234,11 +250,12 @@ namespace OOP_Assignment_G10
         }
 
         // company management
-
         private void load_cmbCompanyLocation()
         {
+            cmbCompanyLocation.Items.Clear();
             cmbCompanyLocation.Items.Add("All");
             List<Company> companies = repo.GetCompanies();
+            _companies.Clear();
             foreach (Company company in companies)
             {
                 if (!cmbCompanyLocation.Items.Contains(company.location))
@@ -262,14 +279,14 @@ namespace OOP_Assignment_G10
             else companies = repo.GetCompanies(companyNameFilter, cmbCompanyLocation.SelectedItem.ToString());
 
             foreach (Company company in companies)
-                {
-                    var row = datatable.NewRow();
-                    row["ID"] = company.companyID;
-                    row["Name"] = company.name;
-                    row["Location"] = company.location;
+            {
+                var row = datatable.NewRow();
+                row["ID"] = company.companyID;
+                row["Name"] = company.name;
+                row["Location"] = company.location;
 
-                    datatable.Rows.Add(row);
-                }
+                datatable.Rows.Add(row);
+            }
             dgvCompanies.DataSource = datatable;
         }
 
@@ -292,6 +309,13 @@ namespace OOP_Assignment_G10
             companyProfileForm.Show();
         }
 
+        private void btnAddCompany_Click(object sender, EventArgs e)
+        {
+            AddCompanyForm addCompanyForm = new AddCompanyForm();
+            addCompanyForm.Show();
+            displayCompany_dgvCompanies();
+        }
+
         private void cmbCompanyLocation_SelectedIndexChanged(object sender, EventArgs e)
         {
             displayCompany_dgvCompanies();
@@ -312,13 +336,283 @@ namespace OOP_Assignment_G10
             }
         }
 
-        private void dgvCompanies_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        // job management
+        private void load_cmbJobCompany()
         {
-
+            cmbJobCompany.Items.Clear();
+            cmbJobCompany.Items.Add("All");
+            List<Company> companies = repo.GetCompanies();
+            _companies.Clear();
+            foreach (Company company in companies)
+            {
+                _companies.Add(company.companyID, company);
+                cmbJobCompany.Items.Add(company.name);
+            }
         }
 
+        private void displayJob_dgvJobs()
+        {
+            List<Job> jobs;
+            string name = txtJobName.Text;
+            if (string.IsNullOrEmpty(name)) name = "";
+            if (cmbJobCompany.SelectedIndex > 0)
+            {
+                // use FirstOrDefault to compare Pair.Value.name(company name) and Selected company name, find the company id in dictionary
+                jobs = repo.GetJobs(name, _companies.FirstOrDefault(pair => pair.Value.name == cmbJobCompany.SelectedItem.ToString()).Key);
+            }
+            else
+            {
+                jobs = repo.GetJobs(name);
+            }
 
+            DataTable datatable = new DataTable();
+            datatable.Columns.Add("ID");
+            datatable.Columns.Add("Name");
+            datatable.Columns.Add("Company");
+            datatable.Columns.Add("Status");
+            datatable.Columns.Add("Qualification");
+            datatable.Columns.Add("Start Salary");
+            datatable.Columns.Add("End Salary");
 
-      
+            foreach (Job job in jobs)
+            {
+                var row = datatable.NewRow();
+                row["ID"] = job.jobID;
+                row["Name"] = job.name;
+                row["Status"] = job.status;
+                row["Qualification"] = job.qualification;
+                row["Start Salary"] = job.startSalary;
+                row["End Salary"] = job.endSalary;
+                row["Company"] = _companies[job.jobID].name;
+
+                datatable.Rows.Add(row);
+            }
+            dgvJobs.DataSource = datatable;
+        }
+
+        private void cmbJobCompany_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            displayJob_dgvJobs();
+        }
+
+        private void btnSearchJob_Click(object sender, EventArgs e)
+        {
+            displayJob_dgvJobs();
+        }
+
+        private void btnEditJob_Click(object sender, EventArgs e)
+        {
+            if (dgvJobs.SelectedRows == null || dgvJobs.SelectedRows.Count < 1)
+            {
+                MessageBox.Show("Please select a job.");
+                return;
+            }
+            int jobID = Convert.ToInt32(dgvJobs.SelectedRows[0].Cells[0].Value);
+            Job job = repo.GetJob(jobID);
+            JobProfileForm jobProfileForm = new JobProfileForm(job);
+            jobProfileForm.Show();
+        }
+
+        private void btnDeleteJob_Click(object sender, EventArgs e)
+        {
+            if (dgvJobs.SelectedRows != null && dgvJobs.SelectedRows.Count > 0)
+            {
+                int jobID = Convert.ToInt32(dgvJobs.SelectedRows[0].Cells[0].Value);
+                string name = dgvJobs.SelectedRows[0].Cells[1].Value.ToString();
+                DialogResult comfirmDelete = MessageBox.Show($"Do you want to delete job '{name}'?", "Comfirm Delete Job", MessageBoxButtons.OKCancel);
+                if (comfirmDelete == DialogResult.OK)
+                {
+                    repo.DeleteJob(jobID);
+                    displayJob_dgvJobs();
+                }
+            }
+        }
+
+        //application
+
+        private void load_cmbApplicationCompany()
+        {
+            cmbApplicationCompany.Items.Clear();
+            cmbApplicationCompany.Items.Add("All");
+            List<Company> companies = repo.GetCompanies();
+            _companies.Clear();
+            foreach (Company company in companies)
+            {
+                _companies.Add(company.companyID, company);
+                cmbApplicationCompany.Items.Add(company.name);
+            }
+        }
+
+        private void displayApplication_dgvApplication()
+        {
+            List<ApplicationForm> applications;
+            string Jobname = txtApplicationJobName.Text;
+            if (string.IsNullOrEmpty(Jobname)) Jobname = "";
+            if (cmbApplicationCompany.SelectedIndex > 0)
+            {
+                // use FirstOrDefault to compare Pair.Value.name(company name) and Selected company name, find the company id in dictionary
+                applications = repo.GetApplications(Jobname, _companies.FirstOrDefault(pair => pair.Value.name == cmbApplicationCompany.SelectedItem.ToString()).Key);
+            }
+            else
+            {
+                applications = repo.GetApplications(Jobname);
+            }
+
+            DataTable datatable = new DataTable();
+            datatable.Columns.Add("ID");
+            datatable.Columns.Add("Job ID");
+            datatable.Columns.Add("Job Name");
+            datatable.Columns.Add("Company Name");
+            datatable.Columns.Add("Student ID");
+            datatable.Columns.Add("Student Name");
+            datatable.Columns.Add("Status");
+            datatable.Columns.Add("Response");
+            datatable.Columns.Add("Salary");
+            datatable.Columns.Add("Start Date");
+            datatable.Columns.Add("Duration");
+            datatable.Columns.Add("Details");
+
+            foreach (ApplicationForm application in applications)
+            {
+                var row = datatable.NewRow();
+                row["ID"] = application.applicationID;
+                row["Job ID"] = application.jobID;
+                Job job = repo.GetJob(application.jobID);
+                row["Job Name"] = job.name;
+                row["Company Name"] = _companies[application.jobID].name;
+                row["Student ID"] = application.studentID;
+                Student student = repo.GetStudentWithStudentID(application.studentID);
+                User user = repo.GetUser(student.userID);
+                row["Student Name"] = user.name;
+                row["Status"] = application.status;
+                row["Response"] = application.userResponse;
+                row["Salary"] = "RM " + application.salary;
+                row["Start Date"] = application.startDate;
+                row["Duration"] = application.duration;
+                row["Details"] = application.details;
+
+                datatable.Rows.Add(row);
+            }
+            dgvApplications.DataSource = datatable;
+        }
+
+        private void btnSearchApplication_Click(object sender, EventArgs e)
+        {
+            displayApplication_dgvApplication();
+        }
+
+        private void cmbApplicationCompany_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            displayApplication_dgvApplication();
+        }
+
+        private void btnDeleteApplication_Click(object sender, EventArgs e)
+        {
+            if (dgvApplications.SelectedRows != null && dgvApplications.SelectedRows.Count > 0)
+            {
+                int applicationID = Convert.ToInt32(dgvApplications.SelectedRows[0].Cells[0].Value);
+                string name = dgvApplications.SelectedRows[0].Cells[2].Value.ToString();
+                DialogResult comfirmDelete = MessageBox.Show($"Do you want to delete application for job '{name}'?", "Comfirm Delete Application", MessageBoxButtons.OKCancel);
+                if (comfirmDelete == DialogResult.OK)
+                {
+                    repo.DeleteApplication(applicationID);
+                    displayApplication_dgvApplication();
+                }
+            }
+        }
+
+        // report
+        private void loadChart()
+        {
+            // job type, sum, student num
+            // application pendding(waiting), types
+            chartStudent.Series.Clear();
+            loadStudentSeries();
+            loadCompanySeries();
+        }
+
+        // Create series of students data
+        private void loadStudentSeries()
+        {
+            Series seriesStudent = new Series("Student");
+            seriesStudent.ChartType = SeriesChartType.RangeBar;
+
+            List<Student> students = repo.GetStudents();
+            int studentsNum = students.Count;
+            int hasJob = 0, noJob = 0;
+
+            foreach (Student student in students)
+            {
+                if (student.jobID == null || student.jobID == 0) noJob++;
+                else hasJob++;
+            }
+
+            // Add data points to the series
+            seriesStudent.Points.AddXY("Sum", studentsNum);
+            chartStudent.Legends.Add("Sum");
+            seriesStudent.Points.AddXY("Has Job", hasJob);
+            chartStudent.Legends.Add("Has Job");
+            seriesStudent.Points.AddXY("No Job", noJob);
+            chartStudent.Legends.Add("No Job");
+
+            // Add the series to the chart
+            chartStudent.ChartAreas.Add(new ChartArea("Students"));
+            chartStudent.Series.Add(seriesStudent);
+            chartStudent.Titles.Add("Student");
+            chartStudent.ChartAreas[0].AxisX.Title = "Students Type";
+            chartStudent.ChartAreas[0].AxisY.Title = "Number";
+        }
+
+        // Create Series of Company Job and Student
+        private void loadCompanySeries()
+        {
+            // Initialize Series of Company Job and Student
+            Series seriesCompanyJob = new Series("CompanyJob");
+            seriesCompanyJob.ChartType = SeriesChartType.Doughnut;
+            Series seriesCompanyStudent = new Series("CompanyStudent");
+            seriesCompanyStudent.ChartType = SeriesChartType.Doughnut;
+
+            List<Company> companies = repo.GetCompanies();
+            int companiesNum = companies.Count;
+
+            int[] jobNumOfCompany = new int[companiesNum];
+            int[] studentNumOfCompany = new int[companiesNum];
+
+            // Add data points to the series
+            for(int i = 0; i < companiesNum; i++)
+            {
+                List<Job> jobs = repo.GetJobsWithCompany(companies[i].companyID);
+                jobNumOfCompany[i] = jobs.Count;
+            }
+            for (int i = 0; i < companiesNum; i++)
+            {
+                List<Student> students = repo.GetStudentsWithCompanyID(companies[i].companyID);
+                studentNumOfCompany[i] = students.Count;
+            }
+
+            // Add Data Points and Legends of company 
+            for (int i = 0; i < companiesNum; i++)
+            {
+                seriesCompanyJob.Points.AddXY(companies[i].name, jobNumOfCompany[i]);
+                seriesCompanyStudent.Points.AddXY(companies[i].name, studentNumOfCompany[i]);
+                chartCompany.Legends.Add(companies[i].name);
+            }
+
+            // Initialize attribute and Add the series to the chart
+            chartCompany.ChartAreas.Add(new ChartArea("Company Job"));
+            chartCompany.ChartAreas.Add(new ChartArea("Company Student"));
+            seriesCompanyJob.ChartArea = "Company Job";
+            seriesCompanyStudent.ChartArea = "Company Student";
+
+            chartCompany.Titles.Add("Company Number of Jobs and Students");
+
+            chartCompany.Series.Add(seriesCompanyJob);
+            chartCompany.ChartAreas[0].AxisX.Title = "Company";
+            chartCompany.ChartAreas[0].AxisY.Title = "Job Number";
+
+            chartCompany.Series.Add(seriesCompanyStudent);
+            chartCompany.ChartAreas[0].AxisX.Title = "Company";
+            chartCompany.ChartAreas[0].AxisY.Title = "Student Number";
+        }
     }
 }

@@ -105,7 +105,7 @@ namespace OOP_Assignment_G10.AdminInputForm
             string studentName = txtSupervisorName.Text.Trim();
             string studentEmail = txtSupervisorEmail.Text.Trim();
             string studentContact = txtSupervisorContact.Text.Trim();
-            if (string.IsNullOrEmpty(studentName) || string.IsNullOrEmpty(studentEmail) || string.IsNullOrEmpty(studentContact))
+            if (string.IsNullOrEmpty(studentName) || string.IsNullOrEmpty(studentEmail))
             {
                 MessageBox.Show("Please fill in all supervisor details.");
                 return;

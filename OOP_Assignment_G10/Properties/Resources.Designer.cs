@@ -83,6 +83,36 @@ namespace OOP_Assignment_G10.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap logo__half_transparent_ {
+            get {
+                object obj = ResourceManager.GetObject("logo (half transparent)", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap logo__transparent_ {
+            get {
+                object obj = ResourceManager.GetObject("logo (transparent)", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Minimalist_info_Icon {
+            get {
+                object obj = ResourceManager.GetObject("Minimalist_info_Icon", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Screenshot_2025_11_13_220000 {
             get {
                 object obj = ResourceManager.GetObject("Screenshot 2025-11-13 220000", resourceCulture);
@@ -126,6 +156,16 @@ namespace OOP_Assignment_G10.Properties {
         internal static System.Drawing.Bitmap Screenshot_2025_11_13_221542 {
             get {
                 object obj = ResourceManager.GetObject("Screenshot 2025-11-13 221542", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap vertical {
+            get {
+                object obj = ResourceManager.GetObject("vertical", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

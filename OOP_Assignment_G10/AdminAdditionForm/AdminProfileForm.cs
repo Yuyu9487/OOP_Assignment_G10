@@ -41,7 +41,7 @@ namespace OOP_Assignment_G10.AdminAdditionForm
         private void btnAdminProfileSave_Click(object sender, EventArgs e)
         {
             string name = txtAdminName.Text.Trim(), contact = txtAdminContact.Text.Trim(), email = txtAdminEmail.Text.Trim();
-            if(string.IsNullOrEmpty(name) || string.IsNullOrEmpty(contact) || string.IsNullOrEmpty(email))
+            if(string.IsNullOrEmpty(name) || string.IsNullOrEmpty(email))
             {
                 MessageBox.Show("Please fill all profile detail.");
                 return;

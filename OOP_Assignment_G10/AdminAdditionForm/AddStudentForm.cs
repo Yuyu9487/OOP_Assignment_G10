@@ -28,7 +28,7 @@ namespace OOP_Assignment_G10.AdminAdditionForm
         private void setUp_dgvStudents()
         {
             List<User> students;
-            string name = txtNameFilter.Text;
+            string name = txtNameFilter.Text.Trim();
             if (string.IsNullOrEmpty(name)) name = "";
             if(cmbSupervisorFilter.SelectedIndex == 1) students = repo.GetUsersFormStudentsWithHasSupervisor(true, name);
             else students = repo.GetUsersFormStudentsWithHasSupervisor(false, name);

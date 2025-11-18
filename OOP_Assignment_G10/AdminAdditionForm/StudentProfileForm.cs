@@ -93,7 +93,7 @@ namespace OOP_Assignment_G10.AdminInputForm
             string studentName = txtStudentName.Text.Trim();
             string studentEmail = txtStudentEmail.Text.Trim();
             string studentContact = txtStudentContact.Text.Trim();
-            if (studentUserID == 0 || string.IsNullOrEmpty(studentName) || string.IsNullOrEmpty(studentEmail) || string.IsNullOrEmpty(studentContact))
+            if (studentUserID == 0 || string.IsNullOrEmpty(studentName) || string.IsNullOrEmpty(studentEmail))
             {
                 MessageBox.Show("Please fill in all student details.");
                 return;

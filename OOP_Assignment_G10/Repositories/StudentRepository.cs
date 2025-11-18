@@ -81,6 +81,41 @@ namespace OOP_Assignment_G10.Repositories
             return students;
         }
 
+        public List<Student> GetStudentsWithCompanyID(int companyID) //Get students by company ID
+        {
+            List<Student> students = new List<Student>();
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+
+                    string sql = "SELECT s.StudentID, s.UserID, s.JobID, s.SupervisorID FROM Students s Left Join Jobs j On s.JobID = j.JobID Where j.CompanyID = @companyID";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@companyID", companyID);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                Student student = getStudentFromReader(reader);
+
+                                students.Add(student);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+
+            return students;
+        }
+
         public Student GetStudent(int userID) //Get student by user ID
         {
             try

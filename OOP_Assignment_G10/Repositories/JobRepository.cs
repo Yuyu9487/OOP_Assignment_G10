@@ -374,6 +374,9 @@ namespace OOP_Assignment_G10.Repositories
         {
             try
             {
+                // delete connected applications first
+                DeleteApplicationsByJobID(jobID);
+                // clean the connected student job ID
                 ClearStudentJob(jobID);
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
@@ -384,8 +387,7 @@ namespace OOP_Assignment_G10.Repositories
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
                         command.Parameters.AddWithValue("@jobID", jobID);
-
-                        int rowsAffected = command.ExecuteNonQuery();
+                        command.ExecuteNonQuery();
                     }
                 }
                 return true;
@@ -422,6 +424,7 @@ namespace OOP_Assignment_G10.Repositories
             }
             return false;
         }
+
 
         private Job getJobFromReader(SqlDataReader reader) //map data from reader to Job object
         {

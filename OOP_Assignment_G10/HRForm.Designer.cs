@@ -56,6 +56,7 @@
             this.HR_OfferInt_JobRoleBox = new System.Windows.Forms.ComboBox();
             this.HR_OfferInt_lblJobRole = new System.Windows.Forms.Label();
             this.HR_Panel_UpdOffer = new System.Windows.Forms.Panel();
+            this.HR_UpdOff_btnDelete = new System.Windows.Forms.Button();
             this.HR_UpdOff_cbStatus = new System.Windows.Forms.ComboBox();
             this.HR_UpdOff_txtQualification = new System.Windows.Forms.TextBox();
             this.HR_UpdOff_txtMaxSalary = new System.Windows.Forms.TextBox();
@@ -402,6 +403,7 @@
             // 
             // HR_Panel_UpdOffer
             // 
+            this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOff_btnDelete);
             this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOff_cbStatus);
             this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOff_txtQualification);
             this.HR_Panel_UpdOffer.Controls.Add(this.HR_UpdOff_txtMaxSalary);
@@ -424,6 +426,19 @@
             this.HR_Panel_UpdOffer.Size = new System.Drawing.Size(781, 640);
             this.HR_Panel_UpdOffer.TabIndex = 38;
             this.HR_Panel_UpdOffer.Visible = false;
+            // 
+            // HR_UpdOff_btnDelete
+            // 
+            this.HR_UpdOff_btnDelete.AutoSize = true;
+            this.HR_UpdOff_btnDelete.BackColor = System.Drawing.SystemColors.Control;
+            this.HR_UpdOff_btnDelete.ForeColor = System.Drawing.Color.Firebrick;
+            this.HR_UpdOff_btnDelete.Location = new System.Drawing.Point(423, 595);
+            this.HR_UpdOff_btnDelete.Name = "HR_UpdOff_btnDelete";
+            this.HR_UpdOff_btnDelete.Size = new System.Drawing.Size(183, 35);
+            this.HR_UpdOff_btnDelete.TabIndex = 22;
+            this.HR_UpdOff_btnDelete.Text = "Delete";
+            this.HR_UpdOff_btnDelete.UseVisualStyleBackColor = false;
+            this.HR_UpdOff_btnDelete.Click += new System.EventHandler(this.HR_UpdOff_btnDelete_Click);
             // 
             // HR_UpdOff_cbStatus
             // 
@@ -543,7 +558,7 @@
             // 
             this.HR_UpdOffer_UpdateChanges.AutoSize = true;
             this.HR_UpdOffer_UpdateChanges.BackColor = System.Drawing.SystemColors.Control;
-            this.HR_UpdOffer_UpdateChanges.Location = new System.Drawing.Point(308, 595);
+            this.HR_UpdOffer_UpdateChanges.Location = new System.Drawing.Point(125, 595);
             this.HR_UpdOffer_UpdateChanges.Name = "HR_UpdOffer_UpdateChanges";
             this.HR_UpdOffer_UpdateChanges.Size = new System.Drawing.Size(183, 35);
             this.HR_UpdOffer_UpdateChanges.TabIndex = 7;
@@ -779,7 +794,7 @@
             // HR_CheckHired_btnViewAllDetails
             // 
             this.HR_CheckHired_btnViewAllDetails.AutoSize = true;
-            this.HR_CheckHired_btnViewAllDetails.Location = new System.Drawing.Point(330, 597);
+            this.HR_CheckHired_btnViewAllDetails.Location = new System.Drawing.Point(310, 595);
             this.HR_CheckHired_btnViewAllDetails.Name = "HR_CheckHired_btnViewAllDetails";
             this.HR_CheckHired_btnViewAllDetails.Size = new System.Drawing.Size(181, 35);
             this.HR_CheckHired_btnViewAllDetails.TabIndex = 3;
@@ -824,12 +839,12 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.AliceBlue;
             this.ClientSize = new System.Drawing.Size(982, 644);
-            this.Controls.Add(this.HR_RevApp_panel);
             this.Controls.Add(this.HR_Panel_UpdOffer);
             this.Controls.Add(this.HR_CheckHired_panel);
+            this.Controls.Add(this.HR_OfferInt_PanelMain);
+            this.Controls.Add(this.HR_RevApp_panel);
             this.Controls.Add(this.HR_openMenu);
             this.Controls.Add(this.HR_mainMenu);
-            this.Controls.Add(this.HR_OfferInt_PanelMain);
             this.Controls.Add(this.HR_OfferInt_ScrollPanel);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "HRForm";
@@ -922,5 +937,6 @@
         private System.Windows.Forms.RichTextBox HR_UpdOff_rtbJobTask;
         private System.Windows.Forms.Label HR_UpdOff_lblJobTask;
         private System.Windows.Forms.ComboBox HR_UpdOff_cbStatus;
+        private System.Windows.Forms.Button HR_UpdOff_btnDelete;
     }
 }

@@ -34,9 +34,10 @@ namespace OOP_Assignment_G10
         public HRForm(User user)
         {
             InitializeComponent();
-
-            // Store the user object passed from LoginForm
-            this.user = user;
+			this.FormBorderStyle = FormBorderStyle.FixedSingle;
+			this.MaximizeBox = false;
+			// Store the user object passed from LoginForm
+			this.user = user;
 
             // Retrieve HR data associated with this user's ID (e.g. companyID)
             humanResource = repo.GetHumanResource(this.user.userID);
@@ -464,6 +465,44 @@ namespace OOP_Assignment_G10
             // reload updated table
             LoadJobsIntoDataGridView();
 
+        }
+
+        private void HR_UpdOff_btnDelete_Click(object sender, EventArgs e)
+        {
+            if (HR_UpdOff_DGVJobOffers.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select a job to delete.");
+                return;
+            }
+
+            // Get the selected row
+            DataGridViewRow row = HR_UpdOff_DGVJobOffers.SelectedRows[0];
+
+            // Extract JobID from the row
+            int jobID = Convert.ToInt32(row.Cells["JobID"].Value);
+
+            // Confirm delete
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to delete this job?",
+                "Confirmation",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning
+            );
+
+            if (result == DialogResult.Yes)
+            {
+                bool deleted = repo.DeleteJob(jobID);
+
+                if (deleted)
+                {
+                    MessageBox.Show("Job deleted successfully!");
+                    LoadJobsIntoDataGridView(); // refresh table
+                }
+                else
+                {
+                    MessageBox.Show("Failed to delete job.");
+                }
+            }
         }
 
         // Show Review Applications panel(with job role filter)
