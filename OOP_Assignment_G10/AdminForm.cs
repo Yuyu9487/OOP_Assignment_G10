@@ -658,7 +658,7 @@ namespace OOP_Assignment_G10
             // Add Legends of company 
             foreach(string jobName in jobNames)
             {
-                chartCompany.Legends.Add(jobNames);
+                chartCompany.Legends.Add(jobName);
             }
 
             // Add the series to the chart
