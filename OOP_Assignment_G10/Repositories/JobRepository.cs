@@ -374,6 +374,9 @@ namespace OOP_Assignment_G10.Repositories
         {
             try
             {
+                // delete connected applications first
+                DeleteApplicationsByJobID(jobID);
+                // clean the connected student job ID
                 ClearStudentJob(jobID);
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
@@ -384,8 +387,7 @@ namespace OOP_Assignment_G10.Repositories
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
                         command.Parameters.AddWithValue("@jobID", jobID);
-
-                        int rowsAffected = command.ExecuteNonQuery();
+                        command.ExecuteNonQuery();
                     }
                 }
                 return true;
@@ -395,35 +397,6 @@ namespace OOP_Assignment_G10.Repositories
                 Console.WriteLine("Exception: " + ex.ToString());
             }
             return false;
-        }
-
-        public bool DeleteJobWithApplication(int jobID)
-        {
-            try
-            {
-                // delete connected applications first
-                DeleteApplicationsByJobID(jobID);
-
-                using (SqlConnection connection = new SqlConnection(connectionString))
-                {
-                    connection.Open();
-
-                    string sql = "DELETE FROM Jobs WHERE JobID = @jobID";
-
-                    using (SqlCommand cmd = new SqlCommand(sql, connection))
-                    {
-                        cmd.Parameters.AddWithValue("@jobID", jobID);
-
-                        int rows = cmd.ExecuteNonQuery();
-                        return rows > 0;
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error deleting job: " + ex.Message);
-                return false;
-            }
         }
 
         public bool DeleteJobWithCompanyID(int companyID) //Delete a job by company ID
