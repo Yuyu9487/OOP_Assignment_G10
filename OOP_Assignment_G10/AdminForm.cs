@@ -12,6 +12,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Windows.Forms.DataVisualization.Charting;
 
 namespace OOP_Assignment_G10
 {
@@ -30,7 +31,7 @@ namespace OOP_Assignment_G10
         public AdminForm(User user)
         {
             InitializeComponent();
-            panels = new Panel[]{ panelProfile, panelUser, panelCompany, panelJobs, panelApplication };
+            panels = new Panel[]{ panelProfile, panelUser, panelCompany, panelJobs, panelApplication, panelReport };
             this._user = user;
             cmbUserRole.SelectedIndex = 0;
         }
@@ -75,6 +76,13 @@ namespace OOP_Assignment_G10
             switchPanel(4);
             load_cmbApplicationCompany();
             displayApplication_dgvApplication();
+        }
+
+
+        private void btnOpenReportPanel_Click(object sender, EventArgs e)
+        {
+            switchPanel(5);
+            loadChart();
         }
 
         private void btnExit_Click(object sender, EventArgs e)
@@ -514,9 +522,97 @@ namespace OOP_Assignment_G10
         }
 
         // report
-        private void btnOpenReportPanel_Click(object sender, EventArgs e)
+        private void loadChart()
         {
+            // job type, sum, student num
+            // application pendding(waiting), types
+            chartStudent.Series.Clear();
+            loadStudentSeries();
+            loadCompanySeries();
+        }
 
+        // Create series of students data
+        private void loadStudentSeries()
+        {
+            Series seriesStudent = new Series("Student");
+            seriesStudent.ChartType = SeriesChartType.RangeBar;
+
+            List<Student> students = repo.GetStudents();
+            int studentsNum = students.Count;
+            int hasJob = 0, noJob = 0;
+
+            foreach (Student student in students)
+            {
+                if (student.jobID == null || student.jobID == 0) noJob++;
+                else hasJob++;
+            }
+
+            // Add data points to the series
+            seriesStudent.Points.AddXY("Sum", studentsNum);
+            chartStudent.Legends.Add("Sum");
+            seriesStudent.Points.AddXY("Has Job", hasJob);
+            chartStudent.Legends.Add("Has Job");
+            seriesStudent.Points.AddXY("No Job", noJob);
+            chartStudent.Legends.Add("No Job");
+
+            // Add the series to the chart
+            chartStudent.ChartAreas.Add(new ChartArea("Students"));
+            chartStudent.Series.Add(seriesStudent);
+            chartStudent.Titles.Add("Student");
+            chartStudent.ChartAreas[0].AxisX.Title = "Students Type";
+            chartStudent.ChartAreas[0].AxisY.Title = "Number";
+        }
+
+        // Create Series of Company Job and Student
+        private void loadCompanySeries()
+        {
+            // Initialize Series of Company Job and Student
+            Series seriesCompanyJob = new Series("CompanyJob");
+            seriesCompanyJob.ChartType = SeriesChartType.Doughnut;
+            Series seriesCompanyStudent = new Series("CompanyStudent");
+            seriesCompanyStudent.ChartType = SeriesChartType.Doughnut;
+
+            List<Company> companies = repo.GetCompanies();
+            int companiesNum = companies.Count;
+
+            int[] jobNumOfCompany = new int[companiesNum];
+            int[] studentNumOfCompany = new int[companiesNum];
+
+            // Add data points to the series
+            for(int i = 0; i < companiesNum; i++)
+            {
+                List<Job> jobs = repo.GetJobsWithCompany(companies[i].companyID);
+                jobNumOfCompany[i] = jobs.Count;
+            }
+            for (int i = 0; i < companiesNum; i++)
+            {
+                List<Student> students = repo.GetStudentsWithCompanyID(companies[i].companyID);
+                studentNumOfCompany[i] = students.Count;
+            }
+
+            // Add Data Points and Legends of company 
+            for (int i = 0; i < companiesNum; i++)
+            {
+                seriesCompanyJob.Points.AddXY(companies[i].name, jobNumOfCompany[i]);
+                seriesCompanyStudent.Points.AddXY(companies[i].name, studentNumOfCompany[i]);
+                chartCompany.Legends.Add(companies[i].name);
+            }
+
+            // Initialize attribute and Add the series to the chart
+            chartCompany.ChartAreas.Add(new ChartArea("Company Job"));
+            chartCompany.ChartAreas.Add(new ChartArea("Company Student"));
+            seriesCompanyJob.ChartArea = "Company Job";
+            seriesCompanyStudent.ChartArea = "Company Student";
+
+            chartCompany.Titles.Add("Company Number of Jobs and Students");
+
+            chartCompany.Series.Add(seriesCompanyJob);
+            chartCompany.ChartAreas[0].AxisX.Title = "Company";
+            chartCompany.ChartAreas[0].AxisY.Title = "Job Number";
+
+            chartCompany.Series.Add(seriesCompanyStudent);
+            chartCompany.ChartAreas[0].AxisX.Title = "Company";
+            chartCompany.ChartAreas[0].AxisY.Title = "Student Number";
         }
     }
 }

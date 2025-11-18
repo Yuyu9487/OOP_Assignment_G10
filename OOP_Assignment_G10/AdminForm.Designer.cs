@@ -39,6 +39,7 @@ namespace OOP_Assignment_G10
             this.cmbUserRole = new System.Windows.Forms.ComboBox();
             this.btnDeleteUser = new System.Windows.Forms.Button();
             this.panelCompany = new System.Windows.Forms.Panel();
+            this.btnAddCompany = new System.Windows.Forms.Button();
             this.btnEditCompany = new System.Windows.Forms.Button();
             this.btnCompanySearch = new System.Windows.Forms.Button();
             this.lblCompanyNameFilter = new System.Windows.Forms.Label();
@@ -82,8 +83,10 @@ namespace OOP_Assignment_G10
             this.btnOpenProfile = new System.Windows.Forms.Button();
             this.admin_pb_menu = new System.Windows.Forms.PictureBox();
             this.btnHideMenu = new System.Windows.Forms.Button();
-            this.btnAddCompany = new System.Windows.Forms.Button();
             this.panelReport = new System.Windows.Forms.Panel();
+            this.chartCompany = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            this.chartStudent = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            this.chartJob = new System.Windows.Forms.DataVisualization.Charting.Chart();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUsers)).BeginInit();
             this.panelUser.SuspendLayout();
             this.panelCompany.SuspendLayout();
@@ -96,6 +99,10 @@ namespace OOP_Assignment_G10
             this.panelMenu.SuspendLayout();
             this.panelMenuButtons.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.admin_pb_menu)).BeginInit();
+            this.panelReport.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.chartCompany)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.chartStudent)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.chartJob)).BeginInit();
             this.SuspendLayout();
             // 
             // dgvUsers
@@ -218,6 +225,16 @@ namespace OOP_Assignment_G10
             this.panelCompany.Size = new System.Drawing.Size(960, 443);
             this.panelCompany.TabIndex = 14;
             this.panelCompany.Visible = false;
+            // 
+            // btnAddCompany
+            // 
+            this.btnAddCompany.Location = new System.Drawing.Point(11, 406);
+            this.btnAddCompany.Name = "btnAddCompany";
+            this.btnAddCompany.Size = new System.Drawing.Size(84, 27);
+            this.btnAddCompany.TabIndex = 14;
+            this.btnAddCompany.Text = "Add";
+            this.btnAddCompany.UseVisualStyleBackColor = true;
+            this.btnAddCompany.Click += new System.EventHandler(this.btnAddCompany_Click);
             // 
             // btnEditCompany
             // 
@@ -690,23 +707,40 @@ namespace OOP_Assignment_G10
             this.btnHideMenu.Text = "X";
             this.btnHideMenu.UseVisualStyleBackColor = true;
             // 
-            // btnAddCompany
-            // 
-            this.btnAddCompany.Location = new System.Drawing.Point(11, 406);
-            this.btnAddCompany.Name = "btnAddCompany";
-            this.btnAddCompany.Size = new System.Drawing.Size(84, 27);
-            this.btnAddCompany.TabIndex = 14;
-            this.btnAddCompany.Text = "Add";
-            this.btnAddCompany.UseVisualStyleBackColor = true;
-            this.btnAddCompany.Click += new System.EventHandler(this.btnAddCompany_Click);
-            // 
             // panelReport
             // 
+            this.panelReport.Controls.Add(this.chartJob);
+            this.panelReport.Controls.Add(this.chartCompany);
+            this.panelReport.Controls.Add(this.chartStudent);
             this.panelReport.Location = new System.Drawing.Point(173, 4);
             this.panelReport.Name = "panelReport";
             this.panelReport.Size = new System.Drawing.Size(960, 443);
             this.panelReport.TabIndex = 17;
             this.panelReport.Visible = false;
+            // 
+            // chartCompany
+            // 
+            this.chartCompany.Location = new System.Drawing.Point(453, 3);
+            this.chartCompany.Name = "chartCompany";
+            this.chartCompany.Size = new System.Drawing.Size(507, 300);
+            this.chartCompany.TabIndex = 1;
+            this.chartCompany.Text = "Company";
+            // 
+            // chartStudent
+            // 
+            this.chartStudent.Location = new System.Drawing.Point(0, 0);
+            this.chartStudent.Name = "chartStudent";
+            this.chartStudent.Size = new System.Drawing.Size(426, 300);
+            this.chartStudent.TabIndex = 0;
+            this.chartStudent.Text = "Student";
+            // 
+            // chartJob
+            // 
+            this.chartJob.Location = new System.Drawing.Point(0, 291);
+            this.chartJob.Name = "chartJob";
+            this.chartJob.Size = new System.Drawing.Size(507, 300);
+            this.chartJob.TabIndex = 2;
+            this.chartJob.Text = "Job Report";
             // 
             // AdminForm
             // 
@@ -742,6 +776,10 @@ namespace OOP_Assignment_G10
             this.panelMenu.ResumeLayout(false);
             this.panelMenuButtons.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.admin_pb_menu)).EndInit();
+            this.panelReport.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.chartCompany)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.chartStudent)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.chartJob)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -802,5 +840,8 @@ namespace OOP_Assignment_G10
         private System.Windows.Forms.DataGridView dgvApplications;
         private System.Windows.Forms.Button btnAddCompany;
         private System.Windows.Forms.Panel panelReport;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chartStudent;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chartCompany;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chartJob;
     }
 }
