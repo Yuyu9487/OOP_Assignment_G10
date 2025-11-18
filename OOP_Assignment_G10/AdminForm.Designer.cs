@@ -84,9 +84,10 @@ namespace OOP_Assignment_G10
             this.admin_pb_menu = new System.Windows.Forms.PictureBox();
             this.btnHideMenu = new System.Windows.Forms.Button();
             this.panelReport = new System.Windows.Forms.Panel();
+            this.chartJob = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.chartCompany = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.chartStudent = new System.Windows.Forms.DataVisualization.Charting.Chart();
-            this.chartJob = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            this.chartApplication = new System.Windows.Forms.DataVisualization.Charting.Chart();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUsers)).BeginInit();
             this.panelUser.SuspendLayout();
             this.panelCompany.SuspendLayout();
@@ -100,9 +101,10 @@ namespace OOP_Assignment_G10
             this.panelMenuButtons.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.admin_pb_menu)).BeginInit();
             this.panelReport.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.chartJob)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.chartCompany)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.chartStudent)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.chartJob)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.chartApplication)).BeginInit();
             this.SuspendLayout();
             // 
             // dgvUsers
@@ -709,6 +711,8 @@ namespace OOP_Assignment_G10
             // 
             // panelReport
             // 
+            this.panelReport.AutoScroll = true;
+            this.panelReport.Controls.Add(this.chartApplication);
             this.panelReport.Controls.Add(this.chartJob);
             this.panelReport.Controls.Add(this.chartCompany);
             this.panelReport.Controls.Add(this.chartStudent);
@@ -718,29 +722,37 @@ namespace OOP_Assignment_G10
             this.panelReport.TabIndex = 17;
             this.panelReport.Visible = false;
             // 
+            // chartJob
+            // 
+            this.chartJob.Location = new System.Drawing.Point(11, 614);
+            this.chartJob.Name = "chartJob";
+            this.chartJob.Size = new System.Drawing.Size(575, 431);
+            this.chartJob.TabIndex = 2;
+            this.chartJob.Text = "Job Report";
+            // 
             // chartCompany
             // 
-            this.chartCompany.Location = new System.Drawing.Point(453, 3);
+            this.chartCompany.Location = new System.Drawing.Point(606, 6);
             this.chartCompany.Name = "chartCompany";
-            this.chartCompany.Size = new System.Drawing.Size(507, 300);
+            this.chartCompany.Size = new System.Drawing.Size(831, 587);
             this.chartCompany.TabIndex = 1;
             this.chartCompany.Text = "Company";
             // 
             // chartStudent
             // 
-            this.chartStudent.Location = new System.Drawing.Point(0, 0);
+            this.chartStudent.Location = new System.Drawing.Point(11, 10);
             this.chartStudent.Name = "chartStudent";
-            this.chartStudent.Size = new System.Drawing.Size(426, 300);
+            this.chartStudent.Size = new System.Drawing.Size(575, 583);
             this.chartStudent.TabIndex = 0;
             this.chartStudent.Text = "Student";
             // 
-            // chartJob
+            // chartApplication
             // 
-            this.chartJob.Location = new System.Drawing.Point(0, 291);
-            this.chartJob.Name = "chartJob";
-            this.chartJob.Size = new System.Drawing.Size(507, 300);
-            this.chartJob.TabIndex = 2;
-            this.chartJob.Text = "Job Report";
+            this.chartApplication.Location = new System.Drawing.Point(606, 614);
+            this.chartApplication.Name = "chartApplication";
+            this.chartApplication.Size = new System.Drawing.Size(831, 431);
+            this.chartApplication.TabIndex = 3;
+            this.chartApplication.Text = "Application Report";
             // 
             // AdminForm
             // 
@@ -777,9 +789,10 @@ namespace OOP_Assignment_G10
             this.panelMenuButtons.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.admin_pb_menu)).EndInit();
             this.panelReport.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.chartJob)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.chartCompany)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.chartStudent)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.chartJob)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.chartApplication)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -843,5 +856,6 @@ namespace OOP_Assignment_G10
         private System.Windows.Forms.DataVisualization.Charting.Chart chartStudent;
         private System.Windows.Forms.DataVisualization.Charting.Chart chartCompany;
         private System.Windows.Forms.DataVisualization.Charting.Chart chartJob;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chartApplication;
     }
 }
