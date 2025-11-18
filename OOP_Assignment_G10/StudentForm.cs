@@ -848,7 +848,7 @@ namespace OOP_Assignment_G10
             MessageBoxIcon.Warning);
             if (result == DialogResult.Yes) // Accept the application
             {
-                repo.StudentAcceptApplication(selectedApplication.applicationID);
+                repo.GetStudentAcceptApplication(selectedApplication.applicationID);
                 MessageBox.Show("Application accepted successfully, congrats!");
                 importApplications();
                 ToggleVisibility(stu_panel_applicationsInfo);

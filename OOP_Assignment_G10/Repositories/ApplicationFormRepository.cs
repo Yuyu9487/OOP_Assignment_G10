@@ -7,6 +7,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace OOP_Assignment_G10.Repositories
 {
@@ -174,6 +175,43 @@ namespace OOP_Assignment_G10.Repositories
 
             return applications;
         }
+        public List<ApplicationForm> GetApplications(string jobNameFilter, int companyID = 0) //get job with name filter and company id
+        {
+            List<ApplicationForm> applications = new List<ApplicationForm>();
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+
+                    string sql = "SELECT a.ApplicationID, a.StudentID, a.JobID, a.[Status], a.Details, a.StartDate, a.Duration, a.Salary, a.UserResponse FROM " +
+                        "Applications a Left Join Jobs j On a.JobID = j.JobID Where j.[Name] like @jobNameFilter";
+                    if (companyID != 0) sql += " AND j.CompanyID = @companyID";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@jobNameFilter", $"%{jobNameFilter}%");
+                        if (companyID != 0) command.Parameters.AddWithValue("@companyID", companyID);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                ApplicationForm application = getApplicationFromReader(reader);
+
+                                applications.Add(application);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+
+            return applications;
+        }
 
         public ApplicationForm GetApplicationWithAppID(int applicationID) //Get application by application ID
         {
@@ -206,7 +244,7 @@ namespace OOP_Assignment_G10.Repositories
             return null;
         }
 
-        public void StudentAcceptApplication(int ApplicationID) //Student accept an application, updating UserResponse to "Accepted"
+        public void GetStudentAcceptApplication(int ApplicationID) //Student accept an application, updating UserResponse to "Accepted"
         {
             try
             {
@@ -290,6 +328,29 @@ namespace OOP_Assignment_G10.Repositories
                             Console.WriteLine("Application deleted successfully.");
                         else
                             Console.WriteLine("No Application found with that LogID.");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+        }
+
+        public void DeleteApplicationsByJobID(int jobID) // delete Application by JobID
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string sql = "DELETE FROM Applications WHERE JobID = @JobID";
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@JobID", jobID);
+                        command.ExecuteNonQuery();
                     }
                 }
             }

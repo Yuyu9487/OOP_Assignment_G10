@@ -28,12 +28,12 @@ namespace OOP_Assignment_G10.AdminAdditionForm
 
         private void btnCreateUser_Click(object sender, EventArgs e)
         {
-            string name = txtUserName.Text;
-            string email = txtUserEmail.Text;
-            string contact = txtUserContact.Text;
-            string password1 = txtPassword1.Text;
-            string password2 = txtPassword2.Text;
-            if(string.IsNullOrEmpty(name) || string.IsNullOrEmpty(email) || string.IsNullOrEmpty(contact) || string.IsNullOrEmpty(password1))
+            string name = txtUserName.Text.Trim();
+            string email = txtUserEmail.Text.Trim();
+            string contact = txtUserContact.Text.Trim();
+            string password1 = txtPassword1.Text.Trim();
+            string password2 = txtPassword2.Text.Trim();
+            if(string.IsNullOrEmpty(name) || string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password1))
             {
                 MessageBox.Show("Please enter the user details.");
                 return;

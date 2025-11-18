@@ -135,6 +135,8 @@ namespace OOP_Assignment_G10.AdminAdditionForm
                 int jobID = Convert.ToInt32(dgvHROrJobs.SelectedRows[0].Cells[0].Value);
                 Job job = repo.GetJob(jobID);
                 if (job == null) return;
+                JobProfileForm jobProfileForm = new JobProfileForm(job);
+                jobProfileForm.Show();
             }
         }
     }

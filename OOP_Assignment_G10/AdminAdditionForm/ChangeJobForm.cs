@@ -42,7 +42,7 @@ namespace OOP_Assignment_G10.AdminInputForm
         private void setUp_dgvJobs()
         {
             List<Job> jobs;
-            string name = txtJobNameFilter.Text;
+            string name = txtJobNameFilter.Text.Trim();
             if (string.IsNullOrEmpty(name)) name = "";
             if(cmbCompany.SelectedIndex > 0)
             {
