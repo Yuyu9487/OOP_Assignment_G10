@@ -38,6 +38,7 @@ namespace OOP_Assignment_G10.AdminAdditionForm
                 MessageBox.Show("Please enter the user details.");
                 return;
             }
+            else if (repo.checkEmail(email)) return;
             if (password1 != password2)
             {
                 MessageBox.Show("Please enter the same password.");

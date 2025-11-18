@@ -8,6 +8,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace OOP_Assignment_G10.Repositories
 {
@@ -46,6 +47,41 @@ namespace OOP_Assignment_G10.Repositories
 
             return applications;
         }
+
+        public List<ApplicationForm> GetApplicationWithStatus(string status) // Get Application with status
+        {
+            List<ApplicationForm> applications = new List<ApplicationForm>();
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Applications WHERE Status = @status";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@status", status);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                ApplicationForm application = getApplicationFromReader(reader);
+
+                                applications.Add(application);
+                            }
+                        }
+                    }
+                }
+                return applications;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+            return null;
+        }
+
         public ApplicationForm GetAcceptedApplicationWithStudentID(int studentID) //student's job
         {
             try

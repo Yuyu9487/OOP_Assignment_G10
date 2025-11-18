@@ -68,6 +68,7 @@ namespace OOP_Assignment_G10.AdminAdditionForm
                 MessageBox.Show("Please enter all profile detail.");
                 return;
             }
+            else if (repo.checkEmail(email)) return;
 
             User updateUser = new User()
             {
