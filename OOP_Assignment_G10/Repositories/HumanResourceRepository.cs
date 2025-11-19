@@ -171,7 +171,7 @@ namespace OOP_Assignment_G10.Repositories
                     if (connection == null) connectionFail();
                     connection.Open();
 
-                    string sql = @"SELECT u.Name AS StudentName, u.Email, u.Contact, j.Name AS JobRole, a.Salary FROM Applications a
+                    string sql = @"SELECT a.ApplicationID, u.Name AS StudentName, u.Email, u.Contact, j.Name AS JobRole, a.Salary FROM Applications a
                              INNER JOIN Jobs j ON a.JobID = j.JobID
                              INNER JOIN Users u ON a.StudentID = u.UserID
                              WHERE j.CompanyID = @companyID
@@ -194,6 +194,28 @@ namespace OOP_Assignment_G10.Repositories
             }
 
             return dt;
+        }
+
+        public bool TerminateApplication(int applicationID) //terminate contract with interns (FIRE)
+        {
+            bool success = false;
+
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+
+                string sql = @"UPDATE Applications SET JobID = NULL, Salary = 0, Status = 'Terminated', UserResponse = 'N/A' WHERE ApplicationID = @ApplicationID";
+
+                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@ApplicationID", applicationID);
+
+                    int rows = cmd.ExecuteNonQuery();
+                    success = rows > 0;
+                }
+            }
+
+            return success;
         }
 
         public bool UpdateHumanResource(HumanResource humanResource)

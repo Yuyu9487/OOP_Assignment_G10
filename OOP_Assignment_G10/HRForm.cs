@@ -763,5 +763,41 @@ namespace OOP_Assignment_G10
 
         }
 
+        private void button1_Click(object sender, EventArgs e)
+        {
+            if (HR_CheckHired_DGVHiredStudents.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select an applicant to terminate.",
+                                "No Selection",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning);
+                return;
+            }
+
+            DataGridViewRow row = HR_CheckHired_DGVHiredStudents.SelectedRows[0];
+            int applicationID = Convert.ToInt32(row.Cells["ApplicationID"].Value);
+
+            DialogResult confirm = MessageBox.Show(
+                "Are you sure you want to TERMINATE this application?",
+                "Confirm Termination",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (confirm != DialogResult.Yes)
+                return;
+
+            bool success = repo.TerminateApplication(applicationID);
+
+            if (success)
+            {
+                MessageBox.Show("Application terminated successfully!");
+                DataTable dt = repo.GetHiredStudentsByCompany(humanResource.companyID);
+                HR_CheckHired_DGVHiredStudents.DataSource = dt;
+            }
+            else
+            {
+                MessageBox.Show("Failed to terminate application.");
+            }
+        }
     }
 }
