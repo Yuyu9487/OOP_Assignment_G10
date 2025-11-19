@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Windows.Forms.DataVisualization.Charting;
 
 
 namespace OOP_Assignment_G10.Repositories
@@ -199,6 +200,40 @@ namespace OOP_Assignment_G10.Repositories
                         command.Parameters.AddWithValue("@studentID", evaluation.studentID);
 
                         command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+        }
+
+
+        //Creat By Lee for Update Evaluation
+        public void UpdateEvaluation(Evaluation evaluation) //Create a new evaluation
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+                    string sql = "update Evaluations set Marks = @mark, Feedback = @feedback where EvaluationID = @evaluationID";
+
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@mark", evaluation.marks);              // .marks, .feedback . evaluationID -> have to follow 'MODEL' Evaluation given/set
+                        command.Parameters.AddWithValue("@Feedback", evaluation.feedback);
+                        command.Parameters.AddWithValue("@evaluationID", evaluation.evaluationID);
+                        int rows = command.ExecuteNonQuery();
+                        command.ExecuteNonQuery();
+
+                        if (rows == 0)
+                        {
+                            MessageBox.Show("No row was updated. Check EvaluationID value.");
+                        }
                     }
                 }
             }

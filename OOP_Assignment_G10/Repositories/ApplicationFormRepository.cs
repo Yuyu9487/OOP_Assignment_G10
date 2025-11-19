@@ -76,6 +76,7 @@ namespace OOP_Assignment_G10.Repositories
             }
             return null;
         }
+       
         public List<ApplicationForm> GetApplicationsWithStudentID(int studentID) //Get applications by student ID
         {
             List<ApplicationForm> applications = new List<ApplicationForm>();
@@ -277,6 +278,8 @@ namespace OOP_Assignment_G10.Repositories
             return null;
         }
 
+
+       
         public void GetStudentAcceptApplication(int ApplicationID) //Student accept an application, updating UserResponse to "Accepted"
         {
             try

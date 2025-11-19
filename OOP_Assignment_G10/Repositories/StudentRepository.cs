@@ -80,6 +80,7 @@ namespace OOP_Assignment_G10.Repositories
 
             return students;
         }
+    
 
         public List<Student> GetStudentsWithCompanyID(int companyID) //Get students by company ID
         {
@@ -178,6 +179,7 @@ namespace OOP_Assignment_G10.Repositories
             return null;
         }
 
+        
         public void CreateStudent(Student student) //Create a new student
         {
             try
