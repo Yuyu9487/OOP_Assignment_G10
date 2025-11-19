@@ -92,6 +92,7 @@
             this.HR_OfferInt_ScrollPanel = new System.Windows.Forms.Panel();
             this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
             this.HR_CheckHired_panel = new System.Windows.Forms.Panel();
+            this.HR_CheckHired_btnTerminate = new System.Windows.Forms.Button();
             this.HR_CheckHired_btnViewAllDetails = new System.Windows.Forms.Button();
             this.HR_CheckHired_DGVHiredStudents = new System.Windows.Forms.DataGridView();
             this.HR_CheckHired_lblCompanyName = new System.Windows.Forms.Label();
@@ -781,6 +782,7 @@
             // 
             // HR_CheckHired_panel
             // 
+            this.HR_CheckHired_panel.Controls.Add(this.HR_CheckHired_btnTerminate);
             this.HR_CheckHired_panel.Controls.Add(this.HR_CheckHired_btnViewAllDetails);
             this.HR_CheckHired_panel.Controls.Add(this.HR_CheckHired_DGVHiredStudents);
             this.HR_CheckHired_panel.Controls.Add(this.HR_CheckHired_lblCompanyName);
@@ -791,10 +793,22 @@
             this.HR_CheckHired_panel.TabIndex = 39;
             this.HR_CheckHired_panel.Visible = false;
             // 
+            // HR_CheckHired_btnTerminate
+            // 
+            this.HR_CheckHired_btnTerminate.AutoSize = true;
+            this.HR_CheckHired_btnTerminate.ForeColor = System.Drawing.Color.Red;
+            this.HR_CheckHired_btnTerminate.Location = new System.Drawing.Point(434, 595);
+            this.HR_CheckHired_btnTerminate.Name = "HR_CheckHired_btnTerminate";
+            this.HR_CheckHired_btnTerminate.Size = new System.Drawing.Size(181, 35);
+            this.HR_CheckHired_btnTerminate.TabIndex = 4;
+            this.HR_CheckHired_btnTerminate.Text = "Terminate";
+            this.HR_CheckHired_btnTerminate.UseVisualStyleBackColor = true;
+            this.HR_CheckHired_btnTerminate.Click += new System.EventHandler(this.button1_Click);
+            // 
             // HR_CheckHired_btnViewAllDetails
             // 
             this.HR_CheckHired_btnViewAllDetails.AutoSize = true;
-            this.HR_CheckHired_btnViewAllDetails.Location = new System.Drawing.Point(310, 595);
+            this.HR_CheckHired_btnViewAllDetails.Location = new System.Drawing.Point(164, 595);
             this.HR_CheckHired_btnViewAllDetails.Name = "HR_CheckHired_btnViewAllDetails";
             this.HR_CheckHired_btnViewAllDetails.Size = new System.Drawing.Size(181, 35);
             this.HR_CheckHired_btnViewAllDetails.TabIndex = 3;
@@ -839,8 +853,8 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.AliceBlue;
             this.ClientSize = new System.Drawing.Size(982, 644);
-            this.Controls.Add(this.HR_Panel_UpdOffer);
             this.Controls.Add(this.HR_CheckHired_panel);
+            this.Controls.Add(this.HR_Panel_UpdOffer);
             this.Controls.Add(this.HR_OfferInt_PanelMain);
             this.Controls.Add(this.HR_RevApp_panel);
             this.Controls.Add(this.HR_openMenu);
@@ -938,5 +952,6 @@
         private System.Windows.Forms.Label HR_UpdOff_lblJobTask;
         private System.Windows.Forms.ComboBox HR_UpdOff_cbStatus;
         private System.Windows.Forms.Button HR_UpdOff_btnDelete;
+        private System.Windows.Forms.Button HR_CheckHired_btnTerminate;
     }
 }

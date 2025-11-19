@@ -10,6 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
 
 namespace OOP_Assignment_G10.AdminInputForm
 {
@@ -98,6 +99,7 @@ namespace OOP_Assignment_G10.AdminInputForm
                 MessageBox.Show("Please fill in all student details.");
                 return;
             }
+            else if (repo.checkEmail(studentEmail)) return;
 
             User updateUser = new User()
             {
@@ -152,11 +154,6 @@ namespace OOP_Assignment_G10.AdminInputForm
             string password = Interaction.InputBox("Enter new password.", "Change Student '" + txtStudentName.Text.Trim() + "' Password", null);
             if (string.IsNullOrEmpty(password)) return;
             repo.UpdateUserPassword(_student.userID, password);
-        }
-
-        private void StudentProfileForm_Load(object sender, EventArgs e)
-        {
-
         }
     }
 }

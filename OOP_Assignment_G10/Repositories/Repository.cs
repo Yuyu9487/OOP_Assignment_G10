@@ -13,11 +13,28 @@ namespace OOP_Assignment_G10.Repositories
     public partial class Repository 
 
     {
-        private readonly string connectionString = "Data Source=DESKTOP-UJ4UFMF\\MSSQLSERVER03;Initial Catalog=OOPGroup10;Integrated Security=True;";
+        private readonly string connectionString = "Data Source=LAPTOP-CMMI8H6F\\MSSQLSERVER01;Initial Catalog = OOPGroup10; Integrated Security = True";
 
         private void connectionFail()
         {
             MessageBox.Show("Connection Fail, please check your 'connectionString' varial Ok or not (its in Repositories folder, Repository.cs)");
+        }
+
+        public bool checkEmail(string email)
+        {
+            //basic email validation
+            if (!email.Trim().Contains("@") || !email.Trim().Contains("."))
+            {
+                MessageBox.Show("Please enter a valid email.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            //email already exist in database
+            else if (CheckRepeatingEmail(email.Trim()) != null)
+            {
+                MessageBox.Show("Email already exists. Please use a different email.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            return true;
         }
     }
 }

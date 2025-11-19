@@ -11,6 +11,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
 
 namespace OOP_Assignment_G10.AdminInputForm
 {
@@ -110,6 +111,7 @@ namespace OOP_Assignment_G10.AdminInputForm
                 MessageBox.Show("Please fill in all supervisor details.");
                 return;
             }
+            else if (repo.checkEmail(studentEmail)) return;
 
             User updateUser = new User()
             {
