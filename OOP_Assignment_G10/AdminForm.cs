@@ -50,6 +50,19 @@ namespace OOP_Assignment_G10
         private void btnHideMenu_Click(object sender, EventArgs e)
         {
             panelMenu.Visible = false;
+            foreach (Panel panel in panels)
+            {
+                panel.Left = panelMenu.Left + 14;
+            }
+        }
+
+        private void btnOpenMenu_Click(object sender, EventArgs e)
+        {
+            panelMenu.Visible = true;
+            foreach(Panel panel in panels)
+            {
+                panel.Left = panelMenu.Right;
+            }
         }
 
         private void btnOpenProfile_Click(object sender, EventArgs e)
