@@ -706,14 +706,15 @@ namespace OOP_Assignment_G10
             // 
             // btnHideMenu
             // 
-            this.btnHideMenu.ForeColor = System.Drawing.Color.Red;
-            this.btnHideMenu.Location = new System.Drawing.Point(131, 4);
+            this.btnHideMenu.ForeColor = System.Drawing.Color.DarkSlateGray;
+            this.btnHideMenu.Location = new System.Drawing.Point(117, 4);
             this.btnHideMenu.Margin = new System.Windows.Forms.Padding(2);
             this.btnHideMenu.Name = "btnHideMenu";
-            this.btnHideMenu.Size = new System.Drawing.Size(33, 32);
+            this.btnHideMenu.Size = new System.Drawing.Size(47, 24);
             this.btnHideMenu.TabIndex = 2;
-            this.btnHideMenu.Text = "X";
+            this.btnHideMenu.Text = "Hide";
             this.btnHideMenu.UseVisualStyleBackColor = true;
+            this.btnHideMenu.Click += new System.EventHandler(this.btnHideMenu_Click);
             // 
             // panelReport
             // 
