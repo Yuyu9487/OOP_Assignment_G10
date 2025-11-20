@@ -68,7 +68,7 @@ namespace OOP_Assignment_G10.AdminAdditionForm
                 MessageBox.Show("Please enter all profile detail.");
                 return;
             }
-            else if (repo.checkEmail(email)) return;
+            else if (!repo.checkEmail(email, _HR.userID)) return;
 
             User updateUser = new User()
             {
@@ -85,10 +85,10 @@ namespace OOP_Assignment_G10.AdminAdditionForm
                 companyID = companyID
             };
             string updateInfo = "";
-            if(repo.UpdateUser(updateUser)) updateInfo += "User Update Sussesfully\n";
-            else updateInfo += "User Update Fail\n";
-            if(repo.UpdateHumanResource(updateHR)) updateInfo += "HR Update Sussesfully\n";
-            else updateInfo += "HR Update Fail\n";
+            if(repo.UpdateUser(updateUser)) updateInfo += "User Update Sussesfully.\n";
+            else updateInfo += "User Update Fail.\n";
+            if(repo.UpdateHumanResource(updateHR)) updateInfo += "HR Update Sussesfully.\n";
+            else updateInfo += "HR Update Fail.\n";
             loadHRProfile();
             MessageBox.Show(updateInfo, "Update Infomation", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }

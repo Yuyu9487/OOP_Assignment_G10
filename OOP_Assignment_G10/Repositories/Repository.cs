@@ -19,7 +19,7 @@ namespace OOP_Assignment_G10.Repositories
             MessageBox.Show("Connection Fail, please check your 'connectionString' varial Ok or not (its in Repositories folder, Repository.cs)");
         }
 
-        public bool checkEmail(string email)
+        public bool checkEmail(string email, int userID = 0)
         {
             //basic email validation
             if (!email.Trim().Contains("@") || !email.Trim().Contains("."))
@@ -28,7 +28,7 @@ namespace OOP_Assignment_G10.Repositories
                 return false;
             }
             //email already exist in database
-            else if (CheckRepeatingEmail(email.Trim()) != null)
+            else if (CheckRepeatingEmail(email.Trim(), userID) != null)
             {
                 MessageBox.Show("Email already exists. Please use a different email.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;

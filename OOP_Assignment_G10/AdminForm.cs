@@ -89,8 +89,6 @@ namespace OOP_Assignment_G10
         private void btnExit_Click(object sender, EventArgs e)
         {
             this.Close();
-            HomeForm homeForm = new HomeForm();
-            homeForm.Show();
         }
 
         // Profile
@@ -115,13 +113,16 @@ namespace OOP_Assignment_G10
                 string name = txtProfileName.Text.Trim();
                 string email = txtProfileEmail.Text.Trim();
                 string contact = txtProfileContact.Text.Trim();
+                txtProfileName.ReadOnly = true;
+                txtProfileEmail.ReadOnly = true;
+                txtProfileContact.ReadOnly = true;
                 btnProfileEdit.Text = "Edit";
                 if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(email))
                 {
                     MessageBox.Show("Please Enter your profile detail.");
                     return;
                 }
-                else if (repo.checkEmail(email)) return;
+                else if (!repo.checkEmail(email)) return;
                 User user = new User()
                 {
                     userID = _user.userID,
@@ -129,9 +130,6 @@ namespace OOP_Assignment_G10
                     email = email,
                     contact = contact
                 };
-                txtProfileName.ReadOnly = true;
-                txtProfileEmail.ReadOnly = true;
-                txtProfileContact.ReadOnly = true;
                 repo.UpdateUser(user);
                 _user = repo.GetUser(_user.userID);
             }
@@ -204,7 +202,7 @@ namespace OOP_Assignment_G10
         private void btnAddUser_Click(object sender, EventArgs e)
         {
             AddUserForm addUserForm = new AddUserForm();
-            addUserForm.Show();
+            addUserForm.ShowDialog();
             displayUser_dgvUsers();
         }
 
@@ -314,7 +312,7 @@ namespace OOP_Assignment_G10
         private void btnAddCompany_Click(object sender, EventArgs e)
         {
             AddCompanyForm addCompanyForm = new AddCompanyForm();
-            addCompanyForm.Show();
+            addCompanyForm.ShowDialog();
             displayCompany_dgvCompanies();
         }
 

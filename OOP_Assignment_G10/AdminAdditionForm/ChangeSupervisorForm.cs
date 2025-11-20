@@ -16,7 +16,7 @@ namespace OOP_Assignment_G10.AdminInputForm
     {
         private Repository repo = new Repository();
 
-        public int supervisorUserIDResult;
+        public int supervisorIDResult;
         public ChangeSupervisorForm()
         {
             InitializeComponent();
@@ -52,14 +52,21 @@ namespace OOP_Assignment_G10.AdminInputForm
         private void btnComfirm_Click(object sender, EventArgs e)
         {
             if (dgvSupervisors.SelectedRows.Count < 1) return;
-            supervisorUserIDResult = Convert.ToInt32(dgvSupervisors.SelectedRows[0].Cells[0].Value);
+            int userID = Convert.ToInt32(dgvSupervisors.SelectedRows[0].Cells[0].Value);
+            Supervisor supervisor = repo.GetSupervisorWithUserID(userID);
+            if (supervisor == null)
+            {
+                MessageBox.Show("Failed to get supervisor data.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            supervisorIDResult = supervisor.supervisorID;
             this.DialogResult = DialogResult.OK;
             Close();
         }
 
         private void btnCancel_Click(object sender, EventArgs e)
         {
-            supervisorUserIDResult = 0;
+            supervisorIDResult = 0;
             this.DialogResult = DialogResult.Cancel;
             Close();
         }

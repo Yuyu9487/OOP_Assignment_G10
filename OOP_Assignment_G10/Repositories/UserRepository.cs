@@ -281,7 +281,7 @@ namespace OOP_Assignment_G10.Repositories
 
             return null;
         }
-        public User CheckRepeatingEmail(string email) //Check if email already exists
+        public User CheckRepeatingEmail(string email, int userID = 0) //Check if email already exists
         {
             try
             {
@@ -291,9 +291,11 @@ namespace OOP_Assignment_G10.Repositories
                     connection.Open();
 
                     string sql = "SELECT * FROM Users WHERE Email = @email";
+                    if (userID != 0) sql += " AND UserID != @userID";
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
                         command.Parameters.AddWithValue("@email", email);
+                        if (userID != 0) command.Parameters.AddWithValue("@userID", userID); ;
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
                             while (reader.Read())
