@@ -221,7 +221,7 @@ namespace OOP_Assignment_G10
 
         private void btnAddUser_Click(object sender, EventArgs e)
         {
-            AddUserForm addUserForm = new AddUserForm();
+            CreateUserForm addUserForm = new CreateUserForm();
             addUserForm.ShowDialog();
             displayUser_dgvUsers();
         }
@@ -331,7 +331,7 @@ namespace OOP_Assignment_G10
 
         private void btnAddCompany_Click(object sender, EventArgs e)
         {
-            AddCompanyForm addCompanyForm = new AddCompanyForm();
+            CreateCompanyForm addCompanyForm = new CreateCompanyForm();
             addCompanyForm.ShowDialog();
             displayCompany_dgvCompanies();
         }

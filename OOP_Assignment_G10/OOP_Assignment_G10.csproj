@@ -66,11 +66,11 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="AdminAdditionForm\AddCompanyForm.cs">
+    <Compile Include="AdminAdditionForm\CreateCompanyForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="AdminAdditionForm\AddCompanyForm.Designer.cs">
-      <DependentUpon>AddCompanyForm.cs</DependentUpon>
+    <Compile Include="AdminAdditionForm\CreateCompanyForm.Designer.cs">
+      <DependentUpon>CreateCompanyForm.cs</DependentUpon>
     </Compile>
     <Compile Include="AdminAdditionForm\AddStudentForm.cs">
       <SubType>Form</SubType>
@@ -78,11 +78,11 @@
     <Compile Include="AdminAdditionForm\AddStudentForm.Designer.cs">
       <DependentUpon>AddStudentForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="AdminAdditionForm\AddUserForm.cs">
+    <Compile Include="AdminAdditionForm\CreateUserForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="AdminAdditionForm\AddUserForm.Designer.cs">
-      <DependentUpon>AddUserForm.cs</DependentUpon>
+    <Compile Include="AdminAdditionForm\CreateUserForm.Designer.cs">
+      <DependentUpon>CreateUserForm.cs</DependentUpon>
     </Compile>
     <Compile Include="AdminAdditionForm\AdminProfileForm.cs">
       <SubType>Form</SubType>
@@ -229,14 +229,14 @@
     <Compile Include="Lee_SPV\SupervisorForm.Designer.cs">
       <DependentUpon>SupervisorForm.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="AdminAdditionForm\AddCompanyForm.resx">
-      <DependentUpon>AddCompanyForm.cs</DependentUpon>
+    <EmbeddedResource Include="AdminAdditionForm\CreateCompanyForm.resx">
+      <DependentUpon>CreateCompanyForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="AdminAdditionForm\AddStudentForm.resx">
       <DependentUpon>AddStudentForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="AdminAdditionForm\AddUserForm.resx">
-      <DependentUpon>AddUserForm.cs</DependentUpon>
+    <EmbeddedResource Include="AdminAdditionForm\CreateUserForm.resx">
+      <DependentUpon>CreateUserForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="AdminAdditionForm\AdminProfileForm.resx">
       <DependentUpon>AdminProfileForm.cs</DependentUpon>
