@@ -10,5 +10,29 @@ namespace OOP_Assignment_G10.Models
     {
         public int supervisorID;
         public int userID;
+
+        public Evaluation Evaluation
+        {
+            get => default;
+            set
+            {
+            }
+        }
+
+        public Student StudentAssignedToSupervisor
+        {
+            get => default;
+            set
+            {
+            }
+        }
+
+        public Evaluation EvaluatedBySupervisor
+        {
+            get => default;
+            set
+            {
+            }
+        }
     }
 }

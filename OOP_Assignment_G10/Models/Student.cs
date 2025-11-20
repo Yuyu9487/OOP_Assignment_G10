@@ -12,5 +12,53 @@ namespace OOP_Assignment_G10.Models
         public int userID;
         public int jobID;
         public int supervisorID;
+
+        public Evaluation Evaluation
+        {
+            get => default;
+            set
+            {
+            }
+        }
+
+        public Logbook Logbook
+        {
+            get => default;
+            set
+            {
+            }
+        }
+
+        public ApplicationForm ApplicationForm
+        {
+            get => default;
+            set
+            {
+            }
+        }
+
+        public Evaluation StudentHasEvaluation
+        {
+            get => default;
+            set
+            {
+            }
+        }
+
+        public Logbook StudentWritesLogbook
+        {
+            get => default;
+            set
+            {
+            }
+        }
+
+        public ApplicationForm StudentSubmitsApplication
+        {
+            get => default;
+            set
+            {
+            }
+        }
     }
 }

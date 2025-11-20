@@ -289,7 +289,7 @@
       <SubType>Designer</SubType>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <None Include="Models\CompanyClassDiagram.cd" />
+    <None Include="ClassDiagram1.cd" />
     <None Include="StudentForm.resx">
       <DependentUpon>StudentForm.cs</DependentUpon>
     </None>
