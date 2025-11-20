@@ -75,6 +75,7 @@ namespace OOP_Assignment_G10
                 HR_Panel_UpdOffer.Location = new Point(140, 0);
                 HR_RevApp_panel.Location = new Point(140, 0);
                 HR_CheckHired_panel.Location = new Point(140, 0);
+                HR_Profile_panel.Location = new Point(140, 0);
                 HR_OfferInt_ScrollPanel.Location = new Point(180, 30);
             }
         }
@@ -93,6 +94,7 @@ namespace OOP_Assignment_G10
                 HR_Panel_UpdOffer.Location = new Point(80, 0);
                 HR_RevApp_panel.Location = new Point(80, 0);
                 HR_CheckHired_panel.Location = new Point(80, 0);
+                HR_Profile_panel.Location = new Point(80, 0);
                 HR_OfferInt_ScrollPanel.Location = new Point(135, 30);
             }
         }
