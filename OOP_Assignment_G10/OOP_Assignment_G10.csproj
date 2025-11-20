@@ -55,6 +55,7 @@
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -164,14 +165,26 @@
     <Compile Include="Lee Creative\GhostButton.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Lee Creative\Link Button.cs">
+    <Compile Include="Lee Creative\link_btn.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Lee_SPV\SPV2.cs">
+    <Compile Include="Lee_SPV\Add_Student.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Lee_SPV\SPV2.Designer.cs">
-      <DependentUpon>SPV2.cs</DependentUpon>
+    <Compile Include="Lee_SPV\Add_Student.Designer.cs">
+      <DependentUpon>Add_Student.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Lee_SPV\Records%28ApplicationFormUI%29.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Lee_SPV\Records%28ApplicationFormUI%29.Designer.cs">
+      <DependentUpon>Records%28ApplicationFormUI%29.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Lee_SPV\Intern_info_change.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Lee_SPV\Intern_info_change.Designer.cs">
+      <DependentUpon>Intern_info_change.cs</DependentUpon>
     </Compile>
     <Compile Include="Models\ApplicationForm.cs" />
     <Compile Include="Models\Company.cs" />
@@ -262,14 +275,21 @@
     <EmbeddedResource Include="HRForm.resx">
       <DependentUpon>HRForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Lee_SPV\SPV2.resx">
-      <DependentUpon>SPV2.cs</DependentUpon>
+    <EmbeddedResource Include="Lee_SPV\Add_Student.resx">
+      <DependentUpon>Add_Student.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Lee_SPV\Records%28ApplicationFormUI%29.resx">
+      <DependentUpon>Records%28ApplicationFormUI%29.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Lee_SPV\Intern_info_change.resx">
+      <DependentUpon>Intern_info_change.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <SubType>Designer</SubType>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <None Include="Models\CompanyClassDiagram.cd" />
     <None Include="StudentForm.resx">
       <DependentUpon>StudentForm.cs</DependentUpon>
     </None>

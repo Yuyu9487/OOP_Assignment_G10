@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Windows.Forms.DataVisualization.Charting;
 
 
 namespace OOP_Assignment_G10.Repositories
@@ -40,7 +41,8 @@ namespace OOP_Assignment_G10.Repositories
             }
             catch (Exception ex)
             {
-                Console.WriteLine("Exception: " + ex.ToString());
+                MessageBox.Show("GetEvaluations ERROR:\n" + ex.Message);
+                //Console.WriteLine("Exception: " + ex.ToString());
             }
 
             return evaluations;
@@ -187,18 +189,51 @@ namespace OOP_Assignment_G10.Repositories
                     if (connection == null) connectionFail();
                     connection.Open();
                     string sql = "INSERT INTO Evaluations " +
-                                 "(EvaluationID, Marks, Feedback, SupervisorID, StudentID) " +
-                                 "VALUES (@evaluationID, @marks, @feedback, @supervisorID, @studentID)";
+                                 "(Marks, Feedback, SupervisorID, StudentID) " +
+                                 "VALUES (@marks, @feedback, @supervisorID, @studentID)";
 
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
-                        command.Parameters.AddWithValue("@evaluationID", evaluation.evaluationID);
                         command.Parameters.AddWithValue("@marks", evaluation.marks);
                         command.Parameters.AddWithValue("@feedback", evaluation.feedback);
                         command.Parameters.AddWithValue("@supervisorID", evaluation.supervisorID);
                         command.Parameters.AddWithValue("@studentID", evaluation.studentID);
 
                         command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+        }
+
+
+        //Creat By Lee for Update Evaluation
+        public void UpdateEvaluation(Evaluation evaluation) //Create a new evaluation
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+                    string sql = "update Evaluations set Marks = @mark, Feedback = @feedback where EvaluationID = @evaluationID";
+
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@mark", evaluation.marks);              // .marks, .feedback . evaluationID -> have to follow 'MODEL' Evaluation given/set
+                        command.Parameters.AddWithValue("@Feedback", evaluation.feedback);
+                        command.Parameters.AddWithValue("@evaluationID", evaluation.evaluationID);
+                        int rows = command.ExecuteNonQuery();
+                        command.ExecuteNonQuery();
+
+                        if (rows == 0)
+                        {
+                            MessageBox.Show("No row was updated. Check EvaluationID value.");
+                        }
                     }
                 }
             }

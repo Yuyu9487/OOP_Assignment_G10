@@ -39,7 +39,7 @@
             // 
             // btnSearch
             // 
-            this.btnSearch.Location = new System.Drawing.Point(487, 10);
+            this.btnSearch.Location = new System.Drawing.Point(779, 10);
             this.btnSearch.Name = "btnSearch";
             this.btnSearch.Size = new System.Drawing.Size(109, 27);
             this.btnSearch.TabIndex = 22;
@@ -73,12 +73,12 @@
             this.dgvSupervisors.RowHeadersWidth = 51;
             this.dgvSupervisors.RowTemplate.Height = 24;
             this.dgvSupervisors.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvSupervisors.Size = new System.Drawing.Size(584, 361);
+            this.dgvSupervisors.Size = new System.Drawing.Size(876, 361);
             this.dgvSupervisors.TabIndex = 18;
             // 
             // btnCancel
             // 
-            this.btnCancel.Location = new System.Drawing.Point(514, 409);
+            this.btnCancel.Location = new System.Drawing.Point(806, 409);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(82, 29);
             this.btnCancel.TabIndex = 17;
@@ -100,7 +100,8 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(609, 450);
+            this.BackColor = System.Drawing.Color.AliceBlue;
+            this.ClientSize = new System.Drawing.Size(900, 450);
             this.Controls.Add(this.btnSearch);
             this.Controls.Add(this.lblNameFilter);
             this.Controls.Add(this.txtNameFilter);

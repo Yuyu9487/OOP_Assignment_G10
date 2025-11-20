@@ -46,6 +46,41 @@ namespace OOP_Assignment_G10.Repositories
 
             return applications;
         }
+
+        public List<ApplicationForm> GetApplicationWithStatus(string status) // Get Application with status
+        {
+            List<ApplicationForm> applications = new List<ApplicationForm>();
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Applications WHERE Status = @status";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@status", status);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                ApplicationForm application = getApplicationFromReader(reader);
+
+                                applications.Add(application);
+                            }
+                        }
+                    }
+                }
+                return applications;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+            return null;
+        }
+
         public ApplicationForm GetAcceptedApplicationWithStudentID(int studentID) //student's job
         {
             try
@@ -76,6 +111,7 @@ namespace OOP_Assignment_G10.Repositories
             }
             return null;
         }
+       
         public List<ApplicationForm> GetApplicationsWithStudentID(int studentID) //Get applications by student ID
         {
             List<ApplicationForm> applications = new List<ApplicationForm>();
@@ -91,6 +127,39 @@ namespace OOP_Assignment_G10.Repositories
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
                         command.Parameters.AddWithValue("@studentID", studentID);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                applications.Add(getApplicationFromReader(reader));
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+
+            return applications;
+        }
+
+        public List<ApplicationForm> GetStudentAcceptedJobList() //Get applications by student ID
+        {
+            List<ApplicationForm> applications = new List<ApplicationForm>();
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+
+                    string sql = "SELECT * FROM Applications WHERE UserResponse = @UserResponse";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@UserResponse", "Accepted");
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
                             while (reader.Read())
@@ -244,6 +313,8 @@ namespace OOP_Assignment_G10.Repositories
             return null;
         }
 
+
+       
         public void GetStudentAcceptApplication(int ApplicationID) //Student accept an application, updating UserResponse to "Accepted"
         {
             try

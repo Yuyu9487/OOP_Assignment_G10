@@ -10,16 +10,11 @@ using System.Windows.Forms;
 
 namespace OOP_Assignment_G10.Lee_SPV
 {
-    public partial class SPV2 : Form
+    public partial class Intern_info_change : Form
     {
-        public SPV2()
+        public Intern_info_change()
         {
             InitializeComponent();
-        }
-
-        private void SPV2_Load(object sender, EventArgs e)
-        {
-
         }
     }
 }

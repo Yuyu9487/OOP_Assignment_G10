@@ -50,7 +50,7 @@
             this.txtJobID.Location = new System.Drawing.Point(104, 50);
             this.txtJobID.Name = "txtJobID";
             this.txtJobID.ReadOnly = true;
-            this.txtJobID.Size = new System.Drawing.Size(463, 22);
+            this.txtJobID.Size = new System.Drawing.Size(241, 22);
             this.txtJobID.TabIndex = 51;
             // 
             // lblJobID
@@ -67,7 +67,7 @@
             this.txtJobName.Location = new System.Drawing.Point(104, 79);
             this.txtJobName.Name = "txtJobName";
             this.txtJobName.ReadOnly = true;
-            this.txtJobName.Size = new System.Drawing.Size(463, 22);
+            this.txtJobName.Size = new System.Drawing.Size(761, 22);
             this.txtJobName.TabIndex = 49;
             // 
             // lblJobName
@@ -83,7 +83,7 @@
             // 
             this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnClose.ForeColor = System.Drawing.Color.Red;
-            this.btnClose.Location = new System.Drawing.Point(483, 14);
+            this.btnClose.Location = new System.Drawing.Point(781, 12);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(84, 27);
             this.btnClose.TabIndex = 47;
@@ -115,7 +115,7 @@
             this.txtJobSalary.Location = new System.Drawing.Point(104, 177);
             this.txtJobSalary.Name = "txtJobSalary";
             this.txtJobSalary.ReadOnly = true;
-            this.txtJobSalary.Size = new System.Drawing.Size(376, 22);
+            this.txtJobSalary.Size = new System.Drawing.Size(761, 22);
             this.txtJobSalary.TabIndex = 55;
             // 
             // lblJobSalary
@@ -157,7 +157,7 @@
             // 
             this.rtxJobQuantification.Location = new System.Drawing.Point(104, 107);
             this.rtxJobQuantification.Name = "rtxJobQuantification";
-            this.rtxJobQuantification.Size = new System.Drawing.Size(463, 64);
+            this.rtxJobQuantification.Size = new System.Drawing.Size(761, 64);
             this.rtxJobQuantification.TabIndex = 60;
             this.rtxJobQuantification.Text = "";
             // 
@@ -165,7 +165,7 @@
             // 
             this.rtxJobTask.Location = new System.Drawing.Point(104, 205);
             this.rtxJobTask.Name = "rtxJobTask";
-            this.rtxJobTask.Size = new System.Drawing.Size(463, 175);
+            this.rtxJobTask.Size = new System.Drawing.Size(761, 175);
             this.rtxJobTask.TabIndex = 61;
             this.rtxJobTask.Text = "";
             // 
@@ -183,7 +183,8 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(589, 428);
+            this.BackColor = System.Drawing.Color.AliceBlue;
+            this.ClientSize = new System.Drawing.Size(877, 428);
             this.Controls.Add(this.btnChangeJobStatus);
             this.Controls.Add(this.rtxJobTask);
             this.Controls.Add(this.rtxJobQuantification);
@@ -200,7 +201,7 @@
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.lblJobProfile);
             this.Name = "JobProfileForm";
-            this.Text = "JobProfileForm";
+            this.Text = "Job Profile";
             this.ResumeLayout(false);
             this.PerformLayout();
 

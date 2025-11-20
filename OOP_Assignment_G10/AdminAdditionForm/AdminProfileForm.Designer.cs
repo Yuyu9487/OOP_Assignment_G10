@@ -164,6 +164,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.AliceBlue;
             this.ClientSize = new System.Drawing.Size(605, 180);
             this.Controls.Add(this.btnAdmin_ChangePassword);
             this.Controls.Add(this.btnAdminProfileReset);
@@ -179,7 +180,7 @@
             this.Controls.Add(this.btnAdminClose);
             this.Controls.Add(this.lblAdminProfile);
             this.Name = "AdminProfileForm";
-            this.Text = "AdminProfileForm";
+            this.Text = "Admin Profile";
             this.ResumeLayout(false);
             this.PerformLayout();
 

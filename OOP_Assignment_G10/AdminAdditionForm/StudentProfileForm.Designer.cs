@@ -131,23 +131,23 @@
             this.grpStudent_Supervisor.Controls.Add(this.lblStudent_SupervisorID);
             this.grpStudent_Supervisor.Location = new System.Drawing.Point(3, 300);
             this.grpStudent_Supervisor.Name = "grpStudent_Supervisor";
-            this.grpStudent_Supervisor.Size = new System.Drawing.Size(588, 86);
+            this.grpStudent_Supervisor.Size = new System.Drawing.Size(885, 86);
             this.grpStudent_Supervisor.TabIndex = 47;
             this.grpStudent_Supervisor.TabStop = false;
             this.grpStudent_Supervisor.Text = "Supervisor";
             // 
             // txtStudent_SupervisorContact
             // 
-            this.txtStudent_SupervisorContact.Location = new System.Drawing.Point(385, 49);
+            this.txtStudent_SupervisorContact.Location = new System.Drawing.Point(534, 49);
             this.txtStudent_SupervisorContact.Name = "txtStudent_SupervisorContact";
             this.txtStudent_SupervisorContact.ReadOnly = true;
-            this.txtStudent_SupervisorContact.Size = new System.Drawing.Size(172, 22);
+            this.txtStudent_SupervisorContact.Size = new System.Drawing.Size(336, 22);
             this.txtStudent_SupervisorContact.TabIndex = 28;
             // 
             // lblStudent_SupervisorContact
             // 
             this.lblStudent_SupervisorContact.AutoSize = true;
-            this.lblStudent_SupervisorContact.Location = new System.Drawing.Point(304, 55);
+            this.lblStudent_SupervisorContact.Location = new System.Drawing.Point(462, 55);
             this.lblStudent_SupervisorContact.Name = "lblStudent_SupervisorContact";
             this.lblStudent_SupervisorContact.Size = new System.Drawing.Size(55, 16);
             this.lblStudent_SupervisorContact.TabIndex = 27;
@@ -155,16 +155,16 @@
             // 
             // txtStudent_SupervisorEmail
             // 
-            this.txtStudent_SupervisorEmail.Location = new System.Drawing.Point(385, 21);
+            this.txtStudent_SupervisorEmail.Location = new System.Drawing.Point(534, 21);
             this.txtStudent_SupervisorEmail.Name = "txtStudent_SupervisorEmail";
             this.txtStudent_SupervisorEmail.ReadOnly = true;
-            this.txtStudent_SupervisorEmail.Size = new System.Drawing.Size(172, 22);
+            this.txtStudent_SupervisorEmail.Size = new System.Drawing.Size(336, 22);
             this.txtStudent_SupervisorEmail.TabIndex = 26;
             // 
             // lblStudent_SupervisorEmail
             // 
             this.lblStudent_SupervisorEmail.AutoSize = true;
-            this.lblStudent_SupervisorEmail.Location = new System.Drawing.Point(304, 24);
+            this.lblStudent_SupervisorEmail.Location = new System.Drawing.Point(462, 24);
             this.lblStudent_SupervisorEmail.Name = "lblStudent_SupervisorEmail";
             this.lblStudent_SupervisorEmail.Size = new System.Drawing.Size(44, 16);
             this.lblStudent_SupervisorEmail.TabIndex = 25;
@@ -175,7 +175,7 @@
             this.txtStudent_SupervisorName.Location = new System.Drawing.Point(80, 49);
             this.txtStudent_SupervisorName.Name = "txtStudent_SupervisorName";
             this.txtStudent_SupervisorName.ReadOnly = true;
-            this.txtStudent_SupervisorName.Size = new System.Drawing.Size(172, 22);
+            this.txtStudent_SupervisorName.Size = new System.Drawing.Size(363, 22);
             this.txtStudent_SupervisorName.TabIndex = 22;
             // 
             // lblStudent_SupervisorName
@@ -220,23 +220,23 @@
             this.grpStudent_Job.Controls.Add(this.lblStudent_JobID);
             this.grpStudent_Job.Location = new System.Drawing.Point(3, 172);
             this.grpStudent_Job.Name = "grpStudent_Job";
-            this.grpStudent_Job.Size = new System.Drawing.Size(588, 122);
+            this.grpStudent_Job.Size = new System.Drawing.Size(885, 122);
             this.grpStudent_Job.TabIndex = 46;
             this.grpStudent_Job.TabStop = false;
             this.grpStudent_Job.Text = "Job";
             // 
             // txtStudent_JobCompanyName
             // 
-            this.txtStudent_JobCompanyName.Location = new System.Drawing.Point(385, 21);
+            this.txtStudent_JobCompanyName.Location = new System.Drawing.Point(80, 80);
             this.txtStudent_JobCompanyName.Name = "txtStudent_JobCompanyName";
             this.txtStudent_JobCompanyName.ReadOnly = true;
-            this.txtStudent_JobCompanyName.Size = new System.Drawing.Size(172, 22);
+            this.txtStudent_JobCompanyName.Size = new System.Drawing.Size(404, 22);
             this.txtStudent_JobCompanyName.TabIndex = 30;
             // 
             // lblStudent_JobCompanyName
             // 
             this.lblStudent_JobCompanyName.AutoSize = true;
-            this.lblStudent_JobCompanyName.Location = new System.Drawing.Point(304, 24);
+            this.lblStudent_JobCompanyName.Location = new System.Drawing.Point(6, 83);
             this.lblStudent_JobCompanyName.Name = "lblStudent_JobCompanyName";
             this.lblStudent_JobCompanyName.Size = new System.Drawing.Size(68, 16);
             this.lblStudent_JobCompanyName.TabIndex = 29;
@@ -244,16 +244,16 @@
             // 
             // txtStudent_JobEndDate
             // 
-            this.txtStudent_JobEndDate.Location = new System.Drawing.Point(385, 77);
+            this.txtStudent_JobEndDate.Location = new System.Drawing.Point(577, 80);
             this.txtStudent_JobEndDate.Name = "txtStudent_JobEndDate";
             this.txtStudent_JobEndDate.ReadOnly = true;
-            this.txtStudent_JobEndDate.Size = new System.Drawing.Size(172, 22);
+            this.txtStudent_JobEndDate.Size = new System.Drawing.Size(293, 22);
             this.txtStudent_JobEndDate.TabIndex = 28;
             // 
             // lblStudent_JobEndDate
             // 
             this.lblStudent_JobEndDate.AutoSize = true;
-            this.lblStudent_JobEndDate.Location = new System.Drawing.Point(304, 83);
+            this.lblStudent_JobEndDate.Location = new System.Drawing.Point(501, 83);
             this.lblStudent_JobEndDate.Name = "lblStudent_JobEndDate";
             this.lblStudent_JobEndDate.Size = new System.Drawing.Size(66, 16);
             this.lblStudent_JobEndDate.TabIndex = 27;
@@ -261,16 +261,16 @@
             // 
             // txtStudent_JobStartDate
             // 
-            this.txtStudent_JobStartDate.Location = new System.Drawing.Point(385, 49);
+            this.txtStudent_JobStartDate.Location = new System.Drawing.Point(576, 52);
             this.txtStudent_JobStartDate.Name = "txtStudent_JobStartDate";
             this.txtStudent_JobStartDate.ReadOnly = true;
-            this.txtStudent_JobStartDate.Size = new System.Drawing.Size(172, 22);
+            this.txtStudent_JobStartDate.Size = new System.Drawing.Size(293, 22);
             this.txtStudent_JobStartDate.TabIndex = 26;
             // 
             // lblStudent_JobStartDate
             // 
             this.lblStudent_JobStartDate.AutoSize = true;
-            this.lblStudent_JobStartDate.Location = new System.Drawing.Point(304, 52);
+            this.lblStudent_JobStartDate.Location = new System.Drawing.Point(501, 55);
             this.lblStudent_JobStartDate.Name = "lblStudent_JobStartDate";
             this.lblStudent_JobStartDate.Size = new System.Drawing.Size(69, 16);
             this.lblStudent_JobStartDate.TabIndex = 25;
@@ -278,16 +278,16 @@
             // 
             // txtStudent_JobSalary
             // 
-            this.txtStudent_JobSalary.Location = new System.Drawing.Point(80, 77);
+            this.txtStudent_JobSalary.Location = new System.Drawing.Point(577, 21);
             this.txtStudent_JobSalary.Name = "txtStudent_JobSalary";
             this.txtStudent_JobSalary.ReadOnly = true;
-            this.txtStudent_JobSalary.Size = new System.Drawing.Size(172, 22);
+            this.txtStudent_JobSalary.Size = new System.Drawing.Size(293, 22);
             this.txtStudent_JobSalary.TabIndex = 24;
             // 
             // lblStudent_JobSalary
             // 
             this.lblStudent_JobSalary.AutoSize = true;
-            this.lblStudent_JobSalary.Location = new System.Drawing.Point(8, 83);
+            this.lblStudent_JobSalary.Location = new System.Drawing.Point(501, 24);
             this.lblStudent_JobSalary.Name = "lblStudent_JobSalary";
             this.lblStudent_JobSalary.Size = new System.Drawing.Size(49, 16);
             this.lblStudent_JobSalary.TabIndex = 23;
@@ -298,7 +298,7 @@
             this.txtStudent_JobName.Location = new System.Drawing.Point(80, 49);
             this.txtStudent_JobName.Name = "txtStudent_JobName";
             this.txtStudent_JobName.ReadOnly = true;
-            this.txtStudent_JobName.Size = new System.Drawing.Size(172, 22);
+            this.txtStudent_JobName.Size = new System.Drawing.Size(404, 22);
             this.txtStudent_JobName.TabIndex = 22;
             // 
             // lblStudent_JobName
@@ -348,7 +348,7 @@
             // 
             this.txtStudentContact.Location = new System.Drawing.Point(83, 103);
             this.txtStudentContact.Name = "txtStudentContact";
-            this.txtStudentContact.Size = new System.Drawing.Size(477, 22);
+            this.txtStudentContact.Size = new System.Drawing.Size(790, 22);
             this.txtStudentContact.TabIndex = 43;
             // 
             // lblStudentContact
@@ -364,7 +364,7 @@
             // 
             this.txtStudentEmail.Location = new System.Drawing.Point(83, 72);
             this.txtStudentEmail.Name = "txtStudentEmail";
-            this.txtStudentEmail.Size = new System.Drawing.Size(477, 22);
+            this.txtStudentEmail.Size = new System.Drawing.Size(790, 22);
             this.txtStudentEmail.TabIndex = 41;
             // 
             // lblStudentEmail
@@ -380,7 +380,7 @@
             // 
             this.txtStudentName.Location = new System.Drawing.Point(338, 42);
             this.txtStudentName.Name = "txtStudentName";
-            this.txtStudentName.Size = new System.Drawing.Size(222, 22);
+            this.txtStudentName.Size = new System.Drawing.Size(534, 22);
             this.txtStudentName.TabIndex = 38;
             // 
             // lblStudentName
@@ -396,7 +396,7 @@
             // 
             this.btnStudentClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnStudentClose.ForeColor = System.Drawing.Color.Red;
-            this.btnStudentClose.Location = new System.Drawing.Point(507, 6);
+            this.btnStudentClose.Location = new System.Drawing.Point(789, 8);
             this.btnStudentClose.Name = "btnStudentClose";
             this.btnStudentClose.Size = new System.Drawing.Size(84, 27);
             this.btnStudentClose.TabIndex = 36;
@@ -418,7 +418,8 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(596, 436);
+            this.BackColor = System.Drawing.Color.AliceBlue;
+            this.ClientSize = new System.Drawing.Size(900, 436);
             this.Controls.Add(this.btnStudent_ChangePassword);
             this.Controls.Add(this.btnStudentProfileReset);
             this.Controls.Add(this.btnStudentChangeJob);
@@ -437,7 +438,7 @@
             this.Controls.Add(this.btnStudentClose);
             this.Controls.Add(this.lblStudentProfile);
             this.Name = "StudentProfileForm";
-            this.Text = "StudentProfileForm";
+            this.Text = "Student Profile";
             this.grpStudent_Supervisor.ResumeLayout(false);
             this.grpStudent_Supervisor.PerformLayout();
             this.grpStudent_Job.ResumeLayout(false);

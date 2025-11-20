@@ -20,6 +20,7 @@ namespace OOP_Assignment_G10.AdminAdditionForm
         public AdminProfileForm(User user)
         {
             InitializeComponent();
+            HoverEffect.Apply(this);
             _user = user;
             loadProfile();
         }
@@ -46,6 +47,7 @@ namespace OOP_Assignment_G10.AdminAdditionForm
                 MessageBox.Show("Please fill all profile detail.");
                 return;
             }
+            else if (!repo.checkEmail(email, _user.userID)) return;
 
             User user = new User()
             {
