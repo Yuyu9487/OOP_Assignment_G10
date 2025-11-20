@@ -12,11 +12,11 @@ using System.Windows.Forms;
 
 namespace OOP_Assignment_G10.AdminAdditionForm
 {
-    public partial class AddUserForm : Form
+    public partial class CreateUserForm : Form
     {
         private int companyID;
         private Repository repo = new Repository();
-        public AddUserForm()
+        public CreateUserForm()
         {
             InitializeComponent();
             HoverEffect.Apply(this);

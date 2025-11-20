@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.btnComfirm = new System.Windows.Forms.Button();
+            this.btnConfirm = new System.Windows.Forms.Button();
             this.btnCancel = new System.Windows.Forms.Button();
             this.dgvJobs = new System.Windows.Forms.DataGridView();
             this.cmbCompany = new System.Windows.Forms.ComboBox();
@@ -38,15 +38,15 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvJobs)).BeginInit();
             this.SuspendLayout();
             // 
-            // btnComfirm
+            // btnConfirm
             // 
-            this.btnComfirm.Location = new System.Drawing.Point(12, 409);
-            this.btnComfirm.Name = "btnComfirm";
-            this.btnComfirm.Size = new System.Drawing.Size(82, 29);
-            this.btnComfirm.TabIndex = 0;
-            this.btnComfirm.Text = "Comfirm";
-            this.btnComfirm.UseVisualStyleBackColor = true;
-            this.btnComfirm.Click += new System.EventHandler(this.btnComfirm_Click);
+            this.btnConfirm.Location = new System.Drawing.Point(12, 409);
+            this.btnConfirm.Name = "btnConfirm";
+            this.btnConfirm.Size = new System.Drawing.Size(82, 29);
+            this.btnConfirm.TabIndex = 0;
+            this.btnConfirm.Text = "Confirm";
+            this.btnConfirm.UseVisualStyleBackColor = true;
+            this.btnConfirm.Click += new System.EventHandler(this.btnConfirm_Click);
             // 
             // btnCancel
             // 
@@ -118,7 +118,7 @@
             this.Controls.Add(this.cmbCompany);
             this.Controls.Add(this.dgvJobs);
             this.Controls.Add(this.btnCancel);
-            this.Controls.Add(this.btnComfirm);
+            this.Controls.Add(this.btnConfirm);
             this.Name = "ChangeJobForm";
             this.Text = "Change Student Job";
             ((System.ComponentModel.ISupportInitialize)(this.dgvJobs)).EndInit();
@@ -129,7 +129,7 @@
 
         #endregion
 
-        private System.Windows.Forms.Button btnComfirm;
+        private System.Windows.Forms.Button btnConfirm;
         private System.Windows.Forms.Button btnCancel;
         private System.Windows.Forms.DataGridView dgvJobs;
         private System.Windows.Forms.ComboBox cmbCompany;

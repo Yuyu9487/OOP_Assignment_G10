@@ -58,7 +58,7 @@ namespace OOP_Assignment_G10.AdminAdditionForm
             Close();
         }
 
-        private void btnComfirm_Click(object sender, EventArgs e)
+        private void btnConfirm_Click(object sender, EventArgs e)
         {
             if (dgvStudents.SelectedRows.Count < 1) return;
             int userID = Convert.ToInt32(dgvStudents.SelectedRows[0].Cells[0].Value);

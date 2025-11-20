@@ -1,6 +1,6 @@
 ﻿namespace OOP_Assignment_G10.AdminAdditionForm
 {
-    partial class AddCompanyForm
+    partial class CreateCompanyForm
     {
         /// <summary>
         /// Required designer variable.
@@ -112,7 +112,7 @@
             this.btnReset.UseVisualStyleBackColor = true;
             this.btnReset.Click += new System.EventHandler(this.btnReset_Click);
             // 
-            // AddCompanyForm
+            // CreateCompanyForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -126,8 +126,8 @@
             this.Controls.Add(this.lblCompanyName);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.lblCompanyProfile);
-            this.Name = "AddCompanyForm";
-            this.Text = "Add Company";
+            this.Name = "CreateCompanyForm";
+            this.Text = "Create Company";
             this.ResumeLayout(false);
             this.PerformLayout();
 
