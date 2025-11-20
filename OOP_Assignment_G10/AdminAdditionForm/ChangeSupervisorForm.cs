@@ -20,6 +20,7 @@ namespace OOP_Assignment_G10.AdminInputForm
         public ChangeSupervisorForm()
         {
             InitializeComponent();
+            HoverEffect.Apply(this);
             setUp_dgvJobs();
         }
 

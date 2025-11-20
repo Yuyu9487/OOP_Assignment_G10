@@ -19,6 +19,7 @@ namespace OOP_Assignment_G10.AdminAdditionForm
         public AddUserForm()
         {
             InitializeComponent();
+            HoverEffect.Apply(this);
         }
 
         private void btnClose_Click(object sender, EventArgs e)

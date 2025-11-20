@@ -20,6 +20,7 @@ namespace OOP_Assignment_G10.AdminAdditionForm
         public AdminProfileForm(User user)
         {
             InitializeComponent();
+            HoverEffect.Apply(this);
             _user = user;
             loadProfile();
         }

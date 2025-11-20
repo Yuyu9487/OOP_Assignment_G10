@@ -34,6 +34,7 @@ namespace OOP_Assignment_G10
             panels = new Panel[]{ panelProfile, panelUser, panelCompany, panelJobs, panelApplication, panelReport };
             this._user = user;
             cmbUserRole.SelectedIndex = 0;
+            HoverEffect.Apply(this);
         }
 
         // Main Admin Menu

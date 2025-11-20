@@ -20,6 +20,7 @@ namespace OOP_Assignment_G10.AdminAdditionForm
         public CompanyProfileForm(Company company)
         {
             InitializeComponent();
+            HoverEffect.Apply(this);
             _company = company;
             cmbHROrJobs.SelectedIndex = 0;
             loadCompanyProfile();
