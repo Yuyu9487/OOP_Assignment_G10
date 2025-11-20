@@ -152,9 +152,9 @@
             this.lblPassword2.AutoSize = true;
             this.lblPassword2.Location = new System.Drawing.Point(11, 168);
             this.lblPassword2.Name = "lblPassword2";
-            this.lblPassword2.Size = new System.Drawing.Size(122, 16);
+            this.lblPassword2.Size = new System.Drawing.Size(118, 16);
             this.lblPassword2.TabIndex = 90;
-            this.lblPassword2.Text = "Comfirm Password:";
+            this.lblPassword2.Text = "Confirm Password:";
             // 
             // txtPassword1
             // 
