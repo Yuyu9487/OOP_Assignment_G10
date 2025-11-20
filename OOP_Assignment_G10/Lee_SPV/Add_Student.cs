@@ -18,17 +18,12 @@ namespace OOP_Assignment_G10.Lee_SPV
         Repository repo = new Repository(); // so now every of private void can use this -> repo
         private Supervisor _currentSupervisor;         // field to store the real user, if not misitaken this '_currentUser was passed in from 'SupervisorForm'
 
-
-
-
         public Add_Student(Supervisor supervisor)
         {
             InitializeComponent();
             List<User> students = repo.GetUsersFormStudentsWithHasSupervisor(false);
 
             LoadUserWithSpvID();
-           
-           
             _currentSupervisor = supervisor;     //save the user passed in
         }
 
@@ -54,7 +49,6 @@ namespace OOP_Assignment_G10.Lee_SPV
             }
             SPV_dgv.DataSource = dv;
         }
-   
         private void Add_Click(object sender, EventArgs e)
         {
             int userID = Convert.ToInt32(SPV_dgv.SelectedRows[0].Cells[0].Value);
@@ -63,46 +57,12 @@ namespace OOP_Assignment_G10.Lee_SPV
             repo.UpdateStudent(student);
 
             // 3. Create STUDENT record using that UserID
-
-
             this.Close();
             MessageBox.Show("SupervisorID added successfully!");
-        
         }
-
-        private void SPV_add_student_userID_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
         private void button2_Click(object sender, EventArgs e)
         {
             this.Close();
         }
-
-        private void SPV_dgv_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-        }
     }
 }
-
-
-
-/*
-            // 2. Create USER record first
-            User u = new User();
-            u.name = txtName.Text.Trim();
-            u.email = txtEmail.Text.Trim();
-            u.password = "abc123";      // or take from another textbox
-            u.contact = null;           // or from textbox if you have one
-            u.role = "Student";
-
-            int newUserId = repo.CreateUser(u);
-
-            if (newUserId == 0)
-            {
-                MessageBox.Show("Failed to create user.");
-                return;
-            }
-*/

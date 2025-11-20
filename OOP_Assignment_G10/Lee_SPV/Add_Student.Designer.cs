@@ -70,7 +70,7 @@
             this.SPV_dgv.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.SPV_dgv.Size = new System.Drawing.Size(498, 199);
             this.SPV_dgv.TabIndex = 118;
-            this.SPV_dgv.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.SPV_dgv_CellContentClick);
+
             // 
             // Add_Student
             // 
