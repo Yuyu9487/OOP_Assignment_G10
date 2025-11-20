@@ -47,6 +47,7 @@ namespace OOP_Assignment_G10.AdminInputForm
         {
             if (_student == null) return;
             clearStudentProfile();
+            _student = repo.GetStudent(_student.userID);
             User studentUser = repo.GetUser(_student.userID);
             Job studentJob = repo.GetJob(_student.jobID);
             Supervisor studentSupervisor = repo.GetSupervisor(_student.supervisorID);
@@ -60,10 +61,13 @@ namespace OOP_Assignment_G10.AdminInputForm
                 Company studentCompany = repo.GetCompany(studentJob.companyID);
                 txtStudent_JobID.Text = studentJob.jobID.ToString();
                 txtStudent_JobName.Text = studentJob.name;
-                txtStudent_JobSalary.Text = studentApplication.salary.ToString();
                 txtStudent_JobCompanyName.Text = studentCompany.name;
-                txtStudent_JobStartDate.Text = studentApplication.startDate.ToString("yyyy-MM-dd");
-                txtStudent_JobEndDate.Text = studentApplication.startDate.AddDays(studentApplication.duration).ToString("yyyy-MM-dd");
+                if(studentApplication != null)
+                {
+                    txtStudent_JobSalary.Text = studentApplication.salary.ToString();
+                    txtStudent_JobStartDate.Text = studentApplication.startDate.ToString("yyyy-MM-dd");
+                    txtStudent_JobEndDate.Text = studentApplication.startDate.AddDays(studentApplication.duration).ToString("yyyy-MM-dd");
+                }
             }
             if (studentSupervisor != null)
             {
@@ -87,19 +91,18 @@ namespace OOP_Assignment_G10.AdminInputForm
 
         private void btnStudentProfileSave_Click(object sender, EventArgs e)
         {
-            int studentUserID = 0, studentJobID = 0, studentSupervisorID = 0;
-            int.TryParse(txtStudentUserID.Text.Trim(), out studentUserID);
+            int studentJobID = 0, studentSupervisorID = 0;
             int.TryParse(txtStudent_JobID.Text.Trim(), out studentJobID);
             int.TryParse(txtStudent_SupervisorID.Text.Trim(), out studentSupervisorID);
             string studentName = txtStudentName.Text.Trim();
             string studentEmail = txtStudentEmail.Text.Trim();
             string studentContact = txtStudentContact.Text.Trim();
-            if (studentUserID == 0 || string.IsNullOrEmpty(studentName) || string.IsNullOrEmpty(studentEmail))
+            if (string.IsNullOrEmpty(studentName) || string.IsNullOrEmpty(studentEmail))
             {
                 MessageBox.Show("Please fill in all student details.");
                 return;
             }
-            else if (repo.checkEmail(studentEmail)) return;
+            else if (!repo.checkEmail(studentEmail, _student.userID)) return;
 
             User updateUser = new User()
             {
@@ -115,8 +118,14 @@ namespace OOP_Assignment_G10.AdminInputForm
                 jobID = studentJobID,
                 supervisorID = studentSupervisorID
             };
-            repo.UpdateUser(updateUser);
-            repo.UpdateStudent(updateStudent);
+
+            string updateInfo = "";
+            if (repo.UpdateUser(updateUser)) updateInfo += "User Update Sussesfully.\n";
+            else updateInfo += "User Update Fail.\n";
+            if (repo.UpdateStudent(updateStudent)) updateInfo += "Student Update Sussesfully.\n";
+            else updateInfo += "Student Update Fail.\n";
+
+            MessageBox.Show(updateInfo, "Update Infomation", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void btnStudentChangeJob_Click(object sender, EventArgs e)
@@ -140,10 +149,11 @@ namespace OOP_Assignment_G10.AdminInputForm
             changeSupervisorForm.ShowDialog(this);
             if(changeSupervisorForm.DialogResult == DialogResult.OK)
             {
-                int supervisorUserID = changeSupervisorForm.supervisorUserIDResult;
-                User supervisorUser = repo.GetUser(supervisorUserID);
+                int supervisorID = changeSupervisorForm.supervisorIDResult;
+                Supervisor supervisor = repo.GetSupervisor(supervisorID);
+                User supervisorUser = repo.GetUser(supervisor.userID);
                 txtStudent_SupervisorName.Text = supervisorUser.name;
-                txtStudent_SupervisorID.Text = supervisorUser.userID.ToString();
+                txtStudent_SupervisorID.Text = supervisorID.ToString();
                 txtStudent_SupervisorEmail.Text = supervisorUser.email;
                 txtStudent_SupervisorContact.Text = supervisorUser.contact;
             }

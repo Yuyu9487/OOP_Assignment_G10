@@ -19,6 +19,7 @@ namespace OOP_Assignment_G10.AdminAdditionForm
         public AddUserForm()
         {
             InitializeComponent();
+            HoverEffect.Apply(this);
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -33,17 +34,20 @@ namespace OOP_Assignment_G10.AdminAdditionForm
             string contact = txtUserContact.Text.Trim();
             string password1 = txtPassword1.Text.Trim();
             string password2 = txtPassword2.Text.Trim();
+
+            //checking input validity
             if(string.IsNullOrEmpty(name) || string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password1))
             {
                 MessageBox.Show("Please enter the user details.");
                 return;
             }
-            else if (repo.checkEmail(email)) return;
+            if (!repo.checkEmail(email)) return;
             if (password1 != password2)
             {
                 MessageBox.Show("Please enter the same password.");
                 return;
             }
+
             User user = new User()
             {
                 name = name,
@@ -51,6 +55,7 @@ namespace OOP_Assignment_G10.AdminAdditionForm
                 contact = contact,
                 password = password1
             };
+
             switch (cmbRole.SelectedIndex)
             {
                 case 0:
@@ -97,6 +102,7 @@ namespace OOP_Assignment_G10.AdminAdditionForm
                     MessageBox.Show("Please choice a Role.");
                     break;
             }
+
             if(cmbRole.SelectedIndex != -1) Close();
         }
 

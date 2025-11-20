@@ -24,6 +24,7 @@ namespace OOP_Assignment_G10.AdminInputForm
         public ChangeJobForm()
         {
             InitializeComponent();
+            HoverEffect.Apply(this);
             setUp_cmbCompany();
             setUp_dgvJobs();
         }

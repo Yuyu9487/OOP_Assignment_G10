@@ -34,6 +34,7 @@ namespace OOP_Assignment_G10
             panels = new Panel[]{ panelProfile, panelUser, panelCompany, panelJobs, panelApplication, panelReport };
             this._user = user;
             cmbUserRole.SelectedIndex = 0;
+            HoverEffect.Apply(this);
         }
 
         // Main Admin Menu
@@ -43,6 +44,24 @@ namespace OOP_Assignment_G10
             {
                 if (index == i) panels[i].Show();
                 else panels[i].Hide();
+            }
+        }
+
+        private void btnHideMenu_Click(object sender, EventArgs e)
+        {
+            panelMenu.Visible = false;
+            foreach (Panel panel in panels)
+            {
+                panel.Left = panelMenu.Left + 14;
+            }
+        }
+
+        private void btnOpenMenu_Click(object sender, EventArgs e)
+        {
+            panelMenu.Visible = true;
+            foreach(Panel panel in panels)
+            {
+                panel.Left = panelMenu.Right;
             }
         }
 
@@ -114,13 +133,16 @@ namespace OOP_Assignment_G10
                 string name = txtProfileName.Text.Trim();
                 string email = txtProfileEmail.Text.Trim();
                 string contact = txtProfileContact.Text.Trim();
+                txtProfileName.ReadOnly = true;
+                txtProfileEmail.ReadOnly = true;
+                txtProfileContact.ReadOnly = true;
                 btnProfileEdit.Text = "Edit";
                 if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(email))
                 {
                     MessageBox.Show("Please Enter your profile detail.");
                     return;
                 }
-                else if (repo.checkEmail(email)) return;
+                else if (!repo.checkEmail(email, _user.userID)) return;
                 User user = new User()
                 {
                     userID = _user.userID,
@@ -128,9 +150,6 @@ namespace OOP_Assignment_G10
                     email = email,
                     contact = contact
                 };
-                txtProfileName.ReadOnly = true;
-                txtProfileEmail.ReadOnly = true;
-                txtProfileContact.ReadOnly = true;
                 repo.UpdateUser(user);
                 _user = repo.GetUser(_user.userID);
             }
@@ -203,7 +222,7 @@ namespace OOP_Assignment_G10
         private void btnAddUser_Click(object sender, EventArgs e)
         {
             AddUserForm addUserForm = new AddUserForm();
-            addUserForm.Show();
+            addUserForm.ShowDialog();
             displayUser_dgvUsers();
         }
 
@@ -313,7 +332,7 @@ namespace OOP_Assignment_G10
         private void btnAddCompany_Click(object sender, EventArgs e)
         {
             AddCompanyForm addCompanyForm = new AddCompanyForm();
-            addCompanyForm.Show();
+            addCompanyForm.ShowDialog();
             displayCompany_dgvCompanies();
         }
 
@@ -488,7 +507,7 @@ namespace OOP_Assignment_G10
                 row["Status"] = application.status;
                 row["Response"] = application.userResponse;
                 row["Salary"] = "RM " + application.salary;
-                row["Start Date"] = application.startDate;
+                row["Start Date"] = application.startDate.ToString("dd/MM/yyyy");
                 row["Duration"] = application.duration;
                 row["Details"] = application.details;
 
@@ -634,13 +653,11 @@ namespace OOP_Assignment_G10
             seriesCompanyStudent.ChartArea = "Company Student";
 
             chartCompany.Titles.Add("Company Number of Jobs and Students");
-
-            chartCompany.ChartAreas[0].AxisX.Title = "Company";
-            chartCompany.ChartAreas[0].AxisY.Title = "Job Number";
-
             chartCompany.Series.Add(seriesCompanyStudent);
             chartCompany.ChartAreas[0].AxisX.Title = "Company";
-            chartCompany.ChartAreas[0].AxisY.Title = "Student Number";
+            chartCompany.ChartAreas[0].AxisY.Title = "Job Number";
+            chartCompany.ChartAreas[1].AxisX.Title = "Company";
+            chartCompany.ChartAreas[1].AxisY.Title = "Student Number";
         }
 
         // Create Series of Job
@@ -686,7 +703,7 @@ namespace OOP_Assignment_G10
             chartJob.Series.Add(seriesAccpectJobs);
             chartJob.Titles.Add("Job");
             chartJob.ChartAreas[0].AxisX.Title = "Job Type";
-            chartJob.ChartAreas[0].AxisY.Title = "Student Number";
+            chartJob.ChartAreas[0].AxisY.Title = "Number";
         }
 
         // Create Series of Application
@@ -711,16 +728,19 @@ namespace OOP_Assignment_G10
             List<ApplicationForm> acceptedApplications = repo.GetApplicationWithStatus("Accepted");
             List<ApplicationForm> pendingApplications = repo.GetApplicationWithStatus("Pending");
             List<ApplicationForm> RejectedApplications = repo.GetApplicationWithStatus("Rejected");
+            List<ApplicationForm> TerminatedApplications = repo.GetApplicationWithStatus("Terminated");
             seriesApplications.Points.AddXY("Total", applications.Count);
             seriesApplications.Points.AddXY("Accepted", acceptedApplications.Count);
             seriesApplications.Points.AddXY("Pending", pendingApplications.Count);
             seriesApplications.Points.AddXY("Rejected", RejectedApplications.Count);
+            seriesApplications.Points.AddXY("Terminated", TerminatedApplications.Count);
 
             // Add Legends of application
             chartApplication.Legends.Add("Application Total");
             chartApplication.Legends.Add("Accepted Application Total");
             chartApplication.Legends.Add("Peding Application Total");
             chartApplication.Legends.Add("Rejected Application Total");
+            chartApplication.Legends.Add("Terminated Application Total");
 
             // Add the series to the chart
             chartApplication.Series.Add(seriesApplications);

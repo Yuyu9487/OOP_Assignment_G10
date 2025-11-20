@@ -181,7 +181,7 @@ namespace OOP_Assignment_G10.Repositories
                 {
                     if (connection == null) connectionFail();
                     connection.Open();
-                    string sql = "INSERT INTO Companies (UserID) VALUES (@userID)";
+                    string sql = "INSERT INTO Supervisors (UserID) VALUES (@userID)";
 
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
