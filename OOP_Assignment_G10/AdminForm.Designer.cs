@@ -613,10 +613,10 @@ namespace OOP_Assignment_G10
             // btnOpenApplicationPanel
             // 
             this.btnOpenApplicationPanel.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnOpenApplicationPanel.Location = new System.Drawing.Point(16, 221);
+            this.btnOpenApplicationPanel.Location = new System.Drawing.Point(8, 207);
             this.btnOpenApplicationPanel.Margin = new System.Windows.Forms.Padding(2);
             this.btnOpenApplicationPanel.Name = "btnOpenApplicationPanel";
-            this.btnOpenApplicationPanel.Size = new System.Drawing.Size(100, 38);
+            this.btnOpenApplicationPanel.Size = new System.Drawing.Size(114, 38);
             this.btnOpenApplicationPanel.TabIndex = 6;
             this.btnOpenApplicationPanel.Text = "Application";
             this.btnOpenApplicationPanel.UseVisualStyleBackColor = true;
@@ -625,10 +625,10 @@ namespace OOP_Assignment_G10
             // btnOpenReportPanel
             // 
             this.btnOpenReportPanel.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnOpenReportPanel.Location = new System.Drawing.Point(17, 273);
+            this.btnOpenReportPanel.Location = new System.Drawing.Point(9, 259);
             this.btnOpenReportPanel.Margin = new System.Windows.Forms.Padding(2);
             this.btnOpenReportPanel.Name = "btnOpenReportPanel";
-            this.btnOpenReportPanel.Size = new System.Drawing.Size(100, 38);
+            this.btnOpenReportPanel.Size = new System.Drawing.Size(114, 38);
             this.btnOpenReportPanel.TabIndex = 5;
             this.btnOpenReportPanel.Text = "Report";
             this.btnOpenReportPanel.UseVisualStyleBackColor = true;
@@ -637,10 +637,10 @@ namespace OOP_Assignment_G10
             // btnOpenJobPanel
             // 
             this.btnOpenJobPanel.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnOpenJobPanel.Location = new System.Drawing.Point(16, 174);
+            this.btnOpenJobPanel.Location = new System.Drawing.Point(8, 160);
             this.btnOpenJobPanel.Margin = new System.Windows.Forms.Padding(2);
             this.btnOpenJobPanel.Name = "btnOpenJobPanel";
-            this.btnOpenJobPanel.Size = new System.Drawing.Size(100, 38);
+            this.btnOpenJobPanel.Size = new System.Drawing.Size(114, 38);
             this.btnOpenJobPanel.TabIndex = 4;
             this.btnOpenJobPanel.Text = "Job";
             this.btnOpenJobPanel.UseVisualStyleBackColor = true;
@@ -661,10 +661,10 @@ namespace OOP_Assignment_G10
             // btnOpenCompanyPanel
             // 
             this.btnOpenCompanyPanel.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnOpenCompanyPanel.Location = new System.Drawing.Point(17, 125);
+            this.btnOpenCompanyPanel.Location = new System.Drawing.Point(9, 111);
             this.btnOpenCompanyPanel.Margin = new System.Windows.Forms.Padding(2);
             this.btnOpenCompanyPanel.Name = "btnOpenCompanyPanel";
-            this.btnOpenCompanyPanel.Size = new System.Drawing.Size(100, 38);
+            this.btnOpenCompanyPanel.Size = new System.Drawing.Size(114, 38);
             this.btnOpenCompanyPanel.TabIndex = 2;
             this.btnOpenCompanyPanel.Text = "Company";
             this.btnOpenCompanyPanel.UseVisualStyleBackColor = true;
@@ -673,10 +673,10 @@ namespace OOP_Assignment_G10
             // btnOpenUserPanel
             // 
             this.btnOpenUserPanel.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnOpenUserPanel.Location = new System.Drawing.Point(16, 77);
+            this.btnOpenUserPanel.Location = new System.Drawing.Point(8, 63);
             this.btnOpenUserPanel.Margin = new System.Windows.Forms.Padding(2);
             this.btnOpenUserPanel.Name = "btnOpenUserPanel";
-            this.btnOpenUserPanel.Size = new System.Drawing.Size(100, 38);
+            this.btnOpenUserPanel.Size = new System.Drawing.Size(114, 38);
             this.btnOpenUserPanel.TabIndex = 1;
             this.btnOpenUserPanel.Text = "User";
             this.btnOpenUserPanel.UseVisualStyleBackColor = true;
@@ -685,10 +685,10 @@ namespace OOP_Assignment_G10
             // btnOpenProfile
             // 
             this.btnOpenProfile.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnOpenProfile.Location = new System.Drawing.Point(17, 26);
+            this.btnOpenProfile.Location = new System.Drawing.Point(9, 12);
             this.btnOpenProfile.Margin = new System.Windows.Forms.Padding(2);
             this.btnOpenProfile.Name = "btnOpenProfile";
-            this.btnOpenProfile.Size = new System.Drawing.Size(100, 38);
+            this.btnOpenProfile.Size = new System.Drawing.Size(114, 38);
             this.btnOpenProfile.TabIndex = 0;
             this.btnOpenProfile.Text = "Profile";
             this.btnOpenProfile.UseVisualStyleBackColor = true;
@@ -697,7 +697,7 @@ namespace OOP_Assignment_G10
             // admin_pb_menu
             // 
             this.admin_pb_menu.Image = global::OOP_Assignment_G10.Properties.Resources.logo;
-            this.admin_pb_menu.Location = new System.Drawing.Point(33, 32);
+            this.admin_pb_menu.Location = new System.Drawing.Point(33, 28);
             this.admin_pb_menu.Margin = new System.Windows.Forms.Padding(2);
             this.admin_pb_menu.Name = "admin_pb_menu";
             this.admin_pb_menu.Size = new System.Drawing.Size(100, 96);

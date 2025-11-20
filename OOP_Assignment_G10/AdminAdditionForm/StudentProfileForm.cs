@@ -153,7 +153,7 @@ namespace OOP_Assignment_G10.AdminInputForm
                 Supervisor supervisor = repo.GetSupervisor(supervisorID);
                 User supervisorUser = repo.GetUser(supervisor.userID);
                 txtStudent_SupervisorName.Text = supervisorUser.name;
-                txtStudent_SupervisorID.Text = supervisorUser.userID.ToString();
+                txtStudent_SupervisorID.Text = supervisorID.ToString();
                 txtStudent_SupervisorEmail.Text = supervisorUser.email;
                 txtStudent_SupervisorContact.Text = supervisorUser.contact;
             }
