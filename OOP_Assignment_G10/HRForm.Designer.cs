@@ -97,6 +97,23 @@
             this.HR_CheckHired_DGVHiredStudents = new System.Windows.Forms.DataGridView();
             this.HR_CheckHired_lblCompanyName = new System.Windows.Forms.Label();
             this.HR_CheckHired_lblHiredStud = new System.Windows.Forms.Label();
+            this.HR_Profile_panel = new System.Windows.Forms.Panel();
+            this.HR_Profile_btnCancel = new System.Windows.Forms.Button();
+            this.HR_Profile_btnSave = new System.Windows.Forms.Button();
+            this.HR_Profile_btnHidePass = new System.Windows.Forms.Button();
+            this.HR_Profile_txtContact = new System.Windows.Forms.TextBox();
+            this.HR_Profile_lblContact = new System.Windows.Forms.Label();
+            this.HR_Profile_btnShowPass = new System.Windows.Forms.Button();
+            this.HR_Profile_txtPass = new System.Windows.Forms.TextBox();
+            this.HR_Profile_lblPass = new System.Windows.Forms.Label();
+            this.HR_Profile_txtEmail = new System.Windows.Forms.TextBox();
+            this.HR_Profile_btnEdit = new System.Windows.Forms.Button();
+            this.HR_Profile_txtName = new System.Windows.Forms.TextBox();
+            this.HR_Profile_lblEmail = new System.Windows.Forms.Label();
+            this.HR_Profile_lblName = new System.Windows.Forms.Label();
+            this.HR_Profile_lblEditProfile = new System.Windows.Forms.Label();
+            this.HR_Profile_lblProfile = new System.Windows.Forms.Label();
+            this.HR_btnProfile = new System.Windows.Forms.Button();
             this.HR_mainMenu.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.HR_Group10_LogoPicture)).BeginInit();
             this.HR_panel_buttons.SuspendLayout();
@@ -107,6 +124,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.HR_RevApp_DGVApplication)).BeginInit();
             this.HR_CheckHired_panel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.HR_CheckHired_DGVHiredStudents)).BeginInit();
+            this.HR_Profile_panel.SuspendLayout();
             this.SuspendLayout();
             // 
             // HR_mainMenu
@@ -135,6 +153,7 @@
             // HR_panel_buttons
             // 
             this.HR_panel_buttons.BackColor = System.Drawing.Color.White;
+            this.HR_panel_buttons.Controls.Add(this.HR_btnProfile);
             this.HR_panel_buttons.Controls.Add(this.HR_btnLogout);
             this.HR_panel_buttons.Controls.Add(this.HR_btnOfferInt);
             this.HR_panel_buttons.Controls.Add(this.HR_CheckHired_btnHired);
@@ -157,7 +176,7 @@
             // 
             // HR_btnOfferInt
             // 
-            this.HR_btnOfferInt.Location = new System.Drawing.Point(13, 17);
+            this.HR_btnOfferInt.Location = new System.Drawing.Point(13, 67);
             this.HR_btnOfferInt.Name = "HR_btnOfferInt";
             this.HR_btnOfferInt.Size = new System.Drawing.Size(151, 55);
             this.HR_btnOfferInt.TabIndex = 1;
@@ -167,7 +186,7 @@
             // 
             // HR_CheckHired_btnHired
             // 
-            this.HR_CheckHired_btnHired.Location = new System.Drawing.Point(13, 197);
+            this.HR_CheckHired_btnHired.Location = new System.Drawing.Point(13, 247);
             this.HR_CheckHired_btnHired.Name = "HR_CheckHired_btnHired";
             this.HR_CheckHired_btnHired.Size = new System.Drawing.Size(151, 55);
             this.HR_CheckHired_btnHired.TabIndex = 4;
@@ -177,7 +196,7 @@
             // 
             // HR_UpdOffer_btnUpd
             // 
-            this.HR_UpdOffer_btnUpd.Location = new System.Drawing.Point(13, 75);
+            this.HR_UpdOffer_btnUpd.Location = new System.Drawing.Point(13, 125);
             this.HR_UpdOffer_btnUpd.Name = "HR_UpdOffer_btnUpd";
             this.HR_UpdOffer_btnUpd.Size = new System.Drawing.Size(151, 55);
             this.HR_UpdOffer_btnUpd.TabIndex = 2;
@@ -187,7 +206,7 @@
             // 
             // HR_RevApp_btnReview
             // 
-            this.HR_RevApp_btnReview.Location = new System.Drawing.Point(13, 136);
+            this.HR_RevApp_btnReview.Location = new System.Drawing.Point(13, 186);
             this.HR_RevApp_btnReview.Name = "HR_RevApp_btnReview";
             this.HR_RevApp_btnReview.Size = new System.Drawing.Size(151, 55);
             this.HR_RevApp_btnReview.TabIndex = 3;
@@ -847,14 +866,212 @@
             this.HR_CheckHired_lblHiredStud.TabIndex = 0;
             this.HR_CheckHired_lblHiredStud.Text = "Hired Students";
             // 
+            // HR_Profile_panel
+            // 
+            this.HR_Profile_panel.Controls.Add(this.HR_Profile_btnCancel);
+            this.HR_Profile_panel.Controls.Add(this.HR_Profile_btnSave);
+            this.HR_Profile_panel.Controls.Add(this.HR_Profile_btnHidePass);
+            this.HR_Profile_panel.Controls.Add(this.HR_Profile_txtContact);
+            this.HR_Profile_panel.Controls.Add(this.HR_Profile_lblContact);
+            this.HR_Profile_panel.Controls.Add(this.HR_Profile_btnShowPass);
+            this.HR_Profile_panel.Controls.Add(this.HR_Profile_txtPass);
+            this.HR_Profile_panel.Controls.Add(this.HR_Profile_lblPass);
+            this.HR_Profile_panel.Controls.Add(this.HR_Profile_txtEmail);
+            this.HR_Profile_panel.Controls.Add(this.HR_Profile_btnEdit);
+            this.HR_Profile_panel.Controls.Add(this.HR_Profile_txtName);
+            this.HR_Profile_panel.Controls.Add(this.HR_Profile_lblEmail);
+            this.HR_Profile_panel.Controls.Add(this.HR_Profile_lblName);
+            this.HR_Profile_panel.Controls.Add(this.HR_Profile_lblEditProfile);
+            this.HR_Profile_panel.Controls.Add(this.HR_Profile_lblProfile);
+            this.HR_Profile_panel.Location = new System.Drawing.Point(202, 0);
+            this.HR_Profile_panel.Margin = new System.Windows.Forms.Padding(2);
+            this.HR_Profile_panel.Name = "HR_Profile_panel";
+            this.HR_Profile_panel.Size = new System.Drawing.Size(782, 638);
+            this.HR_Profile_panel.TabIndex = 40;
+            this.HR_Profile_panel.Visible = false;
+            // 
+            // HR_Profile_btnCancel
+            // 
+            this.HR_Profile_btnCancel.ForeColor = System.Drawing.Color.Red;
+            this.HR_Profile_btnCancel.Location = new System.Drawing.Point(666, 567);
+            this.HR_Profile_btnCancel.Margin = new System.Windows.Forms.Padding(2);
+            this.HR_Profile_btnCancel.Name = "HR_Profile_btnCancel";
+            this.HR_Profile_btnCancel.Size = new System.Drawing.Size(87, 43);
+            this.HR_Profile_btnCancel.TabIndex = 24;
+            this.HR_Profile_btnCancel.Text = "Cancel";
+            this.HR_Profile_btnCancel.UseVisualStyleBackColor = true;
+            this.HR_Profile_btnCancel.Visible = false;
+            this.HR_Profile_btnCancel.Click += new System.EventHandler(this.HR_Profile_btnCancel_Click);
+            // 
+            // HR_Profile_btnSave
+            // 
+            this.HR_Profile_btnSave.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
+            this.HR_Profile_btnSave.Location = new System.Drawing.Point(570, 567);
+            this.HR_Profile_btnSave.Margin = new System.Windows.Forms.Padding(2);
+            this.HR_Profile_btnSave.Name = "HR_Profile_btnSave";
+            this.HR_Profile_btnSave.Size = new System.Drawing.Size(87, 43);
+            this.HR_Profile_btnSave.TabIndex = 23;
+            this.HR_Profile_btnSave.Text = "Save";
+            this.HR_Profile_btnSave.UseVisualStyleBackColor = true;
+            this.HR_Profile_btnSave.Visible = false;
+            this.HR_Profile_btnSave.Click += new System.EventHandler(this.HR_Profile_btnSave_Click);
+            // 
+            // HR_Profile_btnHidePass
+            // 
+            this.HR_Profile_btnHidePass.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.HR_Profile_btnHidePass.Location = new System.Drawing.Point(613, 228);
+            this.HR_Profile_btnHidePass.Margin = new System.Windows.Forms.Padding(2);
+            this.HR_Profile_btnHidePass.Name = "HR_Profile_btnHidePass";
+            this.HR_Profile_btnHidePass.Size = new System.Drawing.Size(77, 30);
+            this.HR_Profile_btnHidePass.TabIndex = 22;
+            this.HR_Profile_btnHidePass.Text = "Hide";
+            this.HR_Profile_btnHidePass.UseVisualStyleBackColor = true;
+            this.HR_Profile_btnHidePass.Visible = false;
+            this.HR_Profile_btnHidePass.Click += new System.EventHandler(this.HR_Profile_btnHidePass_Click);
+            // 
+            // HR_Profile_txtContact
+            // 
+            this.HR_Profile_txtContact.Enabled = false;
+            this.HR_Profile_txtContact.Location = new System.Drawing.Point(216, 279);
+            this.HR_Profile_txtContact.Margin = new System.Windows.Forms.Padding(2);
+            this.HR_Profile_txtContact.Name = "HR_Profile_txtContact";
+            this.HR_Profile_txtContact.Size = new System.Drawing.Size(476, 26);
+            this.HR_Profile_txtContact.TabIndex = 21;
+            // 
+            // HR_Profile_lblContact
+            // 
+            this.HR_Profile_lblContact.AutoSize = true;
+            this.HR_Profile_lblContact.Location = new System.Drawing.Point(67, 279);
+            this.HR_Profile_lblContact.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.HR_Profile_lblContact.Name = "HR_Profile_lblContact";
+            this.HR_Profile_lblContact.Size = new System.Drawing.Size(142, 20);
+            this.HR_Profile_lblContact.TabIndex = 20;
+            this.HR_Profile_lblContact.Text = "Contact (Optional):";
+            // 
+            // HR_Profile_btnShowPass
+            // 
+            this.HR_Profile_btnShowPass.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.HR_Profile_btnShowPass.Location = new System.Drawing.Point(613, 228);
+            this.HR_Profile_btnShowPass.Margin = new System.Windows.Forms.Padding(2);
+            this.HR_Profile_btnShowPass.Name = "HR_Profile_btnShowPass";
+            this.HR_Profile_btnShowPass.Size = new System.Drawing.Size(77, 30);
+            this.HR_Profile_btnShowPass.TabIndex = 19;
+            this.HR_Profile_btnShowPass.Text = "Show";
+            this.HR_Profile_btnShowPass.UseVisualStyleBackColor = true;
+            this.HR_Profile_btnShowPass.Click += new System.EventHandler(this.HR_Profile_btnShowPass_Click);
+            // 
+            // HR_Profile_txtPass
+            // 
+            this.HR_Profile_txtPass.Enabled = false;
+            this.HR_Profile_txtPass.Location = new System.Drawing.Point(162, 230);
+            this.HR_Profile_txtPass.Margin = new System.Windows.Forms.Padding(2);
+            this.HR_Profile_txtPass.Name = "HR_Profile_txtPass";
+            this.HR_Profile_txtPass.Size = new System.Drawing.Size(434, 26);
+            this.HR_Profile_txtPass.TabIndex = 18;
+            this.HR_Profile_txtPass.UseSystemPasswordChar = true;
+            // 
+            // HR_Profile_lblPass
+            // 
+            this.HR_Profile_lblPass.AutoSize = true;
+            this.HR_Profile_lblPass.Location = new System.Drawing.Point(67, 230);
+            this.HR_Profile_lblPass.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.HR_Profile_lblPass.Name = "HR_Profile_lblPass";
+            this.HR_Profile_lblPass.Size = new System.Drawing.Size(88, 20);
+            this.HR_Profile_lblPass.TabIndex = 17;
+            this.HR_Profile_lblPass.Text = "Password*:";
+            // 
+            // HR_Profile_txtEmail
+            // 
+            this.HR_Profile_txtEmail.Enabled = false;
+            this.HR_Profile_txtEmail.Location = new System.Drawing.Point(131, 182);
+            this.HR_Profile_txtEmail.Margin = new System.Windows.Forms.Padding(2);
+            this.HR_Profile_txtEmail.Name = "HR_Profile_txtEmail";
+            this.HR_Profile_txtEmail.Size = new System.Drawing.Size(560, 26);
+            this.HR_Profile_txtEmail.TabIndex = 15;
+            // 
+            // HR_Profile_btnEdit
+            // 
+            this.HR_Profile_btnEdit.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
+            this.HR_Profile_btnEdit.Location = new System.Drawing.Point(666, 567);
+            this.HR_Profile_btnEdit.Margin = new System.Windows.Forms.Padding(2);
+            this.HR_Profile_btnEdit.Name = "HR_Profile_btnEdit";
+            this.HR_Profile_btnEdit.Size = new System.Drawing.Size(87, 43);
+            this.HR_Profile_btnEdit.TabIndex = 14;
+            this.HR_Profile_btnEdit.Text = "Edit";
+            this.HR_Profile_btnEdit.UseVisualStyleBackColor = true;
+            this.HR_Profile_btnEdit.Click += new System.EventHandler(this.HR_Profile_btnEdit_Click);
+            // 
+            // HR_Profile_txtName
+            // 
+            this.HR_Profile_txtName.Enabled = false;
+            this.HR_Profile_txtName.Location = new System.Drawing.Point(133, 132);
+            this.HR_Profile_txtName.Margin = new System.Windows.Forms.Padding(2);
+            this.HR_Profile_txtName.Name = "HR_Profile_txtName";
+            this.HR_Profile_txtName.Size = new System.Drawing.Size(558, 26);
+            this.HR_Profile_txtName.TabIndex = 13;
+            // 
+            // HR_Profile_lblEmail
+            // 
+            this.HR_Profile_lblEmail.AutoSize = true;
+            this.HR_Profile_lblEmail.Location = new System.Drawing.Point(67, 182);
+            this.HR_Profile_lblEmail.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.HR_Profile_lblEmail.Name = "HR_Profile_lblEmail";
+            this.HR_Profile_lblEmail.Size = new System.Drawing.Size(58, 20);
+            this.HR_Profile_lblEmail.TabIndex = 11;
+            this.HR_Profile_lblEmail.Text = "Email*:";
+            // 
+            // HR_Profile_lblName
+            // 
+            this.HR_Profile_lblName.AutoSize = true;
+            this.HR_Profile_lblName.Location = new System.Drawing.Point(67, 132);
+            this.HR_Profile_lblName.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.HR_Profile_lblName.Name = "HR_Profile_lblName";
+            this.HR_Profile_lblName.Size = new System.Drawing.Size(61, 20);
+            this.HR_Profile_lblName.TabIndex = 10;
+            this.HR_Profile_lblName.Text = "Name*:";
+            // 
+            // HR_Profile_lblEditProfile
+            // 
+            this.HR_Profile_lblEditProfile.AutoSize = true;
+            this.HR_Profile_lblEditProfile.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.HR_Profile_lblEditProfile.Location = new System.Drawing.Point(38, 66);
+            this.HR_Profile_lblEditProfile.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.HR_Profile_lblEditProfile.Name = "HR_Profile_lblEditProfile";
+            this.HR_Profile_lblEditProfile.Size = new System.Drawing.Size(120, 25);
+            this.HR_Profile_lblEditProfile.TabIndex = 9;
+            this.HR_Profile_lblEditProfile.Text = "Edit profile:";
+            // 
+            // HR_Profile_lblProfile
+            // 
+            this.HR_Profile_lblProfile.AutoSize = true;
+            this.HR_Profile_lblProfile.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.HR_Profile_lblProfile.Location = new System.Drawing.Point(19, 16);
+            this.HR_Profile_lblProfile.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.HR_Profile_lblProfile.Name = "HR_Profile_lblProfile";
+            this.HR_Profile_lblProfile.Size = new System.Drawing.Size(83, 29);
+            this.HR_Profile_lblProfile.TabIndex = 1;
+            this.HR_Profile_lblProfile.Text = "Profile";
+            // 
+            // HR_btnProfile
+            // 
+            this.HR_btnProfile.AutoSize = true;
+            this.HR_btnProfile.Location = new System.Drawing.Point(13, 11);
+            this.HR_btnProfile.Name = "HR_btnProfile";
+            this.HR_btnProfile.Size = new System.Drawing.Size(151, 55);
+            this.HR_btnProfile.TabIndex = 6;
+            this.HR_btnProfile.Text = "Profile";
+            this.HR_btnProfile.UseVisualStyleBackColor = true;
+            this.HR_btnProfile.Click += new System.EventHandler(this.HR_btnProfile_Click);
+            // 
             // HRForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.AliceBlue;
             this.ClientSize = new System.Drawing.Size(982, 644);
-            this.Controls.Add(this.HR_CheckHired_panel);
+            this.Controls.Add(this.HR_Profile_panel);
             this.Controls.Add(this.HR_Panel_UpdOffer);
+            this.Controls.Add(this.HR_CheckHired_panel);
             this.Controls.Add(this.HR_OfferInt_PanelMain);
             this.Controls.Add(this.HR_RevApp_panel);
             this.Controls.Add(this.HR_openMenu);
@@ -867,6 +1084,7 @@
             this.HR_mainMenu.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.HR_Group10_LogoPicture)).EndInit();
             this.HR_panel_buttons.ResumeLayout(false);
+            this.HR_panel_buttons.PerformLayout();
             this.HR_OfferInt_PanelMain.ResumeLayout(false);
             this.HR_OfferInt_PanelMain.PerformLayout();
             this.HR_Panel_UpdOffer.ResumeLayout(false);
@@ -878,6 +1096,8 @@
             this.HR_CheckHired_panel.ResumeLayout(false);
             this.HR_CheckHired_panel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.HR_CheckHired_DGVHiredStudents)).EndInit();
+            this.HR_Profile_panel.ResumeLayout(false);
+            this.HR_Profile_panel.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -953,5 +1173,22 @@
         private System.Windows.Forms.ComboBox HR_UpdOff_cbStatus;
         private System.Windows.Forms.Button HR_UpdOff_btnDelete;
         private System.Windows.Forms.Button HR_CheckHired_btnTerminate;
+        private System.Windows.Forms.Panel HR_Profile_panel;
+        private System.Windows.Forms.Button HR_Profile_btnCancel;
+        private System.Windows.Forms.Button HR_Profile_btnSave;
+        private System.Windows.Forms.Button HR_Profile_btnHidePass;
+        private System.Windows.Forms.TextBox HR_Profile_txtContact;
+        private System.Windows.Forms.Label HR_Profile_lblContact;
+        private System.Windows.Forms.Button HR_Profile_btnShowPass;
+        private System.Windows.Forms.TextBox HR_Profile_txtPass;
+        private System.Windows.Forms.Label HR_Profile_lblPass;
+        private System.Windows.Forms.TextBox HR_Profile_txtEmail;
+        private System.Windows.Forms.Button HR_Profile_btnEdit;
+        private System.Windows.Forms.TextBox HR_Profile_txtName;
+        private System.Windows.Forms.Label HR_Profile_lblEmail;
+        private System.Windows.Forms.Label HR_Profile_lblName;
+        private System.Windows.Forms.Label HR_Profile_lblEditProfile;
+        private System.Windows.Forms.Label HR_Profile_lblProfile;
+        private System.Windows.Forms.Button HR_btnProfile;
     }
 }
