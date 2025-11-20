@@ -117,7 +117,7 @@ namespace OOP_Assignment_G10
             this.dgvUsers.RowHeadersWidth = 51;
             this.dgvUsers.RowTemplate.Height = 24;
             this.dgvUsers.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvUsers.Size = new System.Drawing.Size(951, 361);
+            this.dgvUsers.Size = new System.Drawing.Size(951, 543);
             this.dgvUsers.TabIndex = 4;
             // 
             // panelUser
@@ -130,15 +130,15 @@ namespace OOP_Assignment_G10
             this.panelUser.Controls.Add(this.cmbUserRole);
             this.panelUser.Controls.Add(this.btnDeleteUser);
             this.panelUser.Controls.Add(this.dgvUsers);
-            this.panelUser.Location = new System.Drawing.Point(173, 4);
+            this.panelUser.Location = new System.Drawing.Point(173, 0);
             this.panelUser.Name = "panelUser";
-            this.panelUser.Size = new System.Drawing.Size(960, 443);
+            this.panelUser.Size = new System.Drawing.Size(960, 626);
             this.panelUser.TabIndex = 6;
             this.panelUser.Visible = false;
             // 
             // btnAddUser
             // 
-            this.btnAddUser.Location = new System.Drawing.Point(6, 406);
+            this.btnAddUser.Location = new System.Drawing.Point(6, 588);
             this.btnAddUser.Margin = new System.Windows.Forms.Padding(2);
             this.btnAddUser.Name = "btnAddUser";
             this.btnAddUser.Size = new System.Drawing.Size(78, 27);
@@ -149,7 +149,7 @@ namespace OOP_Assignment_G10
             // 
             // btnEditUser
             // 
-            this.btnEditUser.Location = new System.Drawing.Point(100, 406);
+            this.btnEditUser.Location = new System.Drawing.Point(88, 588);
             this.btnEditUser.Margin = new System.Windows.Forms.Padding(2);
             this.btnEditUser.Name = "btnEditUser";
             this.btnEditUser.Size = new System.Drawing.Size(84, 27);
@@ -204,7 +204,7 @@ namespace OOP_Assignment_G10
             // 
             this.btnDeleteUser.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDeleteUser.ForeColor = System.Drawing.Color.Red;
-            this.btnDeleteUser.Location = new System.Drawing.Point(873, 406);
+            this.btnDeleteUser.Location = new System.Drawing.Point(872, 588);
             this.btnDeleteUser.Name = "btnDeleteUser";
             this.btnDeleteUser.Size = new System.Drawing.Size(84, 27);
             this.btnDeleteUser.TabIndex = 8;
@@ -222,15 +222,15 @@ namespace OOP_Assignment_G10
             this.panelCompany.Controls.Add(this.cmbCompanyLocation);
             this.panelCompany.Controls.Add(this.btnDeleteCompany);
             this.panelCompany.Controls.Add(this.dgvCompanies);
-            this.panelCompany.Location = new System.Drawing.Point(173, 4);
+            this.panelCompany.Location = new System.Drawing.Point(173, 0);
             this.panelCompany.Name = "panelCompany";
-            this.panelCompany.Size = new System.Drawing.Size(960, 443);
+            this.panelCompany.Size = new System.Drawing.Size(960, 626);
             this.panelCompany.TabIndex = 14;
             this.panelCompany.Visible = false;
             // 
             // btnAddCompany
             // 
-            this.btnAddCompany.Location = new System.Drawing.Point(11, 406);
+            this.btnAddCompany.Location = new System.Drawing.Point(9, 588);
             this.btnAddCompany.Name = "btnAddCompany";
             this.btnAddCompany.Size = new System.Drawing.Size(84, 27);
             this.btnAddCompany.TabIndex = 14;
@@ -240,7 +240,7 @@ namespace OOP_Assignment_G10
             // 
             // btnEditCompany
             // 
-            this.btnEditCompany.Location = new System.Drawing.Point(101, 406);
+            this.btnEditCompany.Location = new System.Drawing.Point(99, 588);
             this.btnEditCompany.Name = "btnEditCompany";
             this.btnEditCompany.Size = new System.Drawing.Size(84, 27);
             this.btnEditCompany.TabIndex = 13;
@@ -289,7 +289,7 @@ namespace OOP_Assignment_G10
             // 
             this.btnDeleteCompany.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDeleteCompany.ForeColor = System.Drawing.Color.Red;
-            this.btnDeleteCompany.Location = new System.Drawing.Point(873, 406);
+            this.btnDeleteCompany.Location = new System.Drawing.Point(872, 588);
             this.btnDeleteCompany.Name = "btnDeleteCompany";
             this.btnDeleteCompany.Size = new System.Drawing.Size(84, 27);
             this.btnDeleteCompany.TabIndex = 8;
@@ -307,7 +307,7 @@ namespace OOP_Assignment_G10
             this.dgvCompanies.RowHeadersWidth = 51;
             this.dgvCompanies.RowTemplate.Height = 24;
             this.dgvCompanies.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvCompanies.Size = new System.Drawing.Size(951, 361);
+            this.dgvCompanies.Size = new System.Drawing.Size(951, 542);
             this.dgvCompanies.TabIndex = 4;
             // 
             // panelProfile
@@ -321,9 +321,9 @@ namespace OOP_Assignment_G10
             this.panelProfile.Controls.Add(this.lblProfileName);
             this.panelProfile.Controls.Add(this.txtProfileName);
             this.panelProfile.Controls.Add(this.lblAdminProfile);
-            this.panelProfile.Location = new System.Drawing.Point(173, 4);
+            this.panelProfile.Location = new System.Drawing.Point(173, 0);
             this.panelProfile.Name = "panelProfile";
-            this.panelProfile.Size = new System.Drawing.Size(960, 443);
+            this.panelProfile.Size = new System.Drawing.Size(960, 626);
             this.panelProfile.TabIndex = 15;
             this.panelProfile.Visible = false;
             // 
@@ -427,15 +427,15 @@ namespace OOP_Assignment_G10
             this.panelJobs.Controls.Add(this.cmbJobCompany);
             this.panelJobs.Controls.Add(this.btnDeleteJob);
             this.panelJobs.Controls.Add(this.dgvJobs);
-            this.panelJobs.Location = new System.Drawing.Point(173, 4);
+            this.panelJobs.Location = new System.Drawing.Point(173, 0);
             this.panelJobs.Name = "panelJobs";
-            this.panelJobs.Size = new System.Drawing.Size(960, 443);
+            this.panelJobs.Size = new System.Drawing.Size(960, 626);
             this.panelJobs.TabIndex = 15;
             this.panelJobs.Visible = false;
             // 
             // btnEditJob
             // 
-            this.btnEditJob.Location = new System.Drawing.Point(6, 407);
+            this.btnEditJob.Location = new System.Drawing.Point(6, 588);
             this.btnEditJob.Name = "btnEditJob";
             this.btnEditJob.Size = new System.Drawing.Size(84, 27);
             this.btnEditJob.TabIndex = 13;
@@ -484,7 +484,7 @@ namespace OOP_Assignment_G10
             // 
             this.btnDeleteJob.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDeleteJob.ForeColor = System.Drawing.Color.Red;
-            this.btnDeleteJob.Location = new System.Drawing.Point(873, 406);
+            this.btnDeleteJob.Location = new System.Drawing.Point(872, 588);
             this.btnDeleteJob.Name = "btnDeleteJob";
             this.btnDeleteJob.Size = new System.Drawing.Size(84, 27);
             this.btnDeleteJob.TabIndex = 8;
@@ -502,7 +502,7 @@ namespace OOP_Assignment_G10
             this.dgvJobs.RowHeadersWidth = 51;
             this.dgvJobs.RowTemplate.Height = 24;
             this.dgvJobs.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvJobs.Size = new System.Drawing.Size(951, 361);
+            this.dgvJobs.Size = new System.Drawing.Size(951, 543);
             this.dgvJobs.TabIndex = 4;
             // 
             // panelApplication
@@ -513,9 +513,9 @@ namespace OOP_Assignment_G10
             this.panelApplication.Controls.Add(this.cmbApplicationCompany);
             this.panelApplication.Controls.Add(this.btnDeleteApplication);
             this.panelApplication.Controls.Add(this.dgvApplications);
-            this.panelApplication.Location = new System.Drawing.Point(173, 4);
+            this.panelApplication.Location = new System.Drawing.Point(173, 0);
             this.panelApplication.Name = "panelApplication";
-            this.panelApplication.Size = new System.Drawing.Size(960, 443);
+            this.panelApplication.Size = new System.Drawing.Size(960, 626);
             this.panelApplication.TabIndex = 16;
             this.panelApplication.Visible = false;
             // 
@@ -560,7 +560,7 @@ namespace OOP_Assignment_G10
             // 
             this.btnDeleteApplication.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDeleteApplication.ForeColor = System.Drawing.Color.Red;
-            this.btnDeleteApplication.Location = new System.Drawing.Point(873, 407);
+            this.btnDeleteApplication.Location = new System.Drawing.Point(876, 586);
             this.btnDeleteApplication.Name = "btnDeleteApplication";
             this.btnDeleteApplication.Size = new System.Drawing.Size(84, 27);
             this.btnDeleteApplication.TabIndex = 8;
@@ -578,7 +578,7 @@ namespace OOP_Assignment_G10
             this.dgvApplications.RowHeadersWidth = 51;
             this.dgvApplications.RowTemplate.Height = 24;
             this.dgvApplications.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvApplications.Size = new System.Drawing.Size(951, 361);
+            this.dgvApplications.Size = new System.Drawing.Size(951, 536);
             this.dgvApplications.TabIndex = 4;
             // 
             // panelMenu
@@ -590,12 +590,12 @@ namespace OOP_Assignment_G10
             this.panelMenu.Controls.Add(this.btnHideMenu);
             this.panelMenu.Location = new System.Drawing.Point(0, 0);
             this.panelMenu.Name = "panelMenu";
-            this.panelMenu.Size = new System.Drawing.Size(167, 447);
+            this.panelMenu.Size = new System.Drawing.Size(167, 626);
             this.panelMenu.TabIndex = 5;
             // 
             // panelMenuButtons
             // 
-            this.panelMenuButtons.BackColor = System.Drawing.Color.White;
+            this.panelMenuButtons.BackColor = System.Drawing.Color.AliceBlue;
             this.panelMenuButtons.Controls.Add(this.btnOpenApplicationPanel);
             this.panelMenuButtons.Controls.Add(this.btnOpenReportPanel);
             this.panelMenuButtons.Controls.Add(this.btnOpenJobPanel);
@@ -606,15 +606,16 @@ namespace OOP_Assignment_G10
             this.panelMenuButtons.Location = new System.Drawing.Point(17, 155);
             this.panelMenuButtons.Margin = new System.Windows.Forms.Padding(2);
             this.panelMenuButtons.Name = "panelMenuButtons";
-            this.panelMenuButtons.Size = new System.Drawing.Size(133, 282);
+            this.panelMenuButtons.Size = new System.Drawing.Size(133, 460);
             this.panelMenuButtons.TabIndex = 3;
             // 
             // btnOpenApplicationPanel
             // 
-            this.btnOpenApplicationPanel.Location = new System.Drawing.Point(16, 153);
+            this.btnOpenApplicationPanel.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnOpenApplicationPanel.Location = new System.Drawing.Point(16, 221);
             this.btnOpenApplicationPanel.Margin = new System.Windows.Forms.Padding(2);
             this.btnOpenApplicationPanel.Name = "btnOpenApplicationPanel";
-            this.btnOpenApplicationPanel.Size = new System.Drawing.Size(100, 32);
+            this.btnOpenApplicationPanel.Size = new System.Drawing.Size(100, 38);
             this.btnOpenApplicationPanel.TabIndex = 6;
             this.btnOpenApplicationPanel.Text = "Application";
             this.btnOpenApplicationPanel.UseVisualStyleBackColor = true;
@@ -622,10 +623,11 @@ namespace OOP_Assignment_G10
             // 
             // btnOpenReportPanel
             // 
-            this.btnOpenReportPanel.Location = new System.Drawing.Point(16, 189);
+            this.btnOpenReportPanel.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnOpenReportPanel.Location = new System.Drawing.Point(17, 273);
             this.btnOpenReportPanel.Margin = new System.Windows.Forms.Padding(2);
             this.btnOpenReportPanel.Name = "btnOpenReportPanel";
-            this.btnOpenReportPanel.Size = new System.Drawing.Size(100, 32);
+            this.btnOpenReportPanel.Size = new System.Drawing.Size(100, 38);
             this.btnOpenReportPanel.TabIndex = 5;
             this.btnOpenReportPanel.Text = "Report";
             this.btnOpenReportPanel.UseVisualStyleBackColor = true;
@@ -633,10 +635,11 @@ namespace OOP_Assignment_G10
             // 
             // btnOpenJobPanel
             // 
-            this.btnOpenJobPanel.Location = new System.Drawing.Point(16, 117);
+            this.btnOpenJobPanel.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnOpenJobPanel.Location = new System.Drawing.Point(16, 174);
             this.btnOpenJobPanel.Margin = new System.Windows.Forms.Padding(2);
             this.btnOpenJobPanel.Name = "btnOpenJobPanel";
-            this.btnOpenJobPanel.Size = new System.Drawing.Size(100, 32);
+            this.btnOpenJobPanel.Size = new System.Drawing.Size(100, 38);
             this.btnOpenJobPanel.TabIndex = 4;
             this.btnOpenJobPanel.Text = "Job";
             this.btnOpenJobPanel.UseVisualStyleBackColor = true;
@@ -645,7 +648,7 @@ namespace OOP_Assignment_G10
             // btnLogout
             // 
             this.btnLogout.ForeColor = System.Drawing.Color.Red;
-            this.btnLogout.Location = new System.Drawing.Point(17, 239);
+            this.btnLogout.Location = new System.Drawing.Point(16, 417);
             this.btnLogout.Margin = new System.Windows.Forms.Padding(2);
             this.btnLogout.Name = "btnLogout";
             this.btnLogout.Size = new System.Drawing.Size(100, 32);
@@ -656,10 +659,11 @@ namespace OOP_Assignment_G10
             // 
             // btnOpenCompanyPanel
             // 
-            this.btnOpenCompanyPanel.Location = new System.Drawing.Point(17, 81);
+            this.btnOpenCompanyPanel.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnOpenCompanyPanel.Location = new System.Drawing.Point(17, 125);
             this.btnOpenCompanyPanel.Margin = new System.Windows.Forms.Padding(2);
             this.btnOpenCompanyPanel.Name = "btnOpenCompanyPanel";
-            this.btnOpenCompanyPanel.Size = new System.Drawing.Size(100, 32);
+            this.btnOpenCompanyPanel.Size = new System.Drawing.Size(100, 38);
             this.btnOpenCompanyPanel.TabIndex = 2;
             this.btnOpenCompanyPanel.Text = "Company";
             this.btnOpenCompanyPanel.UseVisualStyleBackColor = true;
@@ -667,10 +671,11 @@ namespace OOP_Assignment_G10
             // 
             // btnOpenUserPanel
             // 
-            this.btnOpenUserPanel.Location = new System.Drawing.Point(17, 45);
+            this.btnOpenUserPanel.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnOpenUserPanel.Location = new System.Drawing.Point(16, 77);
             this.btnOpenUserPanel.Margin = new System.Windows.Forms.Padding(2);
             this.btnOpenUserPanel.Name = "btnOpenUserPanel";
-            this.btnOpenUserPanel.Size = new System.Drawing.Size(100, 32);
+            this.btnOpenUserPanel.Size = new System.Drawing.Size(100, 38);
             this.btnOpenUserPanel.TabIndex = 1;
             this.btnOpenUserPanel.Text = "User";
             this.btnOpenUserPanel.UseVisualStyleBackColor = true;
@@ -678,10 +683,11 @@ namespace OOP_Assignment_G10
             // 
             // btnOpenProfile
             // 
-            this.btnOpenProfile.Location = new System.Drawing.Point(17, 10);
+            this.btnOpenProfile.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnOpenProfile.Location = new System.Drawing.Point(17, 26);
             this.btnOpenProfile.Margin = new System.Windows.Forms.Padding(2);
             this.btnOpenProfile.Name = "btnOpenProfile";
-            this.btnOpenProfile.Size = new System.Drawing.Size(100, 32);
+            this.btnOpenProfile.Size = new System.Drawing.Size(100, 38);
             this.btnOpenProfile.TabIndex = 0;
             this.btnOpenProfile.Text = "Profile";
             this.btnOpenProfile.UseVisualStyleBackColor = true;
@@ -716,9 +722,9 @@ namespace OOP_Assignment_G10
             this.panelReport.Controls.Add(this.chartJob);
             this.panelReport.Controls.Add(this.chartCompany);
             this.panelReport.Controls.Add(this.chartStudent);
-            this.panelReport.Location = new System.Drawing.Point(173, 4);
+            this.panelReport.Location = new System.Drawing.Point(173, 0);
             this.panelReport.Name = "panelReport";
-            this.panelReport.Size = new System.Drawing.Size(960, 443);
+            this.panelReport.Size = new System.Drawing.Size(960, 626);
             this.panelReport.TabIndex = 17;
             this.panelReport.Visible = false;
             // 
@@ -759,7 +765,7 @@ namespace OOP_Assignment_G10
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.AliceBlue;
-            this.ClientSize = new System.Drawing.Size(1141, 447);
+            this.ClientSize = new System.Drawing.Size(1141, 626);
             this.Controls.Add(this.panelReport);
             this.Controls.Add(this.panelApplication);
             this.Controls.Add(this.panelJobs);

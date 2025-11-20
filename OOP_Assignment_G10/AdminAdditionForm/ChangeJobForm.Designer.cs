@@ -50,7 +50,7 @@
             // 
             // btnCancel
             // 
-            this.btnCancel.Location = new System.Drawing.Point(514, 409);
+            this.btnCancel.Location = new System.Drawing.Point(849, 409);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(82, 29);
             this.btnCancel.TabIndex = 1;
@@ -68,7 +68,7 @@
             this.dgvJobs.RowHeadersWidth = 51;
             this.dgvJobs.RowTemplate.Height = 24;
             this.dgvJobs.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvJobs.Size = new System.Drawing.Size(584, 361);
+            this.dgvJobs.Size = new System.Drawing.Size(919, 361);
             this.dgvJobs.TabIndex = 2;
             // 
             // cmbCompany
@@ -82,7 +82,7 @@
             // 
             // btnSearch
             // 
-            this.btnSearch.Location = new System.Drawing.Point(487, 10);
+            this.btnSearch.Location = new System.Drawing.Point(822, 10);
             this.btnSearch.Name = "btnSearch";
             this.btnSearch.Size = new System.Drawing.Size(109, 27);
             this.btnSearch.TabIndex = 15;
@@ -93,7 +93,7 @@
             // lblJobNameFilter
             // 
             this.lblJobNameFilter.AutoSize = true;
-            this.lblJobNameFilter.Location = new System.Drawing.Point(249, 15);
+            this.lblJobNameFilter.Location = new System.Drawing.Point(295, 15);
             this.lblJobNameFilter.Name = "lblJobNameFilter";
             this.lblJobNameFilter.Size = new System.Drawing.Size(47, 16);
             this.lblJobNameFilter.TabIndex = 14;
@@ -101,16 +101,17 @@
             // 
             // txtJobNameFilter
             // 
-            this.txtJobNameFilter.Location = new System.Drawing.Point(309, 12);
+            this.txtJobNameFilter.Location = new System.Drawing.Point(348, 12);
             this.txtJobNameFilter.Name = "txtJobNameFilter";
-            this.txtJobNameFilter.Size = new System.Drawing.Size(172, 22);
+            this.txtJobNameFilter.Size = new System.Drawing.Size(446, 22);
             this.txtJobNameFilter.TabIndex = 13;
             // 
             // ChangeJobForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(609, 450);
+            this.BackColor = System.Drawing.Color.AliceBlue;
+            this.ClientSize = new System.Drawing.Size(943, 450);
             this.Controls.Add(this.btnSearch);
             this.Controls.Add(this.lblJobNameFilter);
             this.Controls.Add(this.txtJobNameFilter);

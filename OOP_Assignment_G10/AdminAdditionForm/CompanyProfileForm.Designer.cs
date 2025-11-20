@@ -65,7 +65,7 @@
             // 
             this.txtCompanyLocation.Location = new System.Drawing.Point(90, 77);
             this.txtCompanyLocation.Name = "txtCompanyLocation";
-            this.txtCompanyLocation.Size = new System.Drawing.Size(477, 22);
+            this.txtCompanyLocation.Size = new System.Drawing.Size(840, 22);
             this.txtCompanyLocation.TabIndex = 69;
             // 
             // lblCompanyLocation
@@ -79,15 +79,15 @@
             // 
             // txtCompanyName
             // 
-            this.txtCompanyName.Location = new System.Drawing.Point(339, 47);
+            this.txtCompanyName.Location = new System.Drawing.Point(332, 47);
             this.txtCompanyName.Name = "txtCompanyName";
-            this.txtCompanyName.Size = new System.Drawing.Size(228, 22);
+            this.txtCompanyName.Size = new System.Drawing.Size(598, 22);
             this.txtCompanyName.TabIndex = 67;
             // 
             // lblCompanyName
             // 
             this.lblCompanyName.AutoSize = true;
-            this.lblCompanyName.Location = new System.Drawing.Point(277, 50);
+            this.lblCompanyName.Location = new System.Drawing.Point(279, 50);
             this.lblCompanyName.Name = "lblCompanyName";
             this.lblCompanyName.Size = new System.Drawing.Size(47, 16);
             this.lblCompanyName.TabIndex = 66;
@@ -97,7 +97,7 @@
             // 
             this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnClose.ForeColor = System.Drawing.Color.Red;
-            this.btnClose.Location = new System.Drawing.Point(514, 11);
+            this.btnClose.Location = new System.Drawing.Point(846, 14);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(84, 27);
             this.btnClose.TabIndex = 65;
@@ -125,7 +125,7 @@
             this.dgvHROrJobs.RowHeadersWidth = 51;
             this.dgvHROrJobs.RowTemplate.Height = 24;
             this.dgvHROrJobs.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvHROrJobs.Size = new System.Drawing.Size(584, 272);
+            this.dgvHROrJobs.Size = new System.Drawing.Size(917, 272);
             this.dgvHROrJobs.TabIndex = 74;
             // 
             // cmbHROrJobs
@@ -134,9 +134,9 @@
             this.cmbHROrJobs.Items.AddRange(new object[] {
             "HR",
             "Jobs"});
-            this.cmbHROrJobs.Location = new System.Drawing.Point(476, 111);
+            this.cmbHROrJobs.Location = new System.Drawing.Point(753, 110);
             this.cmbHROrJobs.Name = "cmbHROrJobs";
-            this.cmbHROrJobs.Size = new System.Drawing.Size(121, 24);
+            this.cmbHROrJobs.Size = new System.Drawing.Size(177, 24);
             this.cmbHROrJobs.TabIndex = 75;
             this.cmbHROrJobs.SelectedIndexChanged += new System.EventHandler(this.cmbHROrJobs_SelectedIndexChanged);
             // 
@@ -174,7 +174,8 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(610, 450);
+            this.BackColor = System.Drawing.Color.AliceBlue;
+            this.ClientSize = new System.Drawing.Size(942, 450);
             this.Controls.Add(this.btnEdit);
             this.Controls.Add(this.btnCompanyProfileReset);
             this.Controls.Add(this.btnCompanyProfileSave);
@@ -189,7 +190,7 @@
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.lblCompanyProfile);
             this.Name = "CompanyProfileForm";
-            this.Text = "CompanyProfileForm";
+            this.Text = "Company Profile";
             ((System.ComponentModel.ISupportInitialize)(this.dgvHROrJobs)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();

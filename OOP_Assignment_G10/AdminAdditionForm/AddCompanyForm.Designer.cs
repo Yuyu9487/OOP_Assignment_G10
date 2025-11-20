@@ -88,9 +88,9 @@
             this.lblCompanyProfile.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblCompanyProfile.Location = new System.Drawing.Point(12, 9);
             this.lblCompanyProfile.Name = "lblCompanyProfile";
-            this.lblCompanyProfile.Size = new System.Drawing.Size(171, 25);
+            this.lblCompanyProfile.Size = new System.Drawing.Size(175, 25);
             this.lblCompanyProfile.TabIndex = 74;
-            this.lblCompanyProfile.Text = "Company Profile";
+            this.lblCompanyProfile.Text = "Create Company";
             // 
             // btnAddCompany
             // 
@@ -116,6 +116,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.AliceBlue;
             this.ClientSize = new System.Drawing.Size(580, 140);
             this.Controls.Add(this.btnReset);
             this.Controls.Add(this.btnAddCompany);
@@ -126,7 +127,7 @@
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.lblCompanyProfile);
             this.Name = "AddCompanyForm";
-            this.Text = "AddCompanyForm";
+            this.Text = "Add Company";
             this.ResumeLayout(false);
             this.PerformLayout();
 

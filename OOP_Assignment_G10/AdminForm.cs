@@ -489,7 +489,7 @@ namespace OOP_Assignment_G10
                 row["Status"] = application.status;
                 row["Response"] = application.userResponse;
                 row["Salary"] = "RM " + application.salary;
-                row["Start Date"] = application.startDate;
+                row["Start Date"] = application.startDate.ToString("dd/MM/yyyy");
                 row["Duration"] = application.duration;
                 row["Details"] = application.details;
 
@@ -635,13 +635,11 @@ namespace OOP_Assignment_G10
             seriesCompanyStudent.ChartArea = "Company Student";
 
             chartCompany.Titles.Add("Company Number of Jobs and Students");
-
-            chartCompany.ChartAreas[0].AxisX.Title = "Company";
-            chartCompany.ChartAreas[0].AxisY.Title = "Job Number";
-
             chartCompany.Series.Add(seriesCompanyStudent);
             chartCompany.ChartAreas[0].AxisX.Title = "Company";
-            chartCompany.ChartAreas[0].AxisY.Title = "Student Number";
+            chartCompany.ChartAreas[0].AxisY.Title = "Job Number";
+            chartCompany.ChartAreas[1].AxisX.Title = "Company";
+            chartCompany.ChartAreas[1].AxisY.Title = "Student Number";
         }
 
         // Create Series of Job
@@ -687,7 +685,7 @@ namespace OOP_Assignment_G10
             chartJob.Series.Add(seriesAccpectJobs);
             chartJob.Titles.Add("Job");
             chartJob.ChartAreas[0].AxisX.Title = "Job Type";
-            chartJob.ChartAreas[0].AxisY.Title = "Student Number";
+            chartJob.ChartAreas[0].AxisY.Title = "Number";
         }
 
         // Create Series of Application
@@ -712,16 +710,19 @@ namespace OOP_Assignment_G10
             List<ApplicationForm> acceptedApplications = repo.GetApplicationWithStatus("Accepted");
             List<ApplicationForm> pendingApplications = repo.GetApplicationWithStatus("Pending");
             List<ApplicationForm> RejectedApplications = repo.GetApplicationWithStatus("Rejected");
+            List<ApplicationForm> TerminatedApplications = repo.GetApplicationWithStatus("Terminated");
             seriesApplications.Points.AddXY("Total", applications.Count);
             seriesApplications.Points.AddXY("Accepted", acceptedApplications.Count);
             seriesApplications.Points.AddXY("Pending", pendingApplications.Count);
             seriesApplications.Points.AddXY("Rejected", RejectedApplications.Count);
+            seriesApplications.Points.AddXY("Terminated", TerminatedApplications.Count);
 
             // Add Legends of application
             chartApplication.Legends.Add("Application Total");
             chartApplication.Legends.Add("Accepted Application Total");
             chartApplication.Legends.Add("Peding Application Total");
             chartApplication.Legends.Add("Rejected Application Total");
+            chartApplication.Legends.Add("Terminated Application Total");
 
             // Add the series to the chart
             chartApplication.Series.Add(seriesApplications);

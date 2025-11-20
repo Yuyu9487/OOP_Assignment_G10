@@ -110,6 +110,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.AliceBlue;
             this.ClientSize = new System.Drawing.Size(611, 450);
             this.Controls.Add(this.btnSearch);
             this.Controls.Add(this.lblNameFilter);
@@ -119,7 +120,7 @@
             this.Controls.Add(this.btnCancel);
             this.Controls.Add(this.btnComfirm);
             this.Name = "ChangeCompanyForm";
-            this.Text = "ChangeCompanyForm";
+            this.Text = "Change Company";
             ((System.ComponentModel.ISupportInitialize)(this.dgvCompanies)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
