@@ -856,7 +856,7 @@ namespace OOP_Assignment_G10
             else if (!HR_Profile_txtEmail.Text.Contains("@") || !HR_Profile_txtEmail.Text.Contains(".")) //basic email validation
                 MessageBox.Show("Please enter a valid email.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             //email already exist in database
-            else if (repo.CheckEmail(HR_Profile_txtEmail.Text) != null)
+            else if (repo.checkEmail(HR_Profile_txtEmail.Text) != null)
                 MessageBox.Show("Email already exists. Please use a different email.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             else if (HR_Profile_txtPass.Text == "")
                 MessageBox.Show("Password cannot be empty.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);

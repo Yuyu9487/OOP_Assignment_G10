@@ -47,6 +47,11 @@ namespace OOP_Assignment_G10
             }
         }
 
+        private void btnHideMenu_Click(object sender, EventArgs e)
+        {
+            panelMenu.Visible = false;
+        }
+
         private void btnOpenProfile_Click(object sender, EventArgs e)
         {
             switchPanel(0);
