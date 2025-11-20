@@ -33,7 +33,7 @@
             this.txtNameFilter = new System.Windows.Forms.TextBox();
             this.dgvSupervisors = new System.Windows.Forms.DataGridView();
             this.btnCancel = new System.Windows.Forms.Button();
-            this.btnComfirm = new System.Windows.Forms.Button();
+            this.btnConfirm = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSupervisors)).BeginInit();
             this.SuspendLayout();
             // 
@@ -60,7 +60,7 @@
             // 
             this.txtNameFilter.Location = new System.Drawing.Point(75, 12);
             this.txtNameFilter.Name = "txtNameFilter";
-            this.txtNameFilter.Size = new System.Drawing.Size(172, 22);
+            this.txtNameFilter.Size = new System.Drawing.Size(388, 22);
             this.txtNameFilter.TabIndex = 20;
             // 
             // dgvSupervisors
@@ -86,15 +86,15 @@
             this.btnCancel.UseVisualStyleBackColor = true;
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
-            // btnComfirm
+            // btnConfirm
             // 
-            this.btnComfirm.Location = new System.Drawing.Point(12, 409);
-            this.btnComfirm.Name = "btnComfirm";
-            this.btnComfirm.Size = new System.Drawing.Size(82, 29);
-            this.btnComfirm.TabIndex = 16;
-            this.btnComfirm.Text = "Comfirm";
-            this.btnComfirm.UseVisualStyleBackColor = true;
-            this.btnComfirm.Click += new System.EventHandler(this.btnComfirm_Click);
+            this.btnConfirm.Location = new System.Drawing.Point(12, 409);
+            this.btnConfirm.Name = "btnConfirm";
+            this.btnConfirm.Size = new System.Drawing.Size(82, 29);
+            this.btnConfirm.TabIndex = 16;
+            this.btnConfirm.Text = "Confirm";
+            this.btnConfirm.UseVisualStyleBackColor = true;
+            this.btnConfirm.Click += new System.EventHandler(this.btnConfirm_Click);
             // 
             // ChangeSupervisorForm
             // 
@@ -107,7 +107,7 @@
             this.Controls.Add(this.txtNameFilter);
             this.Controls.Add(this.dgvSupervisors);
             this.Controls.Add(this.btnCancel);
-            this.Controls.Add(this.btnComfirm);
+            this.Controls.Add(this.btnConfirm);
             this.Name = "ChangeSupervisorForm";
             this.Text = "Change Student Supervisor";
             ((System.ComponentModel.ISupportInitialize)(this.dgvSupervisors)).EndInit();
@@ -123,6 +123,6 @@
         private System.Windows.Forms.TextBox txtNameFilter;
         private System.Windows.Forms.DataGridView dgvSupervisors;
         private System.Windows.Forms.Button btnCancel;
-        private System.Windows.Forms.Button btnComfirm;
+        private System.Windows.Forms.Button btnConfirm;
     }
 }
