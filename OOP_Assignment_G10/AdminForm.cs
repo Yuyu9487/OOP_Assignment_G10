@@ -158,7 +158,11 @@ namespace OOP_Assignment_G10
         private void btnProfileChangePassword_Click(object sender, EventArgs e)
         {
             string password = Interaction.InputBox("Enter new password.", "Change Your Password", null).Trim();
-            if (string.IsNullOrEmpty(password)) return;
+            if (string.IsNullOrEmpty(password))
+            {
+                MessageBox.Show("Password cannot be empty.");
+                return;
+            }
             repo.UpdateUserPassword(_user.userID, password);
             _user = repo.GetUser(_user.userID);
         }
