@@ -82,7 +82,7 @@
             this.Controls.Add(this.button1);
             this.Name = "Add_Student";
             this.Text = "Add_Student";
-            this.Load += new System.EventHandler(this.Add_Student_Load);
+       
             ((System.ComponentModel.ISupportInitialize)(this.SPV_dgv)).EndInit();
             this.ResumeLayout(false);
 
