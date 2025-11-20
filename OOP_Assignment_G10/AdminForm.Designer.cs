@@ -88,6 +88,7 @@ namespace OOP_Assignment_G10
             this.chartJob = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.chartCompany = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.chartStudent = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            this.btnOpenMenu = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUsers)).BeginInit();
             this.panelUser.SuspendLayout();
             this.panelCompany.SuspendLayout();
@@ -707,12 +708,12 @@ namespace OOP_Assignment_G10
             // btnHideMenu
             // 
             this.btnHideMenu.ForeColor = System.Drawing.Color.DarkSlateGray;
-            this.btnHideMenu.Location = new System.Drawing.Point(117, 4);
+            this.btnHideMenu.Location = new System.Drawing.Point(144, 4);
             this.btnHideMenu.Margin = new System.Windows.Forms.Padding(2);
             this.btnHideMenu.Name = "btnHideMenu";
-            this.btnHideMenu.Size = new System.Drawing.Size(47, 24);
+            this.btnHideMenu.Size = new System.Drawing.Size(20, 30);
             this.btnHideMenu.TabIndex = 2;
-            this.btnHideMenu.Text = "Hide";
+            this.btnHideMenu.Text = "<";
             this.btnHideMenu.UseVisualStyleBackColor = true;
             this.btnHideMenu.Click += new System.EventHandler(this.btnHideMenu_Click);
             // 
@@ -761,11 +762,25 @@ namespace OOP_Assignment_G10
             this.chartStudent.TabIndex = 0;
             this.chartStudent.Text = "Student";
             // 
+            // btnOpenMenu
+            // 
+            this.btnOpenMenu.ForeColor = System.Drawing.Color.DarkSlateGray;
+            this.btnOpenMenu.Location = new System.Drawing.Point(0, 0);
+            this.btnOpenMenu.Margin = new System.Windows.Forms.Padding(2);
+            this.btnOpenMenu.Name = "btnOpenMenu";
+            this.btnOpenMenu.Size = new System.Drawing.Size(21, 36);
+            this.btnOpenMenu.TabIndex = 4;
+            this.btnOpenMenu.Text = ">";
+            this.btnOpenMenu.UseVisualStyleBackColor = true;
+            this.btnOpenMenu.Click += new System.EventHandler(this.btnOpenMenu_Click);
+            // 
             // AdminForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.AliceBlue;
+            this.BackgroundImage = global::OOP_Assignment_G10.Properties.Resources.logo__transparent_;
+            this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.ClientSize = new System.Drawing.Size(1141, 626);
             this.Controls.Add(this.panelReport);
             this.Controls.Add(this.panelApplication);
@@ -774,6 +789,8 @@ namespace OOP_Assignment_G10
             this.Controls.Add(this.panelCompany);
             this.Controls.Add(this.panelUser);
             this.Controls.Add(this.panelProfile);
+            this.Controls.Add(this.btnOpenMenu);
+            this.DoubleBuffered = true;
             this.ForeColor = System.Drawing.SystemColors.Desktop;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "AdminForm";
@@ -864,5 +881,6 @@ namespace OOP_Assignment_G10
         private System.Windows.Forms.DataVisualization.Charting.Chart chartCompany;
         private System.Windows.Forms.DataVisualization.Charting.Chart chartJob;
         private System.Windows.Forms.DataVisualization.Charting.Chart chartApplication;
+        private System.Windows.Forms.Button btnOpenMenu;
     }
 }
