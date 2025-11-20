@@ -107,6 +107,8 @@ namespace OOP_Assignment_G10
         private void btnExit_Click(object sender, EventArgs e)
         {
             this.Close();
+            HomeForm homeForm = new HomeForm();
+            homeForm.Show();
         }
 
         // Profile
@@ -140,7 +142,7 @@ namespace OOP_Assignment_G10
                     MessageBox.Show("Please Enter your profile detail.");
                     return;
                 }
-                else if (!repo.checkEmail(email)) return;
+                else if (!repo.checkEmail(email, _user.userID)) return;
                 User user = new User()
                 {
                     userID = _user.userID,
