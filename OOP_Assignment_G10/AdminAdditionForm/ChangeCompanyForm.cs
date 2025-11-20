@@ -21,6 +21,7 @@ namespace OOP_Assignment_G10.AdminAdditionForm
         public ChangeCompanyForm()
         {
             InitializeComponent();
+            HoverEffect.Apply(this);
             load_cmbLocation();
             cmbLocation.SelectedIndex = 0;
             load_dgvCompanies();

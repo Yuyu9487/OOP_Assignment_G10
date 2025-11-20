@@ -40,7 +40,7 @@
             // 
             // btnSearch
             // 
-            this.btnSearch.Location = new System.Drawing.Point(487, 13);
+            this.btnSearch.Location = new System.Drawing.Point(806, 12);
             this.btnSearch.Name = "btnSearch";
             this.btnSearch.Size = new System.Drawing.Size(109, 27);
             this.btnSearch.TabIndex = 28;
@@ -51,7 +51,7 @@
             // lblNameFilter
             // 
             this.lblNameFilter.AutoSize = true;
-            this.lblNameFilter.Location = new System.Drawing.Point(229, 18);
+            this.lblNameFilter.Location = new System.Drawing.Point(292, 18);
             this.lblNameFilter.Name = "lblNameFilter";
             this.lblNameFilter.Size = new System.Drawing.Size(47, 16);
             this.lblNameFilter.TabIndex = 27;
@@ -59,9 +59,9 @@
             // 
             // txtNameFilter
             // 
-            this.txtNameFilter.Location = new System.Drawing.Point(292, 15);
+            this.txtNameFilter.Location = new System.Drawing.Point(345, 15);
             this.txtNameFilter.Name = "txtNameFilter";
-            this.txtNameFilter.Size = new System.Drawing.Size(189, 22);
+            this.txtNameFilter.Size = new System.Drawing.Size(427, 22);
             this.txtNameFilter.TabIndex = 26;
             // 
             // dgvStudents
@@ -74,12 +74,12 @@
             this.dgvStudents.RowHeadersWidth = 51;
             this.dgvStudents.RowTemplate.Height = 24;
             this.dgvStudents.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvStudents.Size = new System.Drawing.Size(584, 361);
+            this.dgvStudents.Size = new System.Drawing.Size(903, 361);
             this.dgvStudents.TabIndex = 25;
             // 
             // btnCancel
             // 
-            this.btnCancel.Location = new System.Drawing.Point(514, 412);
+            this.btnCancel.Location = new System.Drawing.Point(833, 412);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(82, 29);
             this.btnCancel.TabIndex = 24;
@@ -113,7 +113,8 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(609, 450);
+            this.BackColor = System.Drawing.Color.AliceBlue;
+            this.ClientSize = new System.Drawing.Size(927, 450);
             this.Controls.Add(this.cmbSupervisorFilter);
             this.Controls.Add(this.btnSearch);
             this.Controls.Add(this.lblNameFilter);
@@ -122,7 +123,7 @@
             this.Controls.Add(this.btnCancel);
             this.Controls.Add(this.btnComfirm);
             this.Name = "AddStudentForm";
-            this.Text = "AddStudentForm";
+            this.Text = "Add Student";
             ((System.ComponentModel.ISupportInitialize)(this.dgvStudents)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();

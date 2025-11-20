@@ -174,23 +174,11 @@
     <Compile Include="Lee_SPV\Add_Student.Designer.cs">
       <DependentUpon>Add_Student.cs</DependentUpon>
     </Compile>
-    <Compile Include="Lee_SPV\ApplicationForm.cs">
+    <Compile Include="Lee_SPV\Records%28ApplicationFormUI%29.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Lee_SPV\ApplicationForm.Designer.cs">
-      <DependentUpon>ApplicationForm.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Lee_SPV\Evaluaiton.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Lee_SPV\Evaluaiton.Designer.cs">
-      <DependentUpon>Evaluaiton.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Lee_SPV\Evaluation_Addcs.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Lee_SPV\Evaluation_Addcs.Designer.cs">
-      <DependentUpon>Evaluation_Addcs.cs</DependentUpon>
+    <Compile Include="Lee_SPV\Records%28ApplicationFormUI%29.Designer.cs">
+      <DependentUpon>Records%28ApplicationFormUI%29.cs</DependentUpon>
     </Compile>
     <Compile Include="Lee_SPV\Intern_info_change.cs">
       <SubType>Form</SubType>
@@ -290,14 +278,8 @@
     <EmbeddedResource Include="Lee_SPV\Add_Student.resx">
       <DependentUpon>Add_Student.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Lee_SPV\ApplicationForm.resx">
-      <DependentUpon>ApplicationForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Lee_SPV\Evaluaiton.resx">
-      <DependentUpon>Evaluaiton.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Lee_SPV\Evaluation_Addcs.resx">
-      <DependentUpon>Evaluation_Addcs.cs</DependentUpon>
+    <EmbeddedResource Include="Lee_SPV\Records%28ApplicationFormUI%29.resx">
+      <DependentUpon>Records%28ApplicationFormUI%29.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Lee_SPV\Intern_info_change.resx">
       <DependentUpon>Intern_info_change.cs</DependentUpon>

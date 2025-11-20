@@ -227,6 +227,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.AliceBlue;
             this.ClientSize = new System.Drawing.Size(604, 262);
             this.Controls.Add(this.btnChoiceCompany);
             this.Controls.Add(this.txtCompany);
@@ -248,7 +249,7 @@
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.lblCreateUser);
             this.Name = "AddUserForm";
-            this.Text = "AddUserForm";
+            this.Text = "Add User";
             this.ResumeLayout(false);
             this.PerformLayout();
 

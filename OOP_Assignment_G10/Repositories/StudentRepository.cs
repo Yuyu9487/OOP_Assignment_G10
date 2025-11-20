@@ -80,6 +80,7 @@ namespace OOP_Assignment_G10.Repositories
 
             return students;
         }
+    
 
         public List<Student> GetStudentsWithCompanyID(int companyID) //Get students by company ID
         {
@@ -213,6 +214,7 @@ namespace OOP_Assignment_G10.Repositories
             return null;
         }
 
+        
         public void CreateStudent(Student student) //Create a new student
         {
             try
@@ -239,7 +241,7 @@ namespace OOP_Assignment_G10.Repositories
             }
         }
 
-        public void UpdateStudent(Student student) //Update an existing student
+        public bool UpdateStudent(Student student) //Update an existing student
         {
             try
             {
@@ -264,11 +266,13 @@ namespace OOP_Assignment_G10.Repositories
                         command.ExecuteNonQuery();
                     }
                 }
+                return true;
             }
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
             }
+            return false;
         }
 
         public void ClearStudentJob(int jobID) //clear a student job by job ID

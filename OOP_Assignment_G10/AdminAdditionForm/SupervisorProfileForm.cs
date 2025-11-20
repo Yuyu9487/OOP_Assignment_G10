@@ -103,24 +103,28 @@ namespace OOP_Assignment_G10.AdminInputForm
 
         private void btnSupervisorProfileSave_Click(object sender, EventArgs e)
         {
-            string studentName = txtSupervisorName.Text.Trim();
-            string studentEmail = txtSupervisorEmail.Text.Trim();
-            string studentContact = txtSupervisorContact.Text.Trim();
-            if (string.IsNullOrEmpty(studentName) || string.IsNullOrEmpty(studentEmail))
+            string name = txtSupervisorName.Text.Trim();
+            string email = txtSupervisorEmail.Text.Trim();
+            string contact = txtSupervisorContact.Text.Trim();
+            if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(email))
             {
                 MessageBox.Show("Please fill in all supervisor details.");
                 return;
             }
-            else if (repo.checkEmail(studentEmail)) return;
+            else if (!repo.checkEmail(email, _supervisor.userID)) return;
 
             User updateUser = new User()
             {
                 userID = _user.userID,
-                name = studentName,
-                email = studentEmail,
-                contact = studentContact
+                name = name,
+                email = email,
+                contact = contact
             };
-            repo.UpdateUser(updateUser);
+
+            string updateInfo = "";
+            if (repo.UpdateUser(updateUser)) updateInfo += "User Update Sussesfully.";
+            else updateInfo += "User Update Fail.";
+            MessageBox.Show(updateInfo, "Update Infomation", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void cmbStuOrEva_SelectedIndexChanged(object sender, EventArgs e)
@@ -143,7 +147,7 @@ namespace OOP_Assignment_G10.AdminInputForm
             if (cmbStuOrEva.SelectedIndex == 0)
             {
                 AddStudentForm addStudentForm = new AddStudentForm(_supervisor.supervisorID);
-                addStudentForm.Show();
+                addStudentForm.ShowDialog();
                 load_dgvStuOrEva();
             }
         }

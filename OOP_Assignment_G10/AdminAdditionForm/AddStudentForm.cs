@@ -23,6 +23,7 @@ namespace OOP_Assignment_G10.AdminAdditionForm
             _supervisorID = supervisorID;
             cmbSupervisorFilter.SelectedIndex = 0;
             setUp_dgvStudents();
+            HoverEffect.Apply(this);
         }
 
         private void setUp_dgvStudents()

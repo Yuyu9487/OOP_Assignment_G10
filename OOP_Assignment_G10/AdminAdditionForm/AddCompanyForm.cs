@@ -18,6 +18,7 @@ namespace OOP_Assignment_G10.AdminAdditionForm
         public AddCompanyForm()
         {
             InitializeComponent();
+            HoverEffect.Apply(this);
         }
 
         private void btnAddCompany_Click(object sender, EventArgs e)

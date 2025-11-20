@@ -99,7 +99,7 @@
             // 
             this.txtSupervisorContact.Location = new System.Drawing.Point(90, 107);
             this.txtSupervisorContact.Name = "txtSupervisorContact";
-            this.txtSupervisorContact.Size = new System.Drawing.Size(477, 22);
+            this.txtSupervisorContact.Size = new System.Drawing.Size(904, 22);
             this.txtSupervisorContact.TabIndex = 61;
             // 
             // lblSupervisorContact
@@ -115,7 +115,7 @@
             // 
             this.txtSupervisorEmail.Location = new System.Drawing.Point(90, 76);
             this.txtSupervisorEmail.Name = "txtSupervisorEmail";
-            this.txtSupervisorEmail.Size = new System.Drawing.Size(477, 22);
+            this.txtSupervisorEmail.Size = new System.Drawing.Size(904, 22);
             this.txtSupervisorEmail.TabIndex = 59;
             // 
             // lblSupervisorEmail
@@ -131,7 +131,7 @@
             // 
             this.txtSupervisorName.Location = new System.Drawing.Point(339, 46);
             this.txtSupervisorName.Name = "txtSupervisorName";
-            this.txtSupervisorName.Size = new System.Drawing.Size(228, 22);
+            this.txtSupervisorName.Size = new System.Drawing.Size(655, 22);
             this.txtSupervisorName.TabIndex = 56;
             // 
             // lblSupervisorName
@@ -147,7 +147,7 @@
             // 
             this.btnSupervisorClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSupervisorClose.ForeColor = System.Drawing.Color.Red;
-            this.btnSupervisorClose.Location = new System.Drawing.Point(514, 10);
+            this.btnSupervisorClose.Location = new System.Drawing.Point(910, 8);
             this.btnSupervisorClose.Name = "btnSupervisorClose";
             this.btnSupervisorClose.Size = new System.Drawing.Size(84, 27);
             this.btnSupervisorClose.TabIndex = 54;
@@ -175,7 +175,7 @@
             this.dgvStuOrEva.RowHeadersWidth = 51;
             this.dgvStuOrEva.RowTemplate.Height = 24;
             this.dgvStuOrEva.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvStuOrEva.Size = new System.Drawing.Size(586, 227);
+            this.dgvStuOrEva.Size = new System.Drawing.Size(982, 227);
             this.dgvStuOrEva.TabIndex = 70;
             // 
             // btnAddStudent
@@ -190,7 +190,7 @@
             // 
             // btnRemove
             // 
-            this.btnRemove.Location = new System.Drawing.Point(471, 412);
+            this.btnRemove.Location = new System.Drawing.Point(867, 412);
             this.btnRemove.Name = "btnRemove";
             this.btnRemove.Size = new System.Drawing.Size(127, 27);
             this.btnRemove.TabIndex = 72;
@@ -204,7 +204,7 @@
             this.cmbStuOrEva.Items.AddRange(new object[] {
             "Students",
             "Evaluations"});
-            this.cmbStuOrEva.Location = new System.Drawing.Point(477, 146);
+            this.cmbStuOrEva.Location = new System.Drawing.Point(873, 148);
             this.cmbStuOrEva.Name = "cmbStuOrEva";
             this.cmbStuOrEva.Size = new System.Drawing.Size(121, 24);
             this.cmbStuOrEva.TabIndex = 73;
@@ -214,7 +214,8 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(610, 450);
+            this.BackColor = System.Drawing.Color.AliceBlue;
+            this.ClientSize = new System.Drawing.Size(1006, 450);
             this.Controls.Add(this.cmbStuOrEva);
             this.Controls.Add(this.btnRemove);
             this.Controls.Add(this.btnAddStudent);
@@ -233,7 +234,7 @@
             this.Controls.Add(this.btnSupervisorClose);
             this.Controls.Add(this.lblSupervisorProfile);
             this.Name = "SupervisorProfileForm";
-            this.Text = "SupervisorProfileForm";
+            this.Text = "Supervisor Profile";
             ((System.ComponentModel.ISupportInitialize)(this.dgvStuOrEva)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
