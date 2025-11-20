@@ -31,7 +31,7 @@ namespace OOP_Assignment_G10
         public AdminForm(User user)
         {
             InitializeComponent();
-            panels = new Panel[]{ panelProfile, panelUser, panelCompany, panelJobs, panelApplication, panelReport };
+            panels = new Panel[]{ panelProfile, panelUser, panelCompany, panelJob, panelApplication, panelReport };
             this._user = user;
             cmbUserRole.SelectedIndex = 0;
             HoverEffect.Apply(this);
