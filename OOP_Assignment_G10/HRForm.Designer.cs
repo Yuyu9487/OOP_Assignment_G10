@@ -32,6 +32,7 @@
             this.HR_mainMenu = new System.Windows.Forms.Panel();
             this.HR_Group10_LogoPicture = new System.Windows.Forms.PictureBox();
             this.HR_panel_buttons = new System.Windows.Forms.Panel();
+            this.HR_btnProfile = new System.Windows.Forms.Button();
             this.HR_btnLogout = new System.Windows.Forms.Button();
             this.HR_btnOfferInt = new System.Windows.Forms.Button();
             this.HR_CheckHired_btnHired = new System.Windows.Forms.Button();
@@ -88,7 +89,7 @@
             this.HR_RevApp_btnFilter = new System.Windows.Forms.Button();
             this.HR_RevApp_cbJobRole = new System.Windows.Forms.ComboBox();
             this.HR_RevApp_lblFilter = new System.Windows.Forms.Label();
-            this.HR_RevApp_lblStuApp = new System.Windows.Forms.Label();
+            this.HR_RevApp_lblRevApp = new System.Windows.Forms.Label();
             this.HR_OfferInt_ScrollPanel = new System.Windows.Forms.Panel();
             this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
             this.HR_CheckHired_panel = new System.Windows.Forms.Panel();
@@ -113,7 +114,6 @@
             this.HR_Profile_lblName = new System.Windows.Forms.Label();
             this.HR_Profile_lblEditProfile = new System.Windows.Forms.Label();
             this.HR_Profile_lblProfile = new System.Windows.Forms.Label();
-            this.HR_btnProfile = new System.Windows.Forms.Button();
             this.HR_mainMenu.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.HR_Group10_LogoPicture)).BeginInit();
             this.HR_panel_buttons.SuspendLayout();
@@ -163,6 +163,17 @@
             this.HR_panel_buttons.Name = "HR_panel_buttons";
             this.HR_panel_buttons.Size = new System.Drawing.Size(178, 409);
             this.HR_panel_buttons.TabIndex = 5;
+            // 
+            // HR_btnProfile
+            // 
+            this.HR_btnProfile.AutoSize = true;
+            this.HR_btnProfile.Location = new System.Drawing.Point(13, 11);
+            this.HR_btnProfile.Name = "HR_btnProfile";
+            this.HR_btnProfile.Size = new System.Drawing.Size(151, 55);
+            this.HR_btnProfile.TabIndex = 6;
+            this.HR_btnProfile.Text = "Profile";
+            this.HR_btnProfile.UseVisualStyleBackColor = true;
+            this.HR_btnProfile.Click += new System.EventHandler(this.HR_btnProfile_Click);
             // 
             // HR_btnLogout
             // 
@@ -366,7 +377,7 @@
             this.HR_OfferInt_btnCancelAddJob.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.HR_OfferInt_btnCancelAddJob.Location = new System.Drawing.Point(545, 98);
             this.HR_OfferInt_btnCancelAddJob.Name = "HR_OfferInt_btnCancelAddJob";
-            this.HR_OfferInt_btnCancelAddJob.Size = new System.Drawing.Size(34, 41);
+            this.HR_OfferInt_btnCancelAddJob.Size = new System.Drawing.Size(40, 41);
             this.HR_OfferInt_btnCancelAddJob.TabIndex = 21;
             this.HR_OfferInt_btnCancelAddJob.Text = "-";
             this.HR_OfferInt_btnCancelAddJob.UseVisualStyleBackColor = true;
@@ -631,7 +642,7 @@
             this.HR_RevApp_panel.Controls.Add(this.HR_RevApp_btnFilter);
             this.HR_RevApp_panel.Controls.Add(this.HR_RevApp_cbJobRole);
             this.HR_RevApp_panel.Controls.Add(this.HR_RevApp_lblFilter);
-            this.HR_RevApp_panel.Controls.Add(this.HR_RevApp_lblStuApp);
+            this.HR_RevApp_panel.Controls.Add(this.HR_RevApp_lblRevApp);
             this.HR_RevApp_panel.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.HR_RevApp_panel.Location = new System.Drawing.Point(198, 0);
             this.HR_RevApp_panel.Name = "HR_RevApp_panel";
@@ -777,15 +788,15 @@
             this.HR_RevApp_lblFilter.TabIndex = 2;
             this.HR_RevApp_lblFilter.Text = "Job Role:";
             // 
-            // HR_RevApp_lblStuApp
+            // HR_RevApp_lblRevApp
             // 
-            this.HR_RevApp_lblStuApp.AutoSize = true;
-            this.HR_RevApp_lblStuApp.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.HR_RevApp_lblStuApp.Location = new System.Drawing.Point(18, 14);
-            this.HR_RevApp_lblStuApp.Name = "HR_RevApp_lblStuApp";
-            this.HR_RevApp_lblStuApp.Size = new System.Drawing.Size(274, 32);
-            this.HR_RevApp_lblStuApp.TabIndex = 0;
-            this.HR_RevApp_lblStuApp.Text = "Review Application";
+            this.HR_RevApp_lblRevApp.AutoSize = true;
+            this.HR_RevApp_lblRevApp.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.HR_RevApp_lblRevApp.Location = new System.Drawing.Point(18, 14);
+            this.HR_RevApp_lblRevApp.Name = "HR_RevApp_lblRevApp";
+            this.HR_RevApp_lblRevApp.Size = new System.Drawing.Size(274, 32);
+            this.HR_RevApp_lblRevApp.TabIndex = 0;
+            this.HR_RevApp_lblRevApp.Text = "Review Application";
             // 
             // HR_OfferInt_ScrollPanel
             // 
@@ -862,9 +873,9 @@
             this.HR_CheckHired_lblHiredStud.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.HR_CheckHired_lblHiredStud.Location = new System.Drawing.Point(18, 18);
             this.HR_CheckHired_lblHiredStud.Name = "HR_CheckHired_lblHiredStud";
-            this.HR_CheckHired_lblHiredStud.Size = new System.Drawing.Size(216, 32);
+            this.HR_CheckHired_lblHiredStud.Size = new System.Drawing.Size(188, 32);
             this.HR_CheckHired_lblHiredStud.TabIndex = 0;
-            this.HR_CheckHired_lblHiredStud.Text = "Hired Students";
+            this.HR_CheckHired_lblHiredStud.Text = "Hired Interns";
             // 
             // HR_Profile_panel
             // 
@@ -1037,9 +1048,9 @@
             this.HR_Profile_lblEditProfile.Location = new System.Drawing.Point(38, 66);
             this.HR_Profile_lblEditProfile.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.HR_Profile_lblEditProfile.Name = "HR_Profile_lblEditProfile";
-            this.HR_Profile_lblEditProfile.Size = new System.Drawing.Size(120, 25);
+            this.HR_Profile_lblEditProfile.Size = new System.Drawing.Size(122, 25);
             this.HR_Profile_lblEditProfile.TabIndex = 9;
-            this.HR_Profile_lblEditProfile.Text = "Edit profile:";
+            this.HR_Profile_lblEditProfile.Text = "Edit Profile:";
             // 
             // HR_Profile_lblProfile
             // 
@@ -1048,20 +1059,9 @@
             this.HR_Profile_lblProfile.Location = new System.Drawing.Point(19, 16);
             this.HR_Profile_lblProfile.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.HR_Profile_lblProfile.Name = "HR_Profile_lblProfile";
-            this.HR_Profile_lblProfile.Size = new System.Drawing.Size(83, 29);
+            this.HR_Profile_lblProfile.Size = new System.Drawing.Size(123, 29);
             this.HR_Profile_lblProfile.TabIndex = 1;
-            this.HR_Profile_lblProfile.Text = "Profile";
-            // 
-            // HR_btnProfile
-            // 
-            this.HR_btnProfile.AutoSize = true;
-            this.HR_btnProfile.Location = new System.Drawing.Point(13, 11);
-            this.HR_btnProfile.Name = "HR_btnProfile";
-            this.HR_btnProfile.Size = new System.Drawing.Size(151, 55);
-            this.HR_btnProfile.TabIndex = 6;
-            this.HR_btnProfile.Text = "Profile";
-            this.HR_btnProfile.UseVisualStyleBackColor = true;
-            this.HR_btnProfile.Click += new System.EventHandler(this.HR_btnProfile_Click);
+            this.HR_Profile_lblProfile.Text = "HR Profile";
             // 
             // HRForm
             // 
@@ -1069,11 +1069,11 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.AliceBlue;
             this.ClientSize = new System.Drawing.Size(982, 644);
-            this.Controls.Add(this.HR_Profile_panel);
-            this.Controls.Add(this.HR_Panel_UpdOffer);
             this.Controls.Add(this.HR_CheckHired_panel);
-            this.Controls.Add(this.HR_OfferInt_PanelMain);
             this.Controls.Add(this.HR_RevApp_panel);
+            this.Controls.Add(this.HR_Panel_UpdOffer);
+            this.Controls.Add(this.HR_OfferInt_PanelMain);
+            this.Controls.Add(this.HR_Profile_panel);
             this.Controls.Add(this.HR_openMenu);
             this.Controls.Add(this.HR_mainMenu);
             this.Controls.Add(this.HR_OfferInt_ScrollPanel);
@@ -1138,7 +1138,7 @@
         private System.ComponentModel.BackgroundWorker backgroundWorker1;
         private System.Windows.Forms.DataGridView HR_UpdOff_DGVJobOffers;
         private System.Windows.Forms.Panel HR_RevApp_panel;
-        private System.Windows.Forms.Label HR_RevApp_lblStuApp;
+        private System.Windows.Forms.Label HR_RevApp_lblRevApp;
         private System.Windows.Forms.Button HR_RevApp_btnFilter;
         private System.Windows.Forms.ComboBox HR_RevApp_cbJobRole;
         private System.Windows.Forms.Label HR_RevApp_lblFilter;
