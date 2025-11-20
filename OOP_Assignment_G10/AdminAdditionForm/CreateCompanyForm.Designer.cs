@@ -33,8 +33,8 @@
             this.txtCompanyName = new System.Windows.Forms.TextBox();
             this.lblCompanyName = new System.Windows.Forms.Label();
             this.btnClose = new System.Windows.Forms.Button();
-            this.lblCompanyProfile = new System.Windows.Forms.Label();
-            this.btnAddCompany = new System.Windows.Forms.Button();
+            this.lblCreateCompany = new System.Windows.Forms.Label();
+            this.btnCreateCompany = new System.Windows.Forms.Button();
             this.btnReset = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
@@ -82,25 +82,25 @@
             this.btnClose.UseVisualStyleBackColor = true;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
-            // lblCompanyProfile
+            // lblCreateCompany
             // 
-            this.lblCompanyProfile.AutoSize = true;
-            this.lblCompanyProfile.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCompanyProfile.Location = new System.Drawing.Point(12, 9);
-            this.lblCompanyProfile.Name = "lblCompanyProfile";
-            this.lblCompanyProfile.Size = new System.Drawing.Size(175, 25);
-            this.lblCompanyProfile.TabIndex = 74;
-            this.lblCompanyProfile.Text = "Create Company";
+            this.lblCreateCompany.AutoSize = true;
+            this.lblCreateCompany.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblCreateCompany.Location = new System.Drawing.Point(12, 9);
+            this.lblCreateCompany.Name = "lblCreateCompany";
+            this.lblCreateCompany.Size = new System.Drawing.Size(175, 25);
+            this.lblCreateCompany.TabIndex = 74;
+            this.lblCreateCompany.Text = "Create Company";
             // 
-            // btnAddCompany
+            // btnCreateCompany
             // 
-            this.btnAddCompany.Location = new System.Drawing.Point(12, 103);
-            this.btnAddCompany.Name = "btnAddCompany";
-            this.btnAddCompany.Size = new System.Drawing.Size(84, 27);
-            this.btnAddCompany.TabIndex = 82;
-            this.btnAddCompany.Text = "Add";
-            this.btnAddCompany.UseVisualStyleBackColor = true;
-            this.btnAddCompany.Click += new System.EventHandler(this.btnAddCompany_Click);
+            this.btnCreateCompany.Location = new System.Drawing.Point(12, 103);
+            this.btnCreateCompany.Name = "btnCreateCompany";
+            this.btnCreateCompany.Size = new System.Drawing.Size(84, 27);
+            this.btnCreateCompany.TabIndex = 82;
+            this.btnCreateCompany.Text = "Create";
+            this.btnCreateCompany.UseVisualStyleBackColor = true;
+            this.btnCreateCompany.Click += new System.EventHandler(this.btnCreateCompany_Click);
             // 
             // btnReset
             // 
@@ -119,13 +119,13 @@
             this.BackColor = System.Drawing.Color.AliceBlue;
             this.ClientSize = new System.Drawing.Size(580, 140);
             this.Controls.Add(this.btnReset);
-            this.Controls.Add(this.btnAddCompany);
+            this.Controls.Add(this.btnCreateCompany);
             this.Controls.Add(this.txtCompanyLocation);
             this.Controls.Add(this.lblCompanyLocation);
             this.Controls.Add(this.txtCompanyName);
             this.Controls.Add(this.lblCompanyName);
             this.Controls.Add(this.btnClose);
-            this.Controls.Add(this.lblCompanyProfile);
+            this.Controls.Add(this.lblCreateCompany);
             this.Name = "CreateCompanyForm";
             this.Text = "Create Company";
             this.ResumeLayout(false);
@@ -139,8 +139,8 @@
         private System.Windows.Forms.TextBox txtCompanyName;
         private System.Windows.Forms.Label lblCompanyName;
         private System.Windows.Forms.Button btnClose;
-        private System.Windows.Forms.Label lblCompanyProfile;
-        private System.Windows.Forms.Button btnAddCompany;
+        private System.Windows.Forms.Label lblCreateCompany;
+        private System.Windows.Forms.Button btnCreateCompany;
         private System.Windows.Forms.Button btnReset;
     }
 }
