@@ -113,6 +113,7 @@ namespace OOP_Assignment_G10
             HR_RevApp_panel.Hide();
             HR_Panel_UpdOffer.Hide();
             HR_CheckHired_panel.Hide();
+            HR_Profile_panel.Hide();
         }
 
         // "+" button: allows HR to manually type a job title not in the ComboBox
@@ -342,6 +343,7 @@ namespace OOP_Assignment_G10
             HR_OfferInt_PanelMain.Hide();
             HR_RevApp_panel.Hide();
             HR_CheckHired_panel.Hide();
+            HR_Profile_panel.Hide();
         }
 
         // function to load SQL data from Microsoft SQL file into DataGridView table via GetJobsWithCompany() in JobsRepository.cs
@@ -526,6 +528,7 @@ namespace OOP_Assignment_G10
             HR_OfferInt_PanelMain.Hide();
             HR_Panel_UpdOffer.Hide();
             HR_CheckHired_panel.Hide();
+            HR_Profile_panel.Hide();
         }
 
         // Load applications into DGV (optional filter)
@@ -708,6 +711,7 @@ namespace OOP_Assignment_G10
             HR_OfferInt_PanelMain.Hide();
             HR_Panel_UpdOffer.Hide();
             HR_RevApp_panel.Hide();
+            HR_Profile_panel.Hide();
 
             // Retrieve company name and display it to HR
             Company company = repo.GetCompany(humanResource.companyID);
@@ -798,6 +802,105 @@ namespace OOP_Assignment_G10
             {
                 MessageBox.Show("Failed to terminate application.");
             }
+        }
+
+        private void HR_btnProfile_Click(object sender, EventArgs e)
+        {
+            if (HR_Profile_panel.Visible)
+            {
+                HR_Profile_panel.Hide();
+            }
+            else
+            {
+                HR_Profile_panel.Show();
+                HRProfileLoad();
+            }
+
+            // Hide other panels when this one is selected
+            HR_RevApp_panel.Hide();
+            HR_Panel_UpdOffer.Hide();
+            HR_CheckHired_panel.Hide();
+            HR_OfferInt_PanelMain.Hide();
+        }
+
+        private void HRProfileLoad()
+        {
+            HR_Profile_txtName.Enabled = false;
+            HR_Profile_txtEmail.Enabled = false;
+            HR_Profile_txtPass.Enabled = false;
+            HR_Profile_txtContact.Enabled = false;
+
+            HR_Profile_txtName.Text = user.name;
+            HR_Profile_txtEmail.Text = user.email;
+            HR_Profile_txtPass.Text = user.password;
+            HR_Profile_txtContact.Text = user.contact;
+        }
+
+        private void HR_Profile_btnCancel_Click(object sender, EventArgs e)
+        {
+            HRProfileLoad();
+
+            HR_Profile_btnEdit.Show();
+            HR_Profile_btnSave.Hide();
+            HR_Profile_btnCancel.Hide();
+        }
+
+        private void HR_Profile_btnSave_Click(object sender, EventArgs e)
+        {
+            if (HR_Profile_txtName.Text == "")
+                MessageBox.Show("Name cannot be empty.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            else if (HR_Profile_txtEmail.Text == "")
+                MessageBox.Show("Email cannot be empty.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            else if (!HR_Profile_txtEmail.Text.Contains("@") || !HR_Profile_txtEmail.Text.Contains(".")) //basic email validation
+                MessageBox.Show("Please enter a valid email.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            //email already exist in database
+            else if (repo.CheckEmail(HR_Profile_txtEmail.Text) != null)
+                MessageBox.Show("Email already exists. Please use a different email.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            else if (HR_Profile_txtPass.Text == "")
+                MessageBox.Show("Password cannot be empty.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            else if (HR_Profile_txtContact.Text != "" && !HR_Profile_txtContact.Text.All(char.IsDigit)) //contact can be empty but must be number
+                MessageBox.Show("Contact must be numeric.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            else
+            {
+                user.name = HR_Profile_txtName.Text;
+                user.email = HR_Profile_txtEmail.Text;
+                user.password = HR_Profile_txtPass.Text;
+                user.contact = HR_Profile_txtContact.Text;
+                repo.UpdateUserWithPassword(user);
+                MessageBox.Show("Profile updated successfully.");
+                HRProfileLoad();
+            }
+        }
+
+        private void HR_Profile_btnEdit_Click(object sender, EventArgs e)
+        {
+            HR_Profile_btnSave.Show();
+            HR_Profile_btnCancel.Show();
+            HR_Profile_btnEdit.Hide();
+
+
+            HR_Profile_txtName.Enabled = true;
+            HR_Profile_txtEmail.Enabled = true;
+            HR_Profile_txtPass.Enabled = true;
+            HR_Profile_txtContact.Enabled = true;
+
+
+        }
+
+        private void HR_Profile_btnHidePass_Click(object sender, EventArgs e)
+        {
+            HR_Profile_btnHidePass.Hide();
+            HR_Profile_btnShowPass.Show();
+
+            HR_Profile_txtPass.UseSystemPasswordChar = true; //hide password
+        }
+
+        private void HR_Profile_btnShowPass_Click(object sender, EventArgs e)
+        {
+            HR_Profile_btnHidePass.Show();
+            HR_Profile_btnShowPass.Hide();
+
+            HR_Profile_txtPass.UseSystemPasswordChar = false; //hide password
         }
     }
 }
