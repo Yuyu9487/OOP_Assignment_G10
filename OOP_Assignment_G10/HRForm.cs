@@ -298,7 +298,7 @@ namespace OOP_Assignment_G10
                     return;
                 }
 
-                Repository repo = new Repository();
+                
 
                 // Create a new Job object to insert into the database
                 Job job = new Job
@@ -315,7 +315,8 @@ namespace OOP_Assignment_G10
                 repo.CreateJob(job);
 
 
-                MessageBox.Show("All inputs are valid! Proceeding to save..." + "\nJob created successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("All inputs are valid! Proceeding to save..." + "\nJob created successfully!", "Success",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 HR_OfferInt_AddRoleTextBox.Clear();
                 HR_OfferInt_JobRoleBox.SelectedIndex = -1;
@@ -856,8 +857,10 @@ namespace OOP_Assignment_G10
             else if (!HR_Profile_txtEmail.Text.Contains("@") || !HR_Profile_txtEmail.Text.Contains(".")) //basic email validation
                 MessageBox.Show("Please enter a valid email.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             //email already exist in database
-            else if (repo.checkEmail(HR_Profile_txtEmail.Text, user.userID) == false) ;//email validation
-            //message handled in repo
+            else if (repo.checkEmail(HR_Profile_txtEmail.Text, user.userID) == false)
+            {
+                return;
+            }
             else if (HR_Profile_txtPass.Text == "")
                 MessageBox.Show("Password cannot be empty.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             else if (HR_Profile_txtContact.Text != "" && !HR_Profile_txtContact.Text.All(char.IsDigit)) //contact can be empty but must be number
@@ -871,6 +874,9 @@ namespace OOP_Assignment_G10
                 repo.UpdateUserWithPassword(user);
                 MessageBox.Show("Profile updated successfully.");
                 HRProfileLoad();
+                HR_Profile_btnSave.Hide();
+                HR_Profile_btnCancel.Hide();
+                HR_Profile_btnEdit.Show();
             }
         }
 
