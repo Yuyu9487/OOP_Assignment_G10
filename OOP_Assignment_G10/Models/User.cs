@@ -14,5 +14,45 @@ namespace OOP_Assignment_G10.Models
         public string password;
         public string contact;
         public string role;
+
+        public Supervisor Supervisor
+        {
+            get => default;
+            set
+            {
+            }
+        }
+
+        public HumanResource HumanResource
+        {
+            get => default;
+            set
+            {
+            }
+        }
+
+        public Supervisor SupervisorAccount
+        {
+            get => default;
+            set
+            {
+            }
+        }
+
+        public HumanResource HRAccount
+        {
+            get => default;
+            set
+            {
+            }
+        }
+
+        public Student StudentAccount
+        {
+            get => default;
+            set
+            {
+            }
+        }
     }
 }
