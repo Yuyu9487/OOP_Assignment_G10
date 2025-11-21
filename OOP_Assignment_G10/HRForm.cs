@@ -534,21 +534,11 @@ namespace OOP_Assignment_G10
             HR_Profile_panel.Hide();
         }
 
-        // Load applications into DGV (optional filter)
+        // Load applications into DGV 
         private void LoadApplicationsIntoDGV(string roleFilter)
         {
-            var dt = repo.GetApplicationsWithJobRole(humanResource.companyID);
-
-            if (!string.IsNullOrEmpty(roleFilter))
-            {
-                DataView dv = dt.DefaultView;
-                dv.RowFilter = $"JobRole = '{roleFilter.Replace("'", "''")}'";
-                HR_RevApp_DGVApplication.DataSource = dv.ToTable();
-            }
-            else
-            {
-                HR_RevApp_DGVApplication.DataSource = dt;
-            }
+            DataTable dt = repo.GetApplicationsWithJobRole(humanResource.companyID);
+            HR_RevApp_DGVApplication.DataSource = dt;
         }
 
         private void HR_OfferInt_JobRoleBox_KeyPress(object sender, KeyPressEventArgs e)
