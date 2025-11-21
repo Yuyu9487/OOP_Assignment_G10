@@ -26,14 +26,6 @@ namespace OOP_Assignment_G10.Lee_SPV
             _currentUser = user;
 
         }
-
-        
-        private void btn_Click(object sender, EventArgs e)
-        {
-         
-        }
-      
-    
         private void status()
         {
             List<Logbook> logbooks = new List<Logbook>(); 
@@ -67,7 +59,6 @@ namespace OOP_Assignment_G10.Lee_SPV
                 Test_dgv.DataSource = datatable;
             }
         }
-
         private void richTextBox1_TextChanged(object sender, EventArgs e)
         {
             gpt();  
@@ -77,9 +68,6 @@ namespace OOP_Assignment_G10.Lee_SPV
           //  Test_dgv.DataSource = dv;
 
         }
-
-
-
         private void gpt()
         {
             if (datatable == null) return;   // no data yet
@@ -96,25 +84,13 @@ namespace OOP_Assignment_G10.Lee_SPV
                            $"Week LIKE '%{text}%' OR " +
                            $"Day LIKE '%{text}%' OR " +
                            $"Activity LIKE '%{text}%'";
-
-
-
             Test_dgv.DataSource = dv;
-
-
         }
 
         private void SPV_eva_btn_Click(object sender, EventArgs e)
         {
             SupervisorForm main = new SupervisorForm(_currentUser);
             main.Show();
-           
-
-        }
-
-        private void Test_dgv_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
         }
     }
 }

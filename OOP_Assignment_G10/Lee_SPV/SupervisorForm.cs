@@ -21,31 +21,25 @@ namespace OOP_Assignment_G10
 
     public partial class SupervisorForm : Form
 
-    {
-        
-        
-        public readonly string connectionString = "Data Source=DESKTOP-UJ4UFMF\\MSSQLSERVER03;Initial Catalog=OOPGroup10;Integrated Security=True;";
+    {   public readonly string connectionString = "Data Source=DESKTOP-UJ4UFMF\\MSSQLSERVER03;Initial Catalog=OOPGroup10;Integrated Security=True;";
         private readonly string application;
         private readonly string Evaluation;
         private User currentuser;                                     //currentuser = object, User = Class/Blueprint
         private Supervisor currentsupervisor;
-        private Student _student;
-       
-
-                                                                   // private = only use in this class , 
+        private Student _student;                                  // private = only use in this class , 
         private Repository repo = new Repository();               // Create a Repository object, save it into repo,so we can call database functions anywhere in this form.
         DataTable datatable;                                     // real field , must be outside I guess so everyone can use it
         public SupervisorForm(User user)
         {
-           
             InitializeComponent();
+           
             //
             SPV_cpb1.Value = 0;
             SPV_cpb1.Minimum = 0;
             SPV_cpb1.Maximum = 100;
 
             SPV2_add.Enabled = false;
-            SPV_edit.Enabled = false;    //FOR EVALUATION button
+           
             //
 
             HoverEffect.Apply(this);
@@ -60,8 +54,6 @@ namespace OOP_Assignment_G10
             }
         }
         
-    
-      
         private void sp_btnListStudent_Click(object sender, EventArgs e)
         {
             DataTable dataTable = new DataTable();
@@ -93,22 +85,12 @@ namespace OOP_Assignment_G10
              
 
         }
-    
-
-   
-
-      
-
         private void SupervisorForm_Load(object sender, EventArgs e)
         {
             SPV_cpb1.Value = 0;     //initial loading value is 0% for the 'Progress Bar'
             SPV_cpb1.Minimum = 0;
             SPV_cpb1.Maximum = 100;
-
-
         }
-
-
         private void linkButton1_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(SPV_studentID.Text))
@@ -154,36 +136,26 @@ namespace OOP_Assignment_G10
             MessageBox.Show(sb.ToString());
 
         }
-
-  
-     
-
         private void SPV_Delete_Click(object sender, EventArgs e)
         {
             if (SPV_dgv.SelectedRows !=null && SPV_dgv.SelectedRows.Count > 0)
             {
                 int StudentID = Convert.ToInt32(SPV_dgv.SelectedRows[0].Cells[0].Value);
                 Student student = repo.GetStudentWithStudentID(StudentID);
-                student.supervisorID = 0;
-                repo.UpdateStudent(student);
+                if ( student != null)
+                {
+                    student.supervisorID = 0;
+                    repo.UpdateStudent(student);
 
-                SPV_panel.Visible = false;
-                MessageBox.Show("Delete SupervisorID successfully");
-
+                    MessageBox.Show("Delete SupervisorID successfully");
+                    Student_Info();
+                }
+                else
+                {
+                    MessageBox.Show("Select at least one Student");
+                }
             }
         }
-
-        private void SPV_Close_Click(object sender, EventArgs e)
-        {
-            SPV_panel1.Hide();
-            SPV_panel.Show();
-        }
-
-        private void SPV_Edit_Click(object sender, EventArgs e)
-        {
-            
-        }
-
         private void seeApplication()
         {
             DataTable datatable = new DataTable();     // to give all columns name 
@@ -218,8 +190,6 @@ namespace OOP_Assignment_G10
                 SPV_dgv.DataSource = datatable; 
             }
         }
-
-
         private void Student_Info()
         {
             
@@ -268,12 +238,6 @@ namespace OOP_Assignment_G10
             SPV_panel1.Visible = false;
             Student_Info();
         }
-
-        private void label9_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void linkButton3_Click(object sender, EventArgs e)
         {
             SPV_cpb1.Visible = true;   //make the 'Progress Bar' visible
@@ -297,17 +261,6 @@ namespace OOP_Assignment_G10
             }
             // rtb1.Text = repo.GetApplications()[0].status;
         }
-
-        private void SPV_cpb1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label5_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void SPV_Check_Click(object sender, EventArgs e)
         {
 
@@ -338,34 +291,17 @@ namespace OOP_Assignment_G10
             SPV_studentID.ValueMember = "StudentID";     // internal value
 
         }
-
-        
-        
-        
-        
-
-      
-        
-
         private void button3_Click(object sender, EventArgs e)
         {
             this.SPV_panel_side.Hide();
             SPV_btn_show.Show();
-            
-
-
-
         }
 
         private void button4_Click(object sender, EventArgs e)
         {
             SPV_btn_show.Visible = false;
             SPV_panel_side.Show();
-
         }
-
-        
-
         private void SPV_dgv_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
            // SPV_studentID.Text.Clear();
@@ -418,9 +354,6 @@ namespace OOP_Assignment_G10
             SPV_studentID.Text = applicationForm.studentID.ToString();
         }
 
-      
-
-
         private void Internship_Info_Click(object sender, EventArgs e)
         {
             //SPV_panel.Visible = false;
@@ -430,40 +363,7 @@ namespace OOP_Assignment_G10
 
             GetAcceptedApplicationWithStudentID();
         }
-
-
-      
-     
-        private void ClearStudentFields()
-        {
-            //SPV_studentID.Text = "";
-
-        }
-
-
-
-
-        private void Edit_Click_2(object sender, EventArgs e)  //edit btn
-        {
-            int studentID = int.Parse(SPV_studentID.Text);   // or SelectedValue if ComboBox
-            string studentName = SPV_Name.Text;
-
-            
-            
-
-            //New
-
-
-
-            // 2. Create SPV2 and pass the values
-
-
-            // 3. Show the form
-            
-             
-
-            
-        }
+   
         private void Get_Evaluation()
         {
             SPV_panel.Visible = false;                                                            //SPV_form2 f2 = new SPV_form2(currentuser);  //(new -> create an object)
@@ -518,7 +418,7 @@ namespace OOP_Assignment_G10
 
                 int userID = Convert.ToInt32(SPV_dgv.SelectedRows[0].Cells[2].Value);
                 User us = repo.GetUser(userID);
-                MessageBox.Show(us.userID.ToString());
+                // MessageBox.Show(us.userID.ToString());
 
 
 
@@ -545,15 +445,6 @@ namespace OOP_Assignment_G10
             Reset();
             Get_Evaluation();
         }
-        private void linkButton1_Click_1(object sender, EventArgs e)
-        {
-           
-        }
-
-        private void SPV_cbp_panel_Click(object sender, EventArgs e)
-        {
-
-        }
 
         private void button4_Click_1(object sender, EventArgs e)
         {
@@ -570,25 +461,10 @@ namespace OOP_Assignment_G10
             SPV_cpb1.Visible = false;
         }
 
-        private void circularProgressBar1_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void button5_Click(object sender, EventArgs e)
         {
             SPV_panel1.Visible = false;
             SPV_panel.Visible = true;
-        }
-
-        private void SPV_details_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void SPV_panel1_Paint(object sender, PaintEventArgs e)
-        {
-
         }
 
         private void SPV2_studentname_TextChanged(object sender, EventArgs e)
@@ -596,11 +472,6 @@ namespace OOP_Assignment_G10
 
             int get_stuID = Convert.ToInt32(SPV_dgv.SelectedRows[0].Cells[0].Value);
             SPV2_stuID.Text = get_stuID.ToString();
-
-        }
-
-        private void SPV2_marks_TextChanged(object sender, EventArgs e)
-        {
 
         }
 
@@ -644,11 +515,6 @@ namespace OOP_Assignment_G10
             MessageBox.Show("Update successfully!!");
             SPV_panel_evaluation.Hide();
 
-
-        }
-
-        private void SPV2_exit_Click(object sender, EventArgs e)
-        {
 
         }
 
@@ -697,23 +563,7 @@ namespace OOP_Assignment_G10
             MessageBox.Show("New evaluation added successfully.");
             SPV2_add.Enabled = false;   // disable Add after adding
             SPV2_save.Enabled = true;   // enable Save for future updates
-            SPV2_delete.Visible = false;
             SPV_panel_evaluation.Hide();
-        }
-
-        private void textBox1_TextChanged(object sender, EventArgs e)
-        {
-            
-        }
-
-        private void label5_Click_1(object sender, EventArgs e)
-        {
-
-        }
-
-        private void SPV_panel_Paint(object sender, PaintEventArgs e)
-        {
-
         }
 
         private void test_search_TextChanged(object sender, EventArgs e)
@@ -736,38 +586,6 @@ namespace OOP_Assignment_G10
             add.ShowDialog();
             Student_Info();
         }
-
-
-        private void label17_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void comboBox2_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void comboBox3_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label16_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label18_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void button1_Click_1(object sender, EventArgs e)
         {
             int newUserID = 0;
@@ -776,17 +594,10 @@ namespace OOP_Assignment_G10
             s.userID = newUserID;
             repo.CreateStudent(s);
         }
-
-        private void label12_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void SPV2_reset_Click(object sender, EventArgs e)
         {
             Reset();
         }
-
         private void SPV2_delete_Click(object sender, EventArgs e)
         {
            if (!int.TryParse(SPV2_stuID.Text.Trim(), out int stuID))
@@ -799,6 +610,48 @@ namespace OOP_Assignment_G10
             MessageBox.Show("Deleted successfuly.");
             Reset();
             SPV_panel_evaluation.Hide();
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void panel1_Paint_1(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            SPV_Profile profile = new SPV_Profile(currentuser); 
+            profile.Show();
+           
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void SPV_panel_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void button6_Click(object sender, EventArgs e)
+        {
+            SPV_panel.Hide();
+        }
+
+        private void button8_Click(object sender, EventArgs e)
+        {
+            SPV_panel1.Hide();
         }
     }
 }

@@ -22,7 +22,7 @@ namespace OOP_Assignment_G10.Properties {
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    internal class Resources {
+    public class Resources {
         
         private static global::System.Resources.ResourceManager resourceMan;
         
@@ -36,7 +36,7 @@ namespace OOP_Assignment_G10.Properties {
         ///   Returns the cached ResourceManager instance used by this class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Resources.ResourceManager ResourceManager {
+        public static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
                     global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("OOP_Assignment_G10.Properties.Resources", typeof(Resources).Assembly);
@@ -51,7 +51,7 @@ namespace OOP_Assignment_G10.Properties {
         ///   resource lookups using this strongly typed resource class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Globalization.CultureInfo Culture {
+        public static global::System.Globalization.CultureInfo Culture {
             get {
                 return resourceCulture;
             }
@@ -63,7 +63,37 @@ namespace OOP_Assignment_G10.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap HW__18_Aug_2_ {
+        public static System.Drawing.Bitmap bullet_point {
+            get {
+                object obj = ResourceManager.GetObject("bullet-point", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap diary {
+            get {
+                object obj = ResourceManager.GetObject("diary", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap evaluation {
+            get {
+                object obj = ResourceManager.GetObject("evaluation", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap HW__18_Aug_2_ {
             get {
                 object obj = ResourceManager.GetObject("HW, 18 Aug(2)", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
@@ -73,7 +103,7 @@ namespace OOP_Assignment_G10.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap logo {
+        public static System.Drawing.Bitmap logo {
             get {
                 object obj = ResourceManager.GetObject("logo", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
@@ -83,7 +113,7 @@ namespace OOP_Assignment_G10.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap logo__half_transparent_ {
+        public static System.Drawing.Bitmap logo__half_transparent_ {
             get {
                 object obj = ResourceManager.GetObject("logo (half transparent)", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
@@ -93,7 +123,7 @@ namespace OOP_Assignment_G10.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap logo__transparent_ {
+        public static System.Drawing.Bitmap logo__transparent_ {
             get {
                 object obj = ResourceManager.GetObject("logo (transparent)", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
@@ -103,7 +133,17 @@ namespace OOP_Assignment_G10.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Minimalist_info_Icon {
+        public static System.Drawing.Bitmap menu {
+            get {
+                object obj = ResourceManager.GetObject("menu", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap Minimalist_info_Icon {
             get {
                 object obj = ResourceManager.GetObject("Minimalist_info_Icon", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
@@ -113,7 +153,37 @@ namespace OOP_Assignment_G10.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Screenshot_2025_11_13_220000 {
+        public static System.Drawing.Bitmap old_man {
+            get {
+                object obj = ResourceManager.GetObject("old-man", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap progress {
+            get {
+                object obj = ResourceManager.GetObject("progress", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap rocket_lunch__ICON {
+            get {
+                object obj = ResourceManager.GetObject("rocket-lunch, ICON", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap Screenshot_2025_11_13_220000 {
             get {
                 object obj = ResourceManager.GetObject("Screenshot 2025-11-13 220000", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
@@ -123,7 +193,7 @@ namespace OOP_Assignment_G10.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Screenshot_2025_11_13_220118 {
+        public static System.Drawing.Bitmap Screenshot_2025_11_13_220118 {
             get {
                 object obj = ResourceManager.GetObject("Screenshot 2025-11-13 220118", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
@@ -133,7 +203,7 @@ namespace OOP_Assignment_G10.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Screenshot_2025_11_13_220839 {
+        public static System.Drawing.Bitmap Screenshot_2025_11_13_220839 {
             get {
                 object obj = ResourceManager.GetObject("Screenshot 2025-11-13 220839", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
@@ -143,7 +213,7 @@ namespace OOP_Assignment_G10.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Screenshot_2025_11_13_221424 {
+        public static System.Drawing.Bitmap Screenshot_2025_11_13_221424 {
             get {
                 object obj = ResourceManager.GetObject("Screenshot 2025-11-13 221424", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
@@ -153,7 +223,7 @@ namespace OOP_Assignment_G10.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Screenshot_2025_11_13_221542 {
+        public static System.Drawing.Bitmap Screenshot_2025_11_13_221542 {
             get {
                 object obj = ResourceManager.GetObject("Screenshot 2025-11-13 221542", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
@@ -163,7 +233,17 @@ namespace OOP_Assignment_G10.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap vertical {
+        public static System.Drawing.Bitmap self_care {
+            get {
+                object obj = ResourceManager.GetObject("self-care", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        public static System.Drawing.Bitmap vertical {
             get {
                 object obj = ResourceManager.GetObject("vertical", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));

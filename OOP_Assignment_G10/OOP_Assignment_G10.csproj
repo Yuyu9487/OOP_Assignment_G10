@@ -180,11 +180,11 @@
     <Compile Include="Lee_SPV\Records%28ApplicationFormUI%29.Designer.cs">
       <DependentUpon>Records%28ApplicationFormUI%29.cs</DependentUpon>
     </Compile>
-    <Compile Include="Lee_SPV\Intern_info_change.cs">
+    <Compile Include="Lee_SPV\SPV_Profile.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Lee_SPV\Intern_info_change.Designer.cs">
-      <DependentUpon>Intern_info_change.cs</DependentUpon>
+    <Compile Include="Lee_SPV\SPV_Profile.Designer.cs">
+      <DependentUpon>SPV_Profile.cs</DependentUpon>
     </Compile>
     <Compile Include="Models\ApplicationForm.cs" />
     <Compile Include="Models\Company.cs" />
@@ -281,11 +281,11 @@
     <EmbeddedResource Include="Lee_SPV\Records%28ApplicationFormUI%29.resx">
       <DependentUpon>Records%28ApplicationFormUI%29.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Lee_SPV\Intern_info_change.resx">
-      <DependentUpon>Intern_info_change.cs</DependentUpon>
+    <EmbeddedResource Include="Lee_SPV\SPV_Profile.resx">
+      <DependentUpon>SPV_Profile.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
+      <Generator>PublicResXFileCodeGenerator</Generator>
       <SubType>Designer</SubType>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
@@ -332,6 +332,7 @@
     <None Include="Resources\Screenshot 2025-11-13 221542.png" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Resources\diary.png" />
     <Content Include="Resources\logo %28half transparent%29.png" />
     <None Include="Resources\logo %28half transparent%291.png" />
     <Content Include="Resources\logo %28transparent%29.png" />
