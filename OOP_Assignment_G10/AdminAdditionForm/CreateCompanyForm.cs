@@ -12,16 +12,16 @@ using System.Windows.Forms;
 
 namespace OOP_Assignment_G10.AdminAdditionForm
 {
-    public partial class AddCompanyForm : Form
+    public partial class CreateCompanyForm : Form
     {
         private Repository repo = new Repository();
-        public AddCompanyForm()
+        public CreateCompanyForm()
         {
             InitializeComponent();
             HoverEffect.Apply(this);
         }
 
-        private void btnAddCompany_Click(object sender, EventArgs e)
+        private void btnCreateCompany_Click(object sender, EventArgs e)
         {
             string name = txtCompanyName.Text.Trim();
             string location = txtCompanyLocation.Text.Trim();

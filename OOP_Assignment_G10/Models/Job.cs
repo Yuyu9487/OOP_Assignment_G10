@@ -16,5 +16,29 @@ namespace OOP_Assignment_G10.Models
         public int endSalary;
         public string jobTask;
         public string status;
+
+        public ApplicationForm ApplicationForm
+        {
+            get => default;
+            set
+            {
+            }
+        }
+
+        public Student StudentJob
+        {
+            get => default;
+            set
+            {
+            }
+        }
+
+        public ApplicationForm JobApplications
+        {
+            get => default;
+            set
+            {
+            }
+        }
     }
 }

@@ -1,6 +1,6 @@
 ﻿namespace OOP_Assignment_G10.AdminAdditionForm
 {
-    partial class AddUserForm
+    partial class CreateUserForm
     {
         /// <summary>
         /// Required designer variable.
@@ -152,9 +152,9 @@
             this.lblPassword2.AutoSize = true;
             this.lblPassword2.Location = new System.Drawing.Point(11, 168);
             this.lblPassword2.Name = "lblPassword2";
-            this.lblPassword2.Size = new System.Drawing.Size(122, 16);
+            this.lblPassword2.Size = new System.Drawing.Size(118, 16);
             this.lblPassword2.TabIndex = 90;
-            this.lblPassword2.Text = "Comfirm Password:";
+            this.lblPassword2.Text = "Confirm Password:";
             // 
             // txtPassword1
             // 
@@ -223,7 +223,7 @@
             this.btnChoiceCompany.UseVisualStyleBackColor = true;
             this.btnChoiceCompany.Click += new System.EventHandler(this.btnChoiceCompany_Click);
             // 
-            // AddUserForm
+            // CreateUserForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -248,8 +248,8 @@
             this.Controls.Add(this.lblUserName);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.lblCreateUser);
-            this.Name = "AddUserForm";
-            this.Text = "Add User";
+            this.Name = "CreateUserForm";
+            this.Text = "Create User";
             this.ResumeLayout(false);
             this.PerformLayout();
 

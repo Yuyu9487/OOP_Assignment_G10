@@ -57,7 +57,7 @@ namespace OOP_Assignment_G10
             this.lblProfileName = new System.Windows.Forms.Label();
             this.txtProfileName = new System.Windows.Forms.TextBox();
             this.lblAdminProfile = new System.Windows.Forms.Label();
-            this.panelJobs = new System.Windows.Forms.Panel();
+            this.panelJob = new System.Windows.Forms.Panel();
             this.btnEditJob = new System.Windows.Forms.Button();
             this.btnSearchJob = new System.Windows.Forms.Button();
             this.lblJobName = new System.Windows.Forms.Label();
@@ -94,7 +94,7 @@ namespace OOP_Assignment_G10
             this.panelCompany.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCompanies)).BeginInit();
             this.panelProfile.SuspendLayout();
-            this.panelJobs.SuspendLayout();
+            this.panelJob.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvJobs)).BeginInit();
             this.panelApplication.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvApplications)).BeginInit();
@@ -419,20 +419,20 @@ namespace OOP_Assignment_G10
             this.lblAdminProfile.TabIndex = 14;
             this.lblAdminProfile.Text = "Admin Profile";
             // 
-            // panelJobs
+            // panelJob
             // 
-            this.panelJobs.Controls.Add(this.btnEditJob);
-            this.panelJobs.Controls.Add(this.btnSearchJob);
-            this.panelJobs.Controls.Add(this.lblJobName);
-            this.panelJobs.Controls.Add(this.txtJobName);
-            this.panelJobs.Controls.Add(this.cmbJobCompany);
-            this.panelJobs.Controls.Add(this.btnDeleteJob);
-            this.panelJobs.Controls.Add(this.dgvJobs);
-            this.panelJobs.Location = new System.Drawing.Point(173, 0);
-            this.panelJobs.Name = "panelJobs";
-            this.panelJobs.Size = new System.Drawing.Size(960, 626);
-            this.panelJobs.TabIndex = 15;
-            this.panelJobs.Visible = false;
+            this.panelJob.Controls.Add(this.btnEditJob);
+            this.panelJob.Controls.Add(this.btnSearchJob);
+            this.panelJob.Controls.Add(this.lblJobName);
+            this.panelJob.Controls.Add(this.txtJobName);
+            this.panelJob.Controls.Add(this.cmbJobCompany);
+            this.panelJob.Controls.Add(this.btnDeleteJob);
+            this.panelJob.Controls.Add(this.dgvJobs);
+            this.panelJob.Location = new System.Drawing.Point(173, 0);
+            this.panelJob.Name = "panelJob";
+            this.panelJob.Size = new System.Drawing.Size(960, 626);
+            this.panelJob.TabIndex = 15;
+            this.panelJob.Visible = false;
             // 
             // btnEditJob
             // 
@@ -784,7 +784,7 @@ namespace OOP_Assignment_G10
             this.ClientSize = new System.Drawing.Size(1141, 626);
             this.Controls.Add(this.panelReport);
             this.Controls.Add(this.panelApplication);
-            this.Controls.Add(this.panelJobs);
+            this.Controls.Add(this.panelJob);
             this.Controls.Add(this.panelMenu);
             this.Controls.Add(this.panelCompany);
             this.Controls.Add(this.panelUser);
@@ -803,8 +803,8 @@ namespace OOP_Assignment_G10
             ((System.ComponentModel.ISupportInitialize)(this.dgvCompanies)).EndInit();
             this.panelProfile.ResumeLayout(false);
             this.panelProfile.PerformLayout();
-            this.panelJobs.ResumeLayout(false);
-            this.panelJobs.PerformLayout();
+            this.panelJob.ResumeLayout(false);
+            this.panelJob.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvJobs)).EndInit();
             this.panelApplication.ResumeLayout(false);
             this.panelApplication.PerformLayout();
@@ -858,7 +858,7 @@ namespace OOP_Assignment_G10
         private System.Windows.Forms.Button btnProfileEdit;
         private System.Windows.Forms.Button btnAddUser;
         private System.Windows.Forms.Button btnOpenJobPanel;
-        private System.Windows.Forms.Panel panelJobs;
+        private System.Windows.Forms.Panel panelJob;
         private System.Windows.Forms.Button btnEditJob;
         private System.Windows.Forms.Button btnSearchJob;
         private System.Windows.Forms.Label lblJobName;

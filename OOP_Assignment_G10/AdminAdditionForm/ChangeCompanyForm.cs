@@ -81,7 +81,7 @@ namespace OOP_Assignment_G10.AdminAdditionForm
             Close();
         }
 
-        private void btnComfirm_Click(object sender, EventArgs e)
+        private void btnConfirm_Click(object sender, EventArgs e)
         {
             if (dgvCompanies.SelectedRows.Count < 1) return;
             companyIDResult = Convert.ToInt32(dgvCompanies.SelectedRows[0].Cells[0].Value);

@@ -97,7 +97,7 @@ namespace OOP_Assignment_G10.AdminInputForm
             Close();
         }
 
-        private void btnComfirm_Click(object sender, EventArgs e)
+        private void btnConfirm_Click(object sender, EventArgs e)
         {
             if (dgvJobs.SelectedRows.Count < 1) return;
             jobIDResult = Convert.ToInt32(dgvJobs.SelectedRows[0].Cells[0].Value);

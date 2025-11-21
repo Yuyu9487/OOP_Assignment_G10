@@ -49,7 +49,7 @@ namespace OOP_Assignment_G10.AdminInputForm
             dgvSupervisors.DataSource = datatable;
         }
 
-        private void btnComfirm_Click(object sender, EventArgs e)
+        private void btnConfirm_Click(object sender, EventArgs e)
         {
             if (dgvSupervisors.SelectedRows.Count < 1) return;
             int userID = Convert.ToInt32(dgvSupervisors.SelectedRows[0].Cells[0].Value);

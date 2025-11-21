@@ -11,5 +11,13 @@ namespace OOP_Assignment_G10.Models
         public int HRID;
         public int userID;
         public int companyID;
+
+        public Job CreateJobs
+        {
+            get => default;
+            set
+            {
+            }
+        }
     }
 }

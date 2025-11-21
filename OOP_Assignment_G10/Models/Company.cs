@@ -11,5 +11,37 @@ namespace OOP_Assignment_G10.Models
         public int companyID;
         public string name;
         public string location;
+
+        public Job Job
+        {
+            get => default;
+            set
+            {
+            }
+        }
+
+        public HumanResource HumanResource
+        {
+            get => default;
+            set
+            {
+            }
+        }
+
+        public HumanResource HRWorksAtCompany
+        {
+            get => default;
+            set
+            {
+            }
+        }
+
+        public Job CompanyOffersJob
+        {
+            get => default;
+            set
+            {
+            }
+        }
     }
 }

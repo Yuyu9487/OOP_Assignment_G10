@@ -31,7 +31,7 @@ namespace OOP_Assignment_G10
         public AdminForm(User user)
         {
             InitializeComponent();
-            panels = new Panel[]{ panelProfile, panelUser, panelCompany, panelJobs, panelApplication, panelReport };
+            panels = new Panel[]{ panelProfile, panelUser, panelCompany, panelJob, panelApplication, panelReport };
             this._user = user;
             cmbUserRole.SelectedIndex = 0;
             HoverEffect.Apply(this);
@@ -158,7 +158,11 @@ namespace OOP_Assignment_G10
         private void btnProfileChangePassword_Click(object sender, EventArgs e)
         {
             string password = Interaction.InputBox("Enter new password.", "Change Your Password", null).Trim();
-            if (string.IsNullOrEmpty(password)) return;
+            if (string.IsNullOrEmpty(password))
+            {
+                MessageBox.Show("Password cannot be empty.");
+                return;
+            }
             repo.UpdateUserPassword(_user.userID, password);
             _user = repo.GetUser(_user.userID);
         }
@@ -200,8 +204,8 @@ namespace OOP_Assignment_G10
             {
                 int userID = Convert.ToInt32(dgvUsers.SelectedRows[0].Cells[0].Value);
                 string name = dgvUsers.SelectedRows[0].Cells[1].Value.ToString();
-                DialogResult comfirmDelete = MessageBox.Show($"Do you want to delete user '{name}'?", "Comfirm Delete User", MessageBoxButtons.OKCancel);
-                if (comfirmDelete == DialogResult.OK)
+                DialogResult confirmDelete = MessageBox.Show($"Do you want to delete user '{name}'?", "Confirm Delete User", MessageBoxButtons.OKCancel);
+                if (confirmDelete == DialogResult.OK)
                 {
                     repo.DeleteUser(userID);
                     displayUser_dgvUsers();
@@ -221,7 +225,7 @@ namespace OOP_Assignment_G10
 
         private void btnAddUser_Click(object sender, EventArgs e)
         {
-            AddUserForm addUserForm = new AddUserForm();
+            CreateUserForm addUserForm = new CreateUserForm();
             addUserForm.ShowDialog();
             displayUser_dgvUsers();
         }
@@ -331,7 +335,7 @@ namespace OOP_Assignment_G10
 
         private void btnAddCompany_Click(object sender, EventArgs e)
         {
-            AddCompanyForm addCompanyForm = new AddCompanyForm();
+            CreateCompanyForm addCompanyForm = new CreateCompanyForm();
             addCompanyForm.ShowDialog();
             displayCompany_dgvCompanies();
         }
@@ -347,8 +351,8 @@ namespace OOP_Assignment_G10
             {
                 int companyID = Convert.ToInt32(dgvCompanies.SelectedRows[0].Cells[0].Value);
                 string name = dgvCompanies.SelectedRows[0].Cells[1].Value.ToString();
-                DialogResult comfirmDelete = MessageBox.Show($"Do you want to delete company '{name}'?", "Comfirm Delete Company", MessageBoxButtons.OKCancel);
-                if (comfirmDelete == DialogResult.OK)
+                DialogResult confirmDelete = MessageBox.Show($"Do you want to delete company '{name}'?", "Confirm Delete Company", MessageBoxButtons.OKCancel);
+                if (confirmDelete == DialogResult.OK)
                 {
                     repo.DeleteCompany(companyID);
                     displayCompany_dgvCompanies();
@@ -439,8 +443,8 @@ namespace OOP_Assignment_G10
             {
                 int jobID = Convert.ToInt32(dgvJobs.SelectedRows[0].Cells[0].Value);
                 string name = dgvJobs.SelectedRows[0].Cells[1].Value.ToString();
-                DialogResult comfirmDelete = MessageBox.Show($"Do you want to delete job '{name}'?", "Comfirm Delete Job", MessageBoxButtons.OKCancel);
-                if (comfirmDelete == DialogResult.OK)
+                DialogResult confirmDelete = MessageBox.Show($"Do you want to delete job '{name}'?", "Confirm Delete Job", MessageBoxButtons.OKCancel);
+                if (confirmDelete == DialogResult.OK)
                 {
                     repo.DeleteJob(jobID);
                     displayJob_dgvJobs();
@@ -532,8 +536,8 @@ namespace OOP_Assignment_G10
             {
                 int applicationID = Convert.ToInt32(dgvApplications.SelectedRows[0].Cells[0].Value);
                 string name = dgvApplications.SelectedRows[0].Cells[2].Value.ToString();
-                DialogResult comfirmDelete = MessageBox.Show($"Do you want to delete application for job '{name}'?", "Comfirm Delete Application", MessageBoxButtons.OKCancel);
-                if (comfirmDelete == DialogResult.OK)
+                DialogResult confirmDelete = MessageBox.Show($"Do you want to delete application for job '{name}'?", "Confirm Delete Application", MessageBoxButtons.OKCancel);
+                if (confirmDelete == DialogResult.OK)
                 {
                     repo.DeleteApplication(applicationID);
                     displayApplication_dgvApplication();

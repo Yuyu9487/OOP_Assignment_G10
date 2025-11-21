@@ -34,7 +34,7 @@
             this.cmbLocation = new System.Windows.Forms.ComboBox();
             this.dgvCompanies = new System.Windows.Forms.DataGridView();
             this.btnCancel = new System.Windows.Forms.Button();
-            this.btnComfirm = new System.Windows.Forms.Button();
+            this.btnConfirm = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCompanies)).BeginInit();
             this.SuspendLayout();
             // 
@@ -96,15 +96,15 @@
             this.btnCancel.UseVisualStyleBackColor = true;
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
-            // btnComfirm
+            // btnConfirm
             // 
-            this.btnComfirm.Location = new System.Drawing.Point(12, 408);
-            this.btnComfirm.Name = "btnComfirm";
-            this.btnComfirm.Size = new System.Drawing.Size(82, 29);
-            this.btnComfirm.TabIndex = 16;
-            this.btnComfirm.Text = "Comfirm";
-            this.btnComfirm.UseVisualStyleBackColor = true;
-            this.btnComfirm.Click += new System.EventHandler(this.btnComfirm_Click);
+            this.btnConfirm.Location = new System.Drawing.Point(12, 408);
+            this.btnConfirm.Name = "btnConfirm";
+            this.btnConfirm.Size = new System.Drawing.Size(82, 29);
+            this.btnConfirm.TabIndex = 16;
+            this.btnConfirm.Text = "Confirm";
+            this.btnConfirm.UseVisualStyleBackColor = true;
+            this.btnConfirm.Click += new System.EventHandler(this.btnConfirm_Click);
             // 
             // ChangeCompanyForm
             // 
@@ -118,7 +118,7 @@
             this.Controls.Add(this.cmbLocation);
             this.Controls.Add(this.dgvCompanies);
             this.Controls.Add(this.btnCancel);
-            this.Controls.Add(this.btnComfirm);
+            this.Controls.Add(this.btnConfirm);
             this.Name = "ChangeCompanyForm";
             this.Text = "Change Company";
             ((System.ComponentModel.ISupportInitialize)(this.dgvCompanies)).EndInit();
@@ -135,6 +135,6 @@
         private System.Windows.Forms.ComboBox cmbLocation;
         private System.Windows.Forms.DataGridView dgvCompanies;
         private System.Windows.Forms.Button btnCancel;
-        private System.Windows.Forms.Button btnComfirm;
+        private System.Windows.Forms.Button btnConfirm;
     }
 }
