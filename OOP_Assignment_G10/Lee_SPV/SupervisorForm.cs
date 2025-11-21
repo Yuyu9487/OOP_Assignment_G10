@@ -653,7 +653,25 @@ namespace OOP_Assignment_G10
         {
             SPV_panel1.Hide();
         }
+
+        private void SPV_Logout_Click(object sender, EventArgs e)
+        {
+            var result = MessageBox.Show("Are you sure you want to logout?", "Logout Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (result == DialogResult.Yes)
+            {
+                // go back to HomeForm()
+                HomeForm loginForm = new HomeForm();
+                loginForm.Show();
+
+                // close the current form
+                this.Close();
+
+            }
+
+        }
     }
+    
 }
     
 
