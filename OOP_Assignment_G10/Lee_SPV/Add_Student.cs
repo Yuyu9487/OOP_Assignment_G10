@@ -1,4 +1,4 @@
-﻿using OOP_Assignment_G10.Models;
+using OOP_Assignment_G10.Models;
 using OOP_Assignment_G10.Repositories;
 using System;
 using System.Collections.Generic;
@@ -27,8 +27,8 @@ namespace OOP_Assignment_G10.Lee_SPV
             List<User> students = repo.GetUsersFormStudentsWithHasSupervisor(false);
 
             LoadUserWithSpvID();
-           
-           
+
+
             _currentSupervisor = supervisor;     //save the user passed in
         }
 
@@ -54,7 +54,7 @@ namespace OOP_Assignment_G10.Lee_SPV
             }
             SPV_dgv.DataSource = dv;
         }
-   
+
         private void Add_Click(object sender, EventArgs e)
         {
             int userID = Convert.ToInt32(SPV_dgv.SelectedRows[0].Cells[0].Value);
@@ -67,7 +67,7 @@ namespace OOP_Assignment_G10.Lee_SPV
 
             this.Close();
             MessageBox.Show("SupervisorID added successfully!");
-        
+
         }
 
         private void SPV_add_student_userID_TextChanged(object sender, EventArgs e)
