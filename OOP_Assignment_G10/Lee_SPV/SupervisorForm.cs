@@ -31,8 +31,8 @@ namespace OOP_Assignment_G10
         DataTable datatable;                                     // real field , must be outside I guess so everyone can use it
         public SupervisorForm(User user)
         {
-           
             InitializeComponent();
+           
             //
             SPV_cpb1.Value = 0;
             SPV_cpb1.Minimum = 0;
@@ -142,11 +142,18 @@ namespace OOP_Assignment_G10
             {
                 int StudentID = Convert.ToInt32(SPV_dgv.SelectedRows[0].Cells[0].Value);
                 Student student = repo.GetStudentWithStudentID(StudentID);
-                student.supervisorID = 0;
-                repo.UpdateStudent(student);
+                if ( student != null)
+                {
+                    student.supervisorID = 0;
+                    repo.UpdateStudent(student);
 
-                MessageBox.Show("Delete SupervisorID successfully");
-                Student_Info();
+                    MessageBox.Show("Delete SupervisorID successfully");
+                    Student_Info();
+                }
+                else
+                {
+                    MessageBox.Show("Select at least one Student");
+                }
             }
         }
         private void seeApplication()
@@ -556,7 +563,6 @@ namespace OOP_Assignment_G10
             MessageBox.Show("New evaluation added successfully.");
             SPV2_add.Enabled = false;   // disable Add after adding
             SPV2_save.Enabled = true;   // enable Save for future updates
-            SPV2_delete.Visible = false;
             SPV_panel_evaluation.Hide();
         }
 
@@ -641,6 +647,11 @@ namespace OOP_Assignment_G10
         private void button6_Click(object sender, EventArgs e)
         {
             SPV_panel.Hide();
+        }
+
+        private void button8_Click(object sender, EventArgs e)
+        {
+            SPV_panel1.Hide();
         }
     }
 }

@@ -52,17 +52,39 @@ namespace OOP_Assignment_G10.Lee_SPV
         private void Add_Click(object sender, EventArgs e)
         {
             int userID = Convert.ToInt32(SPV_dgv.SelectedRows[0].Cells[0].Value);
-            Student student = repo.GetStudent(userID);
-            student.supervisorID = _currentSupervisor.supervisorID;
-            repo.UpdateStudent(student);
+            if(userID == null || userID == 0)
+            {
+                MessageBox.Show("Please select a student");
+            }
+            else
+            {
+                Student student = repo.GetStudent(userID);
+                student.supervisorID = _currentSupervisor.supervisorID;
 
-            // 3. Create STUDENT record using that UserID
-            this.Close();
-            MessageBox.Show("SupervisorID added successfully!");
+                repo.UpdateStudent(student);
+
+                // 3. Create STUDENT record using that UserID
+                this.Close();
+                MessageBox.Show("SupervisorID added successfully!");
+            }
+               
         }
         private void button2_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void richTextBox1_TextChanged(object sender, EventArgs e)
+        {
+            var dt = SPV_dgv.DataSource as DataTable;                    //DataSource = rows and columns information
+
+            if (dt == null) return;   // safety
+
+            string text = Search.Text.Replace("'", "''");           // ' -> is to escape by adding another apostrophe if name = O'kwx
+
+            dt.DefaultView.RowFilter = $"Name LIKE '%{text}%' OR " +
+                $"Convert(UserID, 'System.String') LIKE '%{text}%'";  // Convert -> StudentID by
+            //$"Name LIKE '%{text}%'";
         }
     }
 }
