@@ -739,7 +739,8 @@ namespace OOP_Assignment_G10
         // Logout button
         private void HR_btnLogout_Click(object sender, EventArgs e)
         {
-            var result = MessageBox.Show("Are you sure you want to logout?", "Logout Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            var result = MessageBox.Show("Are you sure you want to logout?", 
+                "Logout Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
             if (result == DialogResult.Yes)
             {
@@ -754,7 +755,7 @@ namespace OOP_Assignment_G10
 
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void HR_CheckHired_btnTerminate(object sender, EventArgs e)
         {
             if (HR_CheckHired_DGVHiredStudents.SelectedRows.Count == 0)
             {
