@@ -540,7 +540,7 @@ namespace OOP_Assignment_G10
         // Load applications into DGV 
         private void LoadApplicationsIntoDGV(string roleFilter)
         {
-            DataTable dt = repo.GetApplicationsWithJobRole(humanResource.companyID);
+            DataTable dt = repo.GetApplicationsWithCompanyID(humanResource.companyID);
             HR_RevApp_DGVApplication.DataSource = dt;
         }
 
