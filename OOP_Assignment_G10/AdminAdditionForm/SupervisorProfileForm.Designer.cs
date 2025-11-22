@@ -167,6 +167,8 @@
             // 
             // dgvStuOrEva
             // 
+            this.dgvStuOrEva.AllowUserToAddRows = false;
+            this.dgvStuOrEva.AllowUserToDeleteRows = false;
             this.dgvStuOrEva.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvStuOrEva.Location = new System.Drawing.Point(12, 179);
             this.dgvStuOrEva.MultiSelect = false;

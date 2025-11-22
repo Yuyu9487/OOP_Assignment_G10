@@ -110,6 +110,8 @@ namespace OOP_Assignment_G10
             // 
             // dgvUsers
             // 
+            this.dgvUsers.AllowUserToAddRows = false;
+            this.dgvUsers.AllowUserToDeleteRows = false;
             this.dgvUsers.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvUsers.Location = new System.Drawing.Point(6, 39);
             this.dgvUsers.MultiSelect = false;
@@ -300,6 +302,8 @@ namespace OOP_Assignment_G10
             // 
             // dgvCompanies
             // 
+            this.dgvCompanies.AllowUserToAddRows = false;
+            this.dgvCompanies.AllowUserToDeleteRows = false;
             this.dgvCompanies.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvCompanies.Location = new System.Drawing.Point(6, 39);
             this.dgvCompanies.MultiSelect = false;
@@ -495,6 +499,8 @@ namespace OOP_Assignment_G10
             // 
             // dgvJobs
             // 
+            this.dgvJobs.AllowUserToAddRows = false;
+            this.dgvJobs.AllowUserToDeleteRows = false;
             this.dgvJobs.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvJobs.Location = new System.Drawing.Point(6, 39);
             this.dgvJobs.MultiSelect = false;
@@ -571,6 +577,8 @@ namespace OOP_Assignment_G10
             // 
             // dgvApplications
             // 
+            this.dgvApplications.AllowUserToAddRows = false;
+            this.dgvApplications.AllowUserToDeleteRows = false;
             this.dgvApplications.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvApplications.Location = new System.Drawing.Point(6, 39);
             this.dgvApplications.MultiSelect = false;
