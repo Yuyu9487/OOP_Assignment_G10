@@ -1,4 +1,5 @@
-﻿using OOP_Assignment_G10.Models;
+﻿using Microsoft.VisualBasic;
+using OOP_Assignment_G10.Models;
 using OOP_Assignment_G10.Repositories;
 using System;
 using System.Collections.Generic;
@@ -15,7 +16,6 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Microsoft.VisualBasic;
 
 namespace OOP_Assignment_G10
 {
@@ -820,12 +820,10 @@ namespace OOP_Assignment_G10
         {
             HR_Profile_txtName.Enabled = false;
             HR_Profile_txtEmail.Enabled = false;
-            HR_Profile_txtPass.Enabled = false;
             HR_Profile_txtContact.Enabled = false;
 
             HR_Profile_txtName.Text = user.name;
             HR_Profile_txtEmail.Text = user.email;
-            HR_Profile_txtPass.Text = user.password;
             HR_Profile_txtContact.Text = user.contact;
         }
 
@@ -836,6 +834,7 @@ namespace OOP_Assignment_G10
             HR_Profile_btnEdit.Show();
             HR_Profile_btnSave.Hide();
             HR_Profile_btnCancel.Hide();
+            HR_Profile_btnChangePass.Hide();
         }
 
         private void HR_Profile_btnSave_Click(object sender, EventArgs e)
@@ -851,22 +850,20 @@ namespace OOP_Assignment_G10
             {
                 return;
             }
-            else if (HR_Profile_txtPass.Text == "")
-                MessageBox.Show("Password cannot be empty.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             else if (HR_Profile_txtContact.Text != "" && !HR_Profile_txtContact.Text.All(char.IsDigit)) //contact can be empty but must be number
                 MessageBox.Show("Contact must be numeric.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             else
             {
                 user.name = HR_Profile_txtName.Text;
                 user.email = HR_Profile_txtEmail.Text;
-                user.password = HR_Profile_txtPass.Text;
                 user.contact = HR_Profile_txtContact.Text;
-                repo.UpdateUserWithPassword(user);
+                repo.UpdateUser(user);
                 MessageBox.Show("Profile updated successfully.");
                 HRProfileLoad();
                 HR_Profile_btnSave.Hide();
                 HR_Profile_btnCancel.Hide();
                 HR_Profile_btnEdit.Show();
+                HR_Profile_btnChangePass.Hide();
             }
         }
 
@@ -875,30 +872,30 @@ namespace OOP_Assignment_G10
             HR_Profile_btnSave.Show();
             HR_Profile_btnCancel.Show();
             HR_Profile_btnEdit.Hide();
+            HR_Profile_btnChangePass.Show();
 
 
             HR_Profile_txtName.Enabled = true;
             HR_Profile_txtEmail.Enabled = true;
-            HR_Profile_txtPass.Enabled = true;
             HR_Profile_txtContact.Enabled = true;
 
 
         }
 
-        private void HR_Profile_btnHidePass_Click(object sender, EventArgs e)
+        private void HR_Profile_btnChangePass_Click(object sender, EventArgs e)
         {
-            HR_Profile_btnHidePass.Hide();
-            HR_Profile_btnShowPass.Show();
-
-            HR_Profile_txtPass.UseSystemPasswordChar = true; //hide password
-        }
-
-        private void HR_Profile_btnShowPass_Click(object sender, EventArgs e)
-        {
-            HR_Profile_btnHidePass.Show();
-            HR_Profile_btnShowPass.Hide();
-
-            HR_Profile_txtPass.UseSystemPasswordChar = false; //hide password
+            string password = Interaction.InputBox("Enter new password.", "Change Your Password", null).Trim();
+            if (string.IsNullOrEmpty(password))
+            {
+                MessageBox.Show("Password cannot be empty.");
+                return;
+            }
+            else
+            {
+                repo.UpdateUserPassword(user.userID, password);
+                user = repo.GetUser(user.userID);
+                MessageBox.Show("Password Updated Successfully.");
+            }
         }
     }
 }
