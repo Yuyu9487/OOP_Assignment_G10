@@ -216,20 +216,23 @@ namespace OOP_Assignment_G10
             // Validate numeric salary values
             if (!int.TryParse(startSalaryText, out int startSalary) || startSalary <= 0)
             {
-                MessageBox.Show("Please enter a valid positive number for Starting Salary.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Please enter a valid positive number for Starting Salary.", 
+                    "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
 
             // Max Salary validation
             if (!int.TryParse(maxSalaryText, out int maxSalary) || maxSalary <= 0)
             {
-                MessageBox.Show("Please enter a valid positive number for Max Salary.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Please enter a valid positive number for Max Salary.", 
+                    "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
             // Max salary must be ≥ starting salary
             if (maxSalary < startSalary)
             {
-                MessageBox.Show("Max Salary must be greater than or equal to Starting Salary.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Max Salary must be greater than or equal to Starting Salary.", 
+                    "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
 
@@ -893,7 +896,6 @@ namespace OOP_Assignment_G10
             else
             {
                 repo.UpdateUserPassword(user.userID, password);
-                user = repo.GetUser(user.userID);
                 MessageBox.Show("Password Updated Successfully.");
             }
         }
