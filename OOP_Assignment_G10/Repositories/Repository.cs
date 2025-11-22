@@ -7,12 +7,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Security.Cryptography;
 
 namespace OOP_Assignment_G10.Repositories
 {
     public partial class Repository
     {
-        private readonly string connectionString = "Data Source=DESKTOP-UJ4UFMF\\MSSQLSERVER03;Initial Catalog = OOPGroup10; Integrated Security = True;";
+        private const string connectionString = "Data Source=LAPTOP-HLN1BGG5\\MSSQL2022;Initial Catalog=OOPGroup10;Integrated Security=True;";
 
         private void connectionFail()
         {
@@ -34,6 +35,14 @@ namespace OOP_Assignment_G10.Repositories
                 return false;
             }
             return true;
+        }
+
+        private string passwordHashing(string password)
+        {
+            SHA256 hash = SHA256.Create();
+            byte[] passwordBytes = Encoding.Default.GetBytes(password);
+            byte[] hashedPassword = hash.ComputeHash(passwordBytes);
+            return Convert.ToBase64String(hashedPassword);
         }
     }
 }
