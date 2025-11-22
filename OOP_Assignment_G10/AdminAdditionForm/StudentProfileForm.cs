@@ -73,7 +73,7 @@ namespace OOP_Assignment_G10.AdminInputForm
             {
                 User supervisorUser = repo.GetUser(studentSupervisor.userID);
                 txtStudent_SupervisorName.Text = supervisorUser.name;
-                txtStudent_SupervisorID.Text = supervisorUser.userID.ToString();
+                txtStudent_SupervisorID.Text = studentSupervisor.supervisorID.ToString();
                 txtStudent_SupervisorEmail.Text = supervisorUser.email;
                 txtStudent_SupervisorContact.Text = supervisorUser.contact;
             }
