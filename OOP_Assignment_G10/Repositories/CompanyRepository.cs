@@ -200,6 +200,12 @@ namespace OOP_Assignment_G10.Repositories
 
         public bool DeleteCompany(int companyID) //Delete a company by company ID
         {
+            DeleteHumanResourceByCompanyID(companyID);
+            List<Job> jobs = GetJobsWithCompany(companyID);
+            foreach (Job job in jobs)
+            {
+                DeleteJob(job.jobID);
+            }
             try
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))

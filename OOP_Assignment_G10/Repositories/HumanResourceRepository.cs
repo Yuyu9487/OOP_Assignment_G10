@@ -271,8 +271,31 @@ namespace OOP_Assignment_G10.Repositories
             return false;
         }
 
-        
+        public bool DeleteHumanResourceByCompanyID(int companyID) //Delete a HR by company ID
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+                    string sql = "DELETE FROM Humanresources WHERE CompanyID = @companyID";
 
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@companyID", companyID);
+
+                        int rowsAffected = command.ExecuteNonQuery();
+                    }
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+            return false;
+        }
 
         private HumanResource getHumanResourceFromReader(SqlDataReader reader)
         {
