@@ -216,6 +216,7 @@ namespace OOP_Assignment_G10
         private void cmbUserRole_SelectedIndexChanged(object sender, EventArgs e)
         {
             currentRoleIndex = cmbUserRole.SelectedIndex;
+            displayUser_dgvUsers();
         }
 
         private void btnUserSearch_Click(object sender, EventArgs e)
@@ -279,7 +280,6 @@ namespace OOP_Assignment_G10
             cmbCompanyLocation.Items.Clear();
             cmbCompanyLocation.Items.Add("All");
             List<Company> companies = repo.GetCompanies();
-            _companies.Clear();
             foreach (Company company in companies)
             {
                 if (!cmbCompanyLocation.Items.Contains(company.location))
@@ -407,7 +407,7 @@ namespace OOP_Assignment_G10
                 row["Qualification"] = job.qualification;
                 row["Start Salary"] = job.startSalary;
                 row["End Salary"] = job.endSalary;
-                row["Company"] = _companies[job.jobID].name;
+                row["Company"] = _companies[job.companyID].name;
 
                 datatable.Rows.Add(row);
             }
@@ -503,7 +503,7 @@ namespace OOP_Assignment_G10
                 row["Job ID"] = application.jobID;
                 Job job = repo.GetJob(application.jobID);
                 row["Job Name"] = job.name;
-                row["Company Name"] = _companies[application.jobID].name;
+                row["Company Name"] = _companies[job.companyID].name;
                 row["Student ID"] = application.studentID;
                 Student student = repo.GetStudentWithStudentID(application.studentID);
                 User user = repo.GetUser(student.userID);

@@ -13,7 +13,7 @@ namespace OOP_Assignment_G10.Repositories
 {
     public partial class Repository
     {
-        private const string connectionString = "Data Source=AYATSUKI\\MSSQLSERVER01;Initial Catalog=OOPGroup10;Integrated Security=True;";
+        private const string connectionString = "Data Source=LAPTOP-HLN1BGG5\\MSSQL2022;Initial Catalog=OOPGroup10;Integrated Security=True;";
 
         private void connectionFail()
         {

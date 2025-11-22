@@ -396,7 +396,7 @@ namespace OOP_Assignment_G10
         {
             TogglePanel(stu_panel_profile);
             stu_profile_Load();
-
+                
         }
         private void stu_profile_Load() //reset/load profile
         {
@@ -657,7 +657,6 @@ namespace OOP_Assignment_G10
 
         private void stu_btn_jobListApplyDetailApply_Click(object sender, EventArgs e)
         {
-            Company company = repo.GetCompanyWithJob(selectedJobForJobList.jobID);
             if (stu_tb_jobListApplyDetail.Text == "") //duration empty
             {
                 MessageBox.Show("Please enter duration.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -837,6 +836,8 @@ namespace OOP_Assignment_G10
             if (result == DialogResult.Yes) // Accept the application
             {
                 repo.GetStudentAcceptApplication(selectedApplication.applicationID);
+                studentInfo.jobID = selectedApplication.jobID; //update student info
+                repo.UpdateStudent(studentInfo);
                 MessageBox.Show("Application accepted successfully, congrats!");
                 importApplications();
                 ToggleVisibility(stu_panel_applicationsInfo);
@@ -879,9 +880,11 @@ namespace OOP_Assignment_G10
                                 if (sv.userID == u.userID) //match user
                                 {
                                     stu_cb_evaluationSV.Text = u.name; //if got supervisor
-                                    if (repo.GetEvaluationWithStudentIDAndSVID(studentInfo.studentID, repo.GetSupervisorWithUserID(repo.GetUserWithName(u.name).userID).supervisorID) != null) //get evaluation
+                                    if (repo.GetEvaluationWithStudentIDAndSVID(studentInfo.studentID, repo.GetSupervisorWithUserID(
+                                        repo.GetUserWithName(u.name).userID).supervisorID) != null) //get evaluation
                                     {
-                                        Evaluation selectedEvaluation = repo.GetEvaluationWithStudentIDAndSVID(studentInfo.studentID, repo.GetSupervisorWithUserID(repo.GetUserWithName(u.name).userID).supervisorID);
+                                        Evaluation selectedEvaluation = repo.GetEvaluationWithStudentIDAndSVID(studentInfo.studentID, 
+                                            repo.GetSupervisorWithUserID(repo.GetUserWithName(u.name).userID).supervisorID);
                                         stu_lbl_evaluationMarks.Text = selectedEvaluation.marks.ToString();
                                         stu_rtb_evaluation.Text = selectedEvaluation.feedback;
                                         break;
@@ -901,7 +904,9 @@ namespace OOP_Assignment_G10
             {
                 stu_cb_evaluationSV.Items.Clear();
 
-                Evaluation selectedEvaluation = repo.GetEvaluationWithStudentIDAndSVID(studentInfo.studentID, repo.GetSupervisorWithUserID(repo.GetUserWithName(stu_cb_evaluationSV.Text).userID).supervisorID);
+                Evaluation selectedEvaluation = repo.GetEvaluationWithStudentIDAndSVID(studentInfo.studentID, 
+                    repo.GetSupervisorWithUserID(repo.GetUserWithName(stu_cb_evaluationSV.Text).userID).supervisorID);
+
                 stu_lbl_evaluationMarks.Text = selectedEvaluation.marks.ToString();
                 stu_rtb_evaluation.Text = selectedEvaluation.feedback;
                 foreach (var evaluation in repo.GetEvaluationsWithStudentID(studentInfo.studentID))
@@ -925,7 +930,8 @@ namespace OOP_Assignment_G10
             if (studentInfo.supervisorID != 0) //the user have multiple evaluations due to admin manually changing it (like sv retiring or different)
             {
 
-                Evaluation selectedEvaluation = repo.GetEvaluationWithStudentIDAndSVID(studentInfo.studentID, repo.GetSupervisorWithUserID(repo.GetUserWithName(stu_cb_evaluationSV.Text).userID).supervisorID);
+                Evaluation selectedEvaluation = repo.GetEvaluationWithStudentIDAndSVID(studentInfo.studentID, 
+                    repo.GetSupervisorWithUserID(repo.GetUserWithName(stu_cb_evaluationSV.Text).userID).supervisorID);
                 stu_lbl_evaluationMarks.Text = selectedEvaluation.marks.ToString();
                 stu_rtb_evaluation.Text = selectedEvaluation.feedback;
             }

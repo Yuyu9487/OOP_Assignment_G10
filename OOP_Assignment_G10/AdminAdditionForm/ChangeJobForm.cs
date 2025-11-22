@@ -73,7 +73,7 @@ namespace OOP_Assignment_G10.AdminInputForm
                 row["Qualification"] = job.qualification;
                 row["Start Salary"] = job.startSalary;
                 row["End Salary"] = job.endSalary;
-                row["Company"] = _companies[job.jobID].name;
+                row["Company"] = _companies[job.companyID].name;
 
                 datatable.Rows.Add(row);
             }

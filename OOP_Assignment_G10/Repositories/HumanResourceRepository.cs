@@ -46,6 +46,40 @@ namespace OOP_Assignment_G10.Repositories
 
             return humanResources;
         }
+        public List<HumanResource> GetHumanResources(int companyID) //Get list of Human Resources by companyID
+        {
+            List<HumanResource> humanResources = new List<HumanResource>();
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    if (connection == null) connectionFail();
+                    connection.Open();
+
+                    string sql = "SELECT * FROM HumanResources Where CompanyID = @companyID";
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@companyID", companyID);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                HumanResource humanResource = getHumanResourceFromReader(reader);
+
+                                humanResources.Add(humanResource);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            }
+
+            return humanResources;
+        }
 
         public HumanResource GetHumanResource(int userID) //Get Human Resource by UserID
         {
@@ -258,32 +292,6 @@ namespace OOP_Assignment_G10.Repositories
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
                         command.Parameters.AddWithValue("@userID", userID);
-
-                        int rowsAffected = command.ExecuteNonQuery();
-                    }
-                }
-                return true;
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Exception: " + ex.ToString());
-            }
-            return false;
-        }
-
-        public bool DeleteHumanResourceByCompanyID(int companyID) //Delete a HR by company ID
-        {
-            try
-            {
-                using (SqlConnection connection = new SqlConnection(connectionString))
-                {
-                    if (connection == null) connectionFail();
-                    connection.Open();
-                    string sql = "DELETE FROM Humanresources WHERE CompanyID = @companyID";
-
-                    using (SqlCommand command = new SqlCommand(sql, connection))
-                    {
-                        command.Parameters.AddWithValue("@companyID", companyID);
 
                         int rowsAffected = command.ExecuteNonQuery();
                     }
