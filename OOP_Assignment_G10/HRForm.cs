@@ -52,15 +52,6 @@ namespace OOP_Assignment_G10
             HR_OfferInt_ScrollPanel.Location = new Point(180, 30);
         }
 
-        // Centralized session data storage (optional usage)
-        public static class SessionData
-        {
-            public static int UserID { get; set; }
-            public static string Role { get; set; }
-            public static int CompanyID { get; set; }
-        }
-
-
         // button to open side panel
         private void HR_openMenu_Click_1(object sender, EventArgs e)
         {
