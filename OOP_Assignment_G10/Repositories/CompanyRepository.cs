@@ -113,6 +113,7 @@ namespace OOP_Assignment_G10.Repositories
 
             return null;
         }
+
         public Company GetCompanyWithJob(int jobID) //get company by job ID
         {
             try
@@ -200,6 +201,17 @@ namespace OOP_Assignment_G10.Repositories
 
         public bool DeleteCompany(int companyID) //Delete a company by company ID
         {
+            List<HumanResource> humanResources = GetHumanResources(companyID);
+            foreach (HumanResource HR in humanResources)
+            {
+                DeleteHumanResource(HR.HRID);
+                DeleteUser(HR.userID);
+            }
+            List<Job> jobs = GetJobsWithCompany(companyID);
+            foreach (Job job in jobs)
+            {
+                DeleteJob(job.jobID);
+            }
             try
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))

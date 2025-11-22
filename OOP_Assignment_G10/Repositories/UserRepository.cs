@@ -252,6 +252,7 @@ namespace OOP_Assignment_G10.Repositories
 
         public User GetUser(string email, string password) //Get user by email and password (for login)
         {
+            string hashedPassword = passwordHashing(password);
             try
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
@@ -263,7 +264,7 @@ namespace OOP_Assignment_G10.Repositories
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
                         command.Parameters.AddWithValue("@email", email);
-                        command.Parameters.AddWithValue("@password", password);
+                        command.Parameters.AddWithValue("@password", hashedPassword);
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
                             while (reader.Read())
@@ -315,6 +316,7 @@ namespace OOP_Assignment_G10.Repositories
         }
         public void CreateUser(User user)//Create a new user
         {
+            string hashedPassword = passwordHashing(user.password);
             try
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
@@ -329,7 +331,7 @@ namespace OOP_Assignment_G10.Repositories
                     {
                         command.Parameters.AddWithValue("@name", user.name);
                         command.Parameters.AddWithValue("@email", user.email);
-                        command.Parameters.AddWithValue("@password", user.password);
+                        command.Parameters.AddWithValue("@password", hashedPassword);
                         if (user.contact == null)
                             command.Parameters.AddWithValue("@contact", DBNull.Value);
                         else
@@ -377,6 +379,7 @@ namespace OOP_Assignment_G10.Repositories
 
         public bool UpdateUserWithPassword(User user) //Update user details including password
         {
+            string hashedPassword = passwordHashing(user.password);
             try
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
@@ -389,7 +392,7 @@ namespace OOP_Assignment_G10.Repositories
                     {
                         command.Parameters.AddWithValue("@name", user.name);
                         command.Parameters.AddWithValue("@email", user.email);
-                        command.Parameters.AddWithValue("@password", user.password);
+                        command.Parameters.AddWithValue("@password", hashedPassword);
                         command.Parameters.AddWithValue("@contact", user.contact);
                         command.Parameters.AddWithValue("@userID", user.userID);
 
@@ -407,6 +410,7 @@ namespace OOP_Assignment_G10.Repositories
 
         public bool UpdateUserPassword(int userID, string password) //Update only user password
         {
+            string hashedPassword = passwordHashing(password);
             try
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
@@ -417,7 +421,7 @@ namespace OOP_Assignment_G10.Repositories
 
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
-                        command.Parameters.AddWithValue("@password", password);
+                        command.Parameters.AddWithValue("@password", hashedPassword);
                         command.Parameters.AddWithValue("@userID", userID);
 
                         command.ExecuteNonQuery();

@@ -1,4 +1,5 @@
-﻿using OOP_Assignment_G10.Models;
+﻿using Microsoft.VisualBasic;
+using OOP_Assignment_G10.Models;
 using OOP_Assignment_G10.Repositories;
 using System;
 using System.CodeDom.Compiler;
@@ -395,59 +396,52 @@ namespace OOP_Assignment_G10
         {
             TogglePanel(stu_panel_profile);
             stu_profile_Load();
-
+                
         }
         private void stu_profile_Load() //reset/load profile
         {
             stu_tb_profileName.Enabled = false;
             stu_tb_profileEmail.Enabled = false;
-            stu_tb_profilePass.Enabled = false;
             stu_tb_profileContact.Enabled = false;
             
             stu_tb_profileName.Text = currentUser.name;
             stu_tb_profileEmail.Text = currentUser.email;
-            stu_tb_profilePass.Text = currentUser.password;
             stu_tb_profileContact.Text = currentUser.contact;
             stu_btn_profileEdit.Visible = true;
             stu_btn_profileEditSave.Visible = false;
             stu_btn_profileEditCancel.Visible = false;
+            stu_profile_changePassword.Visible = false;
         }
         private void stu_btn_profileEdit_Click(object sender, EventArgs e)
         {
             ToggleEnabled(stu_tb_profileName); //enable editing
             ToggleEnabled(stu_tb_profileEmail);
-            ToggleEnabled(stu_tb_profilePass);
             ToggleEnabled(stu_tb_profileContact);
+            ToggleVisibility(stu_profile_changePassword);
             ToggleVisibility(stu_btn_profileEdit);
             ToggleVisibility(stu_btn_profileEditSave);
             ToggleVisibility(stu_btn_profileEditCancel);
             stu_tb_profileName.Text = currentUser.name;
             stu_tb_profileEmail.Text = currentUser.email;
-            stu_tb_profilePass.Text = currentUser.password;
             stu_tb_profileContact.Text = currentUser.contact;
 
-        }
-
-        private void stu_btn_profileShowPass_Click(object sender, EventArgs e)
-        {
-            
-            ToggleVisibility(stu_btn_profileShowPass);
-            ToggleVisibility(stu_btn_profileHidePass);
-            stu_tb_profilePass.UseSystemPasswordChar = false; //show password
-        }
-
-        private void stu_btn_profileHidePass_Click(object sender, EventArgs e)
-        {
-            ToggleVisibility(stu_btn_profileShowPass);
-            ToggleVisibility(stu_btn_profileHidePass);
-            stu_tb_profilePass.UseSystemPasswordChar = true; //hide password
         }
 
         private void stu_btn_profileEditCancel_Click(object sender, EventArgs e)
         {
             stu_profile_Load();
         }
-
+        private void stu_profile_changePassword_Click(object sender, EventArgs e)
+        {
+            string password = Interaction.InputBox("Enter new password.", "Change Student '" + stu_tb_profileEmail.Text.Trim() + "' Password", null);
+            if (string.IsNullOrEmpty(password))
+            {
+                MessageBox.Show("Password change cancelled.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            MessageBox.Show("Password changed successfully.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            repo.UpdateUserPassword(currentUser.userID, password);
+        }
         private void stu_btn_profileEditSave_Click(object sender, EventArgs e)
         {
             if (stu_tb_profileName.Text == "")
@@ -456,17 +450,14 @@ namespace OOP_Assignment_G10
                 MessageBox.Show("Email cannot be empty.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             else if (repo.checkEmail(stu_tb_profileEmail.Text, currentUser.userID) == false) //email validation
                 ; //message handled in repo
-            else if (stu_tb_profilePass.Text == "")
-                MessageBox.Show("Password cannot be empty.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             else if (stu_tb_profileContact.Text != "" && !stu_tb_profileContact.Text.All(char.IsDigit)) //contact can be empty but must be number
                 MessageBox.Show("Contact must be numeric.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             else
             {
                 currentUser.name = stu_tb_profileName.Text;
                 currentUser.email = stu_tb_profileEmail.Text;
-                currentUser.password = stu_tb_profilePass.Text;
                 currentUser.contact = stu_tb_profileContact.Text;
-                repo.UpdateUserWithPassword(currentUser);
+                repo.UpdateUser(currentUser);
                 MessageBox.Show("Profile updated successfully.");
                 stu_profile_Load();
             }
@@ -666,7 +657,6 @@ namespace OOP_Assignment_G10
 
         private void stu_btn_jobListApplyDetailApply_Click(object sender, EventArgs e)
         {
-            Company company = repo.GetCompanyWithJob(selectedJobForJobList.jobID);
             if (stu_tb_jobListApplyDetail.Text == "") //duration empty
             {
                 MessageBox.Show("Please enter duration.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -846,6 +836,8 @@ namespace OOP_Assignment_G10
             if (result == DialogResult.Yes) // Accept the application
             {
                 repo.GetStudentAcceptApplication(selectedApplication.applicationID);
+                studentInfo.jobID = selectedApplication.jobID; //update student info
+                repo.UpdateStudent(studentInfo);
                 MessageBox.Show("Application accepted successfully, congrats!");
                 importApplications();
                 ToggleVisibility(stu_panel_applicationsInfo);
@@ -888,9 +880,11 @@ namespace OOP_Assignment_G10
                                 if (sv.userID == u.userID) //match user
                                 {
                                     stu_cb_evaluationSV.Text = u.name; //if got supervisor
-                                    if (repo.GetEvaluationWithStudentIDAndSVID(studentInfo.studentID, repo.GetSupervisorWithUserID(repo.GetUserWithName(u.name).userID).supervisorID) != null) //get evaluation
+                                    if (repo.GetEvaluationWithStudentIDAndSVID(studentInfo.studentID, repo.GetSupervisorWithUserID(
+                                        repo.GetUserWithName(u.name).userID).supervisorID) != null) //get evaluation
                                     {
-                                        Evaluation selectedEvaluation = repo.GetEvaluationWithStudentIDAndSVID(studentInfo.studentID, repo.GetSupervisorWithUserID(repo.GetUserWithName(u.name).userID).supervisorID);
+                                        Evaluation selectedEvaluation = repo.GetEvaluationWithStudentIDAndSVID(studentInfo.studentID, 
+                                            repo.GetSupervisorWithUserID(repo.GetUserWithName(u.name).userID).supervisorID);
                                         stu_lbl_evaluationMarks.Text = selectedEvaluation.marks.ToString();
                                         stu_rtb_evaluation.Text = selectedEvaluation.feedback;
                                         break;
@@ -910,7 +904,9 @@ namespace OOP_Assignment_G10
             {
                 stu_cb_evaluationSV.Items.Clear();
 
-                Evaluation selectedEvaluation = repo.GetEvaluationWithStudentIDAndSVID(studentInfo.studentID, repo.GetSupervisorWithUserID(repo.GetUserWithName(stu_cb_evaluationSV.Text).userID).supervisorID);
+                Evaluation selectedEvaluation = repo.GetEvaluationWithStudentIDAndSVID(studentInfo.studentID, 
+                    repo.GetSupervisorWithUserID(repo.GetUserWithName(stu_cb_evaluationSV.Text).userID).supervisorID);
+
                 stu_lbl_evaluationMarks.Text = selectedEvaluation.marks.ToString();
                 stu_rtb_evaluation.Text = selectedEvaluation.feedback;
                 foreach (var evaluation in repo.GetEvaluationsWithStudentID(studentInfo.studentID))
@@ -934,7 +930,8 @@ namespace OOP_Assignment_G10
             if (studentInfo.supervisorID != 0) //the user have multiple evaluations due to admin manually changing it (like sv retiring or different)
             {
 
-                Evaluation selectedEvaluation = repo.GetEvaluationWithStudentIDAndSVID(studentInfo.studentID, repo.GetSupervisorWithUserID(repo.GetUserWithName(stu_cb_evaluationSV.Text).userID).supervisorID);
+                Evaluation selectedEvaluation = repo.GetEvaluationWithStudentIDAndSVID(studentInfo.studentID, 
+                    repo.GetSupervisorWithUserID(repo.GetUserWithName(stu_cb_evaluationSV.Text).userID).supervisorID);
                 stu_lbl_evaluationMarks.Text = selectedEvaluation.marks.ToString();
                 stu_rtb_evaluation.Text = selectedEvaluation.feedback;
             }
@@ -1045,5 +1042,7 @@ namespace OOP_Assignment_G10
                 e.SuppressKeyPress = true;
             }
         }
+
+
     }
 }

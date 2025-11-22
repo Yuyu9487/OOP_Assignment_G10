@@ -1,4 +1,5 @@
-﻿using OOP_Assignment_G10.Models;
+﻿using Microsoft.VisualBasic;
+using OOP_Assignment_G10.Models;
 using OOP_Assignment_G10.Repositories;
 using System;
 using System.Collections.Generic;
@@ -15,7 +16,6 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Microsoft.VisualBasic;
 
 namespace OOP_Assignment_G10
 {
@@ -216,20 +216,23 @@ namespace OOP_Assignment_G10
             // Validate numeric salary values
             if (!int.TryParse(startSalaryText, out int startSalary) || startSalary <= 0)
             {
-                MessageBox.Show("Please enter a valid positive number for Starting Salary.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Please enter a valid positive number for Starting Salary.", 
+                    "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
 
             // Max Salary validation
             if (!int.TryParse(maxSalaryText, out int maxSalary) || maxSalary <= 0)
             {
-                MessageBox.Show("Please enter a valid positive number for Max Salary.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Please enter a valid positive number for Max Salary.", 
+                    "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
             // Max salary must be ≥ starting salary
             if (maxSalary < startSalary)
             {
-                MessageBox.Show("Max Salary must be greater than or equal to Starting Salary.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Max Salary must be greater than or equal to Starting Salary.", 
+                    "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
 
@@ -534,21 +537,11 @@ namespace OOP_Assignment_G10
             HR_Profile_panel.Hide();
         }
 
-        // Load applications into DGV (optional filter)
+        // Load applications into DGV 
         private void LoadApplicationsIntoDGV(string roleFilter)
         {
-            var dt = repo.GetApplicationsWithJobRole(humanResource.companyID);
-
-            if (!string.IsNullOrEmpty(roleFilter))
-            {
-                DataView dv = dt.DefaultView;
-                dv.RowFilter = $"JobRole = '{roleFilter.Replace("'", "''")}'";
-                HR_RevApp_DGVApplication.DataSource = dv.ToTable();
-            }
-            else
-            {
-                HR_RevApp_DGVApplication.DataSource = dt;
-            }
+            DataTable dt = repo.GetApplicationsWithCompanyID(humanResource.companyID);
+            HR_RevApp_DGVApplication.DataSource = dt;
         }
 
         private void HR_OfferInt_JobRoleBox_KeyPress(object sender, KeyPressEventArgs e)
@@ -830,12 +823,10 @@ namespace OOP_Assignment_G10
         {
             HR_Profile_txtName.Enabled = false;
             HR_Profile_txtEmail.Enabled = false;
-            HR_Profile_txtPass.Enabled = false;
             HR_Profile_txtContact.Enabled = false;
 
             HR_Profile_txtName.Text = user.name;
             HR_Profile_txtEmail.Text = user.email;
-            HR_Profile_txtPass.Text = user.password;
             HR_Profile_txtContact.Text = user.contact;
         }
 
@@ -846,6 +837,7 @@ namespace OOP_Assignment_G10
             HR_Profile_btnEdit.Show();
             HR_Profile_btnSave.Hide();
             HR_Profile_btnCancel.Hide();
+            HR_Profile_btnChangePass.Hide();
         }
 
         private void HR_Profile_btnSave_Click(object sender, EventArgs e)
@@ -861,22 +853,20 @@ namespace OOP_Assignment_G10
             {
                 return;
             }
-            else if (HR_Profile_txtPass.Text == "")
-                MessageBox.Show("Password cannot be empty.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             else if (HR_Profile_txtContact.Text != "" && !HR_Profile_txtContact.Text.All(char.IsDigit)) //contact can be empty but must be number
                 MessageBox.Show("Contact must be numeric.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             else
             {
                 user.name = HR_Profile_txtName.Text;
                 user.email = HR_Profile_txtEmail.Text;
-                user.password = HR_Profile_txtPass.Text;
                 user.contact = HR_Profile_txtContact.Text;
-                repo.UpdateUserWithPassword(user);
+                repo.UpdateUser(user);
                 MessageBox.Show("Profile updated successfully.");
                 HRProfileLoad();
                 HR_Profile_btnSave.Hide();
                 HR_Profile_btnCancel.Hide();
                 HR_Profile_btnEdit.Show();
+                HR_Profile_btnChangePass.Hide();
             }
         }
 
@@ -885,30 +875,29 @@ namespace OOP_Assignment_G10
             HR_Profile_btnSave.Show();
             HR_Profile_btnCancel.Show();
             HR_Profile_btnEdit.Hide();
+            HR_Profile_btnChangePass.Show();
 
 
             HR_Profile_txtName.Enabled = true;
             HR_Profile_txtEmail.Enabled = true;
-            HR_Profile_txtPass.Enabled = true;
             HR_Profile_txtContact.Enabled = true;
 
 
         }
 
-        private void HR_Profile_btnHidePass_Click(object sender, EventArgs e)
+        private void HR_Profile_btnChangePass_Click(object sender, EventArgs e)
         {
-            HR_Profile_btnHidePass.Hide();
-            HR_Profile_btnShowPass.Show();
-
-            HR_Profile_txtPass.UseSystemPasswordChar = true; //hide password
-        }
-
-        private void HR_Profile_btnShowPass_Click(object sender, EventArgs e)
-        {
-            HR_Profile_btnHidePass.Show();
-            HR_Profile_btnShowPass.Hide();
-
-            HR_Profile_txtPass.UseSystemPasswordChar = false; //hide password
+            string password = Interaction.InputBox("Enter new password.", "Change Your Password", null).Trim();
+            if (string.IsNullOrEmpty(password))
+            {
+                MessageBox.Show("Password cannot be empty.");
+                return;
+            }
+            else
+            {
+                repo.UpdateUserPassword(user.userID, password);
+                MessageBox.Show("Password Updated Successfully.");
+            }
         }
     }
 }

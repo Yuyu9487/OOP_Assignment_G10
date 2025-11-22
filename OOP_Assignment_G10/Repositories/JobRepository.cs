@@ -344,7 +344,7 @@ namespace OOP_Assignment_G10.Repositories
             return roles;
         }
 
-        public DataTable GetApplicationsWithJobRole(int companyID) //get applications with job role for a specific company
+        public DataTable GetApplicationsWithCompanyID(int companyID) //get applications with job role for a specific company
         {
             DataTable dt = new DataTable();
 
@@ -354,7 +354,7 @@ namespace OOP_Assignment_G10.Repositories
                 connection.Open();
                 string sql = @"SELECT a.ApplicationID, u.Name AS StudentName, j.Name AS JobRole, a.Status, a.Details, a.StartDate, a.Duration,
                              a.Salary, a.UserResponse FROM Applications a INNER JOIN Jobs j ON a.JobID = j.JobID 
-                             INNER JOIN Users u ON a.StudentID = u.UserID WHERE j.CompanyID = @companyID";
+                             INNER JOIN Users u ON a.StudentID = u.UserID WHERE j.CompanyID = @companyID AND a.Status = 'Pending'";
 
                 using (SqlCommand command = new SqlCommand(sql, connection))
                 {
@@ -397,33 +397,6 @@ namespace OOP_Assignment_G10.Repositories
             }
             return false;
         }
-
-        public bool DeleteJobWithCompanyID(int companyID) //Delete a job by company ID
-        {
-            try
-            {
-                using (SqlConnection connection = new SqlConnection(connectionString))
-                {
-                    if (connection == null) connectionFail();
-                    connection.Open();
-                    string sql = "DELETE FROM Jobs WHERE CompanyID = @companyID";
-
-                    using (SqlCommand command = new SqlCommand(sql, connection))
-                    {
-                        command.Parameters.AddWithValue("@companyID", companyID);
-
-                        int rowsAffected = command.ExecuteNonQuery();
-                    }
-                }
-                return true;
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Exception: " + ex.ToString());
-            }
-            return false;
-        }
-
 
         private Job getJobFromReader(SqlDataReader reader) //map data from reader to Job object
         {
