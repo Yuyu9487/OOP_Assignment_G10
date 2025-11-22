@@ -29,7 +29,6 @@ namespace OOP_Assignment_G10
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(StudentForm));
             this.stu_panel_menu = new System.Windows.Forms.Panel();
             this.stu_panel_buttons = new System.Windows.Forms.Panel();
             this.stu_btn_exit = new System.Windows.Forms.Button();
@@ -93,14 +92,11 @@ namespace OOP_Assignment_G10
             this.Activity = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.stu_lbl_log1 = new System.Windows.Forms.Label();
             this.stu_panel_profile = new System.Windows.Forms.Panel();
+            this.stu_profile_changePassword = new System.Windows.Forms.Button();
             this.stu_btn_profileEditCancel = new System.Windows.Forms.Button();
             this.stu_btn_profileEditSave = new System.Windows.Forms.Button();
-            this.stu_btn_profileHidePass = new System.Windows.Forms.Button();
             this.stu_tb_profileContact = new System.Windows.Forms.TextBox();
             this.stu_lbl_profile6 = new System.Windows.Forms.Label();
-            this.stu_btn_profileShowPass = new System.Windows.Forms.Button();
-            this.stu_tb_profilePass = new System.Windows.Forms.TextBox();
-            this.stu_lbl_profile5 = new System.Windows.Forms.Label();
             this.stu_tb_profileEmail = new System.Windows.Forms.TextBox();
             this.stu_btn_profileEdit = new System.Windows.Forms.Button();
             this.stu_tb_profileName = new System.Windows.Forms.TextBox();
@@ -110,7 +106,6 @@ namespace OOP_Assignment_G10
             this.stu_lbl_profile1 = new System.Windows.Forms.Label();
             this.stu_panel_internDetail = new System.Windows.Forms.Panel();
             this.stu_rtb_internDetailStatus = new System.Windows.Forms.RichTextBox();
-            this.stu_pb_internDetail = new CircularProgressBar();
             this.stu_lbl_internDetail11 = new System.Windows.Forms.Label();
             this.stu_lbl_internDetailLocation = new System.Windows.Forms.Label();
             this.stu_lbl_internDetail10 = new System.Windows.Forms.Label();
@@ -217,6 +212,7 @@ namespace OOP_Assignment_G10
             this.stu_lbl_applications1 = new System.Windows.Forms.Label();
             this.stu_btn_applicationsInfo = new System.Windows.Forms.Button();
             this.stu_ib_background = new System.Windows.Forms.PictureBox();
+            this.stu_pb_internDetail = new CircularProgressBar();
             this.stu_panel_menu.SuspendLayout();
             this.stu_panel_buttons.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.stu_pb_menu)).BeginInit();
@@ -247,7 +243,7 @@ namespace OOP_Assignment_G10
             this.stu_panel_menu.Location = new System.Drawing.Point(0, -4);
             this.stu_panel_menu.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.stu_panel_menu.Name = "stu_panel_menu";
-            this.stu_panel_menu.Size = new System.Drawing.Size(251, 728);
+            this.stu_panel_menu.Size = new System.Drawing.Size(251, 748);
             this.stu_panel_menu.TabIndex = 0;
             // 
             // stu_panel_buttons
@@ -953,14 +949,11 @@ namespace OOP_Assignment_G10
             // 
             // stu_panel_profile
             // 
+            this.stu_panel_profile.Controls.Add(this.stu_profile_changePassword);
             this.stu_panel_profile.Controls.Add(this.stu_btn_profileEditCancel);
             this.stu_panel_profile.Controls.Add(this.stu_btn_profileEditSave);
-            this.stu_panel_profile.Controls.Add(this.stu_btn_profileHidePass);
             this.stu_panel_profile.Controls.Add(this.stu_tb_profileContact);
             this.stu_panel_profile.Controls.Add(this.stu_lbl_profile6);
-            this.stu_panel_profile.Controls.Add(this.stu_btn_profileShowPass);
-            this.stu_panel_profile.Controls.Add(this.stu_tb_profilePass);
-            this.stu_panel_profile.Controls.Add(this.stu_lbl_profile5);
             this.stu_panel_profile.Controls.Add(this.stu_tb_profileEmail);
             this.stu_panel_profile.Controls.Add(this.stu_btn_profileEdit);
             this.stu_panel_profile.Controls.Add(this.stu_tb_profileName);
@@ -975,10 +968,24 @@ namespace OOP_Assignment_G10
             this.stu_panel_profile.TabIndex = 6;
             this.stu_panel_profile.Visible = false;
             // 
+            // stu_profile_changePassword
+            // 
+            this.stu_profile_changePassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 6F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.stu_profile_changePassword.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.stu_profile_changePassword.Location = new System.Drawing.Point(636, 499);
+            this.stu_profile_changePassword.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.stu_profile_changePassword.Name = "stu_profile_changePassword";
+            this.stu_profile_changePassword.Size = new System.Drawing.Size(116, 54);
+            this.stu_profile_changePassword.TabIndex = 25;
+            this.stu_profile_changePassword.Text = "Change Password";
+            this.stu_profile_changePassword.UseVisualStyleBackColor = true;
+            this.stu_profile_changePassword.Visible = false;
+            this.stu_profile_changePassword.Click += new System.EventHandler(this.stu_profile_changePassword_Click);
+            // 
             // stu_btn_profileEditCancel
             // 
             this.stu_btn_profileEditCancel.ForeColor = System.Drawing.Color.Red;
-            this.stu_btn_profileEditCancel.Location = new System.Drawing.Point(757, 499);
+            this.stu_btn_profileEditCancel.Location = new System.Drawing.Point(758, 499);
             this.stu_btn_profileEditCancel.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_profileEditCancel.Name = "stu_btn_profileEditCancel";
             this.stu_btn_profileEditCancel.Size = new System.Drawing.Size(116, 54);
@@ -991,7 +998,7 @@ namespace OOP_Assignment_G10
             // stu_btn_profileEditSave
             // 
             this.stu_btn_profileEditSave.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
-            this.stu_btn_profileEditSave.Location = new System.Drawing.Point(629, 499);
+            this.stu_btn_profileEditSave.Location = new System.Drawing.Point(514, 499);
             this.stu_btn_profileEditSave.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_btn_profileEditSave.Name = "stu_btn_profileEditSave";
             this.stu_btn_profileEditSave.Size = new System.Drawing.Size(116, 54);
@@ -1001,23 +1008,10 @@ namespace OOP_Assignment_G10
             this.stu_btn_profileEditSave.Visible = false;
             this.stu_btn_profileEditSave.Click += new System.EventHandler(this.stu_btn_profileEditSave_Click);
             // 
-            // stu_btn_profileHidePass
-            // 
-            this.stu_btn_profileHidePass.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.stu_btn_profileHidePass.Location = new System.Drawing.Point(771, 260);
-            this.stu_btn_profileHidePass.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.stu_btn_profileHidePass.Name = "stu_btn_profileHidePass";
-            this.stu_btn_profileHidePass.Size = new System.Drawing.Size(103, 38);
-            this.stu_btn_profileHidePass.TabIndex = 22;
-            this.stu_btn_profileHidePass.Text = "Hide";
-            this.stu_btn_profileHidePass.UseVisualStyleBackColor = true;
-            this.stu_btn_profileHidePass.Visible = false;
-            this.stu_btn_profileHidePass.Click += new System.EventHandler(this.stu_btn_profileHidePass_Click);
-            // 
             // stu_tb_profileContact
             // 
             this.stu_tb_profileContact.Enabled = false;
-            this.stu_tb_profileContact.Location = new System.Drawing.Point(241, 324);
+            this.stu_tb_profileContact.Location = new System.Drawing.Point(240, 262);
             this.stu_tb_profileContact.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_tb_profileContact.Name = "stu_tb_profileContact";
             this.stu_tb_profileContact.Size = new System.Drawing.Size(633, 31);
@@ -1026,42 +1020,11 @@ namespace OOP_Assignment_G10
             // stu_lbl_profile6
             // 
             this.stu_lbl_profile6.AutoSize = true;
-            this.stu_lbl_profile6.Location = new System.Drawing.Point(43, 324);
+            this.stu_lbl_profile6.Location = new System.Drawing.Point(42, 262);
             this.stu_lbl_profile6.Name = "stu_lbl_profile6";
             this.stu_lbl_profile6.Size = new System.Drawing.Size(192, 25);
             this.stu_lbl_profile6.TabIndex = 20;
             this.stu_lbl_profile6.Text = "Contact (Optional):";
-            // 
-            // stu_btn_profileShowPass
-            // 
-            this.stu_btn_profileShowPass.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.stu_btn_profileShowPass.Location = new System.Drawing.Point(771, 260);
-            this.stu_btn_profileShowPass.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.stu_btn_profileShowPass.Name = "stu_btn_profileShowPass";
-            this.stu_btn_profileShowPass.Size = new System.Drawing.Size(103, 38);
-            this.stu_btn_profileShowPass.TabIndex = 19;
-            this.stu_btn_profileShowPass.Text = "Show";
-            this.stu_btn_profileShowPass.UseVisualStyleBackColor = true;
-            this.stu_btn_profileShowPass.Click += new System.EventHandler(this.stu_btn_profileShowPass_Click);
-            // 
-            // stu_tb_profilePass
-            // 
-            this.stu_tb_profilePass.Enabled = false;
-            this.stu_tb_profilePass.Location = new System.Drawing.Point(169, 262);
-            this.stu_tb_profilePass.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.stu_tb_profilePass.Name = "stu_tb_profilePass";
-            this.stu_tb_profilePass.Size = new System.Drawing.Size(577, 31);
-            this.stu_tb_profilePass.TabIndex = 18;
-            this.stu_tb_profilePass.UseSystemPasswordChar = true;
-            // 
-            // stu_lbl_profile5
-            // 
-            this.stu_lbl_profile5.AutoSize = true;
-            this.stu_lbl_profile5.Location = new System.Drawing.Point(43, 262);
-            this.stu_lbl_profile5.Name = "stu_lbl_profile5";
-            this.stu_lbl_profile5.Size = new System.Drawing.Size(120, 25);
-            this.stu_lbl_profile5.TabIndex = 17;
-            this.stu_lbl_profile5.Text = "Password*:";
             // 
             // stu_tb_profileEmail
             // 
@@ -1171,26 +1134,6 @@ namespace OOP_Assignment_G10
             this.stu_rtb_internDetailStatus.Size = new System.Drawing.Size(341, 55);
             this.stu_rtb_internDetailStatus.TabIndex = 49;
             this.stu_rtb_internDetailStatus.Text = "";
-            // 
-            // stu_pb_internDetail
-            // 
-            this.stu_pb_internDetail.AmberThreshold = 60;
-            this.stu_pb_internDetail.AnimationInterval = 15;
-            this.stu_pb_internDetail.AnimationStep = 1;
-            this.stu_pb_internDetail.AutoColor = true;
-            this.stu_pb_internDetail.Location = new System.Drawing.Point(624, 360);
-            this.stu_pb_internDetail.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.stu_pb_internDetail.Name = "stu_pb_internDetail";
-            this.stu_pb_internDetail.ProgressColor = System.Drawing.Color.MediumSeaGreen;
-            this.stu_pb_internDetail.RedThreshold = 85;
-            this.stu_pb_internDetail.Size = new System.Drawing.Size(249, 219);
-            this.stu_pb_internDetail.StartAngle = -90;
-            this.stu_pb_internDetail.TabIndex = 48;
-            this.stu_pb_internDetail.Text = "circularProgressBar1";
-            this.stu_pb_internDetail.TextColor = System.Drawing.Color.Black;
-            this.stu_pb_internDetail.Thickness = 10;
-            this.stu_pb_internDetail.TrackColor = System.Drawing.Color.Gainsboro;
-            this.stu_pb_internDetail.Value = 0;
             // 
             // stu_lbl_internDetail11
             // 
@@ -2248,6 +2191,26 @@ namespace OOP_Assignment_G10
             this.stu_ib_background.TabIndex = 29;
             this.stu_ib_background.TabStop = false;
             // 
+            // stu_pb_internDetail
+            // 
+            this.stu_pb_internDetail.AmberThreshold = 60;
+            this.stu_pb_internDetail.AnimationInterval = 15;
+            this.stu_pb_internDetail.AnimationStep = 1;
+            this.stu_pb_internDetail.AutoColor = true;
+            this.stu_pb_internDetail.Location = new System.Drawing.Point(624, 360);
+            this.stu_pb_internDetail.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.stu_pb_internDetail.Name = "stu_pb_internDetail";
+            this.stu_pb_internDetail.ProgressColor = System.Drawing.Color.MediumSeaGreen;
+            this.stu_pb_internDetail.RedThreshold = 85;
+            this.stu_pb_internDetail.Size = new System.Drawing.Size(249, 219);
+            this.stu_pb_internDetail.StartAngle = -90;
+            this.stu_pb_internDetail.TabIndex = 48;
+            this.stu_pb_internDetail.Text = "circularProgressBar1";
+            this.stu_pb_internDetail.TextColor = System.Drawing.Color.Black;
+            this.stu_pb_internDetail.Thickness = 10;
+            this.stu_pb_internDetail.TrackColor = System.Drawing.Color.Gainsboro;
+            this.stu_pb_internDetail.Value = 0;
+            // 
             // StudentForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
@@ -2257,9 +2220,9 @@ namespace OOP_Assignment_G10
             this.Controls.Add(this.stu_panel_internSub);
             this.Controls.Add(this.stu_panel_menu);
             this.Controls.Add(this.stu_btn_showMenu);
+            this.Controls.Add(this.stu_panel_profile);
             this.Controls.Add(this.stu_panel_logMain);
             this.Controls.Add(this.stu_panel_evaluation);
-            this.Controls.Add(this.stu_panel_profile);
             this.Controls.Add(this.stu_panel_applications);
             this.Controls.Add(this.stu_panel_jobList);
             this.Controls.Add(this.stu_panel_internDetail);
@@ -2368,10 +2331,6 @@ namespace OOP_Assignment_G10
         private System.Windows.Forms.TextBox stu_tb_profileEmail;
         private System.Windows.Forms.TextBox stu_tb_profileContact;
         private System.Windows.Forms.Label stu_lbl_profile6;
-        private System.Windows.Forms.Button stu_btn_profileShowPass;
-        private System.Windows.Forms.TextBox stu_tb_profilePass;
-        private System.Windows.Forms.Label stu_lbl_profile5;
-        private System.Windows.Forms.Button stu_btn_profileHidePass;
         private System.Windows.Forms.Button stu_btn_profileEditCancel;
         private System.Windows.Forms.Button stu_btn_profileEditSave;
         private System.Windows.Forms.Panel stu_panel_evaluation;
@@ -2491,5 +2450,6 @@ namespace OOP_Assignment_G10
         private CircularProgressBar stu_pb_internDetail;
         private System.Windows.Forms.RichTextBox stu_rtb_internDetailStatus;
         private System.Windows.Forms.PictureBox stu_ib_background;
+        private System.Windows.Forms.Button stu_profile_changePassword;
     }
 }
