@@ -354,7 +354,7 @@ namespace OOP_Assignment_G10.Repositories
                 connection.Open();
                 string sql = @"SELECT a.ApplicationID, u.Name AS StudentName, j.Name AS JobRole, a.Status, a.Details, a.StartDate, a.Duration,
                              a.Salary, a.UserResponse FROM Applications a INNER JOIN Jobs j ON a.JobID = j.JobID 
-                             INNER JOIN Users u ON a.StudentID = u.UserID WHERE j.CompanyID = @companyID";
+                             INNER JOIN Users u ON a.StudentID = u.UserID WHERE j.CompanyID = @companyID AND a.Status = 'Pending'";
 
                 using (SqlCommand command = new SqlCommand(sql, connection))
                 {
