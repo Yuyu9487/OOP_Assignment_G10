@@ -216,6 +216,7 @@ namespace OOP_Assignment_G10
         private void cmbUserRole_SelectedIndexChanged(object sender, EventArgs e)
         {
             currentRoleIndex = cmbUserRole.SelectedIndex;
+            displayUser_dgvUsers();
         }
 
         private void btnUserSearch_Click(object sender, EventArgs e)
