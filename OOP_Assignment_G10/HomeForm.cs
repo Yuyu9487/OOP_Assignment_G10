@@ -146,10 +146,27 @@ namespace OOP_Assignment_G10
                     contact = home_txt_registerContact.Text
                 };
                 repo.CreateUser(newUser);
+                newUser = repo.GetUser(newUser.email, newUser.password);
+                Student newStudent = new Student
+                {
+                    userID = newUser.userID,
+                    jobID = 0,
+                    supervisorID = 0
+                };
+                repo.CreateStudent(newStudent);
                 MessageBox.Show("Registration successful. You can now log in.");
                 home_panelLogin.Visible = true;
                 home_panelRegister.Visible = false;
                 home_txt_loginEmail.Focus();
+
+                //initialize login and register fields
+                home_txt_registerName.Text = "";
+                home_txt_registerEmail.Text = "";
+                home_txt_registerPassword1.Text = "";
+                home_txt_registerPassword2.Text = "";
+                home_txt_registerContact.Text = "";
+                home_txt_loginEmail.Text = "";
+                home_txt_loginPassword.Text = "";
             }
         }
 
