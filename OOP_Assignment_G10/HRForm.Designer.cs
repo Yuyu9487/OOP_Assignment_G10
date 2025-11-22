@@ -101,12 +101,8 @@ namespace OOP_Assignment_G10
             this.HR_Profile_panel = new System.Windows.Forms.Panel();
             this.HR_Profile_btnCancel = new System.Windows.Forms.Button();
             this.HR_Profile_btnSave = new System.Windows.Forms.Button();
-            this.HR_Profile_btnHidePass = new System.Windows.Forms.Button();
             this.HR_Profile_txtContact = new System.Windows.Forms.TextBox();
             this.HR_Profile_lblContact = new System.Windows.Forms.Label();
-            this.HR_Profile_btnShowPass = new System.Windows.Forms.Button();
-            this.HR_Profile_txtPass = new System.Windows.Forms.TextBox();
-            this.HR_Profile_lblPass = new System.Windows.Forms.Label();
             this.HR_Profile_txtEmail = new System.Windows.Forms.TextBox();
             this.HR_Profile_btnEdit = new System.Windows.Forms.Button();
             this.HR_Profile_txtName = new System.Windows.Forms.TextBox();
@@ -114,6 +110,7 @@ namespace OOP_Assignment_G10
             this.HR_Profile_lblName = new System.Windows.Forms.Label();
             this.HR_Profile_lblEditProfile = new System.Windows.Forms.Label();
             this.HR_Profile_lblProfile = new System.Windows.Forms.Label();
+            this.HR_Profile_btnChangePass = new System.Windows.Forms.Button();
             this.HR_mainMenu.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.HR_Group10_LogoPicture)).BeginInit();
             this.HR_panel_buttons.SuspendLayout();
@@ -879,14 +876,11 @@ namespace OOP_Assignment_G10
             // 
             // HR_Profile_panel
             // 
+            this.HR_Profile_panel.Controls.Add(this.HR_Profile_btnChangePass);
             this.HR_Profile_panel.Controls.Add(this.HR_Profile_btnCancel);
             this.HR_Profile_panel.Controls.Add(this.HR_Profile_btnSave);
-            this.HR_Profile_panel.Controls.Add(this.HR_Profile_btnHidePass);
             this.HR_Profile_panel.Controls.Add(this.HR_Profile_txtContact);
             this.HR_Profile_panel.Controls.Add(this.HR_Profile_lblContact);
-            this.HR_Profile_panel.Controls.Add(this.HR_Profile_btnShowPass);
-            this.HR_Profile_panel.Controls.Add(this.HR_Profile_txtPass);
-            this.HR_Profile_panel.Controls.Add(this.HR_Profile_lblPass);
             this.HR_Profile_panel.Controls.Add(this.HR_Profile_txtEmail);
             this.HR_Profile_panel.Controls.Add(this.HR_Profile_btnEdit);
             this.HR_Profile_panel.Controls.Add(this.HR_Profile_txtName);
@@ -927,23 +921,10 @@ namespace OOP_Assignment_G10
             this.HR_Profile_btnSave.Visible = false;
             this.HR_Profile_btnSave.Click += new System.EventHandler(this.HR_Profile_btnSave_Click);
             // 
-            // HR_Profile_btnHidePass
-            // 
-            this.HR_Profile_btnHidePass.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.HR_Profile_btnHidePass.Location = new System.Drawing.Point(613, 228);
-            this.HR_Profile_btnHidePass.Margin = new System.Windows.Forms.Padding(2);
-            this.HR_Profile_btnHidePass.Name = "HR_Profile_btnHidePass";
-            this.HR_Profile_btnHidePass.Size = new System.Drawing.Size(77, 30);
-            this.HR_Profile_btnHidePass.TabIndex = 22;
-            this.HR_Profile_btnHidePass.Text = "Hide";
-            this.HR_Profile_btnHidePass.UseVisualStyleBackColor = true;
-            this.HR_Profile_btnHidePass.Visible = false;
-            this.HR_Profile_btnHidePass.Click += new System.EventHandler(this.HR_Profile_btnHidePass_Click);
-            // 
             // HR_Profile_txtContact
             // 
             this.HR_Profile_txtContact.Enabled = false;
-            this.HR_Profile_txtContact.Location = new System.Drawing.Point(216, 279);
+            this.HR_Profile_txtContact.Location = new System.Drawing.Point(219, 273);
             this.HR_Profile_txtContact.Margin = new System.Windows.Forms.Padding(2);
             this.HR_Profile_txtContact.Name = "HR_Profile_txtContact";
             this.HR_Profile_txtContact.Size = new System.Drawing.Size(476, 26);
@@ -952,49 +933,17 @@ namespace OOP_Assignment_G10
             // HR_Profile_lblContact
             // 
             this.HR_Profile_lblContact.AutoSize = true;
-            this.HR_Profile_lblContact.Location = new System.Drawing.Point(67, 279);
+            this.HR_Profile_lblContact.Location = new System.Drawing.Point(70, 273);
             this.HR_Profile_lblContact.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.HR_Profile_lblContact.Name = "HR_Profile_lblContact";
             this.HR_Profile_lblContact.Size = new System.Drawing.Size(142, 20);
             this.HR_Profile_lblContact.TabIndex = 20;
             this.HR_Profile_lblContact.Text = "Contact (Optional):";
             // 
-            // HR_Profile_btnShowPass
-            // 
-            this.HR_Profile_btnShowPass.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.HR_Profile_btnShowPass.Location = new System.Drawing.Point(613, 228);
-            this.HR_Profile_btnShowPass.Margin = new System.Windows.Forms.Padding(2);
-            this.HR_Profile_btnShowPass.Name = "HR_Profile_btnShowPass";
-            this.HR_Profile_btnShowPass.Size = new System.Drawing.Size(77, 30);
-            this.HR_Profile_btnShowPass.TabIndex = 19;
-            this.HR_Profile_btnShowPass.Text = "Show";
-            this.HR_Profile_btnShowPass.UseVisualStyleBackColor = true;
-            this.HR_Profile_btnShowPass.Click += new System.EventHandler(this.HR_Profile_btnShowPass_Click);
-            // 
-            // HR_Profile_txtPass
-            // 
-            this.HR_Profile_txtPass.Enabled = false;
-            this.HR_Profile_txtPass.Location = new System.Drawing.Point(162, 230);
-            this.HR_Profile_txtPass.Margin = new System.Windows.Forms.Padding(2);
-            this.HR_Profile_txtPass.Name = "HR_Profile_txtPass";
-            this.HR_Profile_txtPass.Size = new System.Drawing.Size(434, 26);
-            this.HR_Profile_txtPass.TabIndex = 18;
-            this.HR_Profile_txtPass.UseSystemPasswordChar = true;
-            // 
-            // HR_Profile_lblPass
-            // 
-            this.HR_Profile_lblPass.AutoSize = true;
-            this.HR_Profile_lblPass.Location = new System.Drawing.Point(67, 230);
-            this.HR_Profile_lblPass.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.HR_Profile_lblPass.Name = "HR_Profile_lblPass";
-            this.HR_Profile_lblPass.Size = new System.Drawing.Size(88, 20);
-            this.HR_Profile_lblPass.TabIndex = 17;
-            this.HR_Profile_lblPass.Text = "Password*:";
-            // 
             // HR_Profile_txtEmail
             // 
             this.HR_Profile_txtEmail.Enabled = false;
-            this.HR_Profile_txtEmail.Location = new System.Drawing.Point(131, 182);
+            this.HR_Profile_txtEmail.Location = new System.Drawing.Point(133, 201);
             this.HR_Profile_txtEmail.Margin = new System.Windows.Forms.Padding(2);
             this.HR_Profile_txtEmail.Name = "HR_Profile_txtEmail";
             this.HR_Profile_txtEmail.Size = new System.Drawing.Size(560, 26);
@@ -1024,7 +973,7 @@ namespace OOP_Assignment_G10
             // HR_Profile_lblEmail
             // 
             this.HR_Profile_lblEmail.AutoSize = true;
-            this.HR_Profile_lblEmail.Location = new System.Drawing.Point(67, 182);
+            this.HR_Profile_lblEmail.Location = new System.Drawing.Point(69, 201);
             this.HR_Profile_lblEmail.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.HR_Profile_lblEmail.Name = "HR_Profile_lblEmail";
             this.HR_Profile_lblEmail.Size = new System.Drawing.Size(58, 20);
@@ -1063,17 +1012,29 @@ namespace OOP_Assignment_G10
             this.HR_Profile_lblProfile.TabIndex = 1;
             this.HR_Profile_lblProfile.Text = "HR Profile";
             // 
+            // HR_Profile_btnChangePass
+            // 
+            this.HR_Profile_btnChangePass.AutoSize = true;
+            this.HR_Profile_btnChangePass.Location = new System.Drawing.Point(307, 338);
+            this.HR_Profile_btnChangePass.Name = "HR_Profile_btnChangePass";
+            this.HR_Profile_btnChangePass.Size = new System.Drawing.Size(148, 30);
+            this.HR_Profile_btnChangePass.TabIndex = 25;
+            this.HR_Profile_btnChangePass.Text = "Change Password";
+            this.HR_Profile_btnChangePass.UseVisualStyleBackColor = true;
+            this.HR_Profile_btnChangePass.Visible = false;
+            this.HR_Profile_btnChangePass.Click += new System.EventHandler(this.HR_Profile_btnChangePass_Click);
+            // 
             // HRForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.AliceBlue;
             this.ClientSize = new System.Drawing.Size(982, 644);
+            this.Controls.Add(this.HR_Profile_panel);
             this.Controls.Add(this.HR_CheckHired_panel);
             this.Controls.Add(this.HR_RevApp_panel);
             this.Controls.Add(this.HR_Panel_UpdOffer);
             this.Controls.Add(this.HR_OfferInt_PanelMain);
-            this.Controls.Add(this.HR_Profile_panel);
             this.Controls.Add(this.HR_openMenu);
             this.Controls.Add(this.HR_mainMenu);
             this.Controls.Add(this.HR_OfferInt_ScrollPanel);
@@ -1176,12 +1137,8 @@ namespace OOP_Assignment_G10
         private System.Windows.Forms.Panel HR_Profile_panel;
         private System.Windows.Forms.Button HR_Profile_btnCancel;
         private System.Windows.Forms.Button HR_Profile_btnSave;
-        private System.Windows.Forms.Button HR_Profile_btnHidePass;
         private System.Windows.Forms.TextBox HR_Profile_txtContact;
         private System.Windows.Forms.Label HR_Profile_lblContact;
-        private System.Windows.Forms.Button HR_Profile_btnShowPass;
-        private System.Windows.Forms.TextBox HR_Profile_txtPass;
-        private System.Windows.Forms.Label HR_Profile_lblPass;
         private System.Windows.Forms.TextBox HR_Profile_txtEmail;
         private System.Windows.Forms.Button HR_Profile_btnEdit;
         private System.Windows.Forms.TextBox HR_Profile_txtName;
@@ -1190,5 +1147,6 @@ namespace OOP_Assignment_G10
         private System.Windows.Forms.Label HR_Profile_lblEditProfile;
         private System.Windows.Forms.Label HR_Profile_lblProfile;
         private System.Windows.Forms.Button HR_btnProfile;
+        private System.Windows.Forms.Button HR_Profile_btnChangePass;
     }
 }
