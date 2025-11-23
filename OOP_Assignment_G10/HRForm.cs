@@ -52,15 +52,6 @@ namespace OOP_Assignment_G10
             HR_OfferInt_ScrollPanel.Location = new Point(180, 30);
         }
 
-        // Centralized session data storage (optional usage)
-        public static class SessionData
-        {
-            public static int UserID { get; set; }
-            public static string Role { get; set; }
-            public static int CompanyID { get; set; }
-        }
-
-
         // button to open side panel
         private void HR_openMenu_Click_1(object sender, EventArgs e)
         {
@@ -748,7 +739,8 @@ namespace OOP_Assignment_G10
         // Logout button
         private void HR_btnLogout_Click(object sender, EventArgs e)
         {
-            var result = MessageBox.Show("Are you sure you want to logout?", "Logout Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            var result = MessageBox.Show("Are you sure you want to logout?", 
+                "Logout Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
             if (result == DialogResult.Yes)
             {
@@ -763,7 +755,7 @@ namespace OOP_Assignment_G10
 
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void HR_CheckHired_btnTerminate(object sender, EventArgs e)
         {
             if (HR_CheckHired_DGVHiredStudents.SelectedRows.Count == 0)
             {
