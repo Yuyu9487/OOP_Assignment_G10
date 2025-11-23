@@ -183,6 +183,7 @@ namespace OOP_Assignment_G10.Repositories
 
             return null;
         }
+
         public User GetUser(int id) //Get user by ID
         {
             try
@@ -246,6 +247,7 @@ namespace OOP_Assignment_G10.Repositories
 
             return null;
         }
+
         public User CheckRepeatingEmail(string email, int userID = 0) //Check if email already exists
         {
             try

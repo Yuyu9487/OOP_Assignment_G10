@@ -20,24 +20,30 @@ namespace OOP_Assignment_G10
     {
         public static string[] userRoles = new string[] { null, "Student", "Supervisor", "HR", "Admin"};
 
+        // store current user that login
         private User _user;
-        private int panelIndex = 0;
+        // store all panels for switching
         private Panel[] panels;
+        // create repository object to access database
         private Repository repo = new Repository();
-
+        // used to filter user by role in user management panel
         private int currentRoleIndex = 0;
-
+        // store companies by company ID for job and application management panel
         Dictionary<int, Company> _companies = new Dictionary<int, Company>();
         public AdminForm(User user)
         {
             InitializeComponent();
+            // initialize attributes
             panels = new Panel[]{ panelProfile, panelUser, panelCompany, panelJob, panelApplication, panelReport };
             this._user = user;
             cmbUserRole.SelectedIndex = 0;
+            // Apply UI hover effects in this form
             HoverEffect.Apply(this);
         }
 
         // Main Admin Menu
+
+        // Switch panels by index
         private void switchPanel(int index)
         {
             for(int i = 0; i < panels.Length; i++)
@@ -47,6 +53,7 @@ namespace OOP_Assignment_G10
             }
         }
 
+        // Hide and Open Menu
         private void btnHideMenu_Click(object sender, EventArgs e)
         {
             panelMenu.Visible = false;
@@ -90,13 +97,13 @@ namespace OOP_Assignment_G10
             load_cmbJobCompany();
             displayJob_dgvJobs();
         }
+
         private void btnOpenApplicationPanel_Click(object sender, EventArgs e)
         {
             switchPanel(4);
             load_cmbApplicationCompany();
             displayApplication_dgvApplication();
         }
-
 
         private void btnOpenReportPanel_Click(object sender, EventArgs e)
         {
