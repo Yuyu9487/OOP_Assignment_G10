@@ -81,43 +81,7 @@ namespace OOP_Assignment_G10.Repositories
             return users;
         }
 
-        public List<User> GetUsersforName(string nameFilter, string role = null) //Get users with name filter and optional role filter
-        {
-            List<User> users = new List<User>();
-
-            try
-            {
-                using (SqlConnection connection = new SqlConnection(connectionString))
-                {
-                    if (connection == null) connectionFail();
-                    connection.Open();
-
-                    string sql = "SELECT * FROM Users WHERE [Name] like @name";
-                    if (role != null) sql += " AND [Role] = @role";
-                    using (SqlCommand command = new SqlCommand(sql, connection))
-                    {
-                        command.Parameters.AddWithValue("@name", "%" + nameFilter + "%");
-                        if (role != null) command.Parameters.AddWithValue("@role", role);
-                        using (SqlDataReader reader = command.ExecuteReader())
-                        {
-                            while (reader.Read())
-                            {
-                                User user = getUserFromReader(reader);
-                                users.Add(user);
-                            }
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Exception: " + ex.ToString());
-            }
-
-            return users;
-        }
-
-        public List<User> GetUsersFormStudentsWithHasSupervisor(bool hasSupervisor, string nameFilter = null)
+        public List<User> GetUsersFormStudentsWithHasSupervisor(bool hasSupervisor, string nameFilter = null)//Get student users by whether they have a supervisor with optional name filter
         {
             List<User> users = new List<User>();
 
@@ -154,7 +118,7 @@ namespace OOP_Assignment_G10.Repositories
             return users;
         }
 
-        public List<User> GetUsersFormHRWithCompanyID(int companyID ,string nameFilter = null)
+        public List<User> GetUsersFormHRWithCompanyID(int companyID ,string nameFilter = null) //Get HR users by company ID with optional name filter
         {
             List<User> users = new List<User>();
 
@@ -190,7 +154,7 @@ namespace OOP_Assignment_G10.Repositories
             return users;
         }
 
-        public User GetUserWithName(string name)
+        public User GetUserWithName(string name) //Get user by Name
         {
             try
             {
@@ -296,7 +260,7 @@ namespace OOP_Assignment_G10.Repositories
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
                         command.Parameters.AddWithValue("@email", email);
-                        if (userID != 0) command.Parameters.AddWithValue("@userID", userID); ;
+                        if (userID != 0) command.Parameters.AddWithValue("@userID", userID);
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
                             while (reader.Read())
@@ -314,6 +278,7 @@ namespace OOP_Assignment_G10.Repositories
 
             return null;
         }
+
         public void CreateUser(User user)//Create a new user
         {
             string hashedPassword = passwordHashing(user.password);
@@ -362,37 +327,6 @@ namespace OOP_Assignment_G10.Repositories
                     {
                         command.Parameters.AddWithValue("@name", user.name);
                         command.Parameters.AddWithValue("@email", user.email);
-                        command.Parameters.AddWithValue("@contact", user.contact);
-                        command.Parameters.AddWithValue("@userID", user.userID);
-
-                        command.ExecuteNonQuery();
-                    }
-                }
-                return true;
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Exception: " + ex.ToString());
-            }
-            return false;
-        }
-
-        public bool UpdateUserWithPassword(User user) //Update user details including password
-        {
-            string hashedPassword = passwordHashing(user.password);
-            try
-            {
-                using (SqlConnection connection = new SqlConnection(connectionString))
-                {
-                    if (connection == null) connectionFail();
-                    connection.Open();
-                    string sql = "Update Users Set [Name] = @name, [Email] = @email, [Password] = @password, [Contact] = @contact Where UserID = @userID";
-
-                    using (SqlCommand command = new SqlCommand(sql, connection))
-                    {
-                        command.Parameters.AddWithValue("@name", user.name);
-                        command.Parameters.AddWithValue("@email", user.email);
-                        command.Parameters.AddWithValue("@password", hashedPassword);
                         command.Parameters.AddWithValue("@contact", user.contact);
                         command.Parameters.AddWithValue("@userID", user.userID);
 

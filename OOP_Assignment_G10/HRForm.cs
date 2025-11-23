@@ -755,7 +755,7 @@ namespace OOP_Assignment_G10
 
         }
 
-        private void HR_CheckHired_btnTerminate(object sender, EventArgs e)
+        private void HR_CheckHired_btnTerminate_Click(object sender, EventArgs e)
         {
             if (HR_CheckHired_DGVHiredStudents.SelectedRows.Count == 0)
             {

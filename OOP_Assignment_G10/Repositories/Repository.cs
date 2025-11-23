@@ -13,13 +13,16 @@ namespace OOP_Assignment_G10.Repositories
 {
     public partial class Repository
     {
+        //database connection string
         private const string connectionString = "Data Source=LAPTOP-HLN1BGG5\\MSSQL2022;Initial Catalog=OOPGroup10;Integrated Security=True;";
 
+        //show connection fail message
         private void connectionFail()
         {
             MessageBox.Show("Connection Fail, please check your 'connectionString' varial Ok or not (its in Repositories folder, Repository.cs)");
         }
 
+        //check if email is valid and not exist in database
         public bool checkEmail(string email, int userID = 0)
         {
             //basic email validation
@@ -28,7 +31,7 @@ namespace OOP_Assignment_G10.Repositories
                 MessageBox.Show("Please enter a valid email.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
-            //email already exist in database
+            //check exist email in database except email of the user
             else if (CheckRepeatingEmail(email.Trim(), userID) != null)
             {
                 MessageBox.Show("Email already exists. Please use a different email.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -37,6 +40,7 @@ namespace OOP_Assignment_G10.Repositories
             return true;
         }
 
+        //hash password using SHA256
         private string passwordHashing(string password)
         {
             SHA256 hash = SHA256.Create();

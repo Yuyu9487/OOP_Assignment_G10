@@ -830,7 +830,7 @@ namespace OOP_Assignment_G10
             this.HR_CheckHired_btnTerminate.TabIndex = 4;
             this.HR_CheckHired_btnTerminate.Text = "Terminate";
             this.HR_CheckHired_btnTerminate.UseVisualStyleBackColor = true;
-            this.HR_CheckHired_btnTerminate.Click += new System.EventHandler(this.HR_CheckHired_btnTerminate);
+            this.HR_CheckHired_btnTerminate.Click += new System.EventHandler(this.HR_CheckHired_btnTerminate_Click);
             // 
             // HR_CheckHired_btnViewAllDetails
             // 
