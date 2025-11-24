@@ -61,14 +61,14 @@ namespace OOP_Assignment_G10.Lee_SPV
         }
         private void richTextBox1_TextChanged(object sender, EventArgs e)
         {
-            gpt();  
+            Logbook();  
             
           //  DataView dv = datatable.DefaultView;
           //  dv.RowFilter = "FirstName LIKE '" + test_search.Text + "%'";
           //  Test_dgv.DataSource = dv;
 
         }
-        private void gpt()
+        private void Logbook()
         {
             if (datatable == null) return;   // no data yet
 

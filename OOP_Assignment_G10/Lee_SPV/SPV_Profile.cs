@@ -1,4 +1,5 @@
 ﻿
+using Microsoft.VisualBasic;
 using OOP_Assignment_G10.Models;
 using OOP_Assignment_G10.Repositories;
 using System;
@@ -63,6 +64,26 @@ namespace OOP_Assignment_G10.Lee_SPV
         }
 
         private void pictureBox1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void ChangePassword_Click(object sender, EventArgs e)
+        {
+            string password = Interaction.InputBox("Enter new password.", "Change Your Password", null).Trim();
+            if (string.IsNullOrEmpty(password))
+            {
+                MessageBox.Show("Password cannot be empty.");
+                return;
+            }
+            else
+            {
+                repo.UpdateUserPassword(_currentUser.userID, password);
+                MessageBox.Show("Password Updated Successfully.");
+            }
+        }
+
+        private void button1_Click(object sender, EventArgs e)
         {
 
         }

@@ -38,6 +38,7 @@
             this.SPV_role = new System.Windows.Forms.TextBox();
             this.SPV_id = new System.Windows.Forms.TextBox();
             this.button2 = new System.Windows.Forms.Button();
+            this.SPV_profile_ps = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // SPV_name
@@ -99,6 +100,7 @@
             this.button1.TabIndex = 111;
             this.button1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.button1.UseVisualStyleBackColor = false;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // SPV_gmail
             // 
@@ -132,11 +134,22 @@
             this.button2.UseVisualStyleBackColor = true;
             this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
+            // SPV_profile_ps
+            // 
+            this.SPV_profile_ps.Location = new System.Drawing.Point(39, 356);
+            this.SPV_profile_ps.Name = "SPV_profile_ps";
+            this.SPV_profile_ps.Size = new System.Drawing.Size(212, 35);
+            this.SPV_profile_ps.TabIndex = 0;
+            this.SPV_profile_ps.Text = "Change Password";
+            this.SPV_profile_ps.UseVisualStyleBackColor = true;
+            this.SPV_profile_ps.Click += new System.EventHandler(this.ChangePassword_Click);
+            // 
             // SPV_Profile
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(895, 557);
+            this.Controls.Add(this.SPV_profile_ps);
             this.Controls.Add(this.button2);
             this.Controls.Add(this.SPV_id);
             this.Controls.Add(this.SPV_role);
@@ -166,5 +179,6 @@
         private System.Windows.Forms.TextBox SPV_role;
         private System.Windows.Forms.TextBox SPV_id;
         private System.Windows.Forms.Button button2;
+        private System.Windows.Forms.Button SPV_profile_ps;
     }
 }
