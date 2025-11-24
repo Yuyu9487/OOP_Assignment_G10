@@ -111,6 +111,7 @@ namespace OOP_Assignment_G10
             loadChart();
         }
 
+        // Exit to home form
         private void btnExit_Click(object sender, EventArgs e)
         {
             this.Close();
@@ -126,6 +127,7 @@ namespace OOP_Assignment_G10
             txtProfileContact.Text = _user.contact;
         }
 
+        // Edit and save profile
         private void btnProfileEdit_Click(object sender, EventArgs e)
         {
             if(btnProfileEdit.Text == "Edit")
@@ -162,6 +164,7 @@ namespace OOP_Assignment_G10
             }
         }
 
+        // Change password using input box
         private void btnProfileChangePassword_Click(object sender, EventArgs e)
         {
             string password = Interaction.InputBox("Enter new password.", "Change Your Password", null).Trim();
@@ -175,6 +178,8 @@ namespace OOP_Assignment_G10
         }
 
         // User Management
+
+        // display filtered users in data grid view
         private void displayUser_dgvUsers()
         {
             string userNameFilter = txtUserNameFilter.Text.Trim();
@@ -204,6 +209,7 @@ namespace OOP_Assignment_G10
             dgvUsers.DataSource = datatable;
         }
 
+        // delete selected user
         private void btn_DeleteUser_Click(object sender, EventArgs e)
         {
             //find the selected user ID from the datagridview
@@ -212,6 +218,7 @@ namespace OOP_Assignment_G10
                 int userID = Convert.ToInt32(dgvUsers.SelectedRows[0].Cells[0].Value);
                 string name = dgvUsers.SelectedRows[0].Cells[1].Value.ToString();
                 DialogResult confirmDelete = MessageBox.Show($"Do you want to delete user '{name}'?", "Confirm Delete User", MessageBoxButtons.OKCancel);
+                // if confirm, delete the user from database
                 if (confirmDelete == DialogResult.OK)
                 {
                     repo.DeleteUser(userID);
@@ -220,28 +227,33 @@ namespace OOP_Assignment_G10
             }
         }
 
+        // set current role index and display users
         private void cmbUserRole_SelectedIndexChanged(object sender, EventArgs e)
         {
             currentRoleIndex = cmbUserRole.SelectedIndex;
             displayUser_dgvUsers();
         }
 
+        // display users
         private void btnUserSearch_Click(object sender, EventArgs e)
         {
             displayUser_dgvUsers();
         }
 
+        // open create user form
         private void btnAddUser_Click(object sender, EventArgs e)
         {
-            CreateUserForm addUserForm = new CreateUserForm();
-            addUserForm.ShowDialog();
+            CreateUserForm createUserForm = new CreateUserForm();
+            createUserForm.ShowDialog();
             displayUser_dgvUsers();
         }
 
+        // edit selected user
         private void btnUserList_EditUser_Click(object sender, EventArgs e)
         {
             if (dgvUsers.SelectedRows == null || dgvUsers.SelectedRows.Count < 1) return;
             int userID = Convert.ToInt32(dgvUsers.SelectedRows[0].Cells[0].Value);
+            // open different profile form base on user role
             switch (dgvUsers.SelectedRows[0].Cells["Role"].Value.ToString())
             {
                 case "Student":
@@ -282,6 +294,8 @@ namespace OOP_Assignment_G10
         }
 
         // company management
+
+        // load company locations into comboBox
         private void load_cmbCompanyLocation()
         {
             cmbCompanyLocation.Items.Clear();
@@ -294,6 +308,7 @@ namespace OOP_Assignment_G10
             }
         }
 
+        // display filtered companies in data grid view
         private void displayCompany_dgvCompanies()
         {
             List<Company> companies;
@@ -321,11 +336,13 @@ namespace OOP_Assignment_G10
             dgvCompanies.DataSource = datatable;
         }
 
+        // display companies
         private void btnCompanySearch_Click(object sender, EventArgs e)
         {
             displayCompany_dgvCompanies();
         }
 
+        // edit selected company
         private void btnEditCompany_Click(object sender, EventArgs e)
         {
             if (dgvCompanies.SelectedRows == null || dgvCompanies.SelectedRows.Count < 1)
@@ -340,18 +357,21 @@ namespace OOP_Assignment_G10
             companyProfileForm.Show();
         }
 
+        // create new company
         private void btnAddCompany_Click(object sender, EventArgs e)
         {
-            CreateCompanyForm addCompanyForm = new CreateCompanyForm();
-            addCompanyForm.ShowDialog();
+            CreateCompanyForm createCompanyForm = new CreateCompanyForm();
+            createCompanyForm.ShowDialog();
             displayCompany_dgvCompanies();
         }
 
+        // display companies
         private void cmbCompanyLocation_SelectedIndexChanged(object sender, EventArgs e)
         {
             displayCompany_dgvCompanies();
         }
 
+        // delete selected company
         private void btnDeleteCompany_Click(object sender, EventArgs e)
         {
             if (dgvCompanies.SelectedRows != null && dgvCompanies.SelectedRows.Count > 0)
@@ -368,19 +388,24 @@ namespace OOP_Assignment_G10
         }
 
         // job management
+
+        // load companies into comboBox
         private void load_cmbJobCompany()
         {
             cmbJobCompany.Items.Clear();
             cmbJobCompany.Items.Add("All");
             List<Company> companies = repo.GetCompanies();
+            // reset company dictionary
             _companies.Clear();
             foreach (Company company in companies)
             {
+                // add company to dictionary and comboBox
                 _companies.Add(company.companyID, company);
                 cmbJobCompany.Items.Add(company.name);
             }
         }
 
+        // display filtered jobs in data grid view
         private void displayJob_dgvJobs()
         {
             List<Job> jobs;
@@ -421,16 +446,19 @@ namespace OOP_Assignment_G10
             dgvJobs.DataSource = datatable;
         }
 
+        // dispaly jobs
         private void cmbJobCompany_SelectedIndexChanged(object sender, EventArgs e)
         {
             displayJob_dgvJobs();
         }
 
+        // display jobs
         private void btnSearchJob_Click(object sender, EventArgs e)
         {
             displayJob_dgvJobs();
         }
 
+        // edit selected job
         private void btnEditJob_Click(object sender, EventArgs e)
         {
             if (dgvJobs.SelectedRows == null || dgvJobs.SelectedRows.Count < 1)
@@ -444,6 +472,7 @@ namespace OOP_Assignment_G10
             jobProfileForm.Show();
         }
 
+        // delete selected job
         private void btnDeleteJob_Click(object sender, EventArgs e)
         {
             if (dgvJobs.SelectedRows != null && dgvJobs.SelectedRows.Count > 0)
@@ -459,21 +488,25 @@ namespace OOP_Assignment_G10
             }
         }
 
-        //application
+        // application management
 
+        // load companies into comnboBox
         private void load_cmbApplicationCompany()
         {
             cmbApplicationCompany.Items.Clear();
             cmbApplicationCompany.Items.Add("All");
             List<Company> companies = repo.GetCompanies();
+            // reset company dictionary
             _companies.Clear();
             foreach (Company company in companies)
             {
+                // add company to dictionary and comboBox
                 _companies.Add(company.companyID, company);
                 cmbApplicationCompany.Items.Add(company.name);
             }
         }
 
+        // display filtered applications in data grid view
         private void displayApplication_dgvApplication()
         {
             List<ApplicationForm> applications;
@@ -527,16 +560,19 @@ namespace OOP_Assignment_G10
             dgvApplications.DataSource = datatable;
         }
 
+        // display applications
         private void btnSearchApplication_Click(object sender, EventArgs e)
         {
             displayApplication_dgvApplication();
         }
 
+        // display applications
         private void cmbApplicationCompany_SelectedIndexChanged(object sender, EventArgs e)
         {
             displayApplication_dgvApplication();
         }
 
+        // delete selected applications
         private void btnDeleteApplication_Click(object sender, EventArgs e)
         {
             if (dgvApplications.SelectedRows != null && dgvApplications.SelectedRows.Count > 0)
@@ -553,6 +589,8 @@ namespace OOP_Assignment_G10
         }
 
         // report
+
+        // load data into charts
         private void loadChart()
         {
             List<Student> students = repo.GetStudents();
@@ -571,7 +609,7 @@ namespace OOP_Assignment_G10
             loadApplicationSeries();
         }
 
-        // Create series of students data
+        // load chart of students data
         private void loadStudentSeries(List<Student> students)
         {
             chartStudent.ChartAreas.Clear();
@@ -608,7 +646,7 @@ namespace OOP_Assignment_G10
             chartStudent.ChartAreas[0].AxisY.Title = "Number";
         }
 
-        // Create Series of Company Job and Student
+        // load chart of Company
         private void loadCompanySeries(List<Company> companies, List<Job> jobs, List<string> jobNames)
         {
             chartCompany.ChartAreas.Clear();
@@ -671,7 +709,7 @@ namespace OOP_Assignment_G10
             chartCompany.ChartAreas[1].AxisY.Title = "Student Number";
         }
 
-        // Create Series of Job
+        // load chart of Job
         private void loadJobSeries(List<string> jobNames)
         {
             chartJob.ChartAreas.Clear();
@@ -717,7 +755,7 @@ namespace OOP_Assignment_G10
             chartJob.ChartAreas[0].AxisY.Title = "Number";
         }
 
-        // Create Series of Application
+        // load chart of Application
         private void loadApplicationSeries()
         {
             chartApplication.ChartAreas.Clear();
