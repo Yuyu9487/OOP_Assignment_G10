@@ -21,6 +21,7 @@ namespace OOP_Assignment_G10.AdminAdditionForm
         public HRProfileForm(HumanResource HR)
         {
             InitializeComponent();
+            HoverEffect.Apply(this);
             _HR = HR;
             _user = repo.GetUser(HR.userID);
             loadHRProfile();

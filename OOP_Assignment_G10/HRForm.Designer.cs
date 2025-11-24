@@ -99,6 +99,7 @@ namespace OOP_Assignment_G10
             this.HR_CheckHired_lblCompanyName = new System.Windows.Forms.Label();
             this.HR_CheckHired_lblHiredStud = new System.Windows.Forms.Label();
             this.HR_Profile_panel = new System.Windows.Forms.Panel();
+            this.HR_Profile_btnChangePass = new System.Windows.Forms.Button();
             this.HR_Profile_btnCancel = new System.Windows.Forms.Button();
             this.HR_Profile_btnSave = new System.Windows.Forms.Button();
             this.HR_Profile_txtContact = new System.Windows.Forms.TextBox();
@@ -110,7 +111,6 @@ namespace OOP_Assignment_G10
             this.HR_Profile_lblName = new System.Windows.Forms.Label();
             this.HR_Profile_lblEditProfile = new System.Windows.Forms.Label();
             this.HR_Profile_lblProfile = new System.Windows.Forms.Label();
-            this.HR_Profile_btnChangePass = new System.Windows.Forms.Button();
             this.HR_mainMenu.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.HR_Group10_LogoPicture)).BeginInit();
             this.HR_panel_buttons.SuspendLayout();
@@ -830,7 +830,7 @@ namespace OOP_Assignment_G10
             this.HR_CheckHired_btnTerminate.TabIndex = 4;
             this.HR_CheckHired_btnTerminate.Text = "Terminate";
             this.HR_CheckHired_btnTerminate.UseVisualStyleBackColor = true;
-            this.HR_CheckHired_btnTerminate.Click += new System.EventHandler(this.button1_Click);
+            this.HR_CheckHired_btnTerminate.Click += new System.EventHandler(this.HR_CheckHired_btnTerminate_Click);
             // 
             // HR_CheckHired_btnViewAllDetails
             // 
@@ -894,6 +894,18 @@ namespace OOP_Assignment_G10
             this.HR_Profile_panel.Size = new System.Drawing.Size(782, 638);
             this.HR_Profile_panel.TabIndex = 40;
             this.HR_Profile_panel.Visible = false;
+            // 
+            // HR_Profile_btnChangePass
+            // 
+            this.HR_Profile_btnChangePass.AutoSize = true;
+            this.HR_Profile_btnChangePass.Location = new System.Drawing.Point(307, 338);
+            this.HR_Profile_btnChangePass.Name = "HR_Profile_btnChangePass";
+            this.HR_Profile_btnChangePass.Size = new System.Drawing.Size(148, 30);
+            this.HR_Profile_btnChangePass.TabIndex = 25;
+            this.HR_Profile_btnChangePass.Text = "Change Password";
+            this.HR_Profile_btnChangePass.UseVisualStyleBackColor = true;
+            this.HR_Profile_btnChangePass.Visible = false;
+            this.HR_Profile_btnChangePass.Click += new System.EventHandler(this.HR_Profile_btnChangePass_Click);
             // 
             // HR_Profile_btnCancel
             // 
@@ -1012,26 +1024,14 @@ namespace OOP_Assignment_G10
             this.HR_Profile_lblProfile.TabIndex = 1;
             this.HR_Profile_lblProfile.Text = "HR Profile";
             // 
-            // HR_Profile_btnChangePass
-            // 
-            this.HR_Profile_btnChangePass.AutoSize = true;
-            this.HR_Profile_btnChangePass.Location = new System.Drawing.Point(307, 338);
-            this.HR_Profile_btnChangePass.Name = "HR_Profile_btnChangePass";
-            this.HR_Profile_btnChangePass.Size = new System.Drawing.Size(148, 30);
-            this.HR_Profile_btnChangePass.TabIndex = 25;
-            this.HR_Profile_btnChangePass.Text = "Change Password";
-            this.HR_Profile_btnChangePass.UseVisualStyleBackColor = true;
-            this.HR_Profile_btnChangePass.Visible = false;
-            this.HR_Profile_btnChangePass.Click += new System.EventHandler(this.HR_Profile_btnChangePass_Click);
-            // 
             // HRForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.AliceBlue;
             this.ClientSize = new System.Drawing.Size(982, 644);
-            this.Controls.Add(this.HR_Profile_panel);
             this.Controls.Add(this.HR_CheckHired_panel);
+            this.Controls.Add(this.HR_Profile_panel);
             this.Controls.Add(this.HR_RevApp_panel);
             this.Controls.Add(this.HR_Panel_UpdOffer);
             this.Controls.Add(this.HR_OfferInt_PanelMain);

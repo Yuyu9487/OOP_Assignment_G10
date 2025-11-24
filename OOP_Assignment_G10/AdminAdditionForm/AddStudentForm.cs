@@ -14,18 +14,20 @@ namespace OOP_Assignment_G10.AdminAdditionForm
 {
     public partial class AddStudentForm : Form
     {
+        // the supervisor who the student will be assigned
         private int _supervisorID = 0;
         private Repository repo = new Repository();
 
         public AddStudentForm(int supervisorID)
         {
             InitializeComponent();
+            HoverEffect.Apply(this);
             _supervisorID = supervisorID;
             cmbSupervisorFilter.SelectedIndex = 0;
             setUp_dgvStudents();
-            HoverEffect.Apply(this);
         }
 
+        // display students in datagridview
         private void setUp_dgvStudents()
         {
             List<User> students;
@@ -58,6 +60,7 @@ namespace OOP_Assignment_G10.AdminAdditionForm
             Close();
         }
 
+        // confirm adding selected student to the supervisor
         private void btnConfirm_Click(object sender, EventArgs e)
         {
             if (dgvStudents.SelectedRows.Count < 1) return;

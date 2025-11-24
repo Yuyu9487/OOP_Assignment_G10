@@ -157,6 +157,7 @@
             // 
             this.rtxJobQuantification.Location = new System.Drawing.Point(104, 107);
             this.rtxJobQuantification.Name = "rtxJobQuantification";
+            this.rtxJobQuantification.ReadOnly = true;
             this.rtxJobQuantification.Size = new System.Drawing.Size(761, 64);
             this.rtxJobQuantification.TabIndex = 60;
             this.rtxJobQuantification.Text = "";
@@ -165,6 +166,7 @@
             // 
             this.rtxJobTask.Location = new System.Drawing.Point(104, 205);
             this.rtxJobTask.Name = "rtxJobTask";
+            this.rtxJobTask.ReadOnly = true;
             this.rtxJobTask.Size = new System.Drawing.Size(761, 175);
             this.rtxJobTask.TabIndex = 61;
             this.rtxJobTask.Text = "";

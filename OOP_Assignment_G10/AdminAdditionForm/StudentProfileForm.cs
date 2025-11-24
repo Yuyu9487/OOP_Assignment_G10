@@ -21,10 +21,12 @@ namespace OOP_Assignment_G10.AdminInputForm
         public StudentProfileForm(Student student)
         {
             InitializeComponent();
+            HoverEffect.Apply(this);
             _student = student;
             loadStudentProfile();
         }
 
+        // clear all textboxes
         private void clearStudentProfile()
         {
             txtStudentUserID.ResetText();
@@ -43,6 +45,7 @@ namespace OOP_Assignment_G10.AdminInputForm
             txtStudent_SupervisorContact.ResetText();
         }
 
+        // load student profile data into textboxes
         private void loadStudentProfile()
         {
             if (_student == null) return;
@@ -55,6 +58,7 @@ namespace OOP_Assignment_G10.AdminInputForm
             txtStudentName.Text = studentUser.name;
             txtStudentEmail.Text = studentUser.email;
             txtStudentContact.Text = studentUser.contact;
+            // load job info
             if (studentJob != null)
             {
                 ApplicationForm studentApplication = repo.GetAcceptedApplicationWithStudentID(_student.studentID);
@@ -69,6 +73,7 @@ namespace OOP_Assignment_G10.AdminInputForm
                     txtStudent_JobEndDate.Text = studentApplication.startDate.AddDays(studentApplication.duration).ToString("yyyy-MM-dd");
                 }
             }
+            // load supervisor info
             if (studentSupervisor != null)
             {
                 User supervisorUser = repo.GetUser(studentSupervisor.userID);
@@ -89,6 +94,7 @@ namespace OOP_Assignment_G10.AdminInputForm
             loadStudentProfile();
         }
 
+        // save updated student profile info
         private void btnStudentProfileSave_Click(object sender, EventArgs e)
         {
             int studentJobID = 0, studentSupervisorID = 0;
@@ -128,6 +134,7 @@ namespace OOP_Assignment_G10.AdminInputForm
             MessageBox.Show(updateInfo, "Update Infomation", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
+        // open change job form to select new job
         private void btnStudentChangeJob_Click(object sender, EventArgs e)
         {
             ChangeJobForm changeJobForm = new ChangeJobForm();
@@ -143,6 +150,7 @@ namespace OOP_Assignment_G10.AdminInputForm
             }
         }
 
+        // open Change supervisor form to select new supervisor
         private void btnStudentChangeSupervisor_Click(object sender, EventArgs e)
         {
             ChangeSupervisorForm changeSupervisorForm = new ChangeSupervisorForm();

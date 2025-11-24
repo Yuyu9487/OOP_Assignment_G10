@@ -19,6 +19,7 @@ namespace OOP_Assignment_G10.AdminAdditionForm
         public JobProfileForm(Job job)
         {
             InitializeComponent();
+            HoverEffect.Apply(this);
             _job = job;
             loadJobProfile();
         }

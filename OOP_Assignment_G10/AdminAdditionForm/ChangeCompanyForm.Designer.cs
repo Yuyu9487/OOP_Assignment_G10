@@ -75,6 +75,8 @@
             // 
             // dgvCompanies
             // 
+            this.dgvCompanies.AllowUserToAddRows = false;
+            this.dgvCompanies.AllowUserToDeleteRows = false;
             this.dgvCompanies.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvCompanies.Location = new System.Drawing.Point(12, 41);
             this.dgvCompanies.MultiSelect = false;

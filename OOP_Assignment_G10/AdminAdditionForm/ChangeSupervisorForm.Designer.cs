@@ -65,6 +65,8 @@
             // 
             // dgvSupervisors
             // 
+            this.dgvSupervisors.AllowUserToAddRows = false;
+            this.dgvSupervisors.AllowUserToDeleteRows = false;
             this.dgvSupervisors.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvSupervisors.Location = new System.Drawing.Point(12, 42);
             this.dgvSupervisors.MultiSelect = false;

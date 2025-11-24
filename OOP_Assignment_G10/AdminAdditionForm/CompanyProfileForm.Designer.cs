@@ -117,6 +117,8 @@
             // 
             // dgvHROrJobs
             // 
+            this.dgvHROrJobs.AllowUserToAddRows = false;
+            this.dgvHROrJobs.AllowUserToDeleteRows = false;
             this.dgvHROrJobs.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvHROrJobs.Location = new System.Drawing.Point(13, 141);
             this.dgvHROrJobs.MultiSelect = false;
