@@ -126,9 +126,9 @@ namespace OOP_Assignment_G10.AdminInputForm
             };
 
             string updateInfo = "";
-            if (repo.UpdateUser(updateUser)) updateInfo += "User Update Sussesfully.\n";
+            if (repo.UpdateUser(updateUser)) updateInfo += "User Update Succesfully.\n";
             else updateInfo += "User Update Fail.\n";
-            if (repo.UpdateStudent(updateStudent)) updateInfo += "Student Update Sussesfully.\n";
+            if (repo.UpdateStudent(updateStudent)) updateInfo += "Student Update Succesfully.\n";
             else updateInfo += "Student Update Fail.\n";
 
             MessageBox.Show(updateInfo, "Update Infomation", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -167,6 +167,7 @@ namespace OOP_Assignment_G10.AdminInputForm
             }
         }
 
+        // change student password
         private void btnStudent_ChangePassword_Click(object sender, EventArgs e)
         {
             string password = Interaction.InputBox("Enter new password.", "Change Student '" + txtStudentName.Text.Trim() + "' Password", null);

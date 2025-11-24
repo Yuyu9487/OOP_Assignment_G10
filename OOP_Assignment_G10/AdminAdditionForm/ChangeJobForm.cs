@@ -18,7 +18,7 @@ namespace OOP_Assignment_G10.AdminInputForm
     {
         private Repository repo = new Repository();
         Dictionary<int, Company> _companies = new Dictionary<int, Company>();
-
+        // the selected job ID to be returned
         public int jobIDResult;
 
         public ChangeJobForm()
@@ -29,6 +29,7 @@ namespace OOP_Assignment_G10.AdminInputForm
             setUp_dgvJobs();
         }
 
+        // load companies into cmbCompany
         private void setUp_cmbCompany()
         {
             cmbCompany.Items.Add("All");
@@ -40,6 +41,7 @@ namespace OOP_Assignment_G10.AdminInputForm
             }
         }
 
+        // display jobs in datagridview
         private void setUp_dgvJobs()
         {
             List<Job> jobs;
@@ -90,6 +92,7 @@ namespace OOP_Assignment_G10.AdminInputForm
             setUp_dgvJobs();
         }
 
+        // set DialogResult as cancel and close form
         private void btnCancel_Click(object sender, EventArgs e)
         {
             jobIDResult = 0;
@@ -97,6 +100,7 @@ namespace OOP_Assignment_G10.AdminInputForm
             Close();
         }
 
+        // set jobIDResult as selected job ID and set DialogResult as Ok, close form
         private void btnConfirm_Click(object sender, EventArgs e)
         {
             if (dgvJobs.SelectedRows.Count < 1) return;
