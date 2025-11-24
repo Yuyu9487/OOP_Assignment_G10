@@ -24,6 +24,7 @@ namespace OOP_Assignment_G10.AdminInputForm
         public SupervisorProfileForm(Supervisor supervisor)
         {
             InitializeComponent();
+            HoverEffect.Apply(this);
             _supervisor = supervisor;
             _user = repo.GetUser(supervisor.userID);
             cmbStuOrEva.SelectedIndex = 0;

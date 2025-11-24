@@ -27,6 +27,7 @@ namespace OOP_Assignment_G10.AdminAdditionForm
             Close();
         }
 
+        // create user with basic info
         private void btnCreateUser_Click(object sender, EventArgs e)
         {
             string name = txtUserName.Text.Trim();
