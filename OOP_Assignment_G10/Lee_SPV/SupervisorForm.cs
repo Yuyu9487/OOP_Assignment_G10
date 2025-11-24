@@ -238,6 +238,7 @@ namespace OOP_Assignment_G10
             SPV_panel1.Visible = false;
             Student_Info();
         }
+        //
         private void linkButton3_Click(object sender, EventArgs e)
         {
             SPV_cpb1.Visible = true;   //make the 'Progress Bar' visible
@@ -261,11 +262,9 @@ namespace OOP_Assignment_G10
             }
             // rtb1.Text = repo.GetApplications()[0].status;
         }
+        //
         private void SPV_Check_Click(object sender, EventArgs e)
         {
-
-
-
             //get student_ID put inside "obtian"
             if (SPV_studentID.Text == "" || SPV_studentID.Text == null)
             {
@@ -405,7 +404,6 @@ namespace OOP_Assignment_G10
 
                 MessageBox.Show("This ID has no evaluation, pls proceed to add a new one or EXIT");
                 return;
-
             }
             else //Got evaluation -> Add = false, Edit = True 
             {
@@ -420,10 +418,6 @@ namespace OOP_Assignment_G10
                 User us = repo.GetUser(userID);
                 // MessageBox.Show(us.userID.ToString());
 
-
-
-
-
                 // 6) Fill all left-side textboxes from ApplicationForm
                 SPV2_stuID.Text = eva.studentID.ToString();
                 SPV2_eva.Text = eva.evaluationID.ToString();
@@ -434,11 +428,10 @@ namespace OOP_Assignment_G10
         }
         private void Reset()
         {
-            SPV2_stuID.Text = "";
-            SPV2_eva.Text = "";
+           
             SPV2_marks.Text = "";
             SPV2_feedback.Text = "";
-            SPV2_eva_stuname.Text = "";
+            
         }
         private void Evaluation_Click_1(object sender, EventArgs e)
         {
@@ -446,7 +439,7 @@ namespace OOP_Assignment_G10
             Get_Evaluation();
         }
 
-        private void button4_Click_1(object sender, EventArgs e)
+        private void Getuser_Application_Click_1(object sender, EventArgs e)
         {
             SPV_cpb1.Visible = true;   //make the 'Progress Bar' visible
             for (int i = 0; i <= 100; i++)
@@ -458,6 +451,10 @@ namespace OOP_Assignment_G10
             }
             MessageBox.Show("Load Complete!");
 
+            int stuID = (Convert.ToInt32(SPV_dgv.SelectedRows[0].Cells[0].Value));
+            ApplicationForm applicationForm = repo.GetAcceptedApplicationWithStudentID(stuID);
+
+            SPV_user_response.Text = applicationForm.userResponse.ToString();
             SPV_cpb1.Visible = false;
         }
 
@@ -518,11 +515,9 @@ namespace OOP_Assignment_G10
 
         }
 
-        private void SPV_Test_Click(object sender, EventArgs e)
+        private void Records_Click(object sender, EventArgs e)
         {
             ApplicationFormUI f3 = new ApplicationFormUI(currentuser);
-
-            
             f3.Show();               // display new form
             this.Hide();
         }
@@ -580,7 +575,7 @@ namespace OOP_Assignment_G10
 
         }
 
-        private void Add_student_Click(object sender, EventArgs e)
+        private void Add_student_form_Click(object sender, EventArgs e)
         {
             Add_Student add = new Add_Student(currentsupervisor);   // why do we need this -> because when we jump to 'add' form , it need my 'currentupervisor' ID
             add.ShowDialog();
@@ -598,7 +593,7 @@ namespace OOP_Assignment_G10
         {
             Reset();
         }
-        private void SPV2_delete_Click(object sender, EventArgs e)
+        private void evaluation_delete_Click(object sender, EventArgs e)
         {
            if (!int.TryParse(SPV2_stuID.Text.Trim(), out int stuID))
             {
@@ -612,21 +607,6 @@ namespace OOP_Assignment_G10
             SPV_panel_evaluation.Hide();
         }
 
-        private void panel1_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void pictureBox1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void panel1_Paint_1(object sender, PaintEventArgs e)
-        {
-
-        }
-
         private void button1_Click(object sender, EventArgs e)
         {
             SPV_Profile profile = new SPV_Profile(currentuser); 
@@ -634,15 +614,6 @@ namespace OOP_Assignment_G10
            
         }
 
-        private void label1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void SPV_panel_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
 
         private void button6_Click(object sender, EventArgs e)
         {

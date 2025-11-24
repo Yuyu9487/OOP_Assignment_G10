@@ -84,6 +84,11 @@ namespace OOP_Assignment_G10.Lee_SPV
         {
 
         }
+
+        private void Search_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }
 

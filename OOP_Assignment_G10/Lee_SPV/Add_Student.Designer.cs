@@ -81,6 +81,7 @@
             this.Search.Size = new System.Drawing.Size(419, 34);
             this.Search.TabIndex = 119;
             this.Search.Text = "";
+            this.Search.TextChanged += new System.EventHandler(this.Search_TextChanged);
             // 
             // label1
             // 
