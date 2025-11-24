@@ -523,7 +523,7 @@ namespace OOP_Assignment_G10
             this.stu_panel_logEdit.Controls.Add(this.stu_lbl_logEdit3);
             this.stu_panel_logEdit.Controls.Add(this.stu_lbl_logEdit2);
             this.stu_panel_logEdit.Controls.Add(this.stu_lbl_logEdit1);
-            this.stu_panel_logEdit.Location = new System.Drawing.Point(752, 614);
+            this.stu_panel_logEdit.Location = new System.Drawing.Point(30, 60);
             this.stu_panel_logEdit.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_panel_logEdit.Name = "stu_panel_logEdit";
             this.stu_panel_logEdit.Size = new System.Drawing.Size(900, 550);
@@ -664,7 +664,7 @@ namespace OOP_Assignment_G10
             this.stu_panel_logDlt.Controls.Add(this.stu_lbl_logDlt2);
             this.stu_panel_logDlt.Controls.Add(this.stu_btn_logDltExit);
             this.stu_panel_logDlt.Controls.Add(this.stu_lbl_logDlt1);
-            this.stu_panel_logDlt.Location = new System.Drawing.Point(514, 628);
+            this.stu_panel_logDlt.Location = new System.Drawing.Point(30, 60);
             this.stu_panel_logDlt.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_panel_logDlt.Name = "stu_panel_logDlt";
             this.stu_panel_logDlt.Size = new System.Drawing.Size(900, 550);
@@ -763,7 +763,7 @@ namespace OOP_Assignment_G10
             this.stu_panel_logAdd.Controls.Add(this.stu_lbl_logAdd3);
             this.stu_panel_logAdd.Controls.Add(this.stu_lbl_logAdd2);
             this.stu_panel_logAdd.Controls.Add(this.stu_lbl_logAdd1);
-            this.stu_panel_logAdd.Location = new System.Drawing.Point(85, 645);
+            this.stu_panel_logAdd.Location = new System.Drawing.Point(30, 60);
             this.stu_panel_logAdd.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.stu_panel_logAdd.Name = "stu_panel_logAdd";
             this.stu_panel_logAdd.Size = new System.Drawing.Size(900, 550);
@@ -2217,12 +2217,12 @@ namespace OOP_Assignment_G10
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.AliceBlue;
             this.ClientSize = new System.Drawing.Size(1203, 723);
-            this.Controls.Add(this.stu_panel_logMain);
-            this.Controls.Add(this.stu_panel_applications);
-            this.Controls.Add(this.stu_panel_jobList);
             this.Controls.Add(this.stu_panel_internSub);
             this.Controls.Add(this.stu_panel_menu);
             this.Controls.Add(this.stu_btn_showMenu);
+            this.Controls.Add(this.stu_panel_logMain);
+            this.Controls.Add(this.stu_panel_applications);
+            this.Controls.Add(this.stu_panel_jobList);
             this.Controls.Add(this.stu_panel_profile);
             this.Controls.Add(this.stu_panel_evaluation);
             this.Controls.Add(this.stu_panel_internDetail);
